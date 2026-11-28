@@ -1,11 +1,12 @@
 from typing import List, Optional
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from ai_service.anomaly_detection import AnomalyDetectionService
 from ai_service.category_classifier import get_classifier
 from ai_service.category_classifier.train_classifier import train_and_evaluate_classifier
 from ai_service.forecasting import BurnRateAnalyzer, CashflowForecaster
+from api.security import get_current_user
 
 router = APIRouter(prefix="/api/v1/ai", tags=["AI Intelligence Layer"])
 
@@ -59,10 +60,15 @@ def retrain_classifier(include_db: bool = True):
 
 
 @router.post("/detect-anomalies")
-def run_anomaly_detection(persist: bool = True, contamination: float = 0.03):
-    """Chạy mô hình Isolation Forest + Z-Score (>2.5σ) và cập nhật cờ is_anomaly vào fact_transactions."""
+def run_anomaly_detection(
+    persist: bool = True,
+    contamination: float = 0.03,
+    current_user: dict = Depends(get_current_user),
+):
+    """Chạy mô hình Isolation Forest + Z-Score (>2.5σ) và cập nhật cờ is_anomaly vào fact_transactions theo user_id."""
+    user_id = int(current_user["user_id"])
     service = AnomalyDetectionService(contamination=contamination)
-    return service.detect_and_update_db(persist=persist)
+    return service.detect_and_update_db(user_id=user_id, persist=persist)
 
 
 @router.post("/forecast")

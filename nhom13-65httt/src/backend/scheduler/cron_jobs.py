@@ -63,12 +63,21 @@ def scan_watch_folder(force_rescan: bool = False) -> dict:
 
 
 def job_daily_ai_refresh():
-    """Tác vụ hằng ngày: chạy lại Phát hiện giao dịch bất thường và Dự báo dòng tiền 30 ngày."""
+    """Tác vụ hằng ngày: chạy lại Phát hiện giao dịch bất thường theo từng user_id và Dự báo dòng tiền 30 ngày."""
     try:
-        anom_res = AnomalyDetectionService().detect_and_update_db(persist=True)
+        with get_db_session() as db:
+            user_rows = db.execute(
+                text("SELECT user_id FROM users WHERE is_active = TRUE ORDER BY user_id")
+            ).fetchall()
+
+        total_anomalies = 0
+        for (uid,) in user_rows:
+            anom_res = AnomalyDetectionService().detect_and_update_db(user_id=int(uid), persist=True)
+            total_anomalies += int(anom_res.get("anomalies_detected", 0))
+
         fc_res = CashflowForecaster().run_forecast(horizon_days=30, persist=True)
         logger.info(
-            f"Daily AI refresh hoàn thành: {anom_res.get('anomalies_detected')} anomalies, "
+            f"Daily AI refresh hoàn thành: {total_anomalies} anomalies ({len(user_rows)} users), "
             f"MAPE={fc_res.get('evaluation', {}).get('mape_pct')}%"
         )
     except Exception as exc:

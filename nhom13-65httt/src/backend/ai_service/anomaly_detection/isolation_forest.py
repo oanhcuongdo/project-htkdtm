@@ -23,7 +23,10 @@ class AnomalyDetectionService:
         self.contamination = contamination
         self.min_anomaly_amount = min_anomaly_amount
 
-    def detect_and_update_db(self, persist: bool = True) -> Dict[str, Any]:
+    def detect_and_update_db(self, user_id: int, persist: bool = True) -> Dict[str, Any]:
+        if user_id is None or isinstance(user_id, bool) or not isinstance(user_id, int) or user_id <= 0:
+            raise ValueError("user_id phải là số nguyên dương hợp lệ.")
+
         t0 = time.time()
         started_at = datetime.now()
 
@@ -46,14 +49,22 @@ class AnomalyDetectionService:
                     JOIN dim_date d ON f.date_id = d.date_id
                     JOIN dim_category c ON f.category_id = c.category_id
                     JOIN dim_account a ON f.account_id = a.account_id
-                    WHERE f.direction = 'EXPENSE'
+                    WHERE f.user_id = :uid
+                      AND f.direction = 'EXPENSE'
                       AND f.is_internal_transfer = FALSE
                     ORDER BY f.transaction_id
-                """)
+                """),
+                {"uid": user_id},
             ).mappings().all()
 
             if not rows:
-                return {"status": "empty", "total_evaluated": 0, "anomalies_detected": 0, "anomalies": []}
+                return {
+                    "status": "empty",
+                    "user_id": user_id,
+                    "total_evaluated": 0,
+                    "anomalies_detected": 0,
+                    "anomalies": [],
+                }
 
             df = pd.DataFrame([dict(r) for r in rows])
 
@@ -124,19 +135,23 @@ class AnomalyDetectionService:
             ).round(4)
 
             if persist:
-                # Reset trạng thái cũ cho các giao dịch thu nhập/nội bộ và cập nhật đồng loạt
-                db.execute(text("UPDATE fact_transactions SET is_anomaly = FALSE, anomaly_score = 0.0"))
+                # Chỉ reset trạng thái cũ và cập nhật giao dịch thuộc đúng user_id
+                db.execute(
+                    text("UPDATE fact_transactions SET is_anomaly = FALSE, anomaly_score = 0.0 WHERE user_id = :uid"),
+                    {"uid": user_id},
+                )
                 for _, row in df.iterrows():
                     db.execute(
                         text("""
                             UPDATE fact_transactions
                             SET is_anomaly = :is_anom, anomaly_score = :score
-                            WHERE transaction_id = :tx_id
+                            WHERE transaction_id = :tx_id AND user_id = :uid
                         """),
                         {
                             "is_anom": bool(row["is_anomaly"]),
                             "score": float(row["anomaly_score"]),
                             "tx_id": int(row["transaction_id"]),
+                            "uid": user_id,
                         },
                     )
 
@@ -177,6 +192,7 @@ class AnomalyDetectionService:
 
         return {
             "model": "Ensemble IsolationForest + Category Z-Score (>2.5σ)",
+            "user_id": user_id,
             "total_evaluated": int(len(df)),
             "anomalies_detected": len(anomalies_list),
             "anomaly_rate_pct": round(len(anomalies_list) * 100.0 / max(len(df), 1), 2),
