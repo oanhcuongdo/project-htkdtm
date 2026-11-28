@@ -84,9 +84,14 @@ def run_cashflow_forecast(
 
 
 @router.get("/burn-rate")
-def get_burn_rate(year: Optional[int] = None, month: Optional[int] = None):
-    """Tính tốc độ đốt ngân sách (Burn-rate) và dự phóng số dư cuối tháng (Câu hỏi nghiệp vụ số 4)."""
-    return BurnRateAnalyzer.analyze_month(year=year, month=month)
+def get_burn_rate(
+    year: Optional[int] = None,
+    month: Optional[int] = None,
+    current_user: dict = Depends(get_current_user),
+):
+    """Tính tốc độ đốt ngân sách (Burn-rate) và dự phóng số dư cuối tháng theo user_id (Câu hỏi nghiệp vụ số 4)."""
+    user_id = int(current_user["user_id"])
+    return BurnRateAnalyzer.analyze_month(user_id=user_id, year=year, month=month)
 
 
 @router.get("/evaluation-report")

@@ -15,8 +15,8 @@ class WeeklyReportAgent:
     """
 
     @staticmethod
-    def build_weekly_report() -> Dict[str, Any]:
-        burn = BurnRateAnalyzer.analyze_month()
+    def build_weekly_report(user_id: int = 1) -> Dict[str, Any]:
+        burn = BurnRateAnalyzer.analyze_month(user_id=user_id)
 
         with get_db_session() as db:
             top_peak = db.execute(

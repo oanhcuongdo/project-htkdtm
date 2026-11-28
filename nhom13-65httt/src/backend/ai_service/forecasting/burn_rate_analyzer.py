@@ -12,7 +12,10 @@ class BurnRateAnalyzer:
     """
 
     @staticmethod
-    def analyze_month(year: Optional[int] = None, month: Optional[int] = None, user_id: int = 1) -> Dict[str, Any]:
+    def analyze_month(user_id: int, year: Optional[int] = None, month: Optional[int] = None) -> Dict[str, Any]:
+        if user_id is None or isinstance(user_id, bool) or not isinstance(user_id, int) or user_id <= 0:
+            raise ValueError("user_id phải là số nguyên dương hợp lệ.")
+
         with get_db_session() as db:
             if not year or not month:
                 latest = db.execute(
@@ -30,6 +33,7 @@ class BurnRateAnalyzer:
                 if not latest:
                     return {
                         "status": "empty",
+                        "user_id": user_id,
                         "period": "N/A",
                         "mtd_income": 0,
                         "mtd_expense": 0,
@@ -154,6 +158,7 @@ class BurnRateAnalyzer:
             ).mappings().all()
 
         return {
+            "user_id": user_id,
             "period": f"{year}-{month:02d}",
             "days_elapsed": days_elapsed,
             "days_in_month": days_in_month,
