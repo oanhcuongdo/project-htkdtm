@@ -28,7 +28,7 @@ class CashflowForecaster:
 
     MODEL_VERSION = "SARIMAX_ARIMA_v1.0"
 
-    def _load_daily_expense_series(self, db) -> pd.DataFrame:
+    def _load_daily_expense_series(self, db, user_id: int) -> pd.DataFrame:
         rows = db.execute(
             text("""
                 SELECT
@@ -37,11 +37,13 @@ class CashflowForecaster:
                     SUM(CASE WHEN f.is_anomaly = FALSE THEN ABS(f.amount) ELSE 0 END)::FLOAT AS regular_expense
                 FROM fact_transactions f
                 JOIN dim_date d ON f.date_id = d.date_id
-                WHERE f.direction = 'EXPENSE'
+                WHERE f.user_id = :uid
+                  AND f.direction = 'EXPENSE'
                   AND f.is_internal_transfer = FALSE
                 GROUP BY d.full_date
                 ORDER BY d.full_date
-            """)
+            """),
+            {"uid": user_id},
         ).mappings().all()
 
         if not rows:
@@ -124,15 +126,22 @@ class CashflowForecaster:
             "backtest_details": backtest_details,
         }
 
-    def run_forecast(self, horizon_days: int = 30, persist: bool = True) -> Dict[str, Any]:
-        """Huấn luyện SARIMAX trên dữ liệu hàng ngày, dự báo 30 ngày tới và ghi vào ai_spending_forecast."""
+    def run_forecast(self, user_id: int, horizon_days: int = 30, persist: bool = True) -> Dict[str, Any]:
+        """Huấn luyện SARIMAX trên dữ liệu hàng ngày của từng user_id, dự báo 30 ngày tới và ghi vào ai_spending_forecast."""
+        if user_id is None or isinstance(user_id, bool) or not isinstance(user_id, int) or user_id <= 0:
+            raise ValueError("user_id phải là số nguyên dương hợp lệ.")
+
         t0 = time.time()
         started_at = datetime.now()
 
         with get_db_session() as db:
-            daily_df = self._load_daily_expense_series(db)
+            daily_df = self._load_daily_expense_series(db, user_id=user_id)
             if len(daily_df) < 14:
-                return {"status": "insufficient_data", "message": "Cần tối thiểu 14 ngày lịch sử để dự báo."}
+                return {
+                    "status": "insufficient_data",
+                    "user_id": user_id,
+                    "message": "Cần tối thiểu 14 ngày lịch sử để dự báo.",
+                }
 
             # Đánh giá sai số tháng MAPE
             mape_eval = self._evaluate_monthly_mape(daily_df)
@@ -169,7 +178,7 @@ class CashflowForecaster:
                 upper = mean_pred + 1.96 * std_daily
 
             # Cộng thêm lịch chi phí cố định định kỳ (ngày 2 tiền nhà, ngày 6 tiết kiệm, ngày 12 điện nước)
-            fixed_day_avg = self._estimate_fixed_day_expenses(db)
+            fixed_day_avg = self._estimate_fixed_day_expenses(db, user_id=user_id)
             forecast_rows: List[Dict[str, Any]] = []
             for idx, f_date in enumerate(future_dates):
                 base_pred = float(mean_pred[idx])
@@ -189,23 +198,24 @@ class CashflowForecaster:
                 )
 
             if persist:
-                # Làm mới các dự báo cũ trong cùng khoảng ngày tương lai để Dashboard không bị trùng dòng
+                # Chỉ làm mới các dự báo cũ của đúng user_id để không ghi đè dữ liệu người dùng khác
                 db.execute(
-                    text("DELETE FROM ai_spending_forecast WHERE forecast_date >= :start_date"),
-                    {"start_date": future_dates[0]},
+                    text("DELETE FROM ai_spending_forecast WHERE user_id = :uid AND forecast_date >= :start_date"),
+                    {"uid": user_id, "start_date": future_dates[0]},
                 )
                 run_ts = datetime.now()
                 for row in forecast_rows:
                     db.execute(
                         text("""
                             INSERT INTO ai_spending_forecast (
-                                forecast_date, category_id, predicted_amount,
+                                user_id, forecast_date, category_id, predicted_amount,
                                 lower_bound, upper_bound, model_version, run_date
                             ) VALUES (
-                                :f_date, NULL, :pred, :low, :high, :ver, :run_ts
+                                :uid, :f_date, NULL, :pred, :low, :high, :ver, :run_ts
                             )
                         """),
                         {
+                            "uid": user_id,
                             "f_date": row["forecast_date"],
                             "pred": row["predicted_amount"],
                             "low": row["lower_bound"],
@@ -236,6 +246,7 @@ class CashflowForecaster:
         total_30d_pred = round(sum(r["predicted_amount"] for r in forecast_rows), 0)
         summary = {
             "model_version": self.MODEL_VERSION,
+            "user_id": user_id,
             "run_date": datetime.now().isoformat(),
             "horizon_days": horizon_days,
             "forecast_start": future_dates[0].isoformat(),
@@ -248,26 +259,24 @@ class CashflowForecaster:
             "daily_forecast": forecast_rows,
         }
 
-        os.makedirs(MODEL_DIR, exist_ok=True)
-        with open(FORECAST_EVAL_PATH, "w", encoding="utf-8") as f:
-            json.dump({k: v for k, v in summary.items() if k != "daily_forecast"}, f, ensure_ascii=False, indent=2)
-
         return summary
 
     @staticmethod
-    def _estimate_fixed_day_expenses(db) -> Dict[int, float]:
-        """Nhận diện các khoản chi cố định lặp lại theo ngày cố định trong tháng (Tiền nhà, Điện nước, Tiết kiệm)."""
+    def _estimate_fixed_day_expenses(db, user_id: int) -> Dict[int, float]:
+        """Nhận diện các khoản chi cố định lặp lại theo ngày cố định trong tháng của đúng user_id."""
         rows = db.execute(
             text("""
                 SELECT d.day, AVG(ABS(f.amount))::FLOAT AS avg_amt, COUNT(DISTINCT d.month) AS month_cnt
                 FROM fact_transactions f
                 JOIN dim_date d ON f.date_id = d.date_id
-                WHERE f.category_id IN (2, 3, 10)
+                WHERE f.user_id = :uid
+                  AND f.category_id IN (2, 3, 10)
                   AND f.direction = 'EXPENSE'
                   AND f.is_internal_transfer = FALSE
                 GROUP BY d.day
                 HAVING COUNT(DISTINCT d.month) >= 3
-            """)
+            """),
+            {"uid": user_id},
         ).fetchall()
         return {int(r[0]): float(r[1]) for r in rows}
 

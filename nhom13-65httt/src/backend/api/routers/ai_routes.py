@@ -72,10 +72,15 @@ def run_anomaly_detection(
 
 
 @router.post("/forecast")
-def run_cashflow_forecast(horizon_days: int = 30, persist: bool = True):
-    """Dự báo chi tiêu 30 ngày tới bằng SARIMAX/ARIMA, đánh giá MAPE và lưu vào ai_spending_forecast."""
+def run_cashflow_forecast(
+    horizon_days: int = 30,
+    persist: bool = True,
+    current_user: dict = Depends(get_current_user),
+):
+    """Dự báo chi tiêu 30 ngày tới bằng SARIMAX/ARIMA, đánh giá MAPE và lưu vào ai_spending_forecast theo user_id."""
+    user_id = int(current_user["user_id"])
     forecaster = CashflowForecaster()
-    return forecaster.run_forecast(horizon_days=horizon_days, persist=persist)
+    return forecaster.run_forecast(user_id=user_id, horizon_days=horizon_days, persist=persist)
 
 
 @router.get("/burn-rate")

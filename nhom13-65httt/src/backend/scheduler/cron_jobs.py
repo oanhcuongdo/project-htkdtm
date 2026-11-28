@@ -63,7 +63,7 @@ def scan_watch_folder(force_rescan: bool = False) -> dict:
 
 
 def job_daily_ai_refresh():
-    """Tác vụ hằng ngày: chạy lại Phát hiện giao dịch bất thường theo từng user_id và Dự báo dòng tiền 30 ngày."""
+    """Tác vụ hằng ngày: chạy lại Phát hiện giao dịch bất thường và Dự báo dòng tiền 30 ngày riêng theo từng user_id."""
     try:
         with get_db_session() as db:
             user_rows = db.execute(
@@ -71,14 +71,25 @@ def job_daily_ai_refresh():
             ).fetchall()
 
         total_anomalies = 0
+        forecasted_users = 0
         for (uid,) in user_rows:
-            anom_res = AnomalyDetectionService().detect_and_update_db(user_id=int(uid), persist=True)
-            total_anomalies += int(anom_res.get("anomalies_detected", 0))
+            uid_int = int(uid)
+            try:
+                anom_res = AnomalyDetectionService().detect_and_update_db(user_id=uid_int, persist=True)
+                total_anomalies += int(anom_res.get("anomalies_detected", 0))
+            except Exception as exc:
+                logger.error(f"Lỗi anomaly user_id={uid_int} trong job_daily_ai_refresh: {exc}")
 
-        fc_res = CashflowForecaster().run_forecast(horizon_days=30, persist=True)
+            try:
+                fc_res = CashflowForecaster().run_forecast(user_id=uid_int, horizon_days=30, persist=True)
+                if fc_res.get("status") != "insufficient_data":
+                    forecasted_users += 1
+            except Exception as exc:
+                logger.error(f"Lỗi forecast user_id={uid_int} trong job_daily_ai_refresh: {exc}")
+
         logger.info(
-            f"Daily AI refresh hoàn thành: {total_anomalies} anomalies ({len(user_rows)} users), "
-            f"MAPE={fc_res.get('evaluation', {}).get('mape_pct')}%"
+            f"Daily AI refresh hoàn thành: {total_anomalies} anomalies, "
+            f"forecasted {forecasted_users}/{len(user_rows)} users"
         )
     except Exception as exc:
         logger.error(f"Lỗi khi chạy job_daily_ai_refresh: {exc}")
