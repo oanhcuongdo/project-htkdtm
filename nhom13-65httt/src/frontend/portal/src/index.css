@@ -20,6 +20,14 @@
   }
 }
 
+.superset-embed-container iframe {
+  width: 100%;
+  min-height: 780px;
+  height: 780px;
+  border: 0;
+  display: block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

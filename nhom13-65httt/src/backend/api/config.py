@@ -30,13 +30,19 @@ class Settings:
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
 
     # Security & JWT
-    SECRET_KEY: str = os.getenv("SECRET_KEY", "htkdtm-nhom13-super-secret-jwt-key-2026!")
+    SECRET_KEY: str = os.getenv("SECRET_KEY", "supersecretkeyforfinanceapp2026")
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 ngày
 
     # Google Gemini AI
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
     GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+
+    # Apache Superset Embedded BI (Guest Token Broker)
+    SUPERSET_INTERNAL_URL: str = os.getenv("SUPERSET_INTERNAL_URL", "http://superset:8088")
+    SUPERSET_PUBLIC_URL: str = os.getenv("SUPERSET_PUBLIC_URL", "http://localhost:8088")
+    SUPERSET_ADMIN_USERNAME: str = os.getenv("SUPERSET_ADMIN_USERNAME", "admin")
+    SUPERSET_ADMIN_PASSWORD: str = os.getenv("SUPERSET_ADMIN_PASSWORD", "admin")
 
     # Cấu hình CSDL PostgreSQL Data Warehouse
     POSTGRES_USER: str = os.getenv("POSTGRES_USER", "finance_user")

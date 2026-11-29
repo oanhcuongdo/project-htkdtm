@@ -1,14 +1,20 @@
 from typing import Optional
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from ai_service.forecasting import BurnRateAnalyzer
 from api.dependencies import get_db
-from api.security import get_optional_user
+from api.security import get_current_user, get_optional_user
+from api.superset_client import SupersetClientError, SupersetEmbeddedClient
 from notification import WeeklyReportAgent
 
 router = APIRouter(prefix="/api/v1/analytics", tags=["Business Analytics (5 Core Questions)"])
+
+
+class SupersetGuestTokenRequest(BaseModel):
+    dashboard_slug: str = "cashflow-overview"
 
 
 @router.get("/kpi-summary")
@@ -122,6 +128,30 @@ def get_five_core_business_questions(
         },
         "q5_recent_anomalies": [dict(r) for r in anomaly_rows],
     }
+
+
+@router.post("/superset-guest-token")
+def issue_superset_guest_token(
+    payload: SupersetGuestTokenRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Cấp Apache Superset Guest Token ngắn hạn gắn cứng Row-Level Security (user_id = current_user)
+    để React Portal nhúng trực tiếp 3 Dashboard BI mà không cần đăng nhập tài khoản admin Superset.
+    """
+    uid = int(current_user["user_id"])
+    client = SupersetEmbeddedClient()
+    try:
+        return client.create_guest_token(
+            dashboard_slug=payload.dashboard_slug,
+            user_id=uid,
+            full_name=str(current_user.get("full_name") or ""),
+            email=str(current_user.get("email") or ""),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    except SupersetClientError as exc:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(exc)) from exc
 
 
 @router.post("/weekly-report")

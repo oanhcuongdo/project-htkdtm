@@ -672,6 +672,84 @@ def provision():
             with open(os.path.join(EXPORT_DIR, export_file), "w", encoding="utf-8") as f:
                 json.dump(export_payload, f, ensure_ascii=False, indent=2)
 
+        # ------------------------------------------------------------------
+        # 5. Bật Embedded Mode (UUID) cho 3 Dashboard & Role chỉ đọc EmbeddedViewer
+        # ------------------------------------------------------------------
+        EmbeddedDashboardDAO = importlib.import_module("superset.daos.dashboard").EmbeddedDashboardDAO
+        allowed_domains = [
+            d.strip()
+            for d in os.getenv("SUPERSET_EMBEDDED_ALLOWED_DOMAINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+            if d.strip()
+        ]
+
+        embedded_uuids = {}
+        for dash in created_dashboards:
+            emb = EmbeddedDashboardDAO.upsert(dash, allowed_domains)
+            db.session.commit()
+            embedded_uuids[dash.slug] = str(emb.uuid)
+            print(f"[✓] Đã kích hoạt Embedded Dashboard: slug={dash.slug} -> uuid={emb.uuid}")
+
+        # Tạo/cập nhật Role chỉ đọc EmbeddedViewer (cô lập bằng RLS trong Guest Token)
+        guest_role_name = os.getenv("SUPERSET_GUEST_ROLE_NAME", "EmbeddedViewer")
+        guest_role = security_manager.find_role(guest_role_name)
+        if not guest_role:
+            guest_role = security_manager.add_role(guest_role_name)
+
+        # Lấy tập quyền đọc cần thiết cho Embedded Dashboard (không cấp quyền chỉnh sửa / SQL Lab)
+        read_perms = [
+            ("can_read", "CurrentUserRestApi"),
+            ("can_read", "SecurityRestApi"),
+            ("can_read", "Theme"),
+            ("can_get", "MenuApi"),
+            ("can_read", "Dashboard"),
+            ("can_get_embedded", "Dashboard"),
+            ("can_drill", "Dashboard"),
+            ("can_view_chart_as_table", "Dashboard"),
+            ("can_read", "Chart"),
+            ("can_read", "Dataset"),
+            ("can_get_drill_info", "Dataset"),
+            ("can_read", "Database"),
+            ("can_read", "EmbeddedDashboard"),
+            ("can_read", "CssTemplate"),
+            ("can_read", "DashboardFilterStateRestApi"),
+            ("can_write", "DashboardFilterStateRestApi"),
+            ("can_read", "DashboardPermalinkRestApi"),
+            ("can_read", "ExplorePermalinkRestApi"),
+            ("can_read", "ExploreFormDataRestApi"),
+            ("can_data", "Chart"),
+            ("can_query", "Api"),
+            ("can_query_form_data", "Api"),
+            ("can_time_range", "Api"),
+            ("can_explore_json", "Superset"),
+            ("can_dashboard", "Superset"),
+            ("can_slice", "Superset"),
+            ("can_language_pack", "Superset"),
+            ("can_warm_up_cache", "Superset"),
+            ("can_log", "Superset"),
+            ("can_csv", "Superset"),
+            ("can_list", "AsyncEventsRestApi"),
+            ("can_filter", "Dashboard"),
+        ]
+        granted_count = 0
+        for perm_name, view_name in read_perms:
+            pvm = security_manager.find_permission_view_menu(perm_name, view_name)
+            if pvm:
+                security_manager.add_permission_role(guest_role, pvm)
+                granted_count += 1
+
+        # Cấp quyền đọc dữ liệu đúng trên 8 Semantic Views của Personal Finance DW
+        for tbl_name, tbl in datasets.items():
+            if tbl.perm:
+                pvm = security_manager.find_permission_view_menu("datasource_access", tbl.perm)
+                if not pvm:
+                    security_manager.add_permission_view_menu("datasource_access", tbl.perm)
+                    pvm = security_manager.find_permission_view_menu("datasource_access", tbl.perm)
+                if pvm:
+                    security_manager.add_permission_role(guest_role, pvm)
+                    granted_count += 1
+        db.session.commit()
+        print(f"[✓] Role '{guest_role_name}' sẵn sàng với {granted_count} quyền chỉ đọc (8 Semantic Views + Embedded APIs)")
+
         # Xuất cấu hình datasources YAML
         ds_yaml_lines = [
             "# Cấu hình Database & 8 Semantic Views cho Apache Superset (Nhóm 13 - 65HTTT)",
@@ -687,7 +765,7 @@ def provision():
         with open(os.path.join(DATASOURCE_DIR, "superset_datasources.yaml"), "w", encoding="utf-8") as f:
             f.write("\n".join(ds_yaml_lines) + "\n")
 
-        print(f"\n[DONE] Đã khởi tạo thành công {len(created_dashboards)} Dashboards, 18 Charts và xuất file JSON!")
+        print(f"\n[DONE] Đã khởi tạo thành công {len(created_dashboards)} Embedded Dashboards, 18 Charts và xuất file JSON!")
 
 
 if __name__ == "__main__":

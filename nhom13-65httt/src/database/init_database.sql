@@ -1,10 +1,4 @@
--- MASTER INITIALIZATION SCRIPT FOR POSTGRESQL DATA WAREHOUSE
--- NHOM 13 - 65HTTT: PERSONAL FINANCE INTELLIGENCE SYSTEM
-
-
-
--- >>>>> BEGIN: nhom13-65httt/src/database/schemas/01_staging.sql <<<<<
-
+-- >>> SOURCE: schemas/01_staging.sql
 -- ==========================================================
 -- 01_staging.sql: Tạo các bảng tạm lưu dữ liệu thô (Staging Area)
 -- Đề tài: Hệ thống Quản lý Tài chính Cá nhân Thông minh
@@ -58,12 +52,7 @@ CREATE INDEX IF NOT EXISTS idx_stg_statements_status ON stg_raw_statements(parse
 CREATE INDEX IF NOT EXISTS idx_stg_receipts_status ON stg_raw_receipts(parsed_status);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_stg_receipts_telegram_file ON stg_raw_receipts(telegram_file_id);
 
-
--- >>>>> END: nhom13-65httt/src/database/schemas/01_staging.sql <<<<<
-
-
--- >>>>> BEGIN: nhom13-65httt/src/database/schemas/02_warehouse_star_schema.sql <<<<<
-
+-- >>> SOURCE: schemas/02_warehouse_star_schema.sql
 -- ==========================================================
 -- 02_warehouse_star_schema.sql: Lược đồ hình sao (Star Schema)
 -- Đề tài: Hệ thống Quản lý Tài chính Cá nhân Thông minh
@@ -144,12 +133,7 @@ CREATE INDEX IF NOT EXISTS idx_fact_anomaly ON fact_transactions(is_anomaly) WHE
 CREATE INDEX IF NOT EXISTS idx_fact_ref_code ON fact_transactions(reference_code);
 CREATE INDEX IF NOT EXISTS idx_fact_dedup ON fact_transactions(account_id, amount, date_id);
 
-
--- >>>>> END: nhom13-65httt/src/database/schemas/02_warehouse_star_schema.sql <<<<<
-
-
--- >>>>> BEGIN: nhom13-65httt/src/database/schemas/03_dedup_and_logs.sql <<<<<
-
+-- >>> SOURCE: schemas/03_dedup_and_logs.sql
 -- ==========================================================
 -- 03_dedup_and_logs.sql: Bảng quản lý khử trùng và nhật ký AI
 -- Đề tài: Hệ thống Quản lý Tài chính Cá nhân Thông minh
@@ -196,12 +180,7 @@ CREATE INDEX IF NOT EXISTS idx_log_dedup_master ON log_dedup(master_transaction_
 CREATE INDEX IF NOT EXISTS idx_forecast_date ON ai_spending_forecast(forecast_date);
 CREATE INDEX IF NOT EXISTS idx_pipeline_name_status ON pipeline_execution_logs(pipeline_name, status);
 
-
--- >>>>> END: nhom13-65httt/src/database/schemas/03_dedup_and_logs.sql <<<<<
-
-
--- >>>>> BEGIN: nhom13-65httt/src/database/schemas/05_multi_user_and_chat.sql <<<<<
-
+-- >>> SOURCE: schemas/05_multi_user_and_chat.sql
 -- ==========================================================
 -- 05_multi_user_and_chat.sql: Mở rộng Đa người dùng, Đối tác nhận tiền & Chat AI
 -- Đề tài: Hệ thống Quản lý Tài chính Cá nhân Thông minh
@@ -275,16 +254,12 @@ CREATE INDEX IF NOT EXISTS idx_fact_user_account_amount_created
 CREATE INDEX IF NOT EXISTS idx_forecast_user_date ON ai_spending_forecast(user_id, forecast_date);
 CREATE INDEX IF NOT EXISTS idx_chat_user_created ON chat_messages(user_id, created_at DESC);
 
-
--- >>>>> END: nhom13-65httt/src/database/schemas/05_multi_user_and_chat.sql <<<<<
-
-
--- >>>>> BEGIN: nhom13-65httt/src/database/schemas/04_semantic_views.sql <<<<<
-
+-- >>> SOURCE: schemas/04_semantic_views.sql
 -- ==========================================================
--- 04_semantic_views.sql: Tầng ngữ nghĩa phục vụ trực tiếp Apache Superset
+-- 04_semantic_views.sql: Tầng ngữ nghĩa phục vụ trực tiếp Apache Superset (Multi-Tenant RLS)
 -- Đề tài: Hệ thống Quản lý Tài chính Cá nhân Thông minh
 -- Nhóm: nhom13-65httt
+-- Toàn bộ 8 Semantic Views đều cung cấp cột user_id để Superset Embedded RLS lọc cô lập tuyệt đối.
 -- ==========================================================
 
 DROP VIEW IF EXISTS vw_burn_rate_gauge CASCADE;
@@ -298,7 +273,7 @@ DROP VIEW IF EXISTS vw_clean_transactions CASCADE;
 
 -- VIEW 1: Dữ liệu giao dịch sạch hoàn chỉnh (Loại trừ chuyển tiền nội bộ)
 CREATE VIEW vw_clean_transactions AS
-SELECT 
+SELECT
     f.transaction_id,
     f.user_id,
     f.amount,
@@ -346,26 +321,28 @@ JOIN dim_account a ON f.account_id = a.account_id
 LEFT JOIN dim_merchant m ON f.merchant_id = m.merchant_id
 WHERE f.is_internal_transfer = FALSE;
 
--- VIEW 2: Chỉ số Tỷ lệ Tiết kiệm ròng theo tháng (Net Savings Rate - Câu hỏi 1)
+-- VIEW 2: Chỉ số Tỷ lệ Tiết kiệm ròng theo tháng & từng user_id (Net Savings Rate - Câu hỏi 1)
 CREATE VIEW vw_monthly_savings_rate AS
-SELECT 
+SELECT
+    user_id,
     year,
     month,
     TO_DATE(CONCAT(year, '-', LPAD(month::TEXT, 2, '0'), '-01'), 'YYYY-MM-DD') AS report_month,
     SUM(CASE WHEN direction = 'INCOME' THEN amount ELSE 0 END) AS total_income,
     SUM(CASE WHEN direction = 'EXPENSE' THEN abs_amount ELSE 0 END) AS total_expense,
-    (SUM(CASE WHEN direction = 'INCOME' THEN amount ELSE 0 END) - 
+    (SUM(CASE WHEN direction = 'INCOME' THEN amount ELSE 0 END) -
      SUM(CASE WHEN direction = 'EXPENSE' THEN abs_amount ELSE 0 END)) AS net_savings,
     ROUND(
         (SUM(CASE WHEN direction = 'INCOME' THEN amount ELSE 0 END) - SUM(CASE WHEN direction = 'EXPENSE' THEN abs_amount ELSE 0 END)) * 100.0 /
         NULLIF(SUM(CASE WHEN direction = 'INCOME' THEN amount ELSE 0 END), 0), 2
     ) AS net_savings_rate_pct
 FROM vw_clean_transactions
-GROUP BY year, month;
+GROUP BY user_id, year, month;
 
--- VIEW 3: Giám sát Ngân sách vượt trần theo danh mục (Budget Monitoring - Câu hỏi 2)
+-- VIEW 3: Giám sát Ngân sách vượt trần theo danh mục & từng user_id (Budget Monitoring - Câu hỏi 2)
 CREATE VIEW vw_category_budget_monitoring AS
-SELECT 
+SELECT
+    user_id,
     year,
     month,
     TO_DATE(CONCAT(year, '-', LPAD(month::TEXT, 2, '0'), '-01'), 'YYYY-MM-DD') AS report_month,
@@ -375,17 +352,18 @@ SELECT
     SUM(abs_amount) AS actual_spent,
     (SUM(abs_amount) - monthly_budget) AS over_budget_amount,
     ROUND((SUM(abs_amount) - monthly_budget) * 100.0 / NULLIF(monthly_budget, 0), 2) AS over_budget_pct,
-    CASE 
-        WHEN SUM(abs_amount) > monthly_budget THEN TRUE 
-        ELSE FALSE 
+    CASE
+        WHEN SUM(abs_amount) > monthly_budget THEN TRUE
+        ELSE FALSE
     END AS is_over_budget
 FROM vw_clean_transactions
 WHERE direction = 'EXPENSE'
-GROUP BY year, month, parent_category, category_name, monthly_budget;
+GROUP BY user_id, year, month, parent_category, category_name, monthly_budget;
 
--- VIEW 4: Bản đồ nhiệt chi tiêu theo Khung giờ và Thứ trong tuần (Heatmap - Câu hỏi 3)
+-- VIEW 4: Bản đồ nhiệt chi tiêu theo Khung giờ, Thứ & từng user_id (Heatmap - Câu hỏi 3)
 CREATE VIEW vw_spending_heatmap AS
-SELECT 
+SELECT
+    user_id,
     day_name,
     day_of_week,
     hour,
@@ -396,11 +374,12 @@ SELECT
     ROUND(AVG(abs_amount), 0) AS avg_spending_per_trans
 FROM vw_clean_transactions
 WHERE direction = 'EXPENSE'
-GROUP BY day_name, day_of_week, hour, is_weekend;
+GROUP BY user_id, day_name, day_of_week, hour, is_weekend;
 
--- VIEW 5: Danh sách giao dịch bất thường AI cảnh báo (Anomalies - Câu hỏi 5)
+-- VIEW 5: Danh sách giao dịch bất thường AI cảnh báo theo từng user_id (Anomalies - Câu hỏi 5)
 CREATE VIEW vw_anomaly_feed AS
-SELECT 
+SELECT
+    user_id,
     transaction_id,
     full_date,
     day_name,
@@ -417,39 +396,43 @@ SELECT
 FROM vw_clean_transactions
 WHERE is_anomaly = TRUE;
 
--- VIEW 6: Luồng tiền Sankey Diagram (Thu nhập -> Các quỹ chi tiêu & Tiết kiệm)
+-- VIEW 6: Luồng tiền Sankey Diagram theo từng user_id (Thu nhập -> Quỹ chi tiêu & Tiết kiệm)
 CREATE VIEW vw_cashflow_sankey AS
-SELECT 
+SELECT
+    user_id,
     category_name AS source,
     'Tổng Thu Nhập' AS target,
     SUM(amount) AS value
 FROM vw_clean_transactions
 WHERE direction = 'INCOME'
-GROUP BY category_name
+GROUP BY user_id, category_name
 
 UNION ALL
 
-SELECT 
+SELECT
+    user_id,
     'Tổng Thu Nhập' AS source,
     parent_category AS target,
     SUM(abs_amount) AS value
 FROM vw_clean_transactions
 WHERE direction = 'EXPENSE'
-GROUP BY parent_category
+GROUP BY user_id, parent_category
 
 UNION ALL
 
-SELECT 
+SELECT
+    user_id,
     parent_category AS source,
     category_name AS target,
     SUM(abs_amount) AS value
 FROM vw_clean_transactions
 WHERE direction = 'EXPENSE'
-GROUP BY parent_category, category_name;
+GROUP BY user_id, parent_category, category_name;
 
--- VIEW 7: Chuỗi thời gian kết hợp Chi tiêu thực tế + Dự báo AI 30 ngày (Dashboard 3)
+-- VIEW 7: Chuỗi thời gian kết hợp Chi tiêu thực tế + Dự báo AI 30 ngày theo từng user_id (Dashboard 3)
 CREATE VIEW vw_ai_forecast_combined AS
 SELECT
+    user_id,
     full_date AS record_date,
     SUM(abs_amount) AS actual_spending,
     NULL::NUMERIC(15,2) AS predicted_spending,
@@ -458,11 +441,12 @@ SELECT
     'Thực tế' AS series_type
 FROM vw_clean_transactions
 WHERE direction = 'EXPENSE'
-GROUP BY full_date
+GROUP BY user_id, full_date
 
 UNION ALL
 
 SELECT
+    user_id,
     forecast_date AS record_date,
     NULL::NUMERIC(15,2) AS actual_spending,
     predicted_amount AS predicted_spending,
@@ -471,25 +455,35 @@ SELECT
     'Dự báo AI (30 ngày)' AS series_type
 FROM ai_spending_forecast;
 
--- VIEW 8: Chỉ số Tốc độ đốt ngân sách & Dự phóng số dư tháng hiện tại (Gauge Chart - Dashboard 1 & 3)
+-- VIEW 8: Chỉ số Tốc độ đốt ngân sách & Dự phóng số dư tháng gần nhất riêng cho từng user_id (Gauge Chart)
 CREATE VIEW vw_burn_rate_gauge AS
-WITH latest_month AS (
-    SELECT year, month, MAX(day) AS days_elapsed
+WITH ranked_months AS (
+    SELECT
+        user_id,
+        year,
+        month,
+        MAX(day) AS days_elapsed,
+        ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY year DESC, month DESC) AS rn
     FROM vw_clean_transactions
-    GROUP BY year, month
-    ORDER BY year DESC, month DESC
-    LIMIT 1
+    GROUP BY user_id, year, month
+),
+latest_month AS (
+    SELECT user_id, year, month, days_elapsed
+    FROM ranked_months
+    WHERE rn = 1
 ),
 mtd AS (
     SELECT
+        lm.user_id,
         lm.year,
         lm.month,
         lm.days_elapsed,
         COALESCE(SUM(CASE WHEN v.direction = 'INCOME' THEN v.amount ELSE 0 END), 0) AS mtd_income,
         COALESCE(SUM(CASE WHEN v.direction = 'EXPENSE' THEN v.abs_amount ELSE 0 END), 0) AS mtd_expense
     FROM latest_month lm
-    JOIN vw_clean_transactions v ON v.year = lm.year AND v.month = lm.month
-    GROUP BY lm.year, lm.month, lm.days_elapsed
+    JOIN vw_clean_transactions v
+      ON v.user_id = lm.user_id AND v.year = lm.year AND v.month = lm.month
+    GROUP BY lm.user_id, lm.year, lm.month, lm.days_elapsed
 ),
 budget AS (
     SELECT COALESCE(SUM(monthly_budget), 0) AS total_monthly_budget
@@ -498,21 +492,27 @@ budget AS (
 ),
 fc AS (
     SELECT
-        COALESCE(SUM(predicted_amount), 0) AS total_30d_forecast,
+        f.user_id,
+        COALESCE(SUM(f.predicted_amount), 0) AS total_30d_forecast,
         COALESCE(SUM(
             CASE
-                WHEN EXTRACT(YEAR FROM forecast_date) = (SELECT year FROM latest_month)
-                 AND EXTRACT(MONTH FROM forecast_date) = (SELECT month FROM latest_month)
-                 AND EXTRACT(DAY FROM forecast_date) > (SELECT days_elapsed FROM latest_month)
-                THEN predicted_amount ELSE 0
+                WHEN EXTRACT(YEAR FROM f.forecast_date) = lm.year
+                 AND EXTRACT(MONTH FROM f.forecast_date) = lm.month
+                 AND EXTRACT(DAY FROM f.forecast_date) > lm.days_elapsed
+                THEN f.predicted_amount ELSE 0
             END
         ), 0) AS remaining_month_forecast
-    FROM ai_spending_forecast
+    FROM ai_spending_forecast f
+    JOIN latest_month lm ON lm.user_id = f.user_id
+    GROUP BY f.user_id
 ),
 anom AS (
-    SELECT COUNT(*) AS total_anomalies FROM vw_anomaly_feed
+    SELECT user_id, COUNT(*) AS total_anomalies
+    FROM vw_anomaly_feed
+    GROUP BY user_id
 )
 SELECT
+    m.user_id,
     TO_DATE(CONCAT(m.year, '-', LPAD(m.month::TEXT, 2, '0'), '-01'), 'YYYY-MM-DD') AS report_month,
     m.year,
     m.month,
@@ -522,21 +522,16 @@ SELECT
     b.total_monthly_budget,
     ROUND(m.mtd_expense * 100.0 / NULLIF(b.total_monthly_budget, 0), 2) AS budget_utilization_pct,
     ROUND((m.mtd_income - m.mtd_expense) * 100.0 / NULLIF(m.mtd_income, 0), 2) AS mtd_savings_rate_pct,
-    ROUND(m.mtd_expense + f.remaining_month_forecast, 0) AS projected_eom_expense,
-    ROUND(m.mtd_income - (m.mtd_expense + f.remaining_month_forecast), 0) AS projected_eom_balance,
-    ROUND(f.total_30d_forecast, 0) AS total_30d_forecast,
-    a.total_anomalies
+    ROUND(m.mtd_expense + COALESCE(f.remaining_month_forecast, 0), 0) AS projected_eom_expense,
+    ROUND(m.mtd_income - (m.mtd_expense + COALESCE(f.remaining_month_forecast, 0)), 0) AS projected_eom_balance,
+    ROUND(COALESCE(f.total_30d_forecast, 0), 0) AS total_30d_forecast,
+    COALESCE(a.total_anomalies, 0) AS total_anomalies
 FROM mtd m
 CROSS JOIN budget b
-CROSS JOIN fc f
-CROSS JOIN anom a;
+LEFT JOIN fc f ON f.user_id = m.user_id
+LEFT JOIN anom a ON a.user_id = m.user_id;
 
-
--- >>>>> END: nhom13-65httt/src/database/schemas/04_semantic_views.sql <<<<<
-
-
--- >>>>> BEGIN: nhom13-65httt/src/database/seeds/01_seed_master_data.sql <<<<<
-
+-- >>> SOURCE: seeds/01_seed_master_data.sql
 -- ==========================================================
 -- 01_seed_master_data.sql: Khởi tạo dữ liệu nền tảng (Master Data)
 -- Đề tài: Hệ thống Quản lý Tài chính Cá nhân Thông minh
@@ -628,12 +623,7 @@ SELECT
 FROM generate_series('2026-01-01 00:00:00'::TIMESTAMP, '2026-12-31 23:00:00'::TIMESTAMP, '1 hour'::INTERVAL) AS d
 ON CONFLICT (date_id) DO NOTHING;
 
-
--- >>>>> END: nhom13-65httt/src/database/seeds/01_seed_master_data.sql <<<<<
-
-
--- >>>>> BEGIN: nhom13-65httt/src/database/mock_data/mock_transactions.sql <<<<<
-
+-- >>> SOURCE: mock_data/mock_transactions.sql
 -- File nạp dữ liệu giao dịch mẫu (mock data)
 -- Tự động sinh bởi generate_mock_data.py
 
@@ -1336,6 +1326,3 @@ INSERT INTO fact_transactions (
 
 -- Cập nhật lại giá trị sequence sau khi chèn với ID cụ thể
 SELECT setval('fact_transactions_transaction_id_seq', (SELECT MAX(transaction_id) FROM fact_transactions));
-
-
--- >>>>> END: nhom13-65httt/src/database/mock_data/mock_transactions.sql <<<<<
