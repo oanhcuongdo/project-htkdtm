@@ -1,5 +1,5 @@
 from typing import List, Optional
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 
 from ai_service.anomaly_detection import AnomalyDetectionService
@@ -22,7 +22,10 @@ class BatchClassifyRequest(BaseModel):
 
 
 @router.post("/classify")
-def classify_transaction(payload: ClassifyRequest):
+def classify_transaction(
+    payload: ClassifyRequest,
+    current_user: dict = Depends(get_current_user),
+):
     """Phân loại 1 mô tả giao dịch tiếng Việt (không dấu/viết tắt) thành danh mục kèm xác suất."""
     clf = get_classifier()
     return clf.predict(
@@ -33,7 +36,10 @@ def classify_transaction(payload: ClassifyRequest):
 
 
 @router.post("/classify-batch")
-def classify_transactions_batch(payload: BatchClassifyRequest):
+def classify_transactions_batch(
+    payload: BatchClassifyRequest,
+    current_user: dict = Depends(get_current_user),
+):
     """Phân loại hàng loạt nhiều mô tả giao dịch."""
     clf = get_classifier()
     results = [
@@ -51,12 +57,15 @@ def classify_transactions_batch(payload: BatchClassifyRequest):
 
 
 @router.post("/train-classifier")
-def retrain_classifier(include_db: bool = True):
-    """Huấn luyện lại mô hình NLP phân loại danh mục và trả về báo cáo Accuracy, F1-Score, Confusion Matrix."""
-    report = train_and_evaluate_classifier(save_model=True, include_db=include_db)
-    # Tải lại mô hình vừa huấn luyện vào singleton
-    get_classifier()._load_if_exists()
-    return report
+def retrain_classifier(
+    include_db: bool = True,
+    current_user: dict = Depends(get_current_user),
+):
+    """Vô hiệu hóa thao tác huấn luyện lại mô hình dùng chung qua HTTP khi chưa có phân quyền quản trị."""
+    raise HTTPException(
+        status_code=status.HTTP_403_FORBIDDEN,
+        detail="Chức năng huấn luyện lại mô hình dùng chung đã bị vô hiệu hóa qua HTTP để bảo vệ mô hình và dữ liệu đa người dùng.",
+    )
 
 
 @router.post("/detect-anomalies")
@@ -95,7 +104,7 @@ def get_burn_rate(
 
 
 @router.get("/evaluation-report")
-def get_ai_evaluation_report():
+def get_ai_evaluation_report(current_user: dict = Depends(get_current_user)):
     """Tổng hợp báo cáo đánh giá KPI của toàn bộ tầng AI (F1-Score >= 85%, MAPE < 15%)."""
     clf = get_classifier()
     clf_eval = clf.load_evaluation_report()

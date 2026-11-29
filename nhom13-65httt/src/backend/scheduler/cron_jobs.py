@@ -96,10 +96,24 @@ def job_daily_ai_refresh():
 
 
 def job_weekly_report():
-    """Tác vụ hằng tuần (Chủ nhật 20:00): tổng hợp và gửi bản tin sức khỏe tài chính qua Telegram."""
+    """Tác vụ hằng tuần (Chủ nhật 20:00): tổng hợp bản tin tài chính riêng theo từng user active (fail-closed khi chưa có kênh nhận riêng)."""
     try:
-        res = WeeklyReportAgent.send_weekly_report()
-        logger.info(f"Weekly report hoàn thành: mode={res.get('delivery', {}).get('mode')}")
+        with get_db_session() as db:
+            user_rows = db.execute(
+                text("SELECT user_id FROM users WHERE is_active = TRUE ORDER BY user_id")
+            ).fetchall()
+
+        processed = 0
+        for (uid,) in user_rows:
+            uid_int = int(uid)
+            try:
+                res = WeeklyReportAgent.send_weekly_report(user_id=uid_int)
+                processed += 1
+                logger.info(f"Weekly report user_id={uid_int}: mode={res.get('delivery', {}).get('mode')}")
+            except Exception as exc:
+                logger.error(f"Lỗi weekly report user_id={uid_int}: {exc}")
+
+        logger.info(f"Weekly report job hoàn thành cho {processed}/{len(user_rows)} users.")
     except Exception as exc:
         logger.error(f"Lỗi khi chạy job_weekly_report: {exc}")
 

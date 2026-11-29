@@ -7,34 +7,50 @@ from api.dependencies import get_db_session
 from .telegram_notifier import TelegramNotifier
 
 
+def _validate_user_id(user_id: int) -> int:
+    if user_id is None or isinstance(user_id, bool) or not isinstance(user_id, int) or user_id <= 0:
+        raise ValueError("user_id phải là số nguyên dương hợp lệ.")
+    return user_id
+
+
 class WeeklyReportAgent:
     """
     Trợ lý chủ động (Actionable Insights Layer):
     Tự động tổng hợp bản tin tóm tắt tài chính hàng tuần & cảnh báo bất thường/vượt ngân sách
-    kèm lời khuyên điều chỉnh hành vi chi tiêu.
+    cô lập theo từng user_id. Fail-closed khi chưa có kênh Telegram riêng đã xác thực cho từng user.
     """
 
     @staticmethod
-    def build_weekly_report(user_id: int = 1) -> Dict[str, Any]:
-        burn = BurnRateAnalyzer.analyze_month(user_id=user_id)
+    def build_weekly_report(user_id: int) -> Dict[str, Any]:
+        uid = _validate_user_id(user_id)
+        burn = BurnRateAnalyzer.analyze_month(user_id=uid)
 
         with get_db_session() as db:
             top_peak = db.execute(
                 text("""
-                    SELECT day_name, hour_label, total_spending::FLOAT, transaction_count
-                    FROM vw_spending_heatmap
+                    SELECT
+                        day_name,
+                        LPAD(hour::TEXT, 2, '0') || 'h' AS hour_label,
+                        SUM(abs_amount)::FLOAT AS total_spending,
+                        COUNT(transaction_id) AS transaction_count
+                    FROM vw_clean_transactions
+                    WHERE user_id = :uid AND direction = 'EXPENSE'
+                    GROUP BY day_name, day_of_week, hour
                     ORDER BY total_spending DESC
                     LIMIT 1
-                """)
+                """),
+                {"uid": uid},
             ).mappings().first()
 
             recent_anomalies = db.execute(
                 text("""
                     SELECT full_date::TEXT, category_name, amount::FLOAT, clean_description, anomaly_score::FLOAT
-                    FROM vw_anomaly_feed
+                    FROM vw_clean_transactions
+                    WHERE user_id = :uid AND is_anomaly = TRUE
                     ORDER BY full_date DESC, anomaly_score DESC
                     LIMIT 3
-                """)
+                """),
+                {"uid": uid},
             ).mappings().all()
 
         lines = [
@@ -83,6 +99,7 @@ class WeeklyReportAgent:
 
         report_text = "\n".join(lines)
         return {
+            "user_id": uid,
             "generated_at": datetime.now().isoformat(),
             "period": burn.get("period"),
             "alert_level": burn.get("alert_level"),
@@ -90,25 +107,37 @@ class WeeklyReportAgent:
         }
 
     @classmethod
-    def send_weekly_report(cls) -> Dict[str, Any]:
-        payload = cls.build_weekly_report()
-        delivery = TelegramNotifier().send_message(payload["report_markdown"])
+    def send_weekly_report(cls, user_id: int) -> Dict[str, Any]:
+        payload = cls.build_weekly_report(user_id=user_id)
+        delivery = {
+            "sent": False,
+            "mode": "blocked_no_verified_user_recipient",
+            "reason": "Chưa có cơ chế ánh xạ kênh Telegram riêng đã xác thực cho từng user_id; chặn gửi tự động để tránh rò rỉ dữ liệu qua kênh dùng chung.",
+            "preview_message": payload["report_markdown"],
+        }
         return {**payload, "delivery": delivery}
 
     @staticmethod
-    def send_anomaly_alerts() -> Dict[str, Any]:
+    def send_anomaly_alerts(user_id: int) -> Dict[str, Any]:
+        uid = _validate_user_id(user_id)
         with get_db_session() as db:
             anomalies = db.execute(
                 text("""
                     SELECT transaction_id, full_date::TEXT, category_name, amount::FLOAT, clean_description, anomaly_score::FLOAT
-                    FROM vw_anomaly_feed
+                    FROM vw_clean_transactions
+                    WHERE user_id = :uid AND is_anomaly = TRUE
                     ORDER BY full_date DESC, anomaly_score DESC
                     LIMIT 5
-                """)
+                """),
+                {"uid": uid},
             ).mappings().all()
 
         if not anomalies:
-            return {"anomalies_count": 0, "delivery": {"sent": False, "reason": "Không có giao dịch bất thường."}}
+            return {
+                "user_id": uid,
+                "anomalies_count": 0,
+                "delivery": {"sent": False, "mode": "no_anomalies", "reason": "Không có giao dịch bất thường."},
+            }
 
         lines = ["🚨 *CẢNH BÁO GIAO DỊCH BẤT THƯỜNG TỪ AI*"]
         for a in anomalies:
@@ -117,5 +146,10 @@ class WeeklyReportAgent:
             )
 
         msg = "\n".join(lines)
-        delivery = TelegramNotifier().send_message(msg)
-        return {"anomalies_count": len(anomalies), "delivery": delivery}
+        delivery = {
+            "sent": False,
+            "mode": "blocked_no_verified_user_recipient",
+            "reason": "Chưa có cơ chế ánh xạ kênh Telegram riêng đã xác thực cho từng user_id; chặn gửi tự động để tránh rò rỉ dữ liệu qua kênh dùng chung.",
+            "preview_message": msg,
+        }
+        return {"user_id": uid, "anomalies_count": len(anomalies), "delivery": delivery}

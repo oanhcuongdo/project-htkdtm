@@ -155,12 +155,14 @@ def issue_superset_guest_token(
 
 
 @router.post("/weekly-report")
-def trigger_weekly_financial_report():
-    """Tạo và gửi bản tin tóm tắt sức khỏe tài chính hàng tuần qua Telegram (hoặc xem trước dry-run)."""
-    return WeeklyReportAgent.send_weekly_report()
+def trigger_weekly_financial_report(current_user: dict = Depends(get_current_user)):
+    """Tạo bản tin tóm tắt sức khỏe tài chính hàng tuần cô lập theo user_id (fail-closed kênh gửi chung)."""
+    user_id = int(current_user["user_id"])
+    return WeeklyReportAgent.send_weekly_report(user_id=user_id)
 
 
 @router.post("/send-alerts")
-def trigger_anomaly_alerts():
-    """Gửi cảnh báo tức thì các giao dịch bất thường mới nhất qua Telegram (hoặc xem trước dry-run)."""
-    return WeeklyReportAgent.send_anomaly_alerts()
+def trigger_anomaly_alerts(current_user: dict = Depends(get_current_user)):
+    """Tổng hợp cảnh báo giao dịch bất thường mới nhất cô lập theo user_id (fail-closed kênh gửi chung)."""
+    user_id = int(current_user["user_id"])
+    return WeeklyReportAgent.send_anomaly_alerts(user_id=user_id)
