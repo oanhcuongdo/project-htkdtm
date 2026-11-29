@@ -1,0 +1,211 @@
+name: Nhom 07 (65HTTT) CI
+
+on:
+  push:
+    branches:
+      - dev
+      - nhom07-65httt
+      - 'feature/**'
+    paths:
+      - 'nhom07-65httt/src/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    branches:
+      - dev
+      - nhom07-65httt
+      - main
+    paths:
+      - 'nhom07-65httt/src/**'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/dev' }}
+
+jobs:
+  python:
+    name: CI · Python (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend, ai, worker]
+    defaults:
+      run:
+        working-directory: nhom07-65httt/src/${{ matrix.service }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: nhom07-65httt/src/${{ matrix.service }}/requirements*.txt
+      - name: Install lint & test dependencies
+        run: pip install -r requirements-dev.txt ruff==0.15.14
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Unit tests (pytest)
+        run: python -m pytest -q
+
+  frontend:
+    name: CI · Frontend (Next.js)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nhom07-65httt/src/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: nhom07-65httt/src/frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests (Vitest)
+        run: npm run test:run
+      - name: Production build check
+        run: npm run build
+
+  compose:
+    name: CI · Docker Compose Validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nhom07-65httt/src
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose config
+        run: docker compose --env-file .env.example config --quiet
+
+  superset:
+    name: CI · Superset bundle and read-only setup
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:14-alpine
+        env:
+          POSTGRES_DB: learning_hub
+          POSTGRES_USER: app_owner
+          POSTGRES_PASSWORD: test-owner-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app_owner -d learning_hub"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGDATABASE: learning_hub
+      PGUSER: app_owner
+      PGPASSWORD: test-owner-password
+      POSTGRES_DB: learning_hub
+      POSTGRES_USER: app_owner
+      ANALYTICS_RO_PASSWORD: ci-readonly-password-with-32-bytes-min
+      ANALYTICS_READONLY_SQL: analytics_readonly.sql
+    defaults:
+      run:
+        working-directory: nhom07-65httt/src/superset
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate Superset startup scripts
+        run: |
+          sh -n superset-bootstrap.sh
+          sh -n analytics_grants.sh
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Prepare disposable analytics database
+        run: |
+          psql -X -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE SCHEMA analytics;
+          CREATE TABLE analytics.fixture_fact (id integer PRIMARY KEY, amount integer NOT NULL);
+          INSERT INTO analytics.fixture_fact VALUES (1, 42);
+          CREATE VIEW analytics.v_bi_d1_dataset_supply AS SELECT count(*) AS sample_count FROM analytics.fixture_fact;
+          CREATE VIEW analytics.v_bi_d3_ndcg_at_5 AS SELECT 0::numeric AS ndcg_at_5;
+          CREATE TABLE public.users (id integer PRIMARY KEY);
+          SQL
+      - name: Apply and verify read-only role grants
+        run: |
+          sh analytics_grants.sh
+          PGPASSWORD="$ANALYTICS_RO_PASSWORD" psql -X -v ON_ERROR_STOP=1 \
+            -U analytics_ro -d "$POSTGRES_DB" \
+            -c "SELECT * FROM analytics.v_bi_d1_dataset_supply"
+          psql -X -v ON_ERROR_STOP=1 -c \
+            "CREATE TABLE analytics.future_fact (id integer PRIMARY KEY)"
+          PGPASSWORD="$ANALYTICS_RO_PASSWORD" psql -X -v ON_ERROR_STOP=1 \
+            -U analytics_ro -d "$POSTGRES_DB" \
+            -c "SELECT * FROM analytics.future_fact"
+          for statement in \
+            "INSERT INTO analytics.fixture_fact VALUES (2, 99)" \
+            "UPDATE analytics.fixture_fact SET amount = 99 WHERE id = 1" \
+            "DELETE FROM analytics.fixture_fact WHERE id = 1" \
+            "CREATE TABLE analytics.forbidden_fact (id integer)" \
+            "CREATE TABLE public.forbidden_table (id integer)" \
+            "SELECT * FROM public.users"; do
+            if PGPASSWORD="$ANALYTICS_RO_PASSWORD" psql -X -v ON_ERROR_STOP=1 \
+              -U analytics_ro -d "$POSTGRES_DB" -c "$statement"; then
+              echo "analytics_ro unexpectedly succeeded: $statement"
+              exit 1
+            fi
+          done
+      - name: Test bundled database and dashboard contracts
+        run: python -m unittest discover -s tests -v
+
+  bi-reconciliation:
+    name: CI · BI KPI reconciliation (PostgreSQL 14)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:14-alpine
+        env:
+          POSTGRES_DB: learning_hub
+          POSTGRES_USER: app_owner
+          POSTGRES_PASSWORD: test-owner-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app_owner -d learning_hub"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://app_owner:test-owner-password@localhost:5432/learning_hub
+      SECRET_KEY: ci-only-secret-key-for-the-bi-migration-check
+      INTERNAL_API_KEY: ci-only-internal-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: nhom07-65httt/src/backend/requirements*.txt
+      - name: Install backend migration dependencies
+        working-directory: nhom07-65httt/src/backend
+        run: pip install -r requirements-dev.txt
+      - name: Apply all application and analytics migrations
+        working-directory: nhom07-65httt/src/backend
+        run: alembic upgrade head
+      - name: Reconcile all dashboard KPIs against independent SQL
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f nhom07-65httt/analytics/reconciliation_seed.sql
+          report="$(psql -X -v ON_ERROR_STOP=1 -At -F '|' -f nhom07-65httt/analytics/reconciliation_queries.sql)"
+          printf '%s\n' "$report"
+          printf '%s\n' "$report" | awk -F '|' '
+            NF != 8 || $5 != "t" || $7 != "0" || $8 != "t" { failed = 1 }
+            END { if (NR < 18) failed = 1; exit failed }
+          '

@@ -1,0 +1,1327 @@
+{
+  "schema_version": "1.0",
+  "taxonomy_version": "2026.11.1",
+  "updated_at": "2026-11-29",
+  "maintainer": "Triệu Thị Tuyết Mai (Nhóm 07 - 65HTTT)",
+  "tracks": [
+    {
+      "track_id": "frontend-developer",
+      "name_vi": "Lập trình viên Frontend",
+      "name_en": "Frontend Developer",
+      "description": "Phát triển giao diện web chuẩn ngữ nghĩa, đáp ứng đa thiết bị, tương tác động với React/TypeScript/Next.js và kiểm thử UI."
+    },
+    {
+      "track_id": "backend-developer",
+      "name_vi": "Lập trình viên Backend",
+      "name_en": "Backend Developer",
+      "description": "Thiết kế API RESTful, xử lý nghiệp vụ, cơ sở dữ liệu quan hệ, phân quyền RBAC, bộ nhớ đệm và kiểm thử tích hợp."
+    },
+    {
+      "track_id": "data-analyst",
+      "name_vi": "Chuyên viên Phân tích Dữ liệu",
+      "name_en": "Data Analyst",
+      "description": "Khai phá dữ liệu, SQL phân tích, Python/Pandas, kiểm định chất lượng dữ liệu, quy trình ETL, Star Schema và trực quan hóa BI."
+    },
+    {
+      "track_id": "ai-ml-engineer",
+      "name_vi": "Kỹ sư AI & Học máy",
+      "name_en": "AI/ML Engineer",
+      "description": "Xây dựng mô hình học máy, xử lý ngôn ngữ tự nhiên, vector embeddings, hệ thống RAG/LLM và đánh giá mô hình định lượng."
+    },
+    {
+      "track_id": "devops-basics",
+      "name_vi": "DevOps cơ bản",
+      "name_en": "DevOps Basics",
+      "description": "Quản trị môi trường Linux, đóng gói Docker/Docker Compose, tự động hóa CI/CD, triển khai cloud và giám sát hệ thống."
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "problem-solving",
+      "name": "Problem solving",
+      "canonical_name": "Problem solving",
+      "name_vi": "Tư duy giải quyết vấn đề",
+      "name_en": "Problem Solving",
+      "aliases": [
+        "Computational thinking",
+        "Tu duy giai quyet van de",
+        "Tư duy logic"
+      ],
+      "synonyms": [
+        "Computational thinking",
+        "Tu duy giai quyet van de",
+        "Tư duy logic",
+        "Phân tích bài toán"
+      ],
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Phân rã bài toán lớn thành các bước nhỏ, xác định đầu vào/đầu ra và lựa chọn hướng tiếp cận có hệ thống."
+    },
+    {
+      "skill_id": "programming-fundamentals",
+      "name": "Programming fundamentals",
+      "canonical_name": "Programming fundamentals",
+      "name_vi": "Lập trình căn bản",
+      "name_en": "Programming Fundamentals",
+      "aliases": [
+        "Programming basics",
+        "Basic programming",
+        "Lap trinh can ban",
+        "Cơ sở lập trình"
+      ],
+      "synonyms": [
+        "Programming basics",
+        "Basic programming",
+        "Lap trinh can ban",
+        "Cơ sở lập trình",
+        "Nhập môn lập trình"
+      ],
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Nắm vững biến, kiểu dữ liệu, cấu trúc rẽ nhánh, vòng lặp, hàm và xử lý lỗi cơ bản khi viết chương trình."
+    },
+    {
+      "skill_id": "data-structures-algorithms",
+      "name": "Data Structures and Algorithms",
+      "canonical_name": "Data Structures and Algorithms",
+      "name_vi": "Cấu trúc dữ liệu và giải thuật",
+      "name_en": "Data Structures and Algorithms",
+      "aliases": [
+        "DSA",
+        "Algorithms",
+        "Data structures",
+        "Cau truc du lieu va giai thuat"
+      ],
+      "synonyms": [
+        "DSA",
+        "Algorithms",
+        "Data structures",
+        "Cau truc du lieu va giai thuat",
+        "Thuật toán cơ bản"
+      ],
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "ai-ml-engineer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Sử dụng mảng, danh sách liên kết, ngăn xếp, hàng đợi, bảng băm, cây, đồ thị và phân tích độ phức tạp Big-O."
+    },
+    {
+      "skill_id": "git-version-control",
+      "name": "Git and Version Control",
+      "canonical_name": "Git and Version Control",
+      "name_vi": "Quản lý mã nguồn với Git",
+      "name_en": "Git and Version Control",
+      "aliases": [
+        "Git",
+        "GitHub",
+        "Version control",
+        "Quan ly ma nguon"
+      ],
+      "synonyms": [
+        "Git",
+        "GitHub",
+        "Version control",
+        "Quan ly ma nguon",
+        "Git & GitHub"
+      ],
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Quản lý lịch sử thay đổi mã nguồn với commit, branch, merge, xử lý xung đột và cộng tác qua Pull Request."
+    },
+    {
+      "skill_id": "linux-command-line",
+      "name": "Linux Command Line",
+      "canonical_name": "Linux Command Line",
+      "name_vi": "Dòng lệnh Linux và Shell cơ bản",
+      "name_en": "Linux Command Line",
+      "aliases": [
+        "Linux",
+        "Bash",
+        "Shell scripting",
+        "CLI",
+        "Linux CLI"
+      ],
+      "synonyms": [
+        "Linux",
+        "Bash",
+        "Shell scripting",
+        "CLI",
+        "Linux CLI",
+        "Hệ điều hành Linux"
+      ],
+      "tracks": [
+        "backend-developer",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Thao tác hệ thống tệp, phân quyền, tiến trình, biến môi trường và viết script tự động cơ bản trên Linux/Bash."
+    },
+    {
+      "skill_id": "computer-networking-basics",
+      "name": "Computer Networking Basics",
+      "canonical_name": "Computer Networking Basics",
+      "name_vi": "Mạng máy tính cơ bản",
+      "name_en": "Computer Networking Basics",
+      "aliases": [
+        "Networking",
+        "TCP/IP",
+        "DNS",
+        "Mang may tinh"
+      ],
+      "synonyms": [
+        "Networking",
+        "TCP/IP",
+        "DNS",
+        "Mang may tinh",
+        "Giao thức mạng"
+      ],
+      "tracks": [
+        "backend-developer",
+        "devops-basics"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Hiểu địa chỉ IP, cổng mạng, DNS, mô hình client-server, TCP/UDP và cách dịch vụ giao tiếp qua mạng."
+    },
+    {
+      "skill_id": "http-fundamentals",
+      "name": "HTTP",
+      "canonical_name": "HTTP",
+      "name_vi": "Giao thức HTTP và Web",
+      "name_en": "HTTP & Web Protocols",
+      "aliases": [
+        "HTTPS",
+        "HTTP protocol",
+        "Web protocols",
+        "Giao thuc HTTP"
+      ],
+      "synonyms": [
+        "HTTPS",
+        "HTTP protocol",
+        "Web protocols",
+        "Giao thuc HTTP",
+        "HTTP/HTTPS"
+      ],
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "devops-basics"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Hiểu vòng đời request/response, phương thức GET/POST/PUT/PATCH/DELETE, header, cookie và mã trạng thái HTTP."
+    },
+    {
+      "skill_id": "software-testing",
+      "name": "Testing",
+      "canonical_name": "Testing",
+      "name_vi": "Kiểm thử phần mềm tự động",
+      "name_en": "Software Testing",
+      "aliases": [
+        "Software testing",
+        "Unit testing",
+        "Pytest",
+        "Automated testing",
+        "Kiem thu phan mem"
+      ],
+      "synonyms": [
+        "Software testing",
+        "Unit testing",
+        "Pytest",
+        "Automated testing",
+        "Kiem thu phan mem",
+        "Viết unit test"
+      ],
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "devops-basics"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Thiết kế test case, viết unit test, dùng mock/stub cho phần phụ thuộc và kiểm tra hồi quy tự động."
+    },
+    {
+      "skill_id": "relational-databases",
+      "name": "Relational databases",
+      "canonical_name": "Relational databases",
+      "name_vi": "Cơ sở dữ liệu quan hệ",
+      "name_en": "Relational Databases",
+      "aliases": [
+        "RDBMS",
+        "PostgreSQL",
+        "MySQL",
+        "Database fundamentals",
+        "Co so du lieu quan he"
+      ],
+      "synonyms": [
+        "RDBMS",
+        "PostgreSQL",
+        "MySQL",
+        "Database fundamentals",
+        "Co so du lieu quan he",
+        "Thiết kế bảng và khóa ngoại"
+      ],
+      "tracks": [
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Hiểu bảng, khóa chính, khóa ngoại, chuẩn hóa dữ liệu, chỉ mục và toàn vẹn tham chiếu trong hệ quản trị RDBMS."
+    },
+    {
+      "skill_id": "sql-fundamentals",
+      "name": "SQL",
+      "canonical_name": "SQL",
+      "name_vi": "Truy vấn SQL cơ bản",
+      "name_en": "SQL",
+      "aliases": [
+        "Structured Query Language",
+        "SQL querying",
+        "Truy van SQL"
+      ],
+      "synonyms": [
+        "Structured Query Language",
+        "SQL querying",
+        "Truy van SQL",
+        "Ngôn ngữ truy vấn SQL"
+      ],
+      "tracks": [
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Viết câu lệnh SELECT, WHERE, JOIN, GROUP BY, HAVING và các hàm tổng hợp để trích xuất dữ liệu có cấu trúc."
+    },
+    {
+      "skill_id": "python-programming",
+      "name": "Python",
+      "canonical_name": "Python",
+      "name_vi": "Lập trình Python",
+      "name_en": "Python Programming",
+      "aliases": [
+        "Py",
+        "Python 3",
+        "Python programming",
+        "Lap trinh Python"
+      ],
+      "synonyms": [
+        "Py",
+        "Python 3",
+        "Python programming",
+        "Lap trinh Python",
+        "Ngôn ngữ Python"
+      ],
+      "tracks": [
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Lập trình Python với list/dict/set, hàm, module, xử lý tệp, môi trường ảo và thư viện chuẩn."
+    },
+    {
+      "skill_id": "html",
+      "name": "HTML",
+      "canonical_name": "HTML",
+      "name_vi": "Ngôn ngữ đánh dấu HTML",
+      "name_en": "HTML5",
+      "aliases": [
+        "HTML5",
+        "Semantic HTML",
+        "Web markup"
+      ],
+      "synonyms": [
+        "HTML5",
+        "Semantic HTML",
+        "Web markup",
+        "HTML ngữ nghĩa"
+      ],
+      "tracks": [
+        "frontend-developer"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Xây dựng cấu trúc trang web ngữ nghĩa với thẻ HTML5, biểu mẫu (form), bảng và thuộc tính chuẩn."
+    },
+    {
+      "skill_id": "css",
+      "name": "CSS",
+      "canonical_name": "CSS",
+      "name_vi": "Định kiểu giao diện CSS",
+      "name_en": "CSS3",
+      "aliases": [
+        "CSS3",
+        "Cascading Style Sheets",
+        "Tailwind CSS",
+        "Flexbox",
+        "CSS Grid"
+      ],
+      "synonyms": [
+        "CSS3",
+        "Cascading Style Sheets",
+        "Tailwind CSS",
+        "Flexbox",
+        "CSS Grid",
+        "Thiết kế giao diện CSS"
+      ],
+      "tracks": [
+        "frontend-developer"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Tạo bố cục, màu sắc, khoảng cách với Box Model, Flexbox, Grid và hệ thống lớp tiện ích như Tailwind CSS."
+    },
+    {
+      "skill_id": "responsive-web-design",
+      "name": "Responsive Web Design",
+      "canonical_name": "Responsive Web Design",
+      "name_vi": "Thiết kế Web đáp ứng đa thiết bị",
+      "name_en": "Responsive Web Design",
+      "aliases": [
+        "Responsive design",
+        "Mobile-first UI",
+        "Media queries",
+        "Giao dien da thiet bi"
+      ],
+      "synonyms": [
+        "Responsive design",
+        "Mobile-first UI",
+        "Media queries",
+        "Giao dien da thiet bi",
+        "Responsive UI"
+      ],
+      "tracks": [
+        "frontend-developer"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Thiết kế giao diện hiển thị mượt mà trên điện thoại, máy tính bảng và màn hình desktop bằng breakpoint."
+    },
+    {
+      "skill_id": "web-accessibility",
+      "name": "Web accessibility",
+      "canonical_name": "Web accessibility",
+      "name_vi": "Khả năng tiếp cận Web (Accessibility)",
+      "name_en": "Web Accessibility (a11y)",
+      "aliases": [
+        "a11y",
+        "Accessibility",
+        "WCAG",
+        "ARIA"
+      ],
+      "synonyms": [
+        "a11y",
+        "Accessibility",
+        "WCAG",
+        "ARIA",
+        "Khả năng tiếp cận web"
+      ],
+      "tracks": [
+        "frontend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Đảm bảo giao diện web dùng được bằng bàn phím, trình đọc màn hình, độ tương phản màu và nhãn ARIA hợp lệ."
+    },
+    {
+      "skill_id": "javascript",
+      "name": "JavaScript",
+      "canonical_name": "JavaScript",
+      "name_vi": "Lập trình JavaScript",
+      "name_en": "JavaScript",
+      "aliases": [
+        "JS",
+        "ES6",
+        "ECMAScript",
+        "Vanilla JS"
+      ],
+      "synonyms": [
+        "JS",
+        "ES6",
+        "ECMAScript",
+        "Vanilla JS",
+        "Lập trình JS"
+      ],
+      "tracks": [
+        "frontend-developer",
+        "backend-developer"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Thao tác DOM, xử lý sự kiện, bất đồng bộ (Promise/async-await), Fetch API và cú pháp ES6+."
+    },
+    {
+      "skill_id": "typescript",
+      "name": "TypeScript",
+      "canonical_name": "TypeScript",
+      "name_vi": "Lập trình TypeScript",
+      "name_en": "TypeScript",
+      "aliases": [
+        "TS",
+        "Typed JavaScript"
+      ],
+      "synonyms": [
+        "TS",
+        "Typed JavaScript",
+        "Kiểu tĩnh cho JavaScript"
+      ],
+      "tracks": [
+        "frontend-developer",
+        "backend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Khai báo kiểu tĩnh, interface, generic và thu hẹp kiểu giúp mã nguồn JavaScript an toàn và dễ bảo trì."
+    },
+    {
+      "skill_id": "react",
+      "name": "React",
+      "canonical_name": "React",
+      "name_vi": "Phát triển giao diện với React",
+      "name_en": "React.js",
+      "aliases": [
+        "React.js",
+        "ReactJS",
+        "React Hooks"
+      ],
+      "synonyms": [
+        "React.js",
+        "ReactJS",
+        "React Hooks",
+        "Thư viện React"
+      ],
+      "tracks": [
+        "frontend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Xây dựng giao diện theo thành phần (component), quản lý props, state và vòng đời bằng React Hooks."
+    },
+    {
+      "skill_id": "frontend-state-management",
+      "name": "Frontend State Management",
+      "canonical_name": "Frontend State Management",
+      "name_vi": "Quản lý trạng thái ứng dụng Frontend",
+      "name_en": "Frontend State Management",
+      "aliases": [
+        "Zustand",
+        "Redux",
+        "React Context",
+        "State management"
+      ],
+      "synonyms": [
+        "Zustand",
+        "Redux",
+        "React Context",
+        "State management",
+        "Quản lý state"
+      ],
+      "tracks": [
+        "frontend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Tổ chức dữ liệu dùng chung phía client như phiên đăng nhập, giỏ hàng và đồng bộ trạng thái với API."
+    },
+    {
+      "skill_id": "nextjs",
+      "name": "Next.js",
+      "canonical_name": "Next.js",
+      "name_vi": "Framework Next.js và App Router",
+      "name_en": "Next.js",
+      "aliases": [
+        "NextJS",
+        "App Router",
+        "React SSR"
+      ],
+      "synonyms": [
+        "NextJS",
+        "App Router",
+        "React SSR",
+        "Framework Next.js"
+      ],
+      "tracks": [
+        "frontend-developer"
+      ],
+      "level_hint": "ADVANCED",
+      "description": "Xây dựng ứng dụng web với Next.js App Router, định tuyến theo vai trò, tối ưu tải trang và proxy API."
+    },
+    {
+      "skill_id": "frontend-testing",
+      "name": "Frontend E2E and UI Testing",
+      "canonical_name": "Frontend E2E and UI Testing",
+      "name_vi": "Kiểm thử giao diện và End-to-End Frontend",
+      "name_en": "Frontend E2E & UI Testing",
+      "aliases": [
+        "Playwright",
+        "Vitest",
+        "React Testing Library",
+        "E2E testing"
+      ],
+      "synonyms": [
+        "Playwright",
+        "Vitest",
+        "React Testing Library",
+        "E2E testing",
+        "Kiểm thử E2E"
+      ],
+      "tracks": [
+        "frontend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Kiểm thử component giao diện bằng Vitest/Testing Library và kịch bản đầu-cuối trên trình duyệt bằng Playwright."
+    },
+    {
+      "skill_id": "object-oriented-programming",
+      "name": "Object-Oriented Programming",
+      "canonical_name": "Object-Oriented Programming",
+      "name_vi": "Lập trình hướng đối tượng (OOP)",
+      "name_en": "Object-Oriented Programming",
+      "aliases": [
+        "OOP",
+        "Object oriented design",
+        "Huong doi tuong"
+      ],
+      "synonyms": [
+        "OOP",
+        "Object oriented design",
+        "Huong doi tuong",
+        "Thiết kế hướng đối tượng"
+      ],
+      "tracks": [
+        "backend-developer",
+        "ai-ml-engineer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Áp dụng đóng gói, kế thừa, đa hình, trừu tượng và nguyên lý phân tách trách nhiệm trong kiến trúc phần mềm."
+    },
+    {
+      "skill_id": "rest-api-design",
+      "name": "REST API design",
+      "canonical_name": "REST API design",
+      "name_vi": "Thiết kế RESTful API",
+      "name_en": "REST API Design",
+      "aliases": [
+        "RESTful API",
+        "REST API",
+        "OpenAPI",
+        "Swagger",
+        "API design"
+      ],
+      "synonyms": [
+        "RESTful API",
+        "REST API",
+        "OpenAPI",
+        "Swagger",
+        "API design",
+        "Thiết kế API"
+      ],
+      "tracks": [
+        "backend-developer",
+        "frontend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Thiết kế tài nguyên URL, chuẩn hóa payload request/response, phân trang, mã lỗi và đặc tả OpenAPI."
+    },
+    {
+      "skill_id": "fastapi-backend",
+      "name": "FastAPI Backend Development",
+      "canonical_name": "FastAPI Backend Development",
+      "name_vi": "Xây dựng Backend API với FastAPI",
+      "name_en": "FastAPI Backend Development",
+      "aliases": [
+        "FastAPI",
+        "Pydantic",
+        "Python web API",
+        "Async Python API"
+      ],
+      "synonyms": [
+        "FastAPI",
+        "Pydantic",
+        "Python web API",
+        "Async Python API",
+        "Phát triển API bằng FastAPI"
+      ],
+      "tracks": [
+        "backend-developer",
+        "ai-ml-engineer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Xây dựng dịch vụ backend bất đồng bộ với FastAPI, kiểm định dữ liệu Pydantic và dependency injection."
+    },
+    {
+      "skill_id": "database-orm-migrations",
+      "name": "ORM and Database Migrations",
+      "canonical_name": "ORM and Database Migrations",
+      "name_vi": "Làm việc với ORM và Migration cơ sở dữ liệu",
+      "name_en": "ORM and Database Migrations",
+      "aliases": [
+        "SQLAlchemy",
+        "Alembic",
+        "ORM",
+        "Database migrations"
+      ],
+      "synonyms": [
+        "SQLAlchemy",
+        "Alembic",
+        "ORM",
+        "Database migrations",
+        "Quản lý schema DB"
+      ],
+      "tracks": [
+        "backend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Ánh xạ mô hình dữ liệu bằng SQLAlchemy, quản lý giao dịch (transaction) và nâng cấp schema qua Alembic."
+    },
+    {
+      "skill_id": "authentication-rbac",
+      "name": "Authentication and RBAC",
+      "canonical_name": "Authentication and RBAC",
+      "name_vi": "Xác thực người dùng và phân quyền RBAC",
+      "name_en": "Authentication and Role-Based Access Control",
+      "aliases": [
+        "JWT",
+        "OAuth2",
+        "RBAC",
+        "Authorization",
+        "Phan quyen"
+      ],
+      "synonyms": [
+        "JWT",
+        "OAuth2",
+        "RBAC",
+        "Authorization",
+        "Phan quyen",
+        "Bảo mật xác thực"
+      ],
+      "tracks": [
+        "backend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Triển khai đăng nhập JWT/OAuth2, băm mật khẩu, xoay vòng token và kiểm tra quyền theo vai trò/chủ sở hữu."
+    },
+    {
+      "skill_id": "redis-caching-queues",
+      "name": "Redis Caching and Task Queues",
+      "canonical_name": "Redis Caching and Task Queues",
+      "name_vi": "Bộ nhớ đệm Redis và hàng đợi tác vụ nền",
+      "name_en": "Redis Caching and Background Task Queues",
+      "aliases": [
+        "Redis",
+        "Celery",
+        "Message queue",
+        "Background workers"
+      ],
+      "synonyms": [
+        "Redis",
+        "Celery",
+        "Message queue",
+        "Background workers",
+        "Xử lý tác vụ bất đồng bộ"
+      ],
+      "tracks": [
+        "backend-developer",
+        "devops-basics"
+      ],
+      "level_hint": "ADVANCED",
+      "description": "Tối ưu truy xuất bằng bộ nhớ đệm Redis và chạy tác vụ nặng bất đồng bộ qua Celery worker."
+    },
+    {
+      "skill_id": "api-security-testing",
+      "name": "API Integration Testing and Security",
+      "canonical_name": "API Integration Testing and Security",
+      "name_vi": "Kiểm thử tích hợp và bảo mật API",
+      "name_en": "API Integration Testing and Security",
+      "aliases": [
+        "API testing",
+        "Idempotency",
+        "Rate limiting",
+        "Web security"
+      ],
+      "synonyms": [
+        "API testing",
+        "Idempotency",
+        "Rate limiting",
+        "Web security",
+        "Kiểm thử bảo mật API"
+      ],
+      "tracks": [
+        "backend-developer"
+      ],
+      "level_hint": "ADVANCED",
+      "description": "Kiểm tra tính bất biến giao dịch (idempotency), chống truy cập trái phép 401/403, rate limit và lọc bí mật khỏi log."
+    },
+    {
+      "skill_id": "spreadsheet-analysis",
+      "name": "Spreadsheet Data Analysis",
+      "canonical_name": "Spreadsheet Data Analysis",
+      "name_vi": "Phân tích dữ liệu với Excel và Google Sheets",
+      "name_en": "Spreadsheet Data Analysis",
+      "aliases": [
+        "Excel",
+        "Google Sheets",
+        "Pivot Table",
+        "Spreadsheet"
+      ],
+      "synonyms": [
+        "Excel",
+        "Google Sheets",
+        "Pivot Table",
+        "Spreadsheet",
+        "Bảng tính phân tích"
+      ],
+      "tracks": [
+        "data-analyst"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Tổng hợp, lọc, dùng công thức tra cứu, Pivot Table và làm sạch bảng dữ liệu CSV trên phần mềm bảng tính."
+    },
+    {
+      "skill_id": "descriptive-statistics",
+      "name": "Descriptive Statistics",
+      "canonical_name": "Descriptive Statistics",
+      "name_vi": "Thống kê mô tả và xác suất cơ bản",
+      "name_en": "Descriptive Statistics and Probability",
+      "aliases": [
+        "Statistics",
+        "Thong ke mo ta",
+        "Probability basics"
+      ],
+      "synonyms": [
+        "Statistics",
+        "Thong ke mo ta",
+        "Probability basics",
+        "Thống kê cơ bản"
+      ],
+      "tracks": [
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "level_hint": "BEGINNER",
+      "description": "Tính trung bình, trung vị, phân vị (P95), độ lệch chuẩn, tương quan và diễn giải phân phối dữ liệu."
+    },
+    {
+      "skill_id": "sql-analytics",
+      "name": "SQL Analytics and Window Functions",
+      "canonical_name": "SQL Analytics and Window Functions",
+      "name_vi": "SQL phân tích nâng cao và Window Functions",
+      "name_en": "SQL Analytics and Window Functions",
+      "aliases": [
+        "Window functions",
+        "CTE",
+        "Cohort SQL",
+        "Analytical SQL"
+      ],
+      "synonyms": [
+        "Window functions",
+        "CTE",
+        "Cohort SQL",
+        "Analytical SQL",
+        "SQL nâng cao"
+      ],
+      "tracks": [
+        "data-analyst"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Sử dụng CTE, truy vấn lồng nhau, hàm cửa sổ (ROW_NUMBER, RANK, SUM OVER) và phân tích cohort theo thời gian."
+    },
+    {
+      "skill_id": "data-analysis",
+      "name": "Data analysis",
+      "canonical_name": "Data analysis",
+      "name_vi": "Phân tích và khám phá dữ liệu (EDA)",
+      "name_en": "Data Analysis & EDA",
+      "aliases": [
+        "EDA",
+        "Exploratory data analysis",
+        "Phan tich du lieu"
+      ],
+      "synonyms": [
+        "EDA",
+        "Exploratory data analysis",
+        "Phan tich du lieu",
+        "Khám phá dữ liệu"
+      ],
+      "tracks": [
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Đặt câu hỏi nghiệp vụ, kiểm tra phân phối, phát hiện ngoại lệ và rút ra nhận định định lượng từ dữ liệu."
+    },
+    {
+      "skill_id": "python-data-analysis",
+      "name": "Python for Data Analysis",
+      "canonical_name": "Python for Data Analysis",
+      "name_vi": "Phân tích dữ liệu với Python (Pandas, NumPy)",
+      "name_en": "Python for Data Analysis",
+      "aliases": [
+        "Pandas",
+        "NumPy",
+        "DataFrame",
+        "Python analytics"
+      ],
+      "synonyms": [
+        "Pandas",
+        "NumPy",
+        "DataFrame",
+        "Python analytics",
+        "Xử lý bảng bằng Pandas"
+      ],
+      "tracks": [
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Đọc, biến đổi, gộp bảng và tổng hợp dữ liệu quy mô vừa bằng thư viện Pandas và NumPy."
+    },
+    {
+      "skill_id": "data-validation",
+      "name": "Data validation",
+      "canonical_name": "Data validation",
+      "name_vi": "Kiểm định tính hợp lệ dữ liệu",
+      "name_en": "Data Validation",
+      "aliases": [
+        "Schema validation",
+        "Data contracts",
+        "Kiem dinh du lieu"
+      ],
+      "synonyms": [
+        "Schema validation",
+        "Data contracts",
+        "Kiem dinh du lieu",
+        "Kiểm tra ràng buộc dữ liệu"
+      ],
+      "tracks": [
+        "data-analyst",
+        "backend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Xác minh kiểu dữ liệu, miền giá trị hợp lệ, tính duy nhất và hợp đồng schema trước khi đưa dữ liệu vào sử dụng."
+    },
+    {
+      "skill_id": "data-quality",
+      "name": "Data quality",
+      "canonical_name": "Data quality",
+      "name_vi": "Quản trị chất lượng dữ liệu",
+      "name_en": "Data Quality Management",
+      "aliases": [
+        "Data cleaning",
+        "Deduplication",
+        "Data lineage",
+        "Chat luong du lieu"
+      ],
+      "synonyms": [
+        "Data cleaning",
+        "Deduplication",
+        "Data lineage",
+        "Chat luong du lieu",
+        "Làm sạch và khử trùng dữ liệu"
+      ],
+      "tracks": [
+        "data-analyst"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Đo tỷ lệ thiếu trường, phát hiện bản ghi trùng lặp, gắn cờ kiểm định và lưu vết nguồn gốc (lineage)."
+    },
+    {
+      "skill_id": "etl-data-pipelines",
+      "name": "ETL",
+      "canonical_name": "ETL",
+      "name_vi": "Quy trình ETL và nạp dữ liệu phân tích",
+      "name_en": "ETL Data Pipelines",
+      "aliases": [
+        "ETL pipeline",
+        "Batch ETL",
+        "Data ingestion",
+        "Data pipeline"
+      ],
+      "synonyms": [
+        "ETL pipeline",
+        "Batch ETL",
+        "Data ingestion",
+        "Data pipeline",
+        "Trích xuất biến đổi và nạp dữ liệu"
+      ],
+      "tracks": [
+        "data-analyst",
+        "backend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Xây dựng luồng trích xuất, chuẩn hóa và nạp dữ liệu định kỳ (idempotent batch ETL) từ hệ thống giao dịch sang vùng phân tích."
+    },
+    {
+      "skill_id": "star-schema-warehousing",
+      "name": "Dimensional Modeling and Star Schema",
+      "canonical_name": "Dimensional Modeling and Star Schema",
+      "name_vi": "Mô hình hóa kho dữ liệu Star Schema",
+      "name_en": "Dimensional Modeling & Star Schema",
+      "aliases": [
+        "Star Schema",
+        "Data Warehouse",
+        "OLAP",
+        "Fact and Dimension"
+      ],
+      "synonyms": [
+        "Star Schema",
+        "Data Warehouse",
+        "OLAP",
+        "Fact and Dimension",
+        "Kho dữ liệu"
+      ],
+      "tracks": [
+        "data-analyst"
+      ],
+      "level_hint": "ADVANCED",
+      "description": "Thiết kế bảng Fact theo grain chuẩn xác và các Dimension/Bridge (SCD Type 2) tránh nhân đôi số liệu tổng hợp."
+    },
+    {
+      "skill_id": "bi-data-visualization",
+      "name": "BI Dashboards and Data Visualization",
+      "canonical_name": "BI Dashboards and Data Visualization",
+      "name_vi": "Trực quan hóa dữ liệu và Dashboard BI",
+      "name_en": "BI Dashboards & Data Visualization",
+      "aliases": [
+        "Apache Superset",
+        "Power BI",
+        "Data visualization",
+        "Business Intelligence",
+        "BI dashboard"
+      ],
+      "synonyms": [
+        "Apache Superset",
+        "Power BI",
+        "Data visualization",
+        "Business Intelligence",
+        "BI dashboard",
+        "Thiết kế biểu đồ KPI"
+      ],
+      "tracks": [
+        "data-analyst"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Chọn loại biểu đồ phù hợp, thiết kế bộ lọc tương tác, hiển thị KPI và đối chiếu số liệu dashboard với SQL gốc."
+    },
+    {
+      "skill_id": "linear-algebra-probability",
+      "name": "Linear Algebra and Probability for ML",
+      "canonical_name": "Linear Algebra and Probability for ML",
+      "name_vi": "Đại số tuyến tính và xác suất cho Học máy",
+      "name_en": "Linear Algebra and Probability for ML",
+      "aliases": [
+        "Linear algebra",
+        "Vector math",
+        "Cosine similarity math",
+        "Toan cho AI"
+      ],
+      "synonyms": [
+        "Linear algebra",
+        "Vector math",
+        "Cosine similarity math",
+        "Toan cho AI",
+        "Ma trận và vector"
+      ],
+      "tracks": [
+        "ai-ml-engineer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Hiểu vector, ma trận, tích vô hướng, độ tương đồng cosine, hàm mất mát và xác suất có điều kiện trong ML."
+    },
+    {
+      "skill_id": "machine-learning-fundamentals",
+      "name": "Machine Learning Fundamentals",
+      "canonical_name": "Machine Learning Fundamentals",
+      "name_vi": "Học máy cơ bản với Scikit-learn",
+      "name_en": "Machine Learning Fundamentals",
+      "aliases": [
+        "Machine Learning",
+        "Scikit-learn",
+        "Supervised learning",
+        "Hoc may"
+      ],
+      "synonyms": [
+        "Machine Learning",
+        "Scikit-learn",
+        "Supervised learning",
+        "Hoc may",
+        "Học máy có giám sát"
+      ],
+      "tracks": [
+        "ai-ml-engineer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Hiểu phân chia train/dev/test, chống rò rỉ dữ liệu, hồi quy, phân loại, giảm overfitting và trích chọn đặc trưng."
+    },
+    {
+      "skill_id": "model-evaluation-metrics",
+      "name": "Model Evaluation and Offline Metrics",
+      "canonical_name": "Model Evaluation and Offline Metrics",
+      "name_vi": "Đánh giá mô hình và chỉ số xếp hạng (NDCG, Precision)",
+      "name_en": "Model Evaluation & Ranking Metrics",
+      "aliases": [
+        "NDCG",
+        "Precision@K",
+        "Ablation study",
+        "Danh gia mo hinh"
+      ],
+      "synonyms": [
+        "NDCG",
+        "Precision@K",
+        "Ablation study",
+        "Danh gia mo hinh",
+        "Đo độ trễ P95"
+      ],
+      "tracks": [
+        "ai-ml-engineer",
+        "data-analyst"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Đo Precision@K, NDCG@K, F1-score, thiết kế ablation study và benchmark độ trễ P95 trên tập kiểm thử độc lập."
+    },
+    {
+      "skill_id": "deep-learning-fundamentals",
+      "name": "Deep Learning Fundamentals",
+      "canonical_name": "Deep Learning Fundamentals",
+      "name_vi": "Học sâu (Deep Learning) với PyTorch",
+      "name_en": "Deep Learning Fundamentals",
+      "aliases": [
+        "Deep Learning",
+        "Neural networks",
+        "PyTorch",
+        "Transformers"
+      ],
+      "synonyms": [
+        "Deep Learning",
+        "Neural networks",
+        "PyTorch",
+        "Transformers",
+        "Mạng nơ-ron sâu"
+      ],
+      "tracks": [
+        "ai-ml-engineer"
+      ],
+      "level_hint": "ADVANCED",
+      "description": "Hiểu kiến trúc mạng nơ-ron, backpropagation, attention/Transformer và suy luận mô hình tiền huấn luyện."
+    },
+    {
+      "skill_id": "nlp-text-processing",
+      "name": "NLP and Text Representation",
+      "canonical_name": "NLP and Text Representation",
+      "name_vi": "Xử lý ngôn ngữ tự nhiên (NLP) và biểu diễn văn bản",
+      "name_en": "NLP and Text Representation",
+      "aliases": [
+        "NLP",
+        "TF-IDF",
+        "Tokenization",
+        "Natural language processing"
+      ],
+      "synonyms": [
+        "NLP",
+        "TF-IDF",
+        "Tokenization",
+        "Natural language processing",
+        "Xử lý văn bản tiếng Việt"
+      ],
+      "tracks": [
+        "ai-ml-engineer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Tiền xử lý văn bản, tách từ, chuẩn hóa Unicode, biểu diễn TF-IDF n-gram và so khớp tương đồng văn bản."
+    },
+    {
+      "skill_id": "embeddings-vector-search",
+      "name": "Embeddings and Vector Search",
+      "canonical_name": "Embeddings and Vector Search",
+      "name_vi": "Vector nhúng (Embeddings) và tìm kiếm ngữ nghĩa",
+      "name_en": "Embeddings and Vector Search",
+      "aliases": [
+        "Sentence transformers",
+        "Vector database",
+        "Qdrant",
+        "Semantic search"
+      ],
+      "synonyms": [
+        "Sentence transformers",
+        "Vector database",
+        "Qdrant",
+        "Semantic search",
+        "Tìm kiếm vector"
+      ],
+      "tracks": [
+        "ai-ml-engineer"
+      ],
+      "level_hint": "ADVANCED",
+      "description": "Sinh vector embedding đa ngữ, lập chỉ mục trên cơ sở dữ liệu vector (như Qdrant) và truy xuất theo độ tương đồng ngữ nghĩa."
+    },
+    {
+      "skill_id": "rag-llm-applications",
+      "name": "RAG and LLM Applications",
+      "canonical_name": "RAG and LLM Applications",
+      "name_vi": "Xây dựng ứng dụng LLM và RAG",
+      "name_en": "RAG and LLM Applications",
+      "aliases": [
+        "RAG",
+        "LLM",
+        "Prompt engineering",
+        "Retrieval-Augmented Generation",
+        "Gemini API"
+      ],
+      "synonyms": [
+        "RAG",
+        "LLM",
+        "Prompt engineering",
+        "Retrieval-Augmented Generation",
+        "Gemini API",
+        "Gia sư AI"
+      ],
+      "tracks": [
+        "ai-ml-engineer",
+        "backend-developer"
+      ],
+      "level_hint": "ADVANCED",
+      "description": "Kết hợp truy xuất ngữ nghĩa với mô hình ngôn ngữ lớn, kiểm soát trích dẫn nguồn, chống prompt injection và truyền phát SSE."
+    },
+    {
+      "skill_id": "docker-containers",
+      "name": "Docker Containers",
+      "canonical_name": "Docker Containers",
+      "name_vi": "Đóng gói ứng dụng với Docker",
+      "name_en": "Docker Containers",
+      "aliases": [
+        "Docker",
+        "Dockerfile",
+        "Containerization"
+      ],
+      "synonyms": [
+        "Docker",
+        "Dockerfile",
+        "Containerization",
+        "Đóng gói container"
+      ],
+      "tracks": [
+        "devops-basics",
+        "backend-developer",
+        "ai-ml-engineer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Viết Dockerfile đa tầng tối ưu dung lượng, quản lý image, volume, mạng container và biến môi trường chạy."
+    },
+    {
+      "skill_id": "docker-compose",
+      "name": "Docker Compose Multi-Service",
+      "canonical_name": "Docker Compose Multi-Service",
+      "name_vi": "Điều phối đa dịch vụ với Docker Compose",
+      "name_en": "Docker Compose Multi-Service Orchestration",
+      "aliases": [
+        "Docker Compose",
+        "Multi-container",
+        "Compose YAML"
+      ],
+      "synonyms": [
+        "Docker Compose",
+        "Multi-container",
+        "Compose YAML",
+        "Điều phối container cục bộ"
+      ],
+      "tracks": [
+        "devops-basics",
+        "backend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Khai báo compose.yaml kết nối nhiều service (web, api, ai, worker, db, redis), healthcheck và profile vận hành."
+    },
+    {
+      "skill_id": "ci-cd-github-actions",
+      "name": "CI/CD with GitHub Actions",
+      "canonical_name": "CI/CD with GitHub Actions",
+      "name_vi": "Tích hợp và triển khai liên tục (CI/CD)",
+      "name_en": "CI/CD with GitHub Actions",
+      "aliases": [
+        "CI/CD",
+        "GitHub Actions",
+        "Continuous integration",
+        "Continuous deployment"
+      ],
+      "synonyms": [
+        "CI/CD",
+        "GitHub Actions",
+        "Continuous integration",
+        "Continuous deployment",
+        "Tự động hóa kiểm thử và deploy"
+      ],
+      "tracks": [
+        "devops-basics",
+        "backend-developer",
+        "frontend-developer"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Thiết lập workflow lint, typecheck, unit test tự động trên PR và pipeline phát hành sản phẩm khi CI đạt."
+    },
+    {
+      "skill_id": "cloud-deployment-basics",
+      "name": "Cloud Deployment Basics",
+      "canonical_name": "Cloud Deployment Basics",
+      "name_vi": "Triển khai ứng dụng lên nền tảng Cloud",
+      "name_en": "Cloud Deployment Basics",
+      "aliases": [
+        "Vercel",
+        "Heroku",
+        "Cloud hosting",
+        "PaaS deployment"
+      ],
+      "synonyms": [
+        "Vercel",
+        "Heroku",
+        "Cloud hosting",
+        "PaaS deployment",
+        "Deploy sản phẩm"
+      ],
+      "tracks": [
+        "devops-basics"
+      ],
+      "level_hint": "INTERMEDIATE",
+      "description": "Cấu hình biến môi trường bảo mật, registry container, domain và kiểm tra sau phát hành trên các nền tảng PaaS."
+    },
+    {
+      "skill_id": "monitoring-logging",
+      "name": "Application Monitoring and Logging",
+      "canonical_name": "Application Monitoring and Logging",
+      "name_vi": "Giám sát sức khỏe hệ thống và ghi nhật ký",
+      "name_en": "Application Monitoring and Logging",
+      "aliases": [
+        "Health checks",
+        "Structured logging",
+        "Observability",
+        "Smoke testing"
+      ],
+      "synonyms": [
+        "Health checks",
+        "Structured logging",
+        "Observability",
+        "Smoke testing",
+        "Theo dõi log hệ thống"
+      ],
+      "tracks": [
+        "devops-basics",
+        "backend-developer"
+      ],
+      "level_hint": "ADVANCED",
+      "description": "Thiết kế endpoint kiểm tra sẵn sàng (/health/ready), ghi log có cấu trúc không lộ bí mật và theo dõi sự cố."
+    }
+  ]
+}

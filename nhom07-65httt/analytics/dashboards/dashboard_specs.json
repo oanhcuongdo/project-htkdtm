@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "workspace": "Analytics",
+  "shared_native_filters": [
+    {"name": "Thời gian", "column": "calendar_date", "type": "time_range"},
+    {"name": "Khóa học", "column": "course_key", "type": "select"},
+    {"name": "Danh mục", "column": "category_key", "type": "select"},
+    {"name": "Nguồn", "column": "source_name", "type": "select"},
+    {"name": "Mô hình", "column": "model_name", "type": "select"}
+  ],
+  "dashboards": [
+    {
+      "id": "D1",
+      "title": "D1 — Dataset & Nguồn cung",
+      "dataset": "analytics.v_bi_d1_dataset_supply",
+      "charts": [
+        {"id": "approved_courses", "type": "big_number_total", "metric": "COUNT(DISTINCT course_key)", "filter": "is_approved = true"},
+        {"id": "skill_coverage", "type": "big_number", "metric": "skill_coverage_rate", "status_column": "skill_coverage_status"},
+        {"id": "missing_fields", "type": "big_number", "metric": "missing_field_rate", "status_column": "missing_field_status"},
+        {"id": "failed_batches", "type": "big_number", "metric": "MAX(failed_batch_count)"}
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "D2 — Kinh doanh & Vận hành",
+      "dataset": "analytics.v_bi_d2_business_operations",
+      "required_filter": {"column": "environment", "value": "SANDBOX"},
+      "charts": [
+        {"id": "valid_payment_lines", "type": "big_number_total", "metric": "SUM(valid_payment_lines)"},
+        {"id": "net_cash", "type": "big_number_total", "metric": "SUM(net_cash_minor)", "group_by": ["currency_code"]},
+        {"id": "view_to_purchase_7d", "type": "big_number", "metric": "view_to_purchase_7d_rate", "status_column": "view_to_purchase_7d_status"}
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "D3 — Đào tạo & AI",
+      "datasets": ["analytics.v_bi_d3_learning_ai", "analytics.v_bi_d3_recommendation"],
+      "charts": [
+        {"id": "enrollments", "type": "big_number_total", "metric": "SUM(enrollment_count)"},
+        {"id": "completion_rate_30d", "type": "big_number", "metric": "SUM(completed_within_30d) / NULLIF(SUM(mature_30d_enrollment_count), 0)", "status_column": "completion_rate_30d_status"},
+        {"id": "avg_quiz", "type": "big_number", "metric": "SUM(quiz_score_sum) / NULLIF(SUM(quiz_score_count), 0)"},
+        {"id": "recommendation_ctr", "dataset": "analytics.v_bi_d3_recommendation", "type": "big_number", "metric": "SUM(clicks) / NULLIF(SUM(impressions), 0)", "group_by": ["model_name"], "status_column": "ctr_status"},
+        {"id": "ndcg_at_5", "dataset": "analytics.v_bi_d3_recommendation", "type": "table", "columns": ["model_name", "model_version", "ndcg_at_5", "ndcg_at_5_status"]}
+      ]
+    }
+  ],
+  "null_label": "chưa đủ dữ liệu",
+  "note": "Specification for creating Superset datasets/charts; unavailable source KPIs must remain null."
+}

@@ -1,0 +1,665 @@
+{
+  "schema_version": "1.0",
+  "taxonomy_version": "2026.11.1",
+  "updated_at": "2026-11-29",
+  "description": "Đồ thị tiên quyết kỹ năng (DAG) cho SmartEdu. Mỗi cạnh thể hiện prerequisite_skill_id cần học trước target_skill_id.",
+  "edges": [
+    {
+      "prerequisite_skill_id": "problem-solving",
+      "target_skill_id": "programming-fundamentals",
+      "relation_type": "required",
+      "rationale": "Cần tư duy phân rã bài toán và luồng xử lý trước khi viết câu lệnh và hàm."
+    },
+    {
+      "prerequisite_skill_id": "programming-fundamentals",
+      "target_skill_id": "data-structures-algorithms",
+      "relation_type": "required",
+      "rationale": "Cần thành thạo biến, vòng lặp, hàm và đệ quy trước khi cài đặt cấu trúc dữ liệu và thuật toán."
+    },
+    {
+      "prerequisite_skill_id": "computer-networking-basics",
+      "target_skill_id": "http-fundamentals",
+      "relation_type": "required",
+      "rationale": "HTTP hoạt động trên nền tảng TCP/IP, DNS và mô hình client-server."
+    },
+    {
+      "prerequisite_skill_id": "programming-fundamentals",
+      "target_skill_id": "software-testing",
+      "relation_type": "required",
+      "rationale": "Cần đọc hiểu hàm và luồng điều khiển cơ bản trước khi viết unit test và khẳng định kết quả."
+    },
+    {
+      "prerequisite_skill_id": "problem-solving",
+      "target_skill_id": "relational-databases",
+      "relation_type": "required",
+      "rationale": "Cần tư duy logic để mô hình hóa thực thể, khóa chính và quan hệ giữa các bảng."
+    },
+    {
+      "prerequisite_skill_id": "relational-databases",
+      "target_skill_id": "sql-fundamentals",
+      "relation_type": "required",
+      "rationale": "Cần hiểu khái niệm bảng, khóa chính và khóa ngoại trước khi viết truy vấn JOIN và tổng hợp SQL."
+    },
+    {
+      "prerequisite_skill_id": "programming-fundamentals",
+      "target_skill_id": "python-programming",
+      "relation_type": "required",
+      "rationale": "Áp dụng khái niệm lập trình cơ bản vào cú pháp, hàm và cấu trúc dữ liệu của Python."
+    },
+    {
+      "prerequisite_skill_id": "html",
+      "target_skill_id": "css",
+      "relation_type": "required",
+      "rationale": "CSS gắn kiểu dáng và bố cục trực tiếp lên cây phần tử HTML."
+    },
+    {
+      "prerequisite_skill_id": "html",
+      "target_skill_id": "responsive-web-design",
+      "relation_type": "required",
+      "rationale": "Cần cấu trúc HTML ngữ nghĩa làm nền cho bố cục đa màn hình."
+    },
+    {
+      "prerequisite_skill_id": "css",
+      "target_skill_id": "responsive-web-design",
+      "relation_type": "required",
+      "rationale": "Responsive Web Design sử dụng Box Model, Flexbox, Grid và media queries của CSS."
+    },
+    {
+      "prerequisite_skill_id": "html",
+      "target_skill_id": "web-accessibility",
+      "relation_type": "required",
+      "rationale": "Khả năng tiếp cận dựa trước hết vào thẻ ngữ nghĩa, cấu trúc tiêu đề và nhãn form HTML."
+    },
+    {
+      "prerequisite_skill_id": "css",
+      "target_skill_id": "web-accessibility",
+      "relation_type": "recommended",
+      "rationale": "CSS đảm bảo độ tương phản màu và hiển thị focus bàn phím rõ ràng."
+    },
+    {
+      "prerequisite_skill_id": "programming-fundamentals",
+      "target_skill_id": "javascript",
+      "relation_type": "required",
+      "rationale": "Cần nắm biến, hàm, điều kiện và vòng lặp trước khi lập trình JavaScript."
+    },
+    {
+      "prerequisite_skill_id": "html",
+      "target_skill_id": "javascript",
+      "relation_type": "required",
+      "rationale": "JavaScript phía trình duyệt thao tác DOM và sự kiện trên các phần tử HTML."
+    },
+    {
+      "prerequisite_skill_id": "javascript",
+      "target_skill_id": "typescript",
+      "relation_type": "required",
+      "rationale": "TypeScript là lớp kiểu tĩnh mở rộng trực tiếp trên cú pháp và ngữ nghĩa của JavaScript."
+    },
+    {
+      "prerequisite_skill_id": "javascript",
+      "target_skill_id": "react",
+      "relation_type": "required",
+      "rationale": "React viết component bằng JSX và dựa chặt vào ES6+, closure, mảng và bất đồng bộ trong JavaScript."
+    },
+    {
+      "prerequisite_skill_id": "responsive-web-design",
+      "target_skill_id": "react",
+      "relation_type": "recommended",
+      "rationale": "Xây dựng component UI thực tế cần biết tổ chức bố cục CSS đáp ứng đa thiết bị."
+    },
+    {
+      "prerequisite_skill_id": "react",
+      "target_skill_id": "frontend-state-management",
+      "relation_type": "required",
+      "rationale": "Cần hiểu local state và vòng đời render của React trước khi tổ chức global store."
+    },
+    {
+      "prerequisite_skill_id": "react",
+      "target_skill_id": "nextjs",
+      "relation_type": "required",
+      "rationale": "Next.js là framework xây dựng trên React và mô hình component."
+    },
+    {
+      "prerequisite_skill_id": "typescript",
+      "target_skill_id": "nextjs",
+      "relation_type": "recommended",
+      "rationale": "Dự án Next.js hiện đại chuẩn hóa route, props và API client bằng TypeScript."
+    },
+    {
+      "prerequisite_skill_id": "http-fundamentals",
+      "target_skill_id": "nextjs",
+      "relation_type": "recommended",
+      "rationale": "Cần hiểu HTTP header, cookie và request/response khi cấu hình SSR/route handler."
+    },
+    {
+      "prerequisite_skill_id": "react",
+      "target_skill_id": "frontend-testing",
+      "relation_type": "required",
+      "rationale": "Kiểm thử UI/E2E trên nền tảng React cần hiểu cách component render và phản hồi tương tác."
+    },
+    {
+      "prerequisite_skill_id": "software-testing",
+      "target_skill_id": "frontend-testing",
+      "relation_type": "required",
+      "rationale": "Cần nắm tư duy assertion, test isolation và kịch bản kiểm thử trước khi viết Vitest/Playwright."
+    },
+    {
+      "prerequisite_skill_id": "programming-fundamentals",
+      "target_skill_id": "object-oriented-programming",
+      "relation_type": "required",
+      "rationale": "Cần nắm hàm và cấu trúc điều khiển trước khi thiết kế lớp, đối tượng và kế thừa."
+    },
+    {
+      "prerequisite_skill_id": "http-fundamentals",
+      "target_skill_id": "rest-api-design",
+      "relation_type": "required",
+      "rationale": "Thiết kế REST API dựa trực tiếp trên phương thức, URI, header và mã trạng thái HTTP."
+    },
+    {
+      "prerequisite_skill_id": "programming-fundamentals",
+      "target_skill_id": "rest-api-design",
+      "relation_type": "required",
+      "rationale": "Cần tư duy cấu trúc dữ liệu request/response và xử lý lỗi khi thiết kế hợp đồng API."
+    },
+    {
+      "prerequisite_skill_id": "python-programming",
+      "target_skill_id": "fastapi-backend",
+      "relation_type": "required",
+      "rationale": "FastAPI sử dụng cú pháp Python, type hints và async/await."
+    },
+    {
+      "prerequisite_skill_id": "rest-api-design",
+      "target_skill_id": "fastapi-backend",
+      "relation_type": "required",
+      "rationale": "Cài đặt endpoint FastAPI đòi hỏi hiểu nguyên tắc tài nguyên, validation và mã phản hồi REST."
+    },
+    {
+      "prerequisite_skill_id": "sql-fundamentals",
+      "target_skill_id": "fastapi-backend",
+      "relation_type": "recommended",
+      "rationale": "Backend API nghiệp vụ cần truy vấn và lưu trữ dữ liệu vào cơ sở dữ liệu SQL."
+    },
+    {
+      "prerequisite_skill_id": "sql-fundamentals",
+      "target_skill_id": "database-orm-migrations",
+      "relation_type": "required",
+      "rationale": "Dùng ORM hiệu quả phải hiểu bản chất câu lệnh SQL, JOIN và transaction bên dưới."
+    },
+    {
+      "prerequisite_skill_id": "object-oriented-programming",
+      "target_skill_id": "database-orm-migrations",
+      "relation_type": "required",
+      "rationale": "ORM ánh xạ bảng cơ sở dữ liệu thành các lớp đối tượng (model class) và quan hệ."
+    },
+    {
+      "prerequisite_skill_id": "rest-api-design",
+      "target_skill_id": "authentication-rbac",
+      "relation_type": "required",
+      "rationale": "Xác thực và phân quyền bảo vệ trực tiếp các endpoint và tài nguyên API."
+    },
+    {
+      "prerequisite_skill_id": "http-fundamentals",
+      "target_skill_id": "authentication-rbac",
+      "relation_type": "required",
+      "rationale": "Cần hiểu Authorization header, Bearer token, cookie và mã 401/403 của HTTP."
+    },
+    {
+      "prerequisite_skill_id": "python-programming",
+      "target_skill_id": "redis-caching-queues",
+      "relation_type": "required",
+      "rationale": "Cần biết lập trình Python để tích hợp Redis client và định nghĩa worker task với Celery."
+    },
+    {
+      "prerequisite_skill_id": "rest-api-design",
+      "target_skill_id": "redis-caching-queues",
+      "relation_type": "recommended",
+      "rationale": "Cần hiểu luồng đồng bộ vs bất đồng bộ của API để quyết định tác vụ nào đẩy vào hàng đợi nền."
+    },
+    {
+      "prerequisite_skill_id": "rest-api-design",
+      "target_skill_id": "api-security-testing",
+      "relation_type": "required",
+      "rationale": "Cần hiểu hợp đồng API để kiểm tra biên dữ liệu đầu vào và tính bất biến giao dịch."
+    },
+    {
+      "prerequisite_skill_id": "authentication-rbac",
+      "target_skill_id": "api-security-testing",
+      "relation_type": "required",
+      "rationale": "Kiểm thử bảo mật API tập trung xác minh kiểm soát truy cập 401/403 và chống leo thang quyền."
+    },
+    {
+      "prerequisite_skill_id": "software-testing",
+      "target_skill_id": "api-security-testing",
+      "relation_type": "required",
+      "rationale": "Áp dụng kỹ thuật test tự động để xác minh hành vi bảo mật và hồi quy API."
+    },
+    {
+      "prerequisite_skill_id": "problem-solving",
+      "target_skill_id": "spreadsheet-analysis",
+      "relation_type": "required",
+      "rationale": "Cần tư duy logic để tổ chức bảng tính, công thức lọc và tổng hợp số liệu."
+    },
+    {
+      "prerequisite_skill_id": "problem-solving",
+      "target_skill_id": "descriptive-statistics",
+      "relation_type": "required",
+      "rationale": "Cần đọc hiểu bài toán định lượng trước khi tính các chỉ số mô tả và xác suất."
+    },
+    {
+      "prerequisite_skill_id": "sql-fundamentals",
+      "target_skill_id": "sql-analytics",
+      "relation_type": "required",
+      "rationale": "Window functions, CTE và truy vấn phân tích cohort mở rộng trực tiếp từ SQL cơ bản."
+    },
+    {
+      "prerequisite_skill_id": "descriptive-statistics",
+      "target_skill_id": "data-analysis",
+      "relation_type": "required",
+      "rationale": "Phân tích khám phá dữ liệu cần nền tảng về phân phối, trung vị, phương sai và ngoại lệ."
+    },
+    {
+      "prerequisite_skill_id": "sql-fundamentals",
+      "target_skill_id": "data-analysis",
+      "relation_type": "recommended",
+      "rationale": "SQL giúp trích lọc và tổng hợp tập dữ liệu đầu vào phục vụ phân tích."
+    },
+    {
+      "prerequisite_skill_id": "python-programming",
+      "target_skill_id": "python-data-analysis",
+      "relation_type": "required",
+      "rationale": "Cần nắm cú pháp Python và cấu trúc dữ liệu cơ bản trước khi thao tác DataFrame với Pandas/NumPy."
+    },
+    {
+      "prerequisite_skill_id": "data-analysis",
+      "target_skill_id": "python-data-analysis",
+      "relation_type": "recommended",
+      "rationale": "Hiểu mục tiêu khám phá dữ liệu giúp dùng Pandas đúng hướng nghiệp vụ."
+    },
+    {
+      "prerequisite_skill_id": "programming-fundamentals",
+      "target_skill_id": "data-validation",
+      "relation_type": "required",
+      "rationale": "Viết quy tắc kiểm tra kiểu, miền giá trị và định dạng dữ liệu cần nền tảng điều kiện và hàm."
+    },
+    {
+      "prerequisite_skill_id": "relational-databases",
+      "target_skill_id": "data-validation",
+      "relation_type": "recommended",
+      "rationale": "Hiểu khóa duy nhất, kiểu cột và ràng buộc toàn vẹn giúp thiết kế hợp đồng dữ liệu chặt chẽ."
+    },
+    {
+      "prerequisite_skill_id": "data-validation",
+      "target_skill_id": "data-quality",
+      "relation_type": "required",
+      "rationale": "Quản trị chất lượng dữ liệu mở rộng từ bước kiểm định từng dòng sang đánh giá độ phủ, khử trùng và lineage."
+    },
+    {
+      "prerequisite_skill_id": "data-analysis",
+      "target_skill_id": "data-quality",
+      "relation_type": "recommended",
+      "rationale": "Kỹ năng khám phá dữ liệu giúp phát hiện bất thường và đánh giá tỷ lệ thiếu trường theo mẫu số."
+    },
+    {
+      "prerequisite_skill_id": "sql-fundamentals",
+      "target_skill_id": "etl-data-pipelines",
+      "relation_type": "required",
+      "rationale": "Pipeline ETL trích xuất và UPSERT dữ liệu vào bảng đích thông qua truy vấn SQL."
+    },
+    {
+      "prerequisite_skill_id": "python-programming",
+      "target_skill_id": "etl-data-pipelines",
+      "relation_type": "required",
+      "rationale": "Script ETL viết bằng Python để điều phối đọc, làm sạch, biến đổi và ghi log batch."
+    },
+    {
+      "prerequisite_skill_id": "data-validation",
+      "target_skill_id": "etl-data-pipelines",
+      "relation_type": "required",
+      "rationale": "ETL an toàn phải có cổng kiểm định dữ liệu trước khi đánh dấu batch hoàn tất."
+    },
+    {
+      "prerequisite_skill_id": "relational-databases",
+      "target_skill_id": "star-schema-warehousing",
+      "relation_type": "required",
+      "rationale": "Hiểu thiết kế chuẩn hóa OLTP là cơ sở để phân biệt với thiết kế phi chuẩn hóa Star Schema OLAP."
+    },
+    {
+      "prerequisite_skill_id": "sql-analytics",
+      "target_skill_id": "star-schema-warehousing",
+      "relation_type": "required",
+      "rationale": "Thiết kế grain cho Fact/Dimension phục vụ trực tiếp các truy vấn tổng hợp và đối chiếu SQL."
+    },
+    {
+      "prerequisite_skill_id": "etl-data-pipelines",
+      "target_skill_id": "star-schema-warehousing",
+      "relation_type": "recommended",
+      "rationale": "Kho dữ liệu Star Schema được nuôi định kỳ bằng các luồng Batch ETL idempotent."
+    },
+    {
+      "prerequisite_skill_id": "data-analysis",
+      "target_skill_id": "bi-data-visualization",
+      "relation_type": "required",
+      "rationale": "Cần hiểu câu hỏi phân tích và chỉ số cần truyền tải trước khi thiết kế dashboard."
+    },
+    {
+      "prerequisite_skill_id": "sql-analytics",
+      "target_skill_id": "bi-data-visualization",
+      "relation_type": "required",
+      "rationale": "Tạo dataset cho Superset/BI và đối chiếu số liệu biểu đồ đòi hỏi SQL phân tích chính xác."
+    },
+    {
+      "prerequisite_skill_id": "descriptive-statistics",
+      "target_skill_id": "linear-algebra-probability",
+      "relation_type": "required",
+      "rationale": "Nền tảng xác suất thống kê giúp tiếp cận biến ngẫu nhiên, phân phối và tích vector trong ML."
+    },
+    {
+      "prerequisite_skill_id": "python-data-analysis",
+      "target_skill_id": "machine-learning-fundamentals",
+      "relation_type": "required",
+      "rationale": "Cần thao tác ma trận dữ liệu và đặc trưng bằng Pandas/NumPy trước khi huấn luyện mô hình Scikit-learn."
+    },
+    {
+      "prerequisite_skill_id": "linear-algebra-probability",
+      "target_skill_id": "machine-learning-fundamentals",
+      "relation_type": "required",
+      "rationale": "Các thuật toán hồi quy, phân loại và tối ưu hàm mất mát dựa trên đại số tuyến tính và xác suất."
+    },
+    {
+      "prerequisite_skill_id": "machine-learning-fundamentals",
+      "target_skill_id": "model-evaluation-metrics",
+      "relation_type": "required",
+      "rationale": "Cần hiểu phân tách dev/test và đầu ra mô hình trước khi tính Precision@K, NDCG@K và ablation study."
+    },
+    {
+      "prerequisite_skill_id": "machine-learning-fundamentals",
+      "target_skill_id": "deep-learning-fundamentals",
+      "relation_type": "required",
+      "rationale": "Học sâu mở rộng trực tiếp từ các khái niệm tối ưu hóa, regularization và đánh giá của Học máy cơ bản."
+    },
+    {
+      "prerequisite_skill_id": "python-programming",
+      "target_skill_id": "nlp-text-processing",
+      "relation_type": "required",
+      "rationale": "Xử lý chuỗi, biểu thức chính quy và pipeline tách từ được cài đặt bằng Python."
+    },
+    {
+      "prerequisite_skill_id": "machine-learning-fundamentals",
+      "target_skill_id": "nlp-text-processing",
+      "relation_type": "required",
+      "rationale": "Biểu diễn TF-IDF và tính tương đồng cosine nằm trong quy trình đặc trưng hóa của Học máy."
+    },
+    {
+      "prerequisite_skill_id": "nlp-text-processing",
+      "target_skill_id": "embeddings-vector-search",
+      "relation_type": "required",
+      "rationale": "Embedding ngữ nghĩa giải quyết giới hạn trùng khớp từ khóa của biểu diễn văn bản cổ điển như TF-IDF."
+    },
+    {
+      "prerequisite_skill_id": "embeddings-vector-search",
+      "target_skill_id": "rag-llm-applications",
+      "relation_type": "required",
+      "rationale": "RAG sử dụng truy xuất ngữ nghĩa bằng vector search làm ngữ cảnh đầu vào cho LLM."
+    },
+    {
+      "prerequisite_skill_id": "rest-api-design",
+      "target_skill_id": "rag-llm-applications",
+      "relation_type": "recommended",
+      "rationale": "Tích hợp dịch vụ RAG/LLM vào hệ thống thực tế cần thiết kế API nội bộ và truyền phát SSE."
+    },
+    {
+      "prerequisite_skill_id": "linux-command-line",
+      "target_skill_id": "docker-containers",
+      "relation_type": "required",
+      "rationale": "Container Linux và các lệnh trong Dockerfile đều chạy qua shell Linux."
+    },
+    {
+      "prerequisite_skill_id": "git-version-control",
+      "target_skill_id": "docker-containers",
+      "relation_type": "recommended",
+      "rationale": "Đóng gói mã nguồn theo phiên bản và loại trừ file tạm qua .dockerignore/.gitignore gắn với quy trình Git."
+    },
+    {
+      "prerequisite_skill_id": "docker-containers",
+      "target_skill_id": "docker-compose",
+      "relation_type": "required",
+      "rationale": "Docker Compose điều phối nhiều container Docker thành một cụm dịch vụ thống nhất."
+    },
+    {
+      "prerequisite_skill_id": "computer-networking-basics",
+      "target_skill_id": "docker-compose",
+      "relation_type": "recommended",
+      "rationale": "Cần hiểu ánh xạ cổng (port mapping) và mạng nội bộ giữa các service trong Compose."
+    },
+    {
+      "prerequisite_skill_id": "git-version-control",
+      "target_skill_id": "ci-cd-github-actions",
+      "relation_type": "required",
+      "rationale": "Pipeline CI/CD kích hoạt tự động theo sự kiện push, branch và Pull Request trên Git/GitHub."
+    },
+    {
+      "prerequisite_skill_id": "software-testing",
+      "target_skill_id": "ci-cd-github-actions",
+      "relation_type": "required",
+      "rationale": "Bước CI chạy tự động các bộ kiểm thử trước khi cho phép hợp nhất hoặc triển khai."
+    },
+    {
+      "prerequisite_skill_id": "docker-containers",
+      "target_skill_id": "ci-cd-github-actions",
+      "relation_type": "recommended",
+      "rationale": "Pipeline CD thường build và đẩy Docker image lên registry để phát hành."
+    },
+    {
+      "prerequisite_skill_id": "docker-containers",
+      "target_skill_id": "cloud-deployment-basics",
+      "relation_type": "required",
+      "rationale": "Triển khai dịch vụ backend/AI trên Heroku hoặc cloud thường đóng gói qua container image."
+    },
+    {
+      "prerequisite_skill_id": "http-fundamentals",
+      "target_skill_id": "cloud-deployment-basics",
+      "relation_type": "required",
+      "rationale": "Cần hiểu cấu hình domain, HTTPS, proxy và health endpoint khi đưa ứng dụng lên cloud."
+    },
+    {
+      "prerequisite_skill_id": "ci-cd-github-actions",
+      "target_skill_id": "cloud-deployment-basics",
+      "relation_type": "recommended",
+      "rationale": "Phát hành ổn định lên môi trường cloud gắn với quy trình CD tự động và smoke test."
+    },
+    {
+      "prerequisite_skill_id": "linux-command-line",
+      "target_skill_id": "monitoring-logging",
+      "relation_type": "required",
+      "rationale": "Theo dõi nhật ký tiến trình, tài nguyên hệ thống và kiểm tra sự cố dựa trên thao tác dòng lệnh Linux."
+    },
+    {
+      "prerequisite_skill_id": "docker-compose",
+      "target_skill_id": "monitoring-logging",
+      "relation_type": "recommended",
+      "rationale": "Giám sát đa dịch vụ (healthcheck, container logs) thường thực hiện trên cụm Compose."
+    },
+    {
+      "prerequisite_skill_id": "http-fundamentals",
+      "target_skill_id": "monitoring-logging",
+      "relation_type": "required",
+      "rationale": "Kiểm tra sẵn sàng (/health/ready) và smoke test dựa trên mã phản hồi HTTP."
+    }
+  ],
+  "adjacency_list": {
+    "problem-solving": [],
+    "programming-fundamentals": [
+      "problem-solving"
+    ],
+    "data-structures-algorithms": [
+      "programming-fundamentals"
+    ],
+    "git-version-control": [],
+    "linux-command-line": [],
+    "computer-networking-basics": [],
+    "http-fundamentals": [
+      "computer-networking-basics"
+    ],
+    "software-testing": [
+      "programming-fundamentals"
+    ],
+    "relational-databases": [
+      "problem-solving"
+    ],
+    "sql-fundamentals": [
+      "relational-databases"
+    ],
+    "python-programming": [
+      "programming-fundamentals"
+    ],
+    "html": [],
+    "css": [
+      "html"
+    ],
+    "responsive-web-design": [
+      "html",
+      "css"
+    ],
+    "web-accessibility": [
+      "html",
+      "css"
+    ],
+    "javascript": [
+      "programming-fundamentals",
+      "html"
+    ],
+    "typescript": [
+      "javascript"
+    ],
+    "react": [
+      "javascript",
+      "responsive-web-design"
+    ],
+    "frontend-state-management": [
+      "react"
+    ],
+    "nextjs": [
+      "react",
+      "typescript",
+      "http-fundamentals"
+    ],
+    "frontend-testing": [
+      "react",
+      "software-testing"
+    ],
+    "object-oriented-programming": [
+      "programming-fundamentals"
+    ],
+    "rest-api-design": [
+      "http-fundamentals",
+      "programming-fundamentals"
+    ],
+    "fastapi-backend": [
+      "python-programming",
+      "rest-api-design",
+      "sql-fundamentals"
+    ],
+    "database-orm-migrations": [
+      "sql-fundamentals",
+      "object-oriented-programming"
+    ],
+    "authentication-rbac": [
+      "rest-api-design",
+      "http-fundamentals"
+    ],
+    "redis-caching-queues": [
+      "python-programming",
+      "rest-api-design"
+    ],
+    "api-security-testing": [
+      "rest-api-design",
+      "authentication-rbac",
+      "software-testing"
+    ],
+    "spreadsheet-analysis": [
+      "problem-solving"
+    ],
+    "descriptive-statistics": [
+      "problem-solving"
+    ],
+    "sql-analytics": [
+      "sql-fundamentals"
+    ],
+    "data-analysis": [
+      "descriptive-statistics",
+      "sql-fundamentals"
+    ],
+    "python-data-analysis": [
+      "python-programming",
+      "data-analysis"
+    ],
+    "data-validation": [
+      "programming-fundamentals",
+      "relational-databases"
+    ],
+    "data-quality": [
+      "data-validation",
+      "data-analysis"
+    ],
+    "etl-data-pipelines": [
+      "sql-fundamentals",
+      "python-programming",
+      "data-validation"
+    ],
+    "star-schema-warehousing": [
+      "relational-databases",
+      "sql-analytics",
+      "etl-data-pipelines"
+    ],
+    "bi-data-visualization": [
+      "data-analysis",
+      "sql-analytics"
+    ],
+    "linear-algebra-probability": [
+      "descriptive-statistics"
+    ],
+    "machine-learning-fundamentals": [
+      "python-data-analysis",
+      "linear-algebra-probability"
+    ],
+    "model-evaluation-metrics": [
+      "machine-learning-fundamentals"
+    ],
+    "deep-learning-fundamentals": [
+      "machine-learning-fundamentals"
+    ],
+    "nlp-text-processing": [
+      "python-programming",
+      "machine-learning-fundamentals"
+    ],
+    "embeddings-vector-search": [
+      "nlp-text-processing"
+    ],
+    "rag-llm-applications": [
+      "embeddings-vector-search",
+      "rest-api-design"
+    ],
+    "docker-containers": [
+      "linux-command-line",
+      "git-version-control"
+    ],
+    "docker-compose": [
+      "docker-containers",
+      "computer-networking-basics"
+    ],
+    "ci-cd-github-actions": [
+      "git-version-control",
+      "software-testing",
+      "docker-containers"
+    ],
+    "cloud-deployment-basics": [
+      "docker-containers",
+      "http-fundamentals",
+      "ci-cd-github-actions"
+    ],
+    "monitoring-logging": [
+      "linux-command-line",
+      "docker-compose",
+      "http-fundamentals"
+    ]
+  }
+}
