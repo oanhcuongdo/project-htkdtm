@@ -84,6 +84,7 @@ POSTGRES_PASSWORD=<mat_khau_manh_tu_tao>
 POSTGRES_HOST=postgres_db
 POSTGRES_PORT=5432
 POSTGRES_INTERNAL_PORT=5432
+POSTGRES_HOST_PORT=5432
 
 # Apache Superset
 SUPERSET_SECRET_KEY=<chuoi_bi_mat_ngau_nhien_32_ky_tu>
@@ -190,7 +191,7 @@ Bạn có thể chọn chế độ nhập biểu mẫu từng trường hoặc c
   ```text
   postgresql+psycopg2://<POSTGRES_USER>:<POSTGRES_PASSWORD>@postgres_db:5432/<POSTGRES_DB>
   ```
-- *(Lưu ý nếu chạy Superset cài rời ngoài Docker trên cùng máy host)*: thay `postgres_db:5432` bằng `localhost:<POSTGRES_PORT>`.
+- *(Lưu ý nếu chạy Superset cài rời ngoài Docker trên cùng máy host)*: thay `postgres_db:5432` bằng `localhost:<POSTGRES_HOST_PORT>`.
 
 ### Bước 4: Cấu hình nâng cao cho SQL Lab & Bảo mật
 Chuyển sang tab **Advanced** $\rightarrow$ **SQL Lab**:

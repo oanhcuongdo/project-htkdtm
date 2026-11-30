@@ -43,6 +43,7 @@ POSTGRES_USER=finance_user
 POSTGRES_PASSWORD=SecurePassword123!
 POSTGRES_HOST=postgres_db
 POSTGRES_PORT=5432
+POSTGRES_HOST_PORT=5432
 
 # === CẤU HÌNH FASTAPI BACKEND ===
 API_HOST=0.0.0.0
@@ -69,6 +70,8 @@ TELEGRAM_USER_ID=1
 là `user_id` trong bảng `users` nhận giao dịch (mặc định tài khoản demo `1`).
 Không để trống `TELEGRAM_CHAT_ID` khi bật bot. Tạo bot qua `@BotFather`, gửi
 `/start` cho bot và lấy chat ID cá nhân bằng bot lấy thông tin chat của bạn.
+Nếu cổng `5432` trên máy đã được dịch vụ khác sử dụng, đặt `POSTGRES_HOST_PORT=5433`;
+backend và bot vẫn kết nối PostgreSQL qua cổng nội bộ `5432`.
 
 ---
 

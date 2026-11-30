@@ -14,7 +14,7 @@ postgresql+psycopg2://<POSTGRES_USER>:<POSTGRES_PASSWORD>@postgres_db:<POSTGRES_
 Ứng dụng lấy thông tin đăng nhập qua biến môi trường. Tạo `.env` cục bộ từ
 `.env.example`, thay các giá trị `CHANGE_ME_*` bằng chuỗi ngẫu nhiên riêng.
 Không đưa `.env` vào dashboard export hoặc tài liệu. Từ máy ngoài Docker, host
-là `localhost` và cổng là `POSTGRES_PORT` đã publish.
+là `localhost` và cổng là `POSTGRES_HOST_PORT` đã publish.
 
 ## 2. Thiết lập
 
