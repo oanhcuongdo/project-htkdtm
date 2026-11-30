@@ -1,36 +1,40 @@
 import json
 import os
-import re
-from datetime import datetime
-from typing import List
+from typing import List, Optional
+
 import pdfplumber
 from sqlalchemy import text
 
 from api.dependencies import get_db_session
 from ingestion.models import RawTransactionDTO
+from .csv_parser import StatementTabularParser
 
 
 class StatementPDFParser:
     """Trích xuất bảng giao dịch từ file sao kê PDF bằng pdfplumber."""
 
     @staticmethod
-    def _parse_money(val: str) -> float:
-        if not val:
-            return 0.0
-        clean = re.sub(r"[^\d.\-]", "", val.replace(",", ""))
-        try:
-            return float(clean) if clean else 0.0
-        except ValueError:
-            return 0.0
+    def _header_indexes(headers: List[str]) -> dict:
+        normalized = [value.lower().strip() for value in headers]
+
+        def find_index(*terms):
+            return next(
+                (idx for idx, value in enumerate(normalized) if any(term in value for term in terms)),
+                None,
+            )
+
+        return {
+            "date": find_index("ngày giao dịch", "transaction date", "date", "ngày"),
+            "debit": find_index("phát sinh nợ", "debit", "withdrawal", "nợ"),
+            "credit": find_index("phát sinh có", "credit", "deposit", "có"),
+            "amount": find_index("số tiền", "amount", "transaction amount"),
+            "description": find_index("nội dung", "description", "details", "diễn giải", "narration"),
+            "reference": find_index("số bút toán", "transaction no", "reference", "mã giao dịch"),
+        }
 
     @staticmethod
-    def _parse_date(val: str) -> datetime:
-        for fmt in ("%d/%m/%Y %H:%M:%S", "%d/%m/%Y %H:%M", "%d/%m/%Y"):
-            try:
-                return datetime.strptime(val.strip(), fmt)
-            except ValueError:
-                continue
-        return datetime.now()
+    def _cell(cells: List[str], index: Optional[int]) -> str:
+        return cells[index] if index is not None and index < len(cells) else ""
 
     def parse_file(self, file_path: str, bank_name: str = "VCB", save_to_staging: bool = True) -> List[RawTransactionDTO]:
         file_name = os.path.basename(file_path)
@@ -40,46 +44,63 @@ class StatementPDFParser:
 
         with pdfplumber.open(file_path) as pdf:
             for page in pdf.pages:
-                tables = page.extract_tables() or []
-                for table in tables:
+                for table in page.extract_tables() or []:
+                    indexes = {}
                     for row in table:
-                        if not row or len(row) < 4:
+                        if not row:
                             continue
-                        cells = [c.replace("\n", " ").strip() if c else "" for c in row]
-                        # Kiểm tra xem ô đầu có chứa định dạng ngày DD/MM/YYYY không
-                        if not re.match(r"^\d{2}/\d{2}/\d{4}", cells[0]):
+                        cells = [str(cell).replace("\n", " ").strip() if cell else "" for cell in row]
+                        row_text = " ".join(cells).lower()
+                        if any(term in row_text for term in ("ngày giao dịch", "transaction date", "date")) and any(
+                            term in row_text for term in ("nợ", "có", "debit", "credit", "số tiền", "amount")
+                        ):
+                            indexes = self._header_indexes(cells)
                             continue
+
+                        date_idx = indexes.get("date")
+                        tx_time = StatementTabularParser._parse_vn_datetime(
+                            self._cell(cells, date_idx) if date_idx is not None else (cells[0] if cells else "")
+                        )
+                        if tx_time is None:
+                            continue
+
+                        debit_idx = indexes.get("debit")
+                        credit_idx = indexes.get("credit")
+                        amount_idx = indexes.get("amount")
+                        if not indexes and len(cells) >= 5:
+                            debit_idx, credit_idx = 2, 3
+                        debit = StatementTabularParser._parse_money(self._cell(cells, debit_idx))
+                        credit = StatementTabularParser._parse_money(self._cell(cells, credit_idx))
+
+                        if credit > 0:
+                            amount, direction = credit, "INCOME"
+                        elif debit > 0:
+                            amount, direction = -debit, "EXPENSE"
+                        else:
+                            if amount_idx is None:
+                                amount_idx = 2 if len(cells) >= 4 else 1
+                            amount = StatementTabularParser._parse_money(self._cell(cells, amount_idx))
+                            if amount == 0:
+                                continue
+                            direction = "INCOME" if amount > 0 else "EXPENSE"
+
+                        ref_idx = indexes.get("reference")
+                        raw_ref = self._cell(cells, ref_idx) if ref_idx is not None else (
+                            cells[1] if len(cells) >= 4 else ""
+                        )
+                        reference_code = raw_ref.strip() or None
+                        desc_idx = indexes.get("description")
+                        raw_desc = self._cell(cells, desc_idx).strip() if desc_idx is not None else cells[-1]
+                        raw_desc = raw_desc or "Giao dịch từ sao kê PDF"
 
                         row_counter += 1
-                        tx_time = self._parse_date(cells[0])
-
-                        # Heuristic cột cho PDF sao kê phổ thông: [Ngày, Mã GD / Số tiền, Nợ/Có, Nội dung]
-                        debit = self._parse_money(cells[2]) if len(cells) > 3 else 0.0
-                        credit = self._parse_money(cells[3]) if len(cells) > 4 else 0.0
-                        if credit > 0:
-                            amount = credit
-                            direction = "INCOME"
-                        elif debit > 0:
-                            amount = -debit
-                            direction = "EXPENSE"
-                        else:
-                            val = self._parse_money(cells[1])
-                            if val == 0:
-                                continue
-                            amount = val
-                            direction = "INCOME" if val > 0 else "EXPENSE"
-
-                        ref_code = cells[1] if len(cells[1]) >= 6 and not cells[1].replace(",", "").isdigit() else None
-                        raw_desc = cells[-1] if cells[-1] else "Giao dịch từ sao kê PDF"
-
                         dto = RawTransactionDTO(
                             bank_name=bank_name,
-                            account_number_mask="****1234",
                             transaction_time=tx_time,
                             amount=amount,
                             direction=direction,
                             raw_description=raw_desc,
-                            reference_code=ref_code,
+                            reference_code=reference_code,
                             source_type="PDF",
                             raw_metadata={"file_name": file_name, "row_number": row_counter},
                         )

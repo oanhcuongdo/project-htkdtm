@@ -1,3 +1,4 @@
+import csv
 import json
 import os
 import re
@@ -24,24 +25,51 @@ class StatementTabularParser:
         s = str(val).strip()
         if not s or s == "-":
             return 0.0
-        # Loại bỏ dấu phẩy/dấu cách hàng nghìn và chữ VND/đ
-        s_clean = re.sub(r"[^\d.\-]", "", s.replace(",", ""))
+        negative = s.startswith("(") and s.endswith(")")
+        s_clean = re.sub(r"[^\d,.\-]", "", s)
+        if s_clean.count("-") > 1 or ("-" in s_clean and not s_clean.startswith("-")):
+            return 0.0
+        negative = negative or s_clean.startswith("-")
+        s_clean = s_clean.lstrip("-")
+
+        if "," in s_clean and "." in s_clean:
+            decimal_sep = "," if s_clean.rfind(",") > s_clean.rfind(".") else "."
+            grouping_sep = "." if decimal_sep == "," else ","
+            s_clean = s_clean.replace(grouping_sep, "").replace(decimal_sep, ".")
+        elif "," in s_clean or "." in s_clean:
+            separator = "," if "," in s_clean else "."
+            parts = s_clean.split(separator)
+            if len(parts) > 2 or len(parts[-1]) == 3:
+                s_clean = "".join(parts)
+            else:
+                s_clean = ".".join(parts)
         try:
-            return float(s_clean) if s_clean else 0.0
+            amount = float(s_clean) if s_clean else 0.0
+            return -amount if negative else amount
         except ValueError:
             return 0.0
 
     @staticmethod
-    def _parse_vn_datetime(val) -> datetime:
+    def _parse_vn_datetime(val) -> Optional[datetime]:
         if isinstance(val, datetime):
             return val
         s = str(val).strip()
-        for fmt in ("%d/%m/%Y %H:%M:%S", "%d/%m/%Y %H:%M", "%d/%m/%Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
+        for fmt in (
+            "%d/%m/%Y %H:%M:%S",
+            "%d/%m/%Y %H:%M",
+            "%d/%m/%Y",
+            "%Y-%m-%d %H:%M:%S",
+            "%Y-%m-%d %H:%M",
+            "%Y-%m-%d",
+        ):
             try:
                 return datetime.strptime(s, fmt)
             except ValueError:
                 continue
-        return datetime.now()
+        try:
+            return datetime.fromisoformat(s)
+        except ValueError:
+            return None
 
     @staticmethod
     def _detect_bank_and_header(df_raw: pd.DataFrame) -> Tuple[str, Optional[str], int]:
@@ -68,9 +96,12 @@ class StatementTabularParser:
                 acc_mask = f"****{acc_m.group(1)[-4:]}"
 
             # Dòng tiêu đề chuẩn của bảng giao dịch
-            if ("ngày giao dịch" in low and ("phát sinh nợ" in low or "số tiền" in low)) or (
-                "transaction date" in low and "debit" in low
-            ):
+            has_date = any(term in low for term in ("ngày giao dịch", "transaction date", "date"))
+            has_amount = any(
+                term in low
+                for term in ("phát sinh nợ", "phát sinh có", "debit", "credit", "số tiền", "amount")
+            )
+            if has_date and has_amount:
                 header_idx = int(idx)
                 break
 
@@ -83,12 +114,38 @@ class StatementTabularParser:
         if ext in (".xlsx", ".xls"):
             df_raw = pd.read_excel(file_path, header=None, dtype=str)
         elif ext == ".csv":
-            try:
-                df_raw = pd.read_csv(file_path, header=None, dtype=str, encoding="utf-8-sig")
-            except UnicodeDecodeError:
-                df_raw = pd.read_csv(file_path, header=None, dtype=str, encoding="latin1")
+            df_raw = None
+            last_error = None
+            for encoding in ("utf-8-sig", "cp1258", "latin1"):
+                try:
+                    with open(file_path, "r", encoding=encoding) as csv_file:
+                        sample = csv_file.read(8192)
+                    try:
+                        delimiter = csv.Sniffer().sniff(sample, delimiters=",;\t|").delimiter
+                    except csv.Error:
+                        sample_lines = sample.splitlines()
+                        candidate_line = max(
+                            sample_lines,
+                            key=lambda line: sum(line.count(separator) for separator in ",;\t|"),
+                            default="",
+                        )
+                        delimiter = max(",;\t|", key=candidate_line.count)
+                        if candidate_line.count(delimiter) == 0:
+                            raise
+                    with open(file_path, "r", encoding=encoding, newline="") as csv_file:
+                        df_raw = pd.DataFrame(csv.reader(csv_file, delimiter=delimiter))
+                    break
+                except (UnicodeDecodeError, csv.Error) as exc:
+                    last_error = exc
+            if df_raw is None:
+                if last_error:
+                    raise last_error
+                raise ValueError("Không thể đọc nội dung CSV.")
         else:
             raise ValueError(f"Định dạng file không được hỗ trợ: {ext}")
+
+        if df_raw.empty:
+            raise ValueError("File sao kê không có dữ liệu.")
 
         bank_name, acc_mask, header_idx = self._detect_bank_and_header(df_raw)
 
@@ -107,15 +164,31 @@ class StatementTabularParser:
 
         # Xác định tên cột linh hoạt theo nhiều ngân hàng
         col_map = {c.lower(): c for c in df.columns}
-        date_col = col_map.get("ngày giao dịch") or col_map.get("transaction date") or col_map.get("date")
-        ref_col = col_map.get("số bút toán") or col_map.get("transaction no") or col_map.get("reference_code")
-        debit_col = col_map.get("phát sinh nợ") or col_map.get("debit")
-        credit_col = col_map.get("phát sinh có") or col_map.get("credit")
-        amount_col = col_map.get("số tiền") or col_map.get("amount")
-        desc_col = col_map.get("nội dung") or col_map.get("details") or col_map.get("description") or col_map.get("raw_description")
-        counterparty_col = col_map.get("đơn vị thụ hưởng/ đơn vị chuyển") or col_map.get("beneficiary/applicant")
-        counterparty_acc_col = col_map.get("tài khoản") or col_map.get("account")
-        counterparty_bank_col = col_map.get("ngân hàng đối tác") or col_map.get("remitter bank")
+
+        def find_column(*names):
+            return next((col_map[name] for name in names if name in col_map), None)
+
+        date_col = find_column("ngày giao dịch", "transaction date", "date", "ngày")
+        ref_col = find_column(
+            "số bút toán", "transaction no", "reference_code", "transaction id", "reference", "mã giao dịch"
+        )
+        debit_col = find_column("phát sinh nợ", "debit", "debit amount", "withdrawal", "withdrawals")
+        credit_col = find_column("phát sinh có", "credit", "credit amount", "deposit", "deposits")
+        amount_col = find_column("số tiền", "amount", "transaction amount")
+        direction_col = find_column(
+            "loại giao dịch", "transaction type", "type", "dr/cr", "debit/credit", "direction"
+        )
+        desc_col = find_column(
+            "nội dung",
+            "details",
+            "description",
+            "raw_description",
+            "transaction details",
+            "narration",
+        )
+        counterparty_col = find_column("đơn vị thụ hưởng/ đơn vị chuyển", "beneficiary/applicant")
+        counterparty_acc_col = find_column("tài khoản", "account")
+        counterparty_bank_col = find_column("ngân hàng đối tác", "remitter bank")
 
         for idx, row in df.iterrows():
             raw_date = row.get(date_col) if date_col else None
@@ -131,6 +204,13 @@ class StatementTabularParser:
             credit = self._parse_money(row.get(credit_col)) if credit_col else 0.0
             single_amt = self._parse_money(row.get(amount_col)) if amount_col else 0.0
 
+            if not debit_col and not credit_col and single_amt != 0 and direction_col:
+                transaction_type = str(row.get(direction_col)).strip().lower()
+                if any(term in transaction_type for term in ("debit", "withdraw", "expense", "nợ", "dr")):
+                    single_amt = -abs(single_amt)
+                elif any(term in transaction_type for term in ("credit", "deposit", "income", "có", "cr")):
+                    single_amt = abs(single_amt)
+
             if credit > 0:
                 amount = credit
                 direction = "INCOME"
@@ -144,17 +224,23 @@ class StatementTabularParser:
                 continue
 
             tx_time = self._parse_vn_datetime(date_str)
+            if tx_time is None:
+                continue
             ref_code = str(row.get(ref_col)).strip() if ref_col and pd.notna(row.get(ref_col)) else None
             raw_desc = str(row.get(desc_col)).strip() if desc_col and pd.notna(row.get(desc_col)) else "Giao dịch sao kê"
             counterparty = str(row.get(counterparty_col)).strip() if counterparty_col and pd.notna(row.get(counterparty_col)) else None
 
-            raw_cp_acc = str(row.get(counterparty_acc_col)).strip() if counterparty_acc_col and pd.notna(row.get(counterparty_acc_col)) else ""
+            raw_cp_acc = (
+                str(row.get(counterparty_acc_col)).strip()
+                if counterparty_acc_col and pd.notna(row.get(counterparty_acc_col))
+                else ""
+            )
             cp_acc_mask = f"****{raw_cp_acc[-4:]}" if len(raw_cp_acc) >= 4 else (raw_cp_acc or None)
             cp_bank = str(row.get(counterparty_bank_col)).strip() if counterparty_bank_col and pd.notna(row.get(counterparty_bank_col)) else None
 
             dto = RawTransactionDTO(
                 bank_name=bank_name,
-                account_number_mask=acc_mask or "****5678",
+                account_number_mask=acc_mask,
                 transaction_time=tx_time,
                 amount=amount,
                 direction=direction,
