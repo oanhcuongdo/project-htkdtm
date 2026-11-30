@@ -4,7 +4,15 @@ from typing import Dict, Any, Optional
 import joblib
 import numpy as np
 
-from .rule_based_matcher import RuleBasedMatcher, CATEGORY_NAMES
+from .rule_based_matcher import (
+    CATEGORY_NAMES,
+    EXPENSE_CATEGORIES,
+    INCOME_CATEGORIES,
+    TRANSFER_CATEGORY,
+    RuleBasedMatcher,
+    is_category_valid_for_direction,
+    normalize_direction,
+)
 from .vietnamese_text import preprocess_banking_text
 
 MODEL_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models")
@@ -44,18 +52,31 @@ class VietnameseTransactionClassifier:
         use_rules_first: bool = True,
     ) -> Dict[str, Any]:
         """Phân loại 1 mô tả giao dịch tiếng Việt thành danh mục kèm xác suất tin cậy."""
-        # Bước 1: Kiểm tra bộ luật độ chính xác cao (Fast Path)
+        norm_dir = normalize_direction(direction)
+
+        # Bước 1: Kiểm tra bộ luật độ chính xác cao có xét ràng buộc direction
         if use_rules_first:
-            rule_hit = RuleBasedMatcher.match(raw_description, counterparty)
+            rule_hit = RuleBasedMatcher.match(raw_description, counterparty, direction=norm_dir)
             if rule_hit:
                 return rule_hit
 
-        # Bước 2: Dùng mô hình Machine Learning NLP (Word + Char N-gram TF-IDF + Calibrated Linear/Logistic)
-        self.ensure_trained()
         cleaned = preprocess_banking_text(raw_description, counterparty)
 
+        # Không ép giao dịch TRANSFER thành thu nhập hoặc chi tiêu
+        if norm_dir == "TRANSFER":
+            return {
+                "category_id": TRANSFER_CATEGORY,
+                "category_name": CATEGORY_NAMES[TRANSFER_CATEGORY],
+                "confidence": 0.90 if cleaned else 0.50,
+                "method": "direction_transfer" if cleaned else "fallback",
+                "preprocessed_text": cleaned,
+            }
+
+        # Bước 2: Dùng mô hình Machine Learning NLP (Word + Char N-gram TF-IDF + Calibrated LinearSVC)
+        self.ensure_trained()
+
         if self.pipeline is None or not cleaned:
-            fallback_id = 13 if direction == "INCOME" else 1
+            fallback_id = 13 if norm_dir == "INCOME" else 1
             return {
                 "category_id": fallback_id,
                 "category_name": CATEGORY_NAMES[fallback_id],
@@ -67,23 +88,29 @@ class VietnameseTransactionClassifier:
         probs = self.pipeline.predict_proba([cleaned])[0]
         classes = self.pipeline.classes_
 
-        # Ràng buộc chiều dòng tiền nếu được cung cấp (INCOME chỉ chọn trong nhóm thu nhập nếu xác suất hợp lý)
-        income_cats = {12, 13, 14}
-        if direction == "INCOME":
-            mask = np.array([int(c) in income_cats for c in classes])
-            if mask.any() and probs[mask].max() >= 0.15:
-                masked_probs = np.where(mask, probs, -1.0)
-                best_idx = int(np.argmax(masked_probs))
-            else:
-                best_idx = int(np.argmax(probs))
-        else:
-            best_idx = int(np.argmax(probs))
+        # Ràng buộc chặt chiều dòng tiền trên tập lớp hợp lệ
+        valid_mask = np.array(
+            [is_category_valid_for_direction(int(c), norm_dir) for c in classes],
+            dtype=bool,
+        )
+        if not valid_mask.any():
+            fallback_id = 13 if norm_dir == "INCOME" else 1
+            return {
+                "category_id": fallback_id,
+                "category_name": CATEGORY_NAMES[fallback_id],
+                "confidence": 0.50,
+                "method": "fallback",
+                "preprocessed_text": cleaned,
+            }
+
+        masked_probs = np.where(valid_mask, probs, -1.0)
+        best_idx = int(np.argmax(masked_probs))
 
         cat_id = int(classes[best_idx])
         confidence = round(float(probs[best_idx]), 4)
 
-        # Lấy top 3 danh mục gợi ý
-        top3_indices = np.argsort(probs)[::-1][:3]
+        # Lấy top 3 danh mục gợi ý hợp lệ theo chiều giao dịch
+        top3_indices = [int(i) for i in np.argsort(probs)[::-1] if valid_mask[i]][:3]
         top3 = [
             {
                 "category_id": int(classes[i]),

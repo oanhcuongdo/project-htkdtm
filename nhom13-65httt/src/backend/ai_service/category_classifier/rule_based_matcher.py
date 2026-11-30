@@ -1,5 +1,35 @@
+import re
 from typing import Optional, Dict, Any
 from .vietnamese_text import preprocess_banking_text
+
+INCOME_CATEGORIES = {12, 13, 14}
+EXPENSE_CATEGORIES = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}
+TRANSFER_CATEGORY = 15
+VALID_DIRECTIONS = {"INCOME", "EXPENSE", "TRANSFER"}
+
+
+def normalize_direction(direction: Optional[str]) -> Optional[str]:
+    """Chuẩn hóa chiều giao dịch hợp lệ; trả về None nếu thiếu hoặc không hợp lệ."""
+    if not isinstance(direction, str):
+        return None
+    cleaned = direction.strip().upper()
+    return cleaned if cleaned in VALID_DIRECTIONS else None
+
+
+def is_category_valid_for_direction(category_id: int, direction: Optional[str]) -> bool:
+    """Kiểm tra category_id có khớp loại danh mục của chiều giao dịch theo seed database hay không."""
+    if category_id not in CATEGORY_NAMES:
+        return False
+    norm_dir = normalize_direction(direction)
+    if norm_dir is None:
+        return True
+    if norm_dir == "INCOME":
+        return category_id in INCOME_CATEGORIES
+    if norm_dir == "EXPENSE":
+        return category_id in EXPENSE_CATEGORIES
+    if norm_dir == "TRANSFER":
+        return category_id == TRANSFER_CATEGORY
+    return False
 
 CATEGORY_NAMES = {
     1: "Ăn uống & Cà phê",
@@ -39,11 +69,22 @@ class RuleBasedMatcher:
     ]
 
     @classmethod
-    def match(cls, raw_description: str, counterparty: str = "") -> Optional[Dict[str, Any]]:
+    def match(
+        cls,
+        raw_description: str,
+        counterparty: str = "",
+        direction: Optional[str] = None,
+    ) -> Optional[Dict[str, Any]]:
         cleaned = preprocess_banking_text(raw_description, counterparty)
+        if not cleaned:
+            return None
+
+        norm_dir = normalize_direction(direction)
         for keywords, cat_id, conf in cls.HIGH_PRECISION_RULES:
+            if not is_category_valid_for_direction(cat_id, norm_dir):
+                continue
             for kw in keywords:
-                if kw in cleaned:
+                if re.search(rf"\b{re.escape(kw)}\b", cleaned):
                     return {
                         "category_id": cat_id,
                         "category_name": CATEGORY_NAMES.get(cat_id, "Khác"),
