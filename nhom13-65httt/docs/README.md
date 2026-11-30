@@ -28,6 +28,7 @@ Kho tài liệu này chứa toàn bộ các đặc tả kỹ thuật, kiến tr�
 ### Tài liệu BI bổ sung
 
 - [Hướng dẫn cấu hình kết nối PostgreSQL vào Apache Superset](superset_connection_guide.md)
+- [Đặc tả chỉ số BI, Virtual Datasets và Từ điển dữ liệu (Data Dictionary)](bi_metrics_specification.md)
 - [12. Kết nối PostgreSQL và cấu hình BI trên Apache Superset](12_huong_dan_superset_postgresql_bi.md)
 - [13. Đặc tả BI và kịch bản demo end-to-end](13_dac_ta_bi_va_kich_ban_demo.md)
 

@@ -6,6 +6,12 @@
   chạy trực tiếp trong container (`docker exec htkdtm_superset python /app/finance_bi/init_connection.py`),
   chế độ `--check-only`, `--apply-metrics-sql`, `--sync-datasets`, hoặc qua
   Superset REST API (`--via-api`).
+- `datasets.sql`: 8 câu truy vấn SQL tạo Virtual Datasets chuẩn hóa trực tiếp
+  từ Star Schema (`fact_transactions`, `dim_*`, `ai_spending_forecast`), giữ
+  cột `user_id` phục vụ RLS và loại trừ chuyển tiền nội bộ.
+- `metrics_definition.yaml`: Đặc tả tập trung 10 Calculated Columns và 16 Core
+  Metrics (Tổng thu, Tổng chi, Dòng tiền ròng, Tỷ lệ tiết kiệm, Tỷ trọng danh
+  mục, So sánh thực tế vs dự báo AI, Tỷ lệ bất thường...) kèm định dạng D3.
 - `metrics.sql`: Tầng ngữ nghĩa bổ sung gồm 4 view `vw_bi_*` chạy sau
   `init_database.sql` và `04_semantic_views.sql`.
 - `dashboards/`: Bản mô tả JSON của 3 dashboard được xuất từ quá trình
