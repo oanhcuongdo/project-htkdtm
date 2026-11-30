@@ -1,7 +1,7 @@
 import os
 
 # Cấu hình Secret key cho Superset
-SECRET_KEY = os.getenv("SUPERSET_SECRET_KEY", "SecureSupersetSecretKey2026FinanceApp123!")
+SECRET_KEY = os.environ["SUPERSET_SECRET_KEY"]
 
 # Lưu metadata của Superset trong SQLite riêng biệt
 SQLALCHEMY_DATABASE_URI = "sqlite:////app/superset_home/superset.db"
@@ -46,7 +46,7 @@ FEATURE_FLAGS = {
 
 # Cấu hình Guest Token (chỉ đọc, tự động áp dụng RLS theo user_id)
 GUEST_ROLE_NAME = "EmbeddedViewer"
-GUEST_TOKEN_JWT_SECRET = os.getenv("SUPERSET_GUEST_TOKEN_SECRET", SECRET_KEY)
+GUEST_TOKEN_JWT_SECRET = os.environ["SUPERSET_GUEST_TOKEN_SECRET"]
 GUEST_TOKEN_JWT_ALGO = "HS256"
 GUEST_TOKEN_HEADER_NAME = "X-GuestToken"
 GUEST_TOKEN_JWT_EXP_SECONDS = 300

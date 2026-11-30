@@ -25,6 +25,12 @@ Kho tài liệu này chứa toàn bộ các đặc tả kỹ thuật, kiến tr�
 
 ## Hướng Dẫn Dành Cho Thành Viên Nhóm
 
+### Tài liệu BI bổ sung
+
+- [Hướng dẫn cấu hình kết nối PostgreSQL vào Apache Superset](superset_connection_guide.md)
+- [12. Kết nối PostgreSQL và cấu hình BI trên Apache Superset](12_huong_dan_superset_postgresql_bi.md)
+- [13. Đặc tả BI và kịch bản demo end-to-end](13_dac_ta_bi_va_kich_ban_demo.md)
+
 1. **Trước khi bắt tay vào code:** Đọc kỹ [03_cau_truc_thu_muc.md](file:///d:/HTKDTM/project-htkdtm/nhom13-65httt/docs/03_cau_truc_thu_muc.md) và [04_thiet_ke_co_so_du_lieu.md](file:///d:/HTKDTM/project-htkdtm/nhom13-65httt/docs/04_thiet_ke_co_so_du_lieu.md) để thống nhất tên các trường dữ liệu và vị trí đặt code trong `src/`.
 2. **Theo dõi tiến độ:** Kiểm tra [05_ke_hoach_trien_khai.md](file:///d:/HTKDTM/project-htkdtm/nhom13-65httt/docs/05_ke_hoach_trien_khai.md) vào đầu mỗi tuần để bám sát sản phẩm bàn giao cam kết.
 3. **Cài đặt chạy thử nghiệm:** Làm theo các bước tại [06_huong_dan_chuan_bi_va_van_hanh.md](file:///d:/HTKDTM/project-htkdtm/nhom13-65httt/docs/06_huong_dan_chuan_bi_va_van_hanh.md) để dựng môi trường làm việc trên máy cá nhân.

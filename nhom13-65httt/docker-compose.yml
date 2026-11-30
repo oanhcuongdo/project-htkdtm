@@ -7,16 +7,16 @@ services:
     container_name: htkdtm_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-personal_finance_dw}
-      POSTGRES_USER: ${POSTGRES_USER:-finance_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-SecurePassword123!}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./src/database/init_database.sql:/docker-entrypoint-initdb.d/init_database.sql:ro
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-finance_user} -d ${POSTGRES_DB:-personal_finance_dw}" ]
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:?Set POSTGRES_USER in .env} -d ${POSTGRES_DB:?Set POSTGRES_DB in .env}" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -97,12 +97,29 @@ services:
     ports:
       - "${SUPERSET_PORT:-8088}:8088"
     environment:
-      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-SecureSupersetSecretKey2026FinanceApp123!}
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Set SUPERSET_SECRET_KEY in .env}
+      SUPERSET_GUEST_TOKEN_SECRET: ${SUPERSET_GUEST_TOKEN_SECRET:?Set SUPERSET_GUEST_TOKEN_SECRET in .env}
       SUPERSET_PORT: 8088
+      # Kết nối PostgreSQL Data Warehouse qua mạng nội bộ Docker (htkdtm_network)
+      # SQLAlchemy URI mặc định được tạo an toàn từ các biến POSTGRES_* (hoặc ghi đè bằng SUPERSET_DW_SQLALCHEMY_URI)
+      POSTGRES_HOST: ${POSTGRES_HOST:-postgres_db}
+      POSTGRES_INTERNAL_PORT: ${POSTGRES_INTERNAL_PORT:-5432}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      SUPERSET_DW_DATABASE_NAME: ${SUPERSET_DW_DATABASE_NAME:-Personal Finance DW (PostgreSQL)}
+      SUPERSET_DW_SQLALCHEMY_URI: ${SUPERSET_DW_SQLALCHEMY_URI:-}
     volumes:
       - ./src/frontend/superset/superset_config.py:/app/pythonpath/superset_config.py
       - ./src/frontend/superset:/app/superset_assets
+      - ./src/superset:/app/finance_bi
       - superset_home:/app/superset_home
+    healthcheck:
+      test: [ "CMD-SHELL", "/app/.venv/bin/python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8088/health', timeout=5)\"" ]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
     depends_on:
       postgres_db:
         condition: service_healthy

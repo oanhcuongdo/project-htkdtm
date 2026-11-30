@@ -27,8 +27,13 @@ with app.app_context():
         security_manager.add_permission_role(public_role, perm)
 " || true
 
+if [ -f /app/finance_bi/init_connection.py ]; then
+    echo "[*] Initializing & verifying PostgreSQL DW connection for Superset..."
+    python /app/finance_bi/init_connection.py || true
+fi
+
 if [ -f /app/superset_assets/provision_superset.py ]; then
-    echo "[*] Auto-provisioning PostgreSQL DW connection, 8 Datasets & 3 Dashboards..."
+    echo "[*] Auto-provisioning PostgreSQL DW connection, 12 Datasets & 3 Dashboards..."
     python /app/superset_assets/provision_superset.py || true
 fi
 

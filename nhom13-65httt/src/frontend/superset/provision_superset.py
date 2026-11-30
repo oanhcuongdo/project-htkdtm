@@ -2,13 +2,13 @@
 """
 Script tự động cấu hình Apache Superset (Idempotent Provisioning):
 1. Tạo kết nối Database tới PostgreSQL Data Warehouse (`personal_finance_dw`).
-2. Đồng bộ 8 Semantic Views làm Datasets chuẩn cho BI.
+2. Đồng bộ semantic views làm Datasets chuẩn cho BI.
 3. Tạo 18 Charts (Big Number, Gauge, Sankey, Heatmap, Donut, Time-Series Forecast, Tables).
 4. Xây dựng 3 Dashboards hoàn chỉnh theo Đề cương Project (Nhóm 13 - 65HTTT):
    - 01. Tổng quan Dòng tiền (Cashflow Overview)
    - 02. Phân tích Hành vi Chi tiêu (Spending Behavior)
    - 03. Dự báo & Cảnh báo AI (AI Forecast & Anomalies)
-5. Xuất bản sao cấu hình JSON ra `dashboards_export/` và `datasources/`.
+5. Xuất bản sao cấu hình JSON ra `src/superset/dashboards/` và YAML ra `datasources/`.
 """
 
 import importlib
@@ -17,8 +17,10 @@ import os
 import sys
 import uuid
 from typing import Any, Optional
+from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
 
-EXPORT_DIR = "/app/superset_assets/dashboards_export"
+EXPORT_DIR = "/app/finance_bi/dashboards"
 DATASOURCE_DIR = "/app/superset_assets/datasources"
 
 
@@ -107,12 +109,19 @@ def provision():
         # ------------------------------------------------------------------
         # 1. Kết nối Cơ sở dữ liệu PostgreSQL Data Warehouse
         # ------------------------------------------------------------------
-        pg_user = os.getenv("POSTGRES_USER", "finance_user")
-        pg_pass = os.getenv("POSTGRES_PASSWORD", "SecurePassword123!")
+        pg_user = os.environ["POSTGRES_USER"]
+        pg_pass = os.environ["POSTGRES_PASSWORD"]
         pg_host = os.getenv("POSTGRES_HOST", "postgres_db")
-        pg_port = os.getenv("POSTGRES_PORT", "5432")
-        pg_db = os.getenv("POSTGRES_DB", "personal_finance_dw")
-        uri = f"postgresql+psycopg2://{pg_user}:{pg_pass}@{pg_host}:{pg_port}/{pg_db}"
+        pg_port = os.getenv("POSTGRES_INTERNAL_PORT", "5432")
+        pg_db = os.environ["POSTGRES_DB"]
+        uri = URL.create(
+            "postgresql+psycopg2",
+            username=pg_user,
+            password=pg_pass,
+            host=pg_host,
+            port=int(pg_port),
+            database=pg_db,
+        ).render_as_string(hide_password=False)
 
         db_name = "Personal Finance DW (PostgreSQL)"
         database = db.session.query(Database).filter_by(database_name=db_name).first()
@@ -135,8 +144,20 @@ def provision():
             db.session.commit()
             print(f"[=] Đã tồn tại kết nối Database: {db_name} (id={database.id})")
 
+        # Tạo các semantic views bổ sung trước khi Superset đồng bộ dataset.
+        metrics_sql_path = "/app/finance_bi/metrics.sql"
+        with open(metrics_sql_path, "r", encoding="utf-8") as metrics_file:
+            metrics_sql = metrics_file.read()
+        metrics_engine = create_engine(uri)
+        try:
+            with metrics_engine.begin() as connection:
+                connection.exec_driver_sql(metrics_sql)
+        finally:
+            metrics_engine.dispose()
+        print("[✓] Đã áp dụng semantic views từ metrics.sql")
+
         # ------------------------------------------------------------------
-        # 2. Khai báo & Đồng bộ Metadata cho 8 Semantic Views
+        # 2. Khai báo & Đồng bộ Metadata cho Semantic Views
         # ------------------------------------------------------------------
         view_configs = [
             ("vw_clean_transactions", "full_date"),
@@ -147,6 +168,10 @@ def provision():
             ("vw_cashflow_sankey", None),
             ("vw_ai_forecast_combined", "record_date"),
             ("vw_burn_rate_gauge", "report_month"),
+            ("vw_bi_cashflow_daily", "full_date"),
+            ("vw_bi_category_spending", "report_month"),
+            ("vw_bi_forecast_variance", "record_date"),
+            ("vw_bi_anomaly_rate", "full_date"),
         ]
 
         datasets = {}
@@ -737,7 +762,7 @@ def provision():
                 security_manager.add_permission_role(guest_role, pvm)
                 granted_count += 1
 
-        # Cấp quyền đọc dữ liệu đúng trên 8 Semantic Views của Personal Finance DW
+        # Cấp quyền đọc trên toàn bộ semantic datasets của Personal Finance DW
         for tbl_name, tbl in datasets.items():
             if tbl.perm:
                 pvm = security_manager.find_permission_view_menu("datasource_access", tbl.perm)
@@ -748,11 +773,11 @@ def provision():
                     security_manager.add_permission_role(guest_role, pvm)
                     granted_count += 1
         db.session.commit()
-        print(f"[✓] Role '{guest_role_name}' sẵn sàng với {granted_count} quyền chỉ đọc (8 Semantic Views + Embedded APIs)")
+        print(f"[✓] Role '{guest_role_name}' sẵn sàng với {granted_count} quyền chỉ đọc ({len(datasets)} Datasets + Embedded APIs)")
 
         # Xuất cấu hình datasources YAML
         ds_yaml_lines = [
-            "# Cấu hình Database & 8 Semantic Views cho Apache Superset (Nhóm 13 - 65HTTT)",
+            "# Cấu hình Database & Semantic Views cho Apache Superset (Nhóm 13 - 65HTTT)",
             f"database_name: \"{db_name}\"",
             f"sqlalchemy_uri: \"postgresql+psycopg2://{pg_user}:<PASSWORD>@{pg_host}:{pg_port}/{pg_db}\"",
             "datasets:",
