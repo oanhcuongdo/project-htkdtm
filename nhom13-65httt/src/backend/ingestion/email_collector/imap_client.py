@@ -119,11 +119,12 @@ class IMAPEmailCollector:
                 status = "PARSED" if dto else "FAILED"
                 err = None if dto else "Không khớp định dạng mẫu ngân hàng được hỗ trợ"
 
-                db.execute(
+                inserted_email = db.execute(
                     text("""
                         INSERT INTO stg_raw_emails (message_id, sender, subject, body_html, body_text, received_at, parsed_status, error_message)
                         VALUES (:msg_id, :sender, :subj, :html, :txt, :recv, :status, :err)
                         ON CONFLICT (message_id) DO NOTHING
+                        RETURNING id
                     """),
                     {
                         "msg_id": message_id,
@@ -135,8 +136,8 @@ class IMAPEmailCollector:
                         "status": status,
                         "err": err,
                     },
-                )
-                if dto:
+                ).first()
+                if dto and inserted_email:
                     parsed_transactions.append(dto)
 
         return parsed_transactions
