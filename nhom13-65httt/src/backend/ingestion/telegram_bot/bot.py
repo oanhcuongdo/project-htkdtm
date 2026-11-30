@@ -14,6 +14,37 @@ from .ocr_engine import ReceiptOCREngine
 
 logger = logging.getLogger(__name__)
 
+TELEGRAM_FILE_DOWNLOAD_ATTEMPTS = 3
+TELEGRAM_FILE_DOWNLOAD_READ_TIMEOUT = 120
+
+
+async def _download_telegram_file(telegram_file, image_path: str) -> None:
+    from telegram.error import TimedOut
+
+    for attempt in range(TELEGRAM_FILE_DOWNLOAD_ATTEMPTS):
+        try:
+            downloaded_file = await telegram_file.get_file(
+                read_timeout=30,
+                connect_timeout=20,
+            )
+            await downloaded_file.download_to_drive(
+                image_path,
+                read_timeout=TELEGRAM_FILE_DOWNLOAD_READ_TIMEOUT,
+                connect_timeout=20,
+            )
+            return
+        except TimedOut:
+            if attempt + 1 == TELEGRAM_FILE_DOWNLOAD_ATTEMPTS:
+                raise
+            delay = 2 ** attempt
+            logger.warning(
+                "Telegram timed out while downloading a receipt; retry %s/%s in %s seconds.",
+                attempt + 1,
+                TELEGRAM_FILE_DOWNLOAD_ATTEMPTS - 1,
+                delay,
+            )
+            await asyncio.sleep(delay)
+
 
 class FinanceTelegramBot:
     """Telegram Bot tiếp nhận ảnh biên lai, chạy OCR, khử trùng và nạp vào PostgreSQL."""
@@ -115,7 +146,7 @@ class FinanceTelegramBot:
             raise RuntimeError("Cần cấu hình TELEGRAM_CHAT_ID để giới hạn người gửi được phép.")
 
         from telegram import Update
-        from telegram.error import TelegramError
+        from telegram.error import TelegramError, TimedOut
         from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes, MessageHandler, filters
 
         async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -141,8 +172,7 @@ class FinanceTelegramBot:
             with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
                 image_path = tmp.name
             try:
-                downloaded_file = await telegram_file.get_file()
-                await downloaded_file.download_to_drive(image_path)
+                await _download_telegram_file(telegram_file, image_path)
                 result = await asyncio.to_thread(
                     self.handle_receipt_image,
                     telegram_file.file_id,
@@ -159,6 +189,11 @@ class FinanceTelegramBot:
                     )
                 else:
                     await message.reply_text(result["message"])
+            except TimedOut:
+                logger.exception("Telegram timed out while downloading the receipt.")
+                await message.reply_text(
+                    "Tải ảnh từ Telegram bị quá thời gian chờ. Vui lòng thử gửi lại sau."
+                )
             except (
                 OSError,
                 RuntimeError,
@@ -186,6 +221,7 @@ class FinanceTelegramBot:
 
 def main():
     logging.basicConfig(level=logging.INFO)
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     FinanceTelegramBot().start_polling()
 
 
