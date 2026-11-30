@@ -203,6 +203,26 @@ CURATED_VN_DATASET: List[Tuple[str, int]] = [
     ("camp tien karaoke tiec mung du an", 8),
     ("share tien bia ruou tiec sinh nhat", 8),
 
+    # 9: Du lịch & Nghỉ dưỡng (18 mẫu)
+    ("TRAVELOKA thanh toan ve may bay khu hoi da nang", 9),
+    ("BOOKING.COM dat phong khach san phu quoc", 9),
+    ("AGODA dat phong resort nghi duong nha trang", 9),
+    ("ck tien coc homestay da lat cuoi tuan", 9),
+    ("Đặt tour du lịch Hạ Long 2 ngày 1 đêm", 9),
+    ("Thanh toán vé máy bay Vietnam Airlines đi Sài Gòn", 9),
+    ("dat phong khach san muong thanh sapa", 9),
+    ("mua ve cap treo ba na hills sun world", 9),
+    ("thue villa nghi duong tam dao cung gia dinh", 9),
+    ("Vietjet Air mua ve may bay du lich he", 9),
+    ("chi phi tour du lich thai lan tron goi", 9),
+    ("dat phong resort vinpearl nha trang", 9),
+    ("thanh toan ve tham quan vinwonders phu quoc", 9),
+    ("ck tien thue khu cam trai glamping ho coc", 9),
+    ("mua bao hiem du lich quoc te va visa", 9),
+    ("tt hoa don khach san nghi duong quy nhon", 9),
+    ("dat ve tau hoa du lich sapa lao cai", 9),
+    ("Bamboo Airways thanh toan ve may bay nghi le", 9),
+
     # 10: Quỹ tiết kiệm dự phòng (18 mẫu)
     ("MB trich gui tiet kiem online ky han 6 thang", 10),
     ("gui tiet kiem tich luy du phong", 10),
@@ -222,6 +242,26 @@ CURATED_VN_DATASET: List[Tuple[str, int]] = [
     ("mo so tiet kiem tich luy 3 thang", 10),
     ("gui tiet kiem ca nhan du phong", 10),
     ("nap tien quy tiet kiem dai han", 10),
+
+    # 11: Chứng khoán & Tích lũy (18 mẫu)
+    ("SSI nop tien tai khoan chung khoan dau tu co phieu", 11),
+    ("VNDIRECT nap tien mua co phieu dau tu", 11),
+    ("TCBS thanh toan mua trai phieu doanh nghiep", 11),
+    ("VPS ck nap tien giao dich chung khoan", 11),
+    ("Mua chứng chỉ quỹ mở Dragon Capital định kỳ", 11),
+    ("Đầu tư quỹ cổ phiếu VinaCapital hàng tháng", 11),
+    ("FINHAY nap tien tich luy dau tu chung chi quy", 11),
+    ("TIKOP tich luy dau tu sinh loi hang thang", 11),
+    ("mua co phieu fpt hoa phat tich san dai han", 11),
+    ("mua vang nhan tich luy tai doji pnj", 11),
+    ("ck mua chung chi quy etf vn30", 11),
+    ("nop tien ky quy tai khoan chung khoan hsc", 11),
+    ("dau tu tich luy quy trai phieu tcbf", 11),
+    ("mua phieu chung chi quy mo vietcombank vcbf", 11),
+    ("ck dau tu co phieu ngan hang mbb vcb", 11),
+    ("mua vang mieng sjc tich luy tai san", 11),
+    ("nap tien san giao dich chung khoan mbs", 11),
+    ("trich thu nhap mua quy dau tu chi so vnindex", 11),
 
     # 12: Lương cố định hàng tháng (18 mẫu)
     ("CTY CP CONG NGHE ALPHA TRA LUONG THANG 10", 12),
