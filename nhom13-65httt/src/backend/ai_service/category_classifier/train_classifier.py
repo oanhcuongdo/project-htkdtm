@@ -6,14 +6,16 @@ nhằm đạt mục tiêu KPI Đề cương: Accuracy / F1-Score >= 85% trên ch
 
 import json
 import os
+import re
+from collections import Counter, defaultdict
 from datetime import datetime
-from typing import Dict, Any, List, Tuple
+from typing import Dict, Any, List, Optional, Tuple
 import joblib
 import numpy as np
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
-from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
+from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
 
@@ -343,14 +345,86 @@ CURATED_VN_DATASET: List[Tuple[str, int]] = [
 ]
 
 
-def build_training_dataset(include_db: bool = True) -> Tuple[List[str], List[int]]:
-    """Kết hợp tập dữ liệu chuẩn hóa tiếng Việt với dữ liệu thực tế đã gắn nhãn trong PostgreSQL."""
+def build_template_group_key(text: str) -> str:
+    """Tạo khóa nhóm mẫu dựa trên nội dung đã tiền xử lý nhằm gom các biến thể cùng template."""
+    proc = preprocess_banking_text(text)
+    if not proc:
+        return ""
+    key = re.sub(r"\b(thang|nam|ky|dot|lan|so)\s+\d+\b", r"\1 <num>", proc)
+    key = re.sub(r"\b\d+\b", "<num>", key)
+    key = re.sub(r"\s+", " ", key).strip()
+    return key
+
+
+def deduplicate_and_group_dataset(
+    raw_samples: List[Tuple[str, int]],
+) -> Tuple[List[str], List[int], List[str], Dict[str, Any]]:
+    """
+    Khử trùng lặp trước/sau tiền xử lý, phát hiện mâu thuẫn nhãn và gắn group key theo template.
+    Trả về (texts, labels, groups, audit).
+    """
+    raw_seen: Counter = Counter()
+    proc_label_map: Dict[str, List[int]] = defaultdict(list)
+    ordered_entries: List[Tuple[str, int]] = []
+
+    raw_duplicate_count = 0
+    for raw_text, cat_id in raw_samples:
+        raw_norm = re.sub(r"\s+", " ", (raw_text or "").strip().lower())
+        if raw_norm in raw_seen:
+            raw_duplicate_count += 1
+        raw_seen[raw_norm] += 1
+
+        proc = preprocess_banking_text(raw_text)
+        if not proc or int(cat_id) not in CATEGORY_NAMES:
+            continue
+        proc_label_map[proc].append(int(cat_id))
+        ordered_entries.append((proc, int(cat_id)))
+
+    label_conflicts: List[Dict[str, Any]] = []
+    conflicting_texts = set()
+    for proc, lbls in proc_label_map.items():
+        distinct = sorted(set(lbls))
+        if len(distinct) > 1:
+            conflicting_texts.add(proc)
+            label_conflicts.append({"text": proc, "labels": distinct, "count": len(lbls)})
+
     texts: List[str] = []
     labels: List[int] = []
+    groups: List[str] = []
+    seen_proc = set()
+    proc_duplicate_count = 0
 
-    for raw_text, cat_id in CURATED_VN_DATASET:
-        texts.append(preprocess_banking_text(raw_text))
+    for proc, cat_id in ordered_entries:
+        if proc in conflicting_texts:
+            continue
+        if proc in seen_proc:
+            proc_duplicate_count += 1
+            continue
+        seen_proc.add(proc)
+        texts.append(proc)
         labels.append(cat_id)
+        groups.append(build_template_group_key(proc))
+
+    group_counts = Counter(groups)
+    multi_sample_groups = {g: c for g, c in group_counts.items() if c > 1}
+
+    audit = {
+        "input_samples": len(raw_samples),
+        "unique_samples": len(texts),
+        "raw_duplicate_count": raw_duplicate_count,
+        "preprocessed_duplicate_count": proc_duplicate_count,
+        "label_conflict_count": len(label_conflicts),
+        "label_conflicts": label_conflicts,
+        "num_groups": len(group_counts),
+        "grouped_variant_groups": len(multi_sample_groups),
+        "grouped_variant_samples": sum(multi_sample_groups.values()),
+    }
+    return texts, labels, groups, audit
+
+
+def _collect_raw_training_samples(include_db: bool = True) -> List[Tuple[str, int]]:
+    """Thu thập mẫu thô từ CURATED_VN_DATASET và tùy chọn PostgreSQL."""
+    samples: List[Tuple[str, int]] = [(raw_text, int(cat_id)) for raw_text, cat_id in CURATED_VN_DATASET]
 
     if include_db:
         try:
@@ -366,19 +440,25 @@ def build_training_dataset(include_db: bool = True) -> Tuple[List[str], List[int
                     """)
                 ).fetchall()
                 for raw_d, clean_d, cat_id in rows:
-                    proc = preprocess_banking_text(f"{raw_d} {clean_d or ''}")
-                    if proc and int(cat_id) in CATEGORY_NAMES:
-                        texts.append(proc)
-                        labels.append(int(cat_id))
+                    combined = f"{raw_d} {clean_d or ''}".strip()
+                    if combined and cat_id is not None and int(cat_id) in CATEGORY_NAMES:
+                        samples.append((combined, int(cat_id)))
         except Exception:
             pass
 
+    return samples
+
+
+def build_training_dataset(include_db: bool = True) -> Tuple[List[str], List[int]]:
+    """Kết hợp tập dữ liệu chuẩn hóa tiếng Việt với dữ liệu thực tế đã gắn nhãn, đã khử trùng lặp."""
+    raw_samples = _collect_raw_training_samples(include_db=include_db)
+    texts, labels, _, _ = deduplicate_and_group_dataset(raw_samples)
     return texts, labels
 
 
-def build_pipeline() -> Pipeline:
-    """Pipeline NLP kết hợp Word N-gram và Character-WB N-gram TF-IDF + LogisticRegression."""
-    features = FeatureUnion(
+def _build_feature_union() -> FeatureUnion:
+    """Tạo bộ trích xuất đặc trưng Word N-gram và Character-WB N-gram TF-IDF."""
+    return FeatureUnion(
         [
             (
                 "word_tfidf",
@@ -401,55 +481,184 @@ def build_pipeline() -> Pipeline:
             ),
         ]
     )
-    base_svc = LinearSVC(
+
+
+def _build_base_svc(random_state: int = 42) -> LinearSVC:
+    return LinearSVC(
         C=1.2,
         class_weight="balanced",
-        random_state=42,
+        random_state=random_state,
     )
-    clf = CalibratedClassifierCV(base_svc, cv=3, method="sigmoid")
-    return Pipeline([("features", features), ("clf", clf)])
+
+
+def _build_base_pipeline(random_state: int = 42) -> Pipeline:
+    """Tạo base pipeline (TF-IDF + LinearSVC) để mỗi fold calibration fit TF-IDF độc lập."""
+    return Pipeline([("features", _build_feature_union()), ("svc", _build_base_svc(random_state))])
+
+
+def build_pipeline(random_state: int = 42) -> CalibratedClassifierCV:
+    """Pipeline NLP kết hợp Word N-gram và Character-WB N-gram TF-IDF + Calibrated LinearSVC."""
+    return CalibratedClassifierCV(_build_base_pipeline(random_state), cv=3, method="sigmoid")
+
+
+def build_grouped_calibration_folds(
+    texts: List[str],
+    labels: List[int],
+    groups: List[str],
+    cv_splits: int = 3,
+    random_state: int = 42,
+) -> Tuple[List[Tuple[np.ndarray, np.ndarray]], List[int]]:
+    """Sinh các fold calibration theo group và xác nhận độ chồng lấn group giữa train/val của mỗi fold bằng 0."""
+    if not texts:
+        return [], []
+
+    unique_groups = len(set(groups))
+    min_class_groups = min(
+        len({groups[i] for i, lbl in enumerate(labels) if lbl == cls})
+        for cls in set(labels)
+    )
+    effective_splits = min(cv_splits, unique_groups, min_class_groups)
+
+    if effective_splits < 2:
+        return [], []
+
+    sgkf = StratifiedGroupKFold(n_splits=effective_splits, shuffle=True, random_state=random_state)
+    cal_folds = list(sgkf.split(texts, labels, groups))
+    overlaps = [
+        len({groups[i] for i in tr_idx} & {groups[i] for i in va_idx})
+        for tr_idx, va_idx in cal_folds
+    ]
+    if any(ov > 0 for ov in overlaps):
+        raise ValueError(f"Phat hien ro ri group trong calibration folds: {overlaps}")
+    return cal_folds, overlaps
+
+
+def fit_pipeline_grouped(
+    texts: List[str],
+    labels: List[int],
+    groups: List[str],
+    cv_splits: int = 3,
+    random_state: int = 42,
+) -> CalibratedClassifierCV:
+    """Huấn luyện CalibratedClassifierCV sao cho TF-IDF và LinearSVC chỉ fit trong từng calibration train fold theo group."""
+    cal_folds, _ = build_grouped_calibration_folds(
+        texts, labels, groups, cv_splits=cv_splits, random_state=random_state
+    )
+    clf = CalibratedClassifierCV(
+        _build_base_pipeline(random_state),
+        cv=cal_folds if cal_folds else 2,
+        method="sigmoid",
+    )
+    clf.fit(texts, labels)
+    return clf
+
+
+def split_train_test_grouped(
+    texts: List[str],
+    labels: List[int],
+    groups: List[str],
+    test_size: float = 0.20,
+    random_state: int = 42,
+) -> Tuple[List[str], List[str], List[int], List[int], List[str], List[str]]:
+    """Chia train/test theo nhóm nội dung bằng StratifiedGroupKFold, đảm bảo không rò rỉ group."""
+    n_splits = max(2, int(round(1.0 / test_size)))
+    unique_groups = len(set(groups))
+    n_splits = min(n_splits, unique_groups)
+
+    sgkf = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+    expected_classes = set(labels)
+
+    chosen_split: Optional[Tuple[np.ndarray, np.ndarray]] = None
+    best_coverage = -1
+
+    for tr_idx, te_idx in sgkf.split(texts, labels, groups):
+        tr_classes = {labels[i] for i in tr_idx}
+        te_classes = {labels[i] for i in te_idx}
+        coverage = len(tr_classes & expected_classes) + len(te_classes & expected_classes)
+        if tr_classes == expected_classes and te_classes == expected_classes:
+            chosen_split = (tr_idx, te_idx)
+            break
+        if coverage > best_coverage:
+            best_coverage = coverage
+            chosen_split = (tr_idx, te_idx)
+
+    if chosen_split is None:
+        raise ValueError("Khong the tao split theo group hop le.")
+
+    train_idx, test_idx = chosen_split
+    X_train = [texts[i] for i in train_idx]
+    X_test = [texts[i] for i in test_idx]
+    y_train = [labels[i] for i in train_idx]
+    y_test = [labels[i] for i in test_idx]
+    g_train = [groups[i] for i in train_idx]
+    g_test = [groups[i] for i in test_idx]
+    return X_train, X_test, y_train, y_test, g_train, g_test
+
+
+def _evaluate_grouped_cv(
+    texts: List[str],
+    labels: List[int],
+    groups: List[str],
+    n_splits: int = 5,
+    random_state: int = 42,
+) -> Tuple[List[float], List[int], int]:
+    """Đánh giá Cross-Validation theo group để TF-IDF và calibration chỉ fit trong từng fold train."""
+    effective_splits = min(n_splits, len(set(groups)))
+    sgkf = StratifiedGroupKFold(n_splits=effective_splits, shuffle=True, random_state=random_state)
+    scores: List[float] = []
+    cv_overlaps: List[int] = []
+    max_inner_cal_overlap = 0
+    for tr_idx, te_idx in sgkf.split(texts, labels, groups):
+        outer_overlap = len({groups[i] for i in tr_idx} & {groups[i] for i in te_idx})
+        cv_overlaps.append(outer_overlap)
+        X_tr = [texts[i] for i in tr_idx]
+        y_tr = [labels[i] for i in tr_idx]
+        g_tr = [groups[i] for i in tr_idx]
+        X_te = [texts[i] for i in te_idx]
+        y_te = [labels[i] for i in te_idx]
+        _, inner_cal_overlaps = build_grouped_calibration_folds(
+            X_tr, y_tr, g_tr, cv_splits=3, random_state=random_state
+        )
+        if inner_cal_overlaps:
+            max_inner_cal_overlap = max(max_inner_cal_overlap, max(inner_cal_overlaps))
+        fold_pipe = fit_pipeline_grouped(X_tr, y_tr, g_tr, cv_splits=3, random_state=random_state)
+        y_pred_fold = fold_pipe.predict(X_te)
+        scores.append(float(f1_score(y_te, y_pred_fold, average="weighted", zero_division=0)))
+    return scores, cv_overlaps, max_inner_cal_overlap
 
 
 def train_and_evaluate_classifier(save_model: bool = True, include_db: bool = True) -> Dict[str, Any]:
-    """Huấn luyện, đánh giá trên tập kiểm thử (Holdout + Cross-Validation) và lưu model + báo cáo."""
-    # 1. Đánh giá khắt khe trên tập dữ liệu tiếng Việt không dấu/viết tắt độc lập (Curated Holdout 20%)
-    curated_texts = [preprocess_banking_text(t) for t, _ in CURATED_VN_DATASET]
-    curated_labels = [c for _, c in CURATED_VN_DATASET]
+    """Huấn luyện, đánh giá trên tập kiểm thử (Group Holdout + Group Cross-Validation) và lưu model + báo cáo."""
+    curated_raw = [(t, int(c)) for t, c in CURATED_VN_DATASET]
+    raw_all_samples = _collect_raw_training_samples(include_db=include_db)
+    db_samples_added = len(raw_all_samples) - len(curated_raw)
 
-    X_tr_c, X_te_c, y_tr_c, y_te_c = train_test_split(
-        curated_texts, curated_labels, test_size=0.20, random_state=42, stratify=curated_labels
-    )
-    curated_pipe = build_pipeline()
-    curated_pipe.fit(X_tr_c, y_tr_c)
-    y_pred_c = curated_pipe.predict(X_te_c)
+    # 1. Huấn luyện & đánh giá theo group trên toàn bộ dữ liệu kết hợp (Curated + DB)
+    all_texts, all_labels, all_groups, dataset_audit = deduplicate_and_group_dataset(raw_all_samples)
 
-    curated_acc = round(float(accuracy_score(y_te_c, y_pred_c)), 4)
-    curated_f1_weighted = round(float(f1_score(y_te_c, y_pred_c, average="weighted", zero_division=0)), 4)
-
-    # 2. Huấn luyện & đánh giá trên toàn bộ dữ liệu kết hợp (Curated + DB)
-    all_texts, all_labels = build_training_dataset(include_db=include_db)
-
-    counts = {}
-    for lbl in all_labels:
-        counts[lbl] = counts.get(lbl, 0) + 1
+    counts = Counter(all_labels)
     valid_indices = [i for i, lbl in enumerate(all_labels) if counts[lbl] >= 4]
     X_all = [all_texts[i] for i in valid_indices]
     y_all = [all_labels[i] for i in valid_indices]
+    g_all = [all_groups[i] for i in valid_indices]
 
-    X_train, X_test, y_train, y_test = train_test_split(
-        X_all, y_all, test_size=0.20, random_state=42, stratify=y_all
+    X_train, X_test, y_train, y_test, g_train, g_test = split_train_test_grouped(
+        X_all, y_all, g_all, test_size=0.20, random_state=42
     )
 
-    eval_pipe = build_pipeline()
-    eval_pipe.fit(X_train, y_train)
+    _, holdout_cal_overlaps = build_grouped_calibration_folds(
+        X_train, y_train, g_train, cv_splits=3, random_state=42
+    )
+    eval_pipe = fit_pipeline_grouped(X_train, y_train, g_train, cv_splits=3, random_state=42)
     y_pred = eval_pipe.predict(X_test)
 
     accuracy = round(float(accuracy_score(y_test, y_pred)), 4)
     f1_weighted = round(float(f1_score(y_test, y_pred, average="weighted", zero_division=0)), 4)
     f1_macro = round(float(f1_score(y_test, y_pred, average="macro", zero_division=0)), 4)
 
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-    cv_scores = cross_val_score(build_pipeline(), X_all, y_all, cv=cv, scoring="f1_weighted")
+    cv_scores, cv_overlaps, cv_inner_cal_max_overlap = _evaluate_grouped_cv(
+        X_all, y_all, g_all, n_splits=5, random_state=42
+    )
 
     unique_labels = sorted(list(set(y_test) | set(y_pred)))
     label_names = [CATEGORY_NAMES.get(c, str(c)) for c in unique_labels]
@@ -458,9 +667,42 @@ def train_and_evaluate_classifier(save_model: bool = True, include_db: bool = Tr
         y_test, y_pred, labels=unique_labels, target_names=label_names, output_dict=True, zero_division=0
     )
 
+    # 2. Đánh giá nhánh curated holdout 20% (tránh chạy trùng nếu không có dữ liệu DB bổ sung)
+    if db_samples_added == 0 and len(X_all) == len(curated_raw):
+        curated_audit = dataset_audit
+        X_tr_c, X_te_c, g_tr_c, g_te_c = X_train, X_test, g_train, g_test
+        curated_acc = accuracy
+        curated_f1_weighted = f1_weighted
+    else:
+        curated_texts, curated_labels, curated_groups, curated_audit = deduplicate_and_group_dataset(curated_raw)
+        X_tr_c, X_te_c, y_tr_c, y_te_c, g_tr_c, g_te_c = split_train_test_grouped(
+            curated_texts, curated_labels, curated_groups, test_size=0.20, random_state=42
+        )
+        curated_pipe = fit_pipeline_grouped(X_tr_c, y_tr_c, g_tr_c, cv_splits=3, random_state=42)
+        y_pred_c = curated_pipe.predict(X_te_c)
+        curated_acc = round(float(accuracy_score(y_te_c, y_pred_c)), 4)
+        curated_f1_weighted = round(float(f1_score(y_te_c, y_pred_c, average="weighted", zero_division=0)), 4)
+
     # 3. Huấn luyện mô hình final trên 100% tập dữ liệu để phục vụ suy luận (Inference)
-    final_pipe = build_pipeline()
-    final_pipe.fit(X_all, y_all)
+    _, final_cal_overlaps = build_grouped_calibration_folds(
+        X_all, y_all, g_all, cv_splits=3, random_state=42
+    )
+    final_pipe = fit_pipeline_grouped(X_all, y_all, g_all, cv_splits=3, random_state=42)
+
+    group_overlap = sorted(set(g_train) & set(g_test))
+    text_overlap = sorted(set(X_train) & set(X_test))
+    curated_group_overlap = sorted(set(g_tr_c) & set(g_te_c))
+    curated_text_overlap = sorted(set(X_tr_c) & set(X_te_c))
+    curated_same_as_main = X_te_c == X_test
+    curated_is_independent = bool(db_samples_added > 0 and set(X_te_c) != set(X_test))
+    curated_eval_note = (
+        "Khong co du lieu DB bo sung; curated_unseen dang dung cung tap test holdout 58 mau voi tap chinh (khong phai tap doc lap thu hai)."
+        if curated_same_as_main
+        else "Tap test chinh co bo sung du lieu DB nen khac tap curated holdout."
+    )
+
+    all_cal_overlaps = list(holdout_cal_overlaps) + list(final_cal_overlaps)
+    max_cal_overlap = max([cv_inner_cal_max_overlap] + all_cal_overlaps) if all_cal_overlaps else cv_inner_cal_max_overlap
 
     eval_summary = {
         "model_type": "Hybrid Rule-Based + TF-IDF (Word 1-2 & Char 3-5) + Calibrated LinearSVC",
@@ -477,6 +719,25 @@ def train_and_evaluate_classifier(save_model: bool = True, include_db: bool = Tr
             "cv5_f1_std": round(float(np.std(cv_scores)), 4),
             "curated_unseen_accuracy": curated_acc,
             "curated_unseen_f1_weighted": curated_f1_weighted,
+        },
+        "leakage_audit": {
+            "split_strategy": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
+            "calibration_cv": "StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=42)",
+            "tfidf_fit_scope": "per_calibration_fold_train_only",
+            "db_samples_added": db_samples_added,
+            "curated_eval_same_as_main_test": curated_same_as_main,
+            "curated_eval_is_independent_from_main_test": curated_is_independent,
+            "curated_eval_note": curated_eval_note,
+            "dataset": dataset_audit,
+            "curated_dataset": curated_audit,
+            "group_overlap_count": len(group_overlap),
+            "text_overlap_count": len(text_overlap),
+            "curated_group_overlap_count": len(curated_group_overlap),
+            "curated_text_overlap_count": len(curated_text_overlap),
+            "cv_fold_group_overlaps": cv_overlaps,
+            "max_cv_group_overlap": max(cv_overlaps) if cv_overlaps else 0,
+            "calibration_fold_group_overlaps": all_cal_overlaps,
+            "max_calibration_group_overlap": max_cal_overlap,
         },
         "kpi_target_f1": 0.85,
         "kpi_passed": f1_weighted >= 0.85 and curated_f1_weighted >= 0.85,
