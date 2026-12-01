@@ -43,6 +43,16 @@ CREATE TABLE IF NOT EXISTS stg_raw_receipts (
     extracted_date TIMESTAMP WITH TIME ZONE,
     extracted_merchant VARCHAR(255),
     parsed_status VARCHAR(50) DEFAULT 'PENDING',
+    extracted_reference_code VARCHAR(100),
+    extracted_sender_account_number VARCHAR(100),
+    extracted_receiver_account_number VARCHAR(100),
+    extracted_unassigned_account_number VARCHAR(100),
+    extracted_sender_bank_name VARCHAR(100),
+    extracted_receiver_bank_name VARCHAR(100),
+    extracted_unassigned_bank_name VARCHAR(100),
+    extracted_transaction_type VARCHAR(100),
+    extracted_transaction_message TEXT,
+    extracted_transaction_status VARCHAR(50),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -119,6 +129,15 @@ CREATE TABLE IF NOT EXISTS fact_transactions (
     is_anomaly BOOLEAN DEFAULT FALSE,        -- Cờ cảnh báo bất thường do AI phát hiện
     anomaly_score NUMERIC(5, 4) DEFAULT 0.0, -- Điểm bất thường (0.0 đến 1.0)
     reference_code VARCHAR(100),             -- Mã giao dịch / Số FT của ngân hàng
+    sender_account_number VARCHAR(100),
+    receiver_account_number VARCHAR(100),
+    unassigned_account_number VARCHAR(100),
+    sender_bank_name VARCHAR(100),
+    receiver_bank_name VARCHAR(100),
+    unassigned_bank_name VARCHAR(100),
+    transaction_type VARCHAR(100),
+    transaction_message TEXT,
+    transaction_status VARCHAR(50),
     source_type VARCHAR(20) NOT NULL CHECK (source_type IN ('EMAIL', 'CSV', 'PDF', 'TELEGRAM', 'MANUAL')),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
