@@ -108,6 +108,11 @@ python src/database/mock_data/generate_mock_data.py
 > schema để bổ sung chỉ mục staging duy nhất cho `telegram_file_id` và chỉ mục
 > truy vấn khử trùng. Nếu PostgreSQL báo trùng `telegram_file_id`, hãy kiểm tra
 > các dòng staging lặp trước khi tạo chỉ mục.
+>
+> Để bổ sung các cột chi tiết biên lai cho database đã khởi tạo trước đó, chạy:
+> ```bash
+> docker exec -i htkdtm_postgres psql -U finance_user -d personal_finance_dw < src/database/migrations/20261130_add_receipt_details.sql
+> ```
 
 ### 4.3. Chạy Telegram Bot nhận ảnh biên lai
 
