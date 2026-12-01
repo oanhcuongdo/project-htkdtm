@@ -84,12 +84,18 @@ class ETLPipelineRunner:
                                 user_id, date_id, category_id, account_id, merchant_id, amount, direction,
                                 raw_description, clean_description, counterparty_name,
                                 counterparty_account_mask, counterparty_bank, is_internal_transfer,
-                                is_anomaly, anomaly_score, reference_code, source_type, created_at
+                                is_anomaly, anomaly_score, reference_code, sender_account_number,
+                                receiver_account_number, unassigned_account_number, sender_bank_name,
+                                receiver_bank_name, unassigned_bank_name, transaction_type,
+                                transaction_message, transaction_status, source_type, created_at
                             ) VALUES (
                                 :uid, :date_id, :cat_id, :acc_id, :merch_id, :amount, :direction,
                                 :raw_desc, :clean_desc, :cp_name,
                                 :cp_acc, :cp_bank, :is_internal,
-                                FALSE, 0.0, :ref_code, :source_type, :created_at
+                                FALSE, 0.0, :ref_code, :sender_account, :receiver_account,
+                                :unassigned_account, :sender_bank, :receiver_bank, :unassigned_bank,
+                                :transaction_type, :transaction_message, :transaction_status,
+                                :source_type, :created_at
                             )
                         """),
                         {
@@ -107,6 +113,15 @@ class ETLPipelineRunner:
                             "cp_bank": dto.counterparty_bank,
                             "is_internal": is_internal,
                             "ref_code": dto.reference_code,
+                            "sender_account": dto.sender_account_number,
+                            "receiver_account": dto.receiver_account_number,
+                            "unassigned_account": dto.unassigned_account_number,
+                            "sender_bank": dto.sender_bank_name,
+                            "receiver_bank": dto.receiver_bank_name,
+                            "unassigned_bank": dto.unassigned_bank_name,
+                            "transaction_type": dto.transaction_type,
+                            "transaction_message": dto.transaction_message,
+                            "transaction_status": dto.raw_metadata.get("transaction_status"),
                             "source_type": dto.source_type,
                             "created_at": vn_dt,
                         },

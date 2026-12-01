@@ -19,3 +19,11 @@ class RawTransactionDTO:
     counterparty_bank: Optional[str] = None
     reference_code: Optional[str] = None
     raw_metadata: Dict[str, Any] = field(default_factory=dict)
+    sender_account_number: Optional[str] = None
+    receiver_account_number: Optional[str] = None
+    unassigned_account_number: Optional[str] = None
+    sender_bank_name: Optional[str] = None
+    receiver_bank_name: Optional[str] = None
+    unassigned_bank_name: Optional[str] = None
+    transaction_type: Optional[str] = None
+    transaction_message: Optional[str] = None

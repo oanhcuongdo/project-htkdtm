@@ -83,6 +83,90 @@ def test_receipt_ocr_marks_missing_date_as_inferred():
     assert dto is not None
     assert dto.transaction_time.utcoffset().total_seconds() == 7 * 60 * 60
     assert dto.raw_metadata["transaction_time_inferred"] is True
+    assert dto.raw_metadata["transaction_status"] == "UNKNOWN"
+
+
+def test_receipt_ocr_detects_failed_status_and_avoids_transaction_code_description():
+    dto = ReceiptOCREngine().parse_receipt_text(
+        "Highlands Coffee\n"
+        "23/11/2026 09:15\n"
+        "Nội dung: Mã giao dịch đang xử lý\n"
+        "Mã giao dịch: ABC123\n"
+        "Trạng thái: Giao dịch không thành công\n"
+        "Tổng tiền: 55,000 VND"
+    )
+    assert dto is not None
+    assert dto.raw_metadata["transaction_status"] == "FAILED"
+    assert "Mã giao dịch" not in dto.raw_description
+    assert "Thanh toán:" not in dto.raw_description
+
+
+def test_receipt_ocr_detects_explicit_success_status():
+    dto = ReceiptOCREngine().parse_receipt_text(
+        "Highlands Coffee\n"
+        "23/11/2026 09:15\n"
+        "Trạng thái giao dịch: Thành công\n"
+        "Tổng tiền: 55,000 VND"
+    )
+    assert dto is not None
+    assert dto.raw_metadata["transaction_status"] == "SUCCESS"
+
+
+def test_receipt_parser_extracts_labeled_transaction_details():
+    dto = ReceiptOCREngine().parse_receipt_text(
+        "23/11/2026 09:15\n"
+        "Mã giao dịch\nTX-ABC123\n"
+        "Tài khoản người gửi: 0123456789\n"
+        "Ngân hàng gửi: Vietcombank\n"
+        "Tài khoản người nhận\n9876543210\n"
+        "Ngân hàng nhận\nTechcombank\n"
+        "Loại giao dịch\nChuyển tiền\n"
+        "Nội dung giao dịch:\nThanh toan tien nha\n"
+        "Tổng tiền: 125,000 VND"
+    )
+
+    assert dto is not None
+    assert dto.reference_code == "TX-ABC123"
+    assert dto.sender_account_number == "0123456789"
+    assert dto.receiver_account_number == "9876543210"
+    assert dto.sender_bank_name == "Vietcombank"
+    assert dto.receiver_bank_name == "Techcombank"
+    assert dto.transaction_type == "Chuyển tiền"
+    assert dto.transaction_message == "Thanh toan tien nha"
+    assert "Thanh toan tien nha" in dto.raw_description
+
+
+def test_receipt_parser_does_not_assign_unlabeled_account_to_a_party():
+    dto = ReceiptOCREngine().parse_receipt_text(
+        "Tài khoản\n197370273646\n"
+        "Loại giao dịch\nNạp tiền\n"
+        "Tổng tiền: 20.000 VND"
+    )
+
+    assert dto is not None
+    assert dto.sender_account_number is None
+    assert dto.receiver_account_number is None
+    assert dto.unassigned_account_number == "197370273646"
+    assert dto.transaction_type == "Nạp tiền"
+    assert dto.transaction_message is None
+
+
+def test_receipt_parser_recognizes_unaccented_field_labels():
+    dto = ReceiptOCREngine().parse_receipt_text(
+        "Ma giao dich: TX-999\n"
+        "Tai khoan nguoi gui: 0123456789\n"
+        "Ngan hang gui: VCB\n"
+        "Loai giao dich: Chuyen tien\n"
+        "Noi dung: Tra tien dien\n"
+        "Tong tien: 75.000 VND"
+    )
+
+    assert dto is not None
+    assert dto.reference_code == "TX-999"
+    assert dto.sender_account_number == "0123456789"
+    assert dto.sender_bank_name == "VCB"
+    assert dto.transaction_type == "Chuyen tien"
+    assert dto.transaction_message == "Tra tien dien"
 
 
 def test_deduplicator_uses_exact_ten_minute_window():

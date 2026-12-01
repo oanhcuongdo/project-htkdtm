@@ -4,13 +4,12 @@ import os
 import tempfile
 from pathlib import Path
 
-from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 import pytesseract
 
-from api.dependencies import get_db_session
 from etl_pipeline.pipeline_runner import ETLPipelineRunner
 from .ocr_engine import ReceiptOCREngine
+from .receipt_processor import TelegramReceiptProcessor
 
 logger = logging.getLogger(__name__)
 
@@ -61,82 +60,83 @@ class FinanceTelegramBot:
             raise ValueError("TELEGRAM_USER_ID phải là số nguyên dương.")
         self.ocr_engine = ReceiptOCREngine()
         self.etl_runner = ETLPipelineRunner()
+        self.receipt_processor = TelegramReceiptProcessor(
+            user_id=self.user_id,
+            ocr_engine=self.ocr_engine,
+            etl_runner=self.etl_runner,
+        )
 
     def is_configured(self) -> bool:
         token = self.token.lower()
         return bool(token and "placeholder" not in token and not token.startswith("your_"))
 
     def handle_receipt_image(self, file_id: str, chat_id: int, local_image_path: str) -> dict:
-        """Lưu kết quả OCR vào staging và chỉ nạp giao dịch mới vào ETL."""
-        ocr_text, dto = self.ocr_engine.process_image(local_image_path, chat_id=chat_id)
-        if dto:
-            dto.user_id = self.user_id
+        """Chuyển ảnh đã tải xuống cho luồng xử lý OCR và ETL."""
+        return self.receipt_processor.handle_image(file_id, chat_id, local_image_path)
 
-        with get_db_session() as db:
-            inserted = db.execute(
-                text("""
-                    INSERT INTO stg_raw_receipts (
-                        telegram_file_id, telegram_chat_id, image_url, ocr_raw_text,
-                        extracted_amount, extracted_date, extracted_merchant, parsed_status
-                    ) VALUES (
-                        :file_id, :chat_id, :image_url, :ocr_text,
-                        :amount, :tx_time, :merchant, :status
-                    )
-                    ON CONFLICT (telegram_file_id) DO NOTHING
-                    RETURNING id
-                """),
-                {
-                    "file_id": file_id,
-                    "chat_id": chat_id,
-                    "image_url": f"telegram://{file_id}",
-                    "ocr_text": ocr_text,
-                    "amount": abs(dto.amount) if dto else None,
-                    "tx_time": dto.transaction_time if dto else None,
-                    "merchant": dto.counterparty_name if dto else None,
-                    "status": "PARSED" if dto else "FAILED",
-                },
-            ).first()
+    @staticmethod
+    def format_receipt_response(result: dict, message_id: int) -> str:
+        image_ref = f"Ảnh trong tin nhắn #{message_id}"
 
-        if not inserted:
-            return {
-                "status": "duplicate",
-                "message": "Ảnh này đã được tiếp nhận trước đó; không nạp lại giao dịch.",
+        def display_value(value, fallback: str) -> str:
+            return str(value).strip() if value is not None and str(value).strip() else fallback
+
+        def receipt_details(extracted: dict) -> str:
+            return (
+                f"Mã giao dịch: {display_value(extracted.get('reference_code'), 'Chưa rõ')}\n"
+                f"Đơn vị/cửa hàng: {display_value(extracted.get('merchant'), 'Chưa rõ')}\n"
+                f"Tài khoản người gửi: {display_value(extracted.get('sender_account_number'), 'Chưa rõ')}\n"
+                f"Tài khoản người nhận: {display_value(extracted.get('receiver_account_number'), 'Chưa rõ')}\n"
+                f"Tài khoản chưa rõ vai trò: {display_value(extracted.get('unassigned_account_number'), 'Chưa rõ')}\n"
+                f"Ngân hàng gửi: {display_value(extracted.get('sender_bank_name'), 'Chưa rõ')}\n"
+                f"Ngân hàng nhận: {display_value(extracted.get('receiver_bank_name'), 'Chưa rõ')}\n"
+                f"Ngân hàng chưa rõ vai trò: {display_value(extracted.get('unassigned_bank_name'), 'Chưa rõ')}\n"
+                f"Loại giao dịch: {display_value(extracted.get('transaction_type'), 'Chưa rõ')}\n"
+                f"Nội dung/lời nhắn: {display_value(extracted.get('transaction_message'), 'Không có/không nhận diện được')}"
+            )
+
+        if result["status"] == "success":
+            extracted = result["extracted"]
+            status_labels = {
+                "SUCCESS": "Thành công (theo nội dung nhận diện trên ảnh)",
+                "UNKNOWN": "Không xác định được từ ảnh",
             }
+            transaction_status = status_labels.get(
+                extracted.get("transaction_status", "UNKNOWN"),
+                "Không xác định được từ ảnh",
+            )
+            header = "✅ ĐÃ GHI NHẬN VÀO HỆ THỐNG"
+            if extracted.get("transaction_status") == "UNKNOWN":
+                header = "⚠️ ĐÃ GHI NHẬN BIÊN LAI; TRẠNG THÁI CHƯA XÁC ĐỊNH"
+            return (
+                f"{image_ref}: {header}\n"
+                f"Trạng thái trên ảnh: {transaction_status}\n"
+                f"Số tiền: {extracted['amount']:,.0f} VND\n"
+                f"Ngày: {extracted['date']}\n"
+                f"Giờ: {extracted['time']}\n"
+                f"{receipt_details(extracted)}"
+            )
 
-        if not dto:
-            return {
-                "status": "failed",
-                "message": "Không nhận diện được số tiền hoặc ngày giao dịch hợp lệ từ ảnh biên lai.",
-            }
+        if result["status"] == "receipt_failed":
+            extracted = result["extracted"]
+            return (
+                f"❌ {image_ref}: ẢNH THỂ HIỆN GIAO DỊCH THẤT BẠI\n"
+                "Không ghi giao dịch này vào hệ thống.\n"
+                f"Số tiền nhận diện: {extracted['amount']:,.0f} VND\n"
+                f"Ngày: {extracted['date']}\n"
+                f"Giờ: {extracted['time']}\n"
+                f"{receipt_details(extracted)}"
+            )
 
-        summary = self.etl_runner.run(
-            [dto],
-            pipeline_name=f"Ingestion_Telegram_U{self.user_id}",
-            user_id=self.user_id,
-        )
-        if summary["failed"]:
-            return {
-                "status": "failed",
-                "message": "Đã đọc ảnh nhưng không thể nạp giao dịch vào PostgreSQL.",
-                "etl_summary": summary,
-            }
-        if summary["inserted"] == 0 and summary["deduplicated"] > 0:
-            return {
-                "status": "duplicate",
-                "message": "Giao dịch đã tồn tại; hệ thống đã ghi nhận là trùng và không nạp lại.",
-                "etl_summary": summary,
-            }
-
-        return {
-            "status": "success",
-            "extracted": {
-                "amount": abs(dto.amount),
-                "date": dto.transaction_time.isoformat(),
-                "merchant": dto.counterparty_name,
-                "description": dto.raw_description,
-            },
-            "etl_summary": summary,
-        }
+        if result["status"] == "duplicate":
+            response = f"ℹ️ {image_ref}: {result['message']}"
+            if result.get("extracted"):
+                response += f"\n{receipt_details(result['extracted'])}"
+            return response
+        response = f"⚠️ {image_ref}: Không ghi nhận được giao dịch. {result['message']}"
+        if result.get("extracted"):
+            response += f"\n{receipt_details(result['extracted'])}"
+        return response
 
     def start_polling(self):
         """Khởi động bot; chỉ xử lý ảnh từ TELEGRAM_CHAT_ID đã cấu hình."""
@@ -179,19 +179,13 @@ class FinanceTelegramBot:
                     update.effective_chat.id,
                     image_path,
                 )
-                if result["status"] == "success":
-                    ext = result["extracted"]
-                    await message.reply_text(
-                        f"Đã ghi nhận giao dịch!\n"
-                        f"- Số tiền: {ext['amount']:,.0f} VND\n"
-                        f"- Ngày: {ext['date']}\n"
-                        f"- Nội dung: {ext['description']}"
-                    )
-                else:
-                    await message.reply_text(result["message"])
+                await message.reply_text(
+                    self.format_receipt_response(result, message.message_id)
+                )
             except TimedOut:
                 logger.exception("Telegram timed out while downloading the receipt.")
                 await message.reply_text(
+                    f"Ảnh trong tin nhắn #{message.message_id}: "
                     "Tải ảnh từ Telegram bị quá thời gian chờ. Vui lòng thử gửi lại sau."
                 )
             except (
@@ -204,7 +198,9 @@ class FinanceTelegramBot:
             ):
                 logger.exception("Không thể xử lý ảnh biên lai Telegram.")
                 await message.reply_text(
-                    "Xử lý ảnh thất bại. Vui lòng kiểm tra log backend hoặc thử lại với ảnh rõ hơn."
+                    f"Ảnh trong tin nhắn #{message.message_id}: "
+                    "Xử lý thất bại; chưa thể xác nhận hoặc ghi nhận giao dịch. "
+                    "Vui lòng kiểm tra log backend hoặc thử lại với ảnh rõ hơn."
                 )
             finally:
                 Path(image_path).unlink(missing_ok=True)
