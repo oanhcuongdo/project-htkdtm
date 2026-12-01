@@ -1,18 +1,1335 @@
 {
   "model_type": "Hybrid Rule-Based + TF-IDF (Word 1-2 & Char 3-5) + Calibrated LinearSVC",
-  "trained_at": "2026-11-25T01:07:23.938625",
-  "total_samples": 1028,
-  "train_samples": 822,
-  "test_samples": 206,
-  "num_classes": 13,
+  "trained_at": "2026-12-01T17:51:51.688529",
+  "total_samples": 288,
+  "train_samples": 230,
+  "test_samples": 58,
+  "num_classes": 15,
+  "training_metadata": {
+    "data_source": "CURATED_VN_DATASET (synthetic, include_db=False)",
+    "include_db": false,
+    "random_seed": 42,
+    "python_version": "3.10.22",
+    "library_versions": {
+      "scikit-learn": "1.7.2",
+      "numpy": "2.2.6",
+      "joblib": "1.6.0"
+    },
+    "evaluation_limitations": [
+      "Du lieu huan luyen va tap danh gia doc lap (75 mau) deu la mo ta giao dich gia lap, chua ket noi PostgreSQL thuc te (include_db=False).",
+      "Khi include_db=False, metrics holdout 58 mau va curated_unseen cung danh gia tren 1 tap test holdout 58 mau; chi independent_benchmark (75 mau) la tap ngoai doc lap.",
+      "Kich thuoc mau moi lop con nho (16-24 mau/lop o tap huan luyen; 5 mau/lop o tap danh gia doc lap), chua bao phu het giao dich da nghia thuc te."
+    ]
+  },
   "metrics": {
-    "accuracy": 0.9854,
-    "f1_weighted": 0.9862,
-    "f1_macro": 0.9746,
-    "cv5_f1_mean": 0.9606,
-    "cv5_f1_std": 0.0161,
-    "curated_unseen_accuracy": 0.902,
-    "curated_unseen_f1_weighted": 0.8988
+    "accuracy": 0.8966,
+    "f1_weighted": 0.898,
+    "f1_macro": 0.8897,
+    "cv5_f1_mean": 0.9049,
+    "cv5_f1_std": 0.0319,
+    "curated_unseen_accuracy": 0.8966,
+    "curated_unseen_f1_weighted": 0.898
+  },
+  "independent_benchmark": {
+    "benchmark_name": "INDEPENDENT_VN_BENCHMARK_75",
+    "total_samples": 75,
+    "num_categories": 15,
+    "model_num_classes": 15,
+    "model_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "overlap_with_training_texts": 0,
+    "overlap_with_training_groups": 0,
+    "pure_ml_no_direction": {
+      "accuracy": 0.9733,
+      "f1_weighted": 0.9731,
+      "f1_macro": 0.9731,
+      "correct_count": 73,
+      "total_samples": 75,
+      "method_counts": {
+        "ml_nlp_tfidf": 75
+      },
+      "focus_categories": {
+        "9": {
+          "category_name": "Du lịch & Nghỉ dưỡng",
+          "correct": 5,
+          "support": 5,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1_score": 0.9091
+        },
+        "11": {
+          "category_name": "Chứng khoán & Tích lũy",
+          "correct": 5,
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        }
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "classification_report": {
+        "Ăn uống & Cà phê": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Tiền thuê nhà & Phòng trọ": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Điện nước & Internet": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Xăng xe & Đi lại": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Chăm sóc sức khỏe & Y tế": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Mua sắm & Đồ dùng": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Giải trí & Phim ảnh": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Gặp gỡ bạn bè & Tiệc tùng": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 5.0
+        },
+        "Du lịch & Nghỉ dưỡng": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 5.0
+        },
+        "Quỹ tiết kiệm dự phòng": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Chứng khoán & Tích lũy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Lương cố định hàng tháng": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Thưởng & Thu nhập ngoài (Freelance)": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Lãi tiền gửi & Cổ tức": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Chuyển tiền nội bộ giữa các ví": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "accuracy": 0.9733333333333334,
+        "macro avg": {
+          "precision": 0.9777777777777779,
+          "recall": 0.9733333333333333,
+          "f1-score": 0.973063973063973,
+          "support": 75.0
+        },
+        "weighted avg": {
+          "precision": 0.9777777777777779,
+          "recall": 0.9733333333333334,
+          "f1-score": 0.9730639730639731,
+          "support": 75.0
+        }
+      }
+    },
+    "pure_ml_with_direction": {
+      "accuracy": 0.9733,
+      "f1_weighted": 0.9731,
+      "f1_macro": 0.9731,
+      "correct_count": 73,
+      "total_samples": 75,
+      "method_counts": {
+        "ml_nlp_tfidf": 70,
+        "direction_transfer": 5
+      },
+      "focus_categories": {
+        "9": {
+          "category_name": "Du lịch & Nghỉ dưỡng",
+          "correct": 5,
+          "support": 5,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1_score": 0.9091
+        },
+        "11": {
+          "category_name": "Chứng khoán & Tích lũy",
+          "correct": 5,
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        }
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "classification_report": {
+        "Ăn uống & Cà phê": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Tiền thuê nhà & Phòng trọ": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Điện nước & Internet": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Xăng xe & Đi lại": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Chăm sóc sức khỏe & Y tế": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Mua sắm & Đồ dùng": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Giải trí & Phim ảnh": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Gặp gỡ bạn bè & Tiệc tùng": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 5.0
+        },
+        "Du lịch & Nghỉ dưỡng": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 5.0
+        },
+        "Quỹ tiết kiệm dự phòng": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Chứng khoán & Tích lũy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Lương cố định hàng tháng": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Thưởng & Thu nhập ngoài (Freelance)": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Lãi tiền gửi & Cổ tức": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Chuyển tiền nội bộ giữa các ví": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "accuracy": 0.9733333333333334,
+        "macro avg": {
+          "precision": 0.9777777777777779,
+          "recall": 0.9733333333333333,
+          "f1-score": 0.973063973063973,
+          "support": 75.0
+        },
+        "weighted avg": {
+          "precision": 0.9777777777777779,
+          "recall": 0.9733333333333334,
+          "f1-score": 0.9730639730639731,
+          "support": 75.0
+        }
+      }
+    },
+    "hybrid_with_direction": {
+      "accuracy": 0.9733,
+      "f1_weighted": 0.9731,
+      "f1_macro": 0.9731,
+      "correct_count": 73,
+      "total_samples": 75,
+      "method_counts": {
+        "ml_nlp_tfidf": 67,
+        "rule_based": 4,
+        "direction_transfer": 4
+      },
+      "focus_categories": {
+        "9": {
+          "category_name": "Du lịch & Nghỉ dưỡng",
+          "correct": 5,
+          "support": 5,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1_score": 0.9091
+        },
+        "11": {
+          "category_name": "Chứng khoán & Tích lũy",
+          "correct": 5,
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0
+        }
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "classification_report": {
+        "Ăn uống & Cà phê": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Tiền thuê nhà & Phòng trọ": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Điện nước & Internet": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Xăng xe & Đi lại": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Chăm sóc sức khỏe & Y tế": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Mua sắm & Đồ dùng": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
+          "support": 5.0
+        },
+        "Giải trí & Phim ảnh": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Gặp gỡ bạn bè & Tiệc tùng": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 5.0
+        },
+        "Du lịch & Nghỉ dưỡng": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 5.0
+        },
+        "Quỹ tiết kiệm dự phòng": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Chứng khoán & Tích lũy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Lương cố định hàng tháng": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Thưởng & Thu nhập ngoài (Freelance)": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Lãi tiền gửi & Cổ tức": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "Chuyển tiền nội bộ giữa các ví": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "accuracy": 0.9733333333333334,
+        "macro avg": {
+          "precision": 0.9777777777777779,
+          "recall": 0.9733333333333333,
+          "f1-score": 0.973063973063973,
+          "support": 75.0
+        },
+        "weighted avg": {
+          "precision": 0.9777777777777779,
+          "recall": 0.9733333333333334,
+          "f1-score": 0.9730639730639731,
+          "support": 75.0
+        }
+      }
+    }
+  },
+  "leakage_audit": {
+    "split_strategy": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
+    "calibration_cv": "StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=42)",
+    "tfidf_fit_scope": "per_calibration_fold_train_only",
+    "db_samples_added": 0,
+    "curated_eval_same_as_main_test": true,
+    "curated_eval_is_independent_from_main_test": false,
+    "curated_eval_note": "Khong co du lieu DB bo sung; curated_unseen dang dung cung tap test holdout 58 mau voi tap chinh (khong phai tap doc lap thu hai).",
+    "dataset": {
+      "input_samples": 288,
+      "unique_samples": 288,
+      "raw_duplicate_count": 0,
+      "preprocessed_duplicate_count": 0,
+      "label_conflict_count": 0,
+      "label_conflicts": [],
+      "num_groups": 288,
+      "grouped_variant_groups": 0,
+      "grouped_variant_samples": 0
+    },
+    "curated_dataset": {
+      "input_samples": 288,
+      "unique_samples": 288,
+      "raw_duplicate_count": 0,
+      "preprocessed_duplicate_count": 0,
+      "label_conflict_count": 0,
+      "label_conflicts": [],
+      "num_groups": 288,
+      "grouped_variant_groups": 0,
+      "grouped_variant_samples": 0
+    },
+    "group_overlap_count": 0,
+    "text_overlap_count": 0,
+    "curated_group_overlap_count": 0,
+    "curated_text_overlap_count": 0,
+    "cv_fold_group_overlaps": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_cv_group_overlap": 0,
+    "calibration_fold_group_overlaps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_calibration_group_overlap": 0
   },
   "kpi_target_f1": 0.85,
   "kpi_passed": true,
@@ -50,8 +1367,16 @@
       "category_name": "Gặp gỡ bạn bè & Tiệc tùng"
     },
     {
+      "category_id": 9,
+      "category_name": "Du lịch & Nghỉ dưỡng"
+    },
+    {
       "category_id": 10,
       "category_name": "Quỹ tiết kiệm dự phòng"
+    },
+    {
+      "category_id": 11,
+      "category_name": "Chứng khoán & Tích lũy"
     },
     {
       "category_id": 12,
@@ -72,22 +1397,6 @@
   ],
   "confusion_matrix": [
     [
-      64,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
       5,
       0,
       0,
@@ -95,64 +1404,24 @@
       0,
       0,
       0,
-      0,
-      0,
       1,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      8,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      22,
-      0,
-      0,
-      0,
       0,
       0,
       0,
       1,
       0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      15,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0
     ],
     [
       0,
+      4,
       0,
       0,
       0,
       0,
-      25,
+      0,
+      0,
       0,
       0,
       0,
@@ -164,11 +1433,81 @@
     [
       0,
       0,
+      1,
       0,
       0,
       0,
       0,
-      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
       0,
       0,
       0,
@@ -184,7 +1523,9 @@
       0,
       0,
       0,
-      17,
+      3,
+      0,
+      0,
       0,
       0,
       0,
@@ -200,7 +1541,9 @@
       0,
       0,
       0,
-      6,
+      2,
+      0,
+      0,
       0,
       0,
       0,
@@ -216,7 +1559,9 @@
       0,
       0,
       0,
-      6,
+      1,
+      0,
+      0,
       0,
       0,
       0
@@ -229,10 +1574,12 @@
       0,
       0,
       0,
+      1,
       0,
       0,
+      5,
       0,
-      8,
+      0,
       0,
       0
     ],
@@ -249,6 +1596,8 @@
       0,
       0,
       3,
+      0,
+      0,
       0
     ],
     [
@@ -262,102 +1611,150 @@
       0,
       0,
       0,
-      1,
       0,
-      8
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
     ]
   ],
   "classification_report": {
     "Ăn uống & Cà phê": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 64.0
+      "precision": 0.8333333333333334,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.7692307692307693,
+      "support": 7.0
     },
     "Tiền thuê nhà & Phòng trọ": {
       "precision": 1.0,
-      "recall": 0.8333333333333334,
-      "f1-score": 0.9090909090909091,
-      "support": 6.0
-    },
-    "Điện nước & Internet": {
-      "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
-      "support": 8.0
+      "support": 4.0
+    },
+    "Điện nước & Internet": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1-score": 0.6666666666666666,
+      "support": 1.0
     },
     "Xăng xe & Đi lại": {
       "precision": 1.0,
-      "recall": 0.9565217391304348,
-      "f1-score": 0.9777777777777777,
-      "support": 23.0
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
     },
     "Chăm sóc sức khỏe & Y tế": {
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
-      "support": 15.0
+      "support": 1.0
     },
     "Mua sắm & Đồ dùng": {
       "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 25.0
+      "recall": 0.5714285714285714,
+      "f1-score": 0.7272727272727273,
+      "support": 7.0
     },
     "Giải trí & Phim ảnh": {
-      "precision": 1.0,
+      "precision": 0.5,
       "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 16.0
+      "f1-score": 0.6666666666666666,
+      "support": 1.0
     },
     "Gặp gỡ bạn bè & Tiệc tùng": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1-score": 0.75,
+      "support": 3.0
+    },
+    "Du lịch & Nghỉ dưỡng": {
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
-      "support": 17.0
+      "support": 2.0
     },
     "Quỹ tiết kiệm dự phòng": {
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
+      "support": 1.0
+    },
+    "Chứng khoán & Tích lũy": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
       "support": 6.0
     },
     "Lương cố định hàng tháng": {
-      "precision": 1.0,
+      "precision": 0.75,
       "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 6.0
+      "f1-score": 0.8571428571428571,
+      "support": 3.0
     },
     "Thưởng & Thu nhập ngoài (Freelance)": {
-      "precision": 0.7272727272727273,
-      "recall": 1.0,
-      "f1-score": 0.8421052631578947,
-      "support": 8.0
-    },
-    "Lãi tiền gửi & Cổ tức": {
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
       "support": 3.0
     },
+    "Lãi tiền gửi & Cổ tức": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
     "Chuyển tiền nội bộ giữa các ví": {
       "precision": 1.0,
-      "recall": 0.8888888888888888,
-      "f1-score": 0.9411764705882353,
-      "support": 9.0
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
     },
-    "accuracy": 0.9854368932038835,
+    "accuracy": 0.896551724137931,
     "macro avg": {
-      "precision": 0.979020979020979,
-      "recall": 0.9752879970271275,
-      "f1-score": 0.974626955431909,
-      "support": 206.0
+      "precision": 0.8788888888888889,
+      "recall": 0.9412698412698413,
+      "f1-score": 0.8897380397380397,
+      "support": 58.0
     },
     "weighted avg": {
-      "precision": 0.9894086496028244,
-      "recall": 0.9854368932038835,
-      "f1-score": 0.9861692460387942,
-      "support": 206.0
+      "precision": 0.9290229885057473,
+      "recall": 0.896551724137931,
+      "f1-score": 0.8980143419798592,
+      "support": 58.0
     }
   }
 }

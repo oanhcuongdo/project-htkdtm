@@ -6,12 +6,14 @@ nhằm đạt mục tiêu KPI Đề cương: Accuracy / F1-Score >= 85% trên ch
 
 import json
 import os
+import platform
 import re
 from collections import Counter, defaultdict
 from datetime import datetime
 from typing import Dict, Any, List, Optional, Tuple
 import joblib
 import numpy as np
+import sklearn
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
@@ -19,6 +21,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
 
+from .eval_benchmark import INDEPENDENT_VN_BENCHMARK, evaluate_classifier_on_benchmark
 from .nlp_classifier import EVAL_PATH, MODEL_DIR, MODEL_PATH
 from .rule_based_matcher import CATEGORY_NAMES
 from .vietnamese_text import preprocess_banking_text
@@ -704,6 +707,30 @@ def train_and_evaluate_classifier(save_model: bool = True, include_db: bool = Tr
     all_cal_overlaps = list(holdout_cal_overlaps) + list(final_cal_overlaps)
     max_cal_overlap = max([cv_inner_cal_max_overlap] + all_cal_overlaps) if all_cal_overlaps else cv_inner_cal_max_overlap
 
+    independent_benchmark_report = evaluate_classifier_on_benchmark(
+        final_pipe,
+        benchmark=INDEPENDENT_VN_BENCHMARK,
+        training_texts=X_all,
+        training_groups=g_all,
+    )
+
+    training_metadata = {
+        "data_source": "CURATED_VN_DATASET + PostgreSQL fact_transactions" if include_db else "CURATED_VN_DATASET (synthetic, include_db=False)",
+        "include_db": bool(include_db),
+        "random_seed": 42,
+        "python_version": platform.python_version(),
+        "library_versions": {
+            "scikit-learn": sklearn.__version__,
+            "numpy": np.__version__,
+            "joblib": joblib.__version__,
+        },
+        "evaluation_limitations": [
+            "Du lieu huan luyen va tap danh gia doc lap (75 mau) deu la mo ta giao dich gia lap, chua ket noi PostgreSQL thuc te (include_db=False).",
+            "Khi include_db=False, metrics holdout 58 mau va curated_unseen cung danh gia tren 1 tap test holdout 58 mau; chi independent_benchmark (75 mau) la tap ngoai doc lap.",
+            "Kich thuoc mau moi lop con nho (16-24 mau/lop o tap huan luyen; 5 mau/lop o tap danh gia doc lap), chua bao phu het giao dich da nghia thuc te.",
+        ],
+    }
+
     eval_summary = {
         "model_type": "Hybrid Rule-Based + TF-IDF (Word 1-2 & Char 3-5) + Calibrated LinearSVC",
         "trained_at": datetime.now().isoformat(),
@@ -711,6 +738,7 @@ def train_and_evaluate_classifier(save_model: bool = True, include_db: bool = Tr
         "train_samples": len(X_train),
         "test_samples": len(X_test),
         "num_classes": len(unique_labels),
+        "training_metadata": training_metadata,
         "metrics": {
             "accuracy": accuracy,
             "f1_weighted": f1_weighted,
@@ -720,6 +748,7 @@ def train_and_evaluate_classifier(save_model: bool = True, include_db: bool = Tr
             "curated_unseen_accuracy": curated_acc,
             "curated_unseen_f1_weighted": curated_f1_weighted,
         },
+        "independent_benchmark": independent_benchmark_report,
         "leakage_audit": {
             "split_strategy": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
             "calibration_cv": "StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=42)",
