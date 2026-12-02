@@ -22,6 +22,7 @@ Kho tài liệu này chứa toàn bộ các đặc tả kỹ thuật, kiến tr�
 | **11** | [11_ke_hoach_superset_embedded_multi_tenant.md](file:///d:/HTKDTM/project-htkdtm/nhom13-65httt/docs/11_ke_hoach_superset_embedded_multi_tenant.md) | - Kế hoạch nâng cấp Apache Superset 6.1.0 sang mô hình **Embedded BI + Guest Token + Row-Level Security (RLS)** theo `user_id`.<br>- Bổ sung `user_id` cho cả 8 Semantic Views, bỏ hoàn toàn màn hình đăng nhập `admin`, tích hợp `@superset-ui/embedded-sdk` vào React Portal. |
 | **14** | [14_huong_dan_thuat_toan_nlp.md](14_huong_dan_thuat_toan_nlp.md) | - Hướng dẫn chi tiết thuật toán phân loại giao dịch tiếng Việt (Hybrid Rule-based + Word/Char TF-IDF + Calibrated LinearSVC), ràng buộc `INCOME`/`EXPENSE`/`TRANSFER`, 15 danh mục seed và tích hợp AI API/ETL. |
 | **15** | [15_phuong_phap_danh_gia_nlp.md](15_phuong_phap_danh_gia_nlp.md) | - Phương pháp đánh giá mô hình NLP: kiểm soát data leakage (`StratifiedGroupKFold`, cô lập TF-IDF theo calibration fold), Holdout 58 mẫu, Benchmark độc lập 75 mẫu, so sánh model cũ 13 lớp vs mới 15 lớp và Confusion Matrix. |
+| **16** | [16_huong_dan_va_danh_gia_anomaly_detection.md](16_huong_dan_va_danh_gia_anomaly_detection.md) | - Hướng dẫn thuật toán và đánh giá module phát hiện bất thường: Z-score theo danh mục ($O(N \log N)$, chống masking & future leakage), Isolation Forest (`batch` vs `historical`), Ensemble Score, cô lập `user_id` và so sánh trên benchmark 104 giao dịch giả lập. |
 
 ---
 
