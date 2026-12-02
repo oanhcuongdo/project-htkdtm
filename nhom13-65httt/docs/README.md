@@ -21,6 +21,7 @@ Kho tài liệu này chứa toàn bộ các đặc tả kỹ thuật, kiến tr�
 | **10** | [10_thiet_ke_module_ai.md](file:///d:/HTKDTM/project-htkdtm/nhom13-65httt/docs/10_thiet_ke_module_ai.md) | - Thiết kế chi tiết module AI phân tích giao dịch (phân loại, phát hiện bất thường, dự báo, burn-rate & cô lập đa người dùng). |
 | **11** | [11_ke_hoach_superset_embedded_multi_tenant.md](file:///d:/HTKDTM/project-htkdtm/nhom13-65httt/docs/11_ke_hoach_superset_embedded_multi_tenant.md) | - Kế hoạch nâng cấp Apache Superset 6.1.0 sang mô hình **Embedded BI + Guest Token + Row-Level Security (RLS)** theo `user_id`.<br>- Bổ sung `user_id` cho cả 8 Semantic Views, bỏ hoàn toàn màn hình đăng nhập `admin`, tích hợp `@superset-ui/embedded-sdk` vào React Portal. |
 | **14** | [14_huong_dan_thuat_toan_nlp.md](14_huong_dan_thuat_toan_nlp.md) | - Hướng dẫn chi tiết thuật toán phân loại giao dịch tiếng Việt (Hybrid Rule-based + Word/Char TF-IDF + Calibrated LinearSVC), ràng buộc `INCOME`/`EXPENSE`/`TRANSFER`, 15 danh mục seed và tích hợp AI API/ETL. |
+| **15** | [15_phuong_phap_danh_gia_nlp.md](15_phuong_phap_danh_gia_nlp.md) | - Phương pháp đánh giá mô hình NLP: kiểm soát data leakage (`StratifiedGroupKFold`, cô lập TF-IDF theo calibration fold), Holdout 58 mẫu, Benchmark độc lập 75 mẫu, so sánh model cũ 13 lớp vs mới 15 lớp và Confusion Matrix. |
 
 ---
 
