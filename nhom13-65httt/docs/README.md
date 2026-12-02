@@ -20,6 +20,7 @@ Kho tài liệu này chứa toàn bộ các đặc tả kỹ thuật, kiến tr�
 | **09** | [09_thiet_ke_giao_dien_landing_page_brand_estonia.md](file:///d:/HTKDTM/project-htkdtm/nhom13-65httt/docs/09_thiet_ke_giao_dien_landing_page_brand_estonia.md) | - Phân tích hệ thống thiết kế Brand Estonia (`brand.estonia.ee` / DDS 2.0): Estonian Blue, Boulders, Aino Typography, Rändrahnud & Broken Line.<br>- Đặc tả chi tiết 8 phân khu Landing Page, luồng chuyển tiếp sang Đăng nhập/Đăng ký & đồng bộ Design Tokens cho React/Tailwind. |
 | **10** | [10_thiet_ke_module_ai.md](file:///d:/HTKDTM/project-htkdtm/nhom13-65httt/docs/10_thiet_ke_module_ai.md) | - Thiết kế chi tiết module AI phân tích giao dịch (phân loại, phát hiện bất thường, dự báo, burn-rate & cô lập đa người dùng). |
 | **11** | [11_ke_hoach_superset_embedded_multi_tenant.md](file:///d:/HTKDTM/project-htkdtm/nhom13-65httt/docs/11_ke_hoach_superset_embedded_multi_tenant.md) | - Kế hoạch nâng cấp Apache Superset 6.1.0 sang mô hình **Embedded BI + Guest Token + Row-Level Security (RLS)** theo `user_id`.<br>- Bổ sung `user_id` cho cả 8 Semantic Views, bỏ hoàn toàn màn hình đăng nhập `admin`, tích hợp `@superset-ui/embedded-sdk` vào React Portal. |
+| **14** | [14_huong_dan_thuat_toan_nlp.md](14_huong_dan_thuat_toan_nlp.md) | - Hướng dẫn chi tiết thuật toán phân loại giao dịch tiếng Việt (Hybrid Rule-based + Word/Char TF-IDF + Calibrated LinearSVC), ràng buộc `INCOME`/`EXPENSE`/`TRANSFER`, 15 danh mục seed và tích hợp AI API/ETL. |
 
 ---
 
