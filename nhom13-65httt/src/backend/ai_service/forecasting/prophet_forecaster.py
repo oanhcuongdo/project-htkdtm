@@ -311,8 +311,24 @@ class CashflowForecaster:
 
         mape_eval = cls._evaluate_monthly_mape(clean_df)
 
-        # Làm mượt các điểm đột biến bất thường (> phân vị 95% của các ngày có chi tiêu > 0)
+        clean_fixed: Dict[int, float] = {}
+        if fixed_day_avg:
+            for day_num, amt in fixed_day_avg.items():
+                try:
+                    d_int = int(day_num)
+                    a_val = float(amt)
+                    if 1 <= d_int <= 31 and math.isfinite(a_val) and a_val > 0:
+                        clean_fixed[d_int] = a_val
+                except (TypeError, ValueError):
+                    continue
+
+        # Tách thành phần chi cố định định kỳ khỏi chuỗi nền trước khi khớp SARIMAX để tránh tính trùng (double-counting)
         series = clean_df["regular_expense"].copy()
+        if clean_fixed:
+            fixed_deduction = clean_df["full_date"].dt.day.map(lambda d: clean_fixed.get(int(d), 0.0))
+            series = (series - fixed_deduction).clip(lower=0.0)
+
+        # Làm mượt các điểm đột biến bất thường (> phân vị 95% của các ngày có chi tiêu > 0)
         positive_days = series[series > 0]
         cap_val = float(np.percentile(positive_days, cls.WINSORIZE_PERCENTILE)) if len(positive_days) > 0 else 0.0
         y_train = series.clip(lower=0.0, upper=cap_val).values.astype(float)
@@ -377,17 +393,6 @@ class CashflowForecaster:
             if not sarimax_ok:
                 mean_pred, lower, upper = cls._day_of_week_fallback(clean_df["full_date"], y_train, future_dates)
                 model_used = "DayOfWeek_MovingAverage_Fallback"
-
-        clean_fixed: Dict[int, float] = {}
-        if fixed_day_avg:
-            for day_num, amt in fixed_day_avg.items():
-                try:
-                    d_int = int(day_num)
-                    a_val = float(amt)
-                    if 1 <= d_int <= 31 and math.isfinite(a_val) and a_val > 0:
-                        clean_fixed[d_int] = a_val
-                except (TypeError, ValueError):
-                    continue
 
         forecast_rows: List[Dict[str, Any]] = []
         for idx, f_date in enumerate(future_dates):
