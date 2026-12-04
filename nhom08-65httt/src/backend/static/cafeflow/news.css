@@ -1,0 +1,138 @@
+
+.news-filter {
+    padding: 1.25rem;
+    margin-bottom: 1.75rem;
+}
+
+.news-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.news-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.news-reset {
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.news-results h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.news-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.news-pagination a {
+    font-weight: 600;
+}
+
+/* News detail page */
+.news-detail-page {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.news-detail-back {
+    margin-bottom: 1.25rem;
+}
+
+.news-detail-back a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.news-detail-card {
+    padding: 2rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+}
+
+.news-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+}
+
+.news-detail-meta span {
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    background: #f3f4f6;
+}
+
+.news-detail-title {
+    font-size: 1.75rem;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+.news-detail-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.news-detail-content h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.news-detail-content p {
+    line-height: 1.8;
+    color: #374151;
+}
+
+.news-detail-source {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.news-detail-source a {
+    margin-left: 0.5rem;
+    font-weight: 600;
+}
+
+@media (max-width: 780px) {
+    .news-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-filter-actions {
+        flex-wrap: wrap;
+    }
+
+    .news-detail-card {
+        padding: 1.25rem;
+    }
+
+    .news-detail-title {
+        font-size: 1.4rem;
+    }
+
+    .news-detail-dates {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

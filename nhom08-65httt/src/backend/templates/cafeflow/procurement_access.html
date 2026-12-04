@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Kế hoạch thu mua | CafeFlow Market BI{% endblock %}
+{% block section_title %}Kế hoạch thu mua{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'cafeflow/procurement.css' %}">{% endblock %}
+
+{% block content %}
+<div class="procurement">
+  <section class="card procurement-card procurement-access">
+    {% if form %}
+      <h1>Đăng nhập để tính chi phí thu mua</h1>
+      <p class="procurement-note">Dùng tài khoản được cấp quyền Admin hoặc Analyst.</p>
+      <form method="post" class="procurement-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+          <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+        {% endfor %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="button">Đăng nhập</button>
+      </form>
+    {% else %}
+      <h1>Bạn chưa có quyền truy cập</h1>
+      <p class="procurement-note">Trang Kế hoạch thu mua dành cho tài khoản Admin hoặc Analyst.</p>
+      <a href="{% url 'overview' %}">Về Tổng quan</a>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Kế hoạch thu mua | CafeFlow Market BI{% endblock %}
+{% block section_title %}Kế hoạch thu mua{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'cafeflow/procurement.css' %}">{% endblock %}
+{% block content %}
+<div class="procurement procurement-workspace">
+  {% block procurement_content %}{% endblock %}
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ news.title|default:"Tin thị trường" }} | CafeFlow{% endblock %}
+
+{% block section_title %}Tin thị trường{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'cafeflow/news.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="news-detail-page">
+
+    <div class="news-detail-back">
+        <a href="{% url 'news-list' %}">← Quay lại danh sách tin tức</a>
+    </div>
+
+    {% if load_error %}
+    <div class="card empty-state" role="alert">
+        <h1>Không thể tải tin tức</h1>
+        <p>{{ load_error }}</p>
+    </div>
+    {% else %}
+    <article class="news-detail-card">
+
+        <div class="news-detail-meta">
+            <span class="news-source">
+                {{ news.source.name }}
+            </span>
+
+            {% if news.topic %}
+                <span class="news-topic">
+                    {{ news.topic }}
+                </span>
+            {% endif %}
+
+            <span class="news-quality">
+                {{ news.get_quality_status_display }}
+            </span>
+            <span>Chưa phân tích AI</span>
+        </div>
+
+        <h1 class="news-detail-title">
+            {{ news.title }}
+        </h1>
+
+        <div class="news-detail-dates">
+            <span>
+                Ngày đăng:
+                {% if news.published_at %}
+                    {{ news.published_at|date:"d/m/Y H:i" }}
+                {% else %}
+                    Chưa có thông tin
+                {% endif %}
+            </span>
+
+            <span>
+                Ngày thu thập:
+                {{ news.collected_at|date:"d/m/Y H:i" }}
+            </span>
+        </div>
+
+        <div class="news-detail-source">
+            <strong>Nguồn bài viết:</strong>
+            {% if source_url %}
+                <a href="{{ source_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Xem bài viết gốc
+                </a>
+            {% else %}
+                <span>Không có liên kết nguồn an toàn.</span>
+            {% endif %}
+        </div>
+
+    </article>
+    {% endif %}
+</div>
+{% endblock %}

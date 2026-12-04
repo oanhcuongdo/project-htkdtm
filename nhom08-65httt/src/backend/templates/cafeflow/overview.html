@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Tổng quan | CafeFlow Market BI{% endblock %}
+{% block section_title %}Tổng quan{% endblock %}
+
+{% block content %}
+  <header class="page-heading overview-hero">
+    <div>
+      <h1>Tổng quan thị trường</h1>
+      <p>Theo dõi giá cà phê, phân tích biến động thị trường và cung cấp dữ liệu hỗ trợ quyết định thu mua.</p>
+    </div>
+    <a class="button" href="{% url 'price-page' %}">Mở các bảng giá</a>
+  </header>
+
+  <section class="overview-section" aria-labelledby="market-kpis-title">
+    <h2 id="market-kpis-title">KPI thị trường</h2>
+    <div class="overview-grid">
+      <article class="card overview-panel" aria-labelledby="ico-kpi-title">
+        <h3 id="ico-kpi-title">Giá ICO gần nhất</h3>
+        {% if ico_price %}
+          <p class="overview-kpi">
+            <strong>{{ ico_price.value|floatformat:"-4" }}</strong>
+            <span>{% if ico_price.unit == "usd_cent_per_lb" %}US cents/lb{% else %}{{ ico_price.unit }}{% endif %}</span>
+          </p>
+          <dl class="overview-kpi-meta">
+            <dt>Ngày hiệu lực</dt>
+            <dd><time datetime="{{ ico_price.effective_date|date:'Y-m-d' }}">{{ ico_price.effective_date|date:"d/m/Y" }}</time></dd>
+            <dt>Nguồn</dt>
+            <dd><a href="{{ ico_price.source_url }}">{{ ico_price.source_name }}</a></dd>
+          </dl>
+        {% else %}
+          <p class="overview-state">Chưa có dữ liệu</p>
+        {% endif %}
+        <p class="overview-state">Giá chỉ báo Robustas của ICO. Giá kỳ hạn ICE là một loại giá riêng.</p>
+      </article>
+      <article class="card overview-panel" aria-labelledby="ico-change-title">
+        <h3 id="ico-change-title">Biến động giá</h3>
+        {% if ico_change %}
+          <p class="overview-kpi overview-change--{{ ico_change.direction }}">
+            <strong>{{ ico_change.percentage|floatformat:"4" }}%</strong>
+            <span>
+              {% if ico_change.direction == "increase" %}
+                <span aria-hidden="true">↑</span> Tăng
+              {% elif ico_change.direction == "decrease" %}
+                <span aria-hidden="true">↓</span> Giảm
+              {% else %}
+                <span aria-hidden="true">=</span> Không đổi
+              {% endif %}
+            </span>
+          </p>
+          <dl class="overview-kpi-meta overview-change-meta">
+            <dt>Chênh lệch</dt>
+            <dd>{% if ico_change.direction == "increase" %}+{% endif %}{{ ico_change.difference|floatformat:"4" }}
+              {% if ico_price.unit == "usd_cent_per_lb" %}US cents/lb{% else %}{{ ico_price.unit }}{% endif %}
+            </dd>
+            <dt>Giá mới</dt>
+            <dd>
+              <span>{{ ico_price.value|floatformat:"-4" }}</span>
+              <time datetime="{{ ico_price.effective_date|date:'Y-m-d' }}">{{ ico_price.effective_date|date:"d/m/Y" }}</time>
+            </dd>
+            <dt>Giá trước</dt>
+            <dd>
+              <span>{{ ico_previous_price.value|floatformat:"-4" }}</span>
+              <time datetime="{{ ico_previous_price.effective_date|date:'Y-m-d' }}">{{ ico_previous_price.effective_date|date:"d/m/Y" }}</time>
+            </dd>
+          </dl>
+        {% else %}
+          <p class="overview-state">Chưa đủ dữ liệu</p>
+        {% endif %}
+      </article>
+    </div>
+  </section>
+
+  {% include "cafeflow/price_history.html" %}
+  {% include "cafeflow/source_status.html" %}
+
+  <section class="card overview-panel overview-section" aria-labelledby="workflows-title">
+    <h2 id="workflows-title">Phân hệ nghiệp vụ</h2>
+    <p class="overview-state">Các phân hệ sau chưa triển khai.</p>
+    <ul class="overview-modules">
+      <li>Kế hoạch thu mua</li>
+      <li>Tin thị trường</li>
+      <li>Cảnh báo</li>
+      <li>Dashboard BI</li>
+    </ul>
+  </section>
+{% endblock %}

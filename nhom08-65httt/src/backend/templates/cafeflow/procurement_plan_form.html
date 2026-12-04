@@ -1,0 +1,20 @@
+{% extends "cafeflow/procurement_workspace.html" %}
+{% block procurement_content %}
+<header class="page-heading">
+  <div>
+    {% if plan %}<a href="{% url 'procurement-plan-detail' plan.pk %}">Quay lại kế hoạch</a>{% else %}<a href="{% url 'procurement-plan-list' %}">Quay lại danh sách</a>{% endif %}
+    <h1>{% if plan %}Chỉnh sửa kế hoạch{% else %}Tạo kế hoạch{% endif %}</h1>
+  </div>
+</header>
+<section class="card procurement-card procurement-editor">
+  <form method="post" class="procurement-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+    {% for field in form.visible_fields %}
+      {% include "cafeflow/procurement_field.html" with field=field only %}
+    {% endfor %}
+    <button class="button" type="submit">Lưu kế hoạch</button>
+  </form>
+</section>
+{% endblock %}

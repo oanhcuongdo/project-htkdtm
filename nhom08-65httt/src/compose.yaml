@@ -1,0 +1,132 @@
+name: cafeflow-nhom08
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cafeflow}
+      POSTGRES_USER: ${POSTGRES_USER:-cafeflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  web:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,web}
+      POSTGRES_DB: ${POSTGRES_DB:-cafeflow}
+      POSTGRES_USER: ${POSTGRES_USER:-cafeflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_HOST: db
+      VCB_XML_URL: ${VCB_XML_URL:-https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx?b=10}
+      N8N_INTERNAL_TOKEN: ${N8N_INTERNAL_TOKEN:-}
+      CAFEFLOW_BI_DASHBOARD_URL: ${CAFEFLOW_BI_DASHBOARD_URL:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${DJANGO_PORT:-8000}:8000"
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000 --noreload"]
+
+  n8n:
+    image: n8nio/n8n:1.106.3
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      GENERIC_TIMEZONE: Asia/Ho_Chi_Minh
+      N8N_HOST: 127.0.0.1
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      N8N_SECURE_COOKIE: "false"
+      EXECUTIONS_DATA_SAVE_ON_ERROR: all
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: all
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "336"
+    depends_on:
+      web:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    volumes:
+      - n8n-data:/home/node/.n8n
+
+  superset-db-init:
+    image: postgres:17
+    restart: "no"
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: ${POSTGRES_USER:-cafeflow}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PGDATABASE: ${POSTGRES_DB:-cafeflow}
+      SUPERSET_META_DB: ${SUPERSET_META_DB:-superset_meta}
+      SUPERSET_META_USER: ${SUPERSET_META_USER:-superset_meta}
+      SUPERSET_META_PASSWORD: ${SUPERSET_META_PASSWORD:?Set SUPERSET_META_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - |
+        psql -v ON_ERROR_STOP=1 -v meta_user="$$SUPERSET_META_USER" -v meta_pass="$$SUPERSET_META_PASSWORD" -v meta_db="$$SUPERSET_META_DB" -v app_db="$$PGDATABASE" -v app_user="$$PGUSER" <<'SQL'
+        SELECT format('CREATE ROLE %I LOGIN PASSWORD %L', :'meta_user', :'meta_pass')
+        WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = :'meta_user') \gexec
+        SELECT format('ALTER ROLE %I WITH PASSWORD %L', :'meta_user', :'meta_pass') \gexec
+        SELECT format('CREATE DATABASE %I OWNER %I', :'meta_db', :'meta_user')
+        WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = :'meta_db') \gexec
+        SELECT format('REVOKE ALL ON DATABASE %I FROM PUBLIC', :'app_db') \gexec
+        SELECT format('REVOKE ALL ON DATABASE %I FROM %I', :'app_db', :'meta_user') \gexec
+        SELECT format('GRANT ALL ON DATABASE %I TO %I', :'app_db', :'app_user') \gexec
+        SQL
+
+  superset:
+    build:
+      context: ./superset
+      dockerfile: Dockerfile
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Set SUPERSET_SECRET_KEY in .env}
+      SUPERSET_META_HOST: db
+      SUPERSET_META_PORT: "5432"
+      SUPERSET_META_DB: ${SUPERSET_META_DB:-superset_meta}
+      SUPERSET_META_USER: ${SUPERSET_META_USER:-superset_meta}
+      SUPERSET_META_PASSWORD: ${SUPERSET_META_PASSWORD:?Set SUPERSET_META_PASSWORD in .env}
+      SUPERSET_ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME:-}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:-}
+      SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL:-}
+      POSTGRES_DB: ${POSTGRES_DB:-cafeflow}
+      SUPERSET_BI_DB_HOST: db
+      SUPERSET_BI_DB_PORT: "5432"
+      SUPERSET_BI_DB_USER: ${SUPERSET_BI_DB_USER:-cafeflow_bi_ro}
+      SUPERSET_BI_DB_PASSWORD: ${SUPERSET_BI_DB_PASSWORD:-}
+      SUPERSET_ANALYST_USERNAME: ${SUPERSET_ANALYST_USERNAME:-}
+      SUPERSET_ANALYST_PASSWORD: ${SUPERSET_ANALYST_PASSWORD:-}
+      SUPERSET_ANALYST_EMAIL: ${SUPERSET_ANALYST_EMAIL:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      superset-db-init:
+        condition: service_completed_successfully
+    ports:
+      - "${SUPERSET_BIND_HOST:-127.0.0.1}:${SUPERSET_PORT:-8088}:8088"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+    volumes:
+      - superset-home:/app/superset_home
+
+volumes:
+  postgres-data:
+  n8n-data:
+  superset-home:

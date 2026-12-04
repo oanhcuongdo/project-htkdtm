@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Chi tiết bản tin | CafeFlow{% endblock %}
+{% block section_title %}Bản tin thị trường{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <a href="{% url 'brief-list' %}">Về danh sách bản tin</a>
+    <h1>Bản tin {{ brief.get_period_display|lower }} {{ brief.period_start|date:"d/m/Y" }}
+      {% if brief.period == "weekly" %}– {{ brief.period_end|date:"d/m/Y" }}{% endif %}</h1>
+    <p>Mốc dữ liệu {{ brief.as_of|date:"d/m/Y H:i" }} (giờ Việt Nam) · Bản nháp</p>
+    {% if brief.snapshot.generation.mode == "ai_assisted" %}
+      <p>Thứ tự trình bày có trợ giúp AI. Số liệu do CafeFlow tính.</p>
+    {% else %}
+      <p>Tổng hợp từ dữ liệu đã lưu.</p>
+      {% if brief.snapshot.generation.error_code %}<p>Phần sắp xếp bằng AI chưa khả dụng.</p>{% endif %}
+    {% endif %}
+  </div>
+</header>
+<section class="card">
+  <h2>Chỉ số</h2>
+  <dl>
+    {% for metric in brief.snapshot.metrics %}
+      <dt id="metric-{{ metric.id }}">{{ metric.label }}</dt>
+      <dd>{{ metric.value }} {{ metric.unit }}</dd>
+    {% empty %}
+      <dt>Chưa có chỉ số hợp lệ tại mốc dữ liệu.</dt>
+    {% endfor %}
+  </dl>
+</section>
+<section class="card">
+  <h2>Nhận định và việc cần rà soát</h2>
+  <ul>
+    {% for finding in brief.snapshot.findings %}
+      <li>
+        {{ finding.label }}
+        {% for id in finding.metric_ids %}<a href="#metric-{{ id }}">Chỉ số {{ id }}</a>{% endfor %}
+        {% for id in finding.evidence_ids %}<a href="#{{ id }}">Chứng cứ {{ id }}</a>{% endfor %}
+      </li>
+    {% empty %}
+      <li>Chưa có nhận định có đủ chứng cứ.</li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="card">
+  <h2>Tình trạng dữ liệu</h2>
+  <ul>
+    {% for notice in notices %}
+      <li>{{ notice.scope }} · {{ notice.label }}
+        {% if notice.unit %}Tuổi dữ liệu {{ notice.age }} {{ notice.unit }}.{% endif %}</li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="card">
+  <h2>Chứng cứ</h2>
+  <ul>
+    {% for item in brief.snapshot.evidence %}
+      <li id="{{ item.id }}">
+        <a href="{{ item.url }}" rel="noopener noreferrer">{{ item.source }}</a>
+        · {{ item.id }} · Hiệu lực {{ item.effective_at }}
+        {% if item.unit %}· Giá trị {{ item.value }} {{ item.unit }}{% endif %}
+        {% if item.revision %}· Bản sửa {{ item.revision }}{% endif %}
+        {% if item.collected_at %}· Thu thập {{ item.collected_at }}{% endif %}
+      </li>
+    {% empty %}
+      <li>Chưa có chứng cứ trong bản tin này.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Bản tin thị trường | CafeFlow{% endblock %}
+{% block section_title %}Bản tin thị trường{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>Bản tin thị trường</h1></header>
+<section class="card">
+  <form method="get">
+    <label for="brief-period">Kỳ bản tin</label>
+    <select id="brief-period" name="period">
+      <option value="">Tất cả</option>
+      <option value="daily"{% if period == "daily" %} selected{% endif %}>Theo ngày</option>
+      <option value="weekly"{% if period == "weekly" %} selected{% endif %}>Theo tuần</option>
+    </select>
+    <button type="submit" class="button">Lọc</button>
+  </form>
+  <ul>
+    {% for brief in page %}
+      <li>
+        <a href="{% url 'brief-detail' brief.pk %}">
+          {{ brief.get_period_display }} · {{ brief.period_start|date:"d/m/Y" }}
+          {% if brief.period == "weekly" %}– {{ brief.period_end|date:"d/m/Y" }}{% endif %}
+        </a>
+        <span>· Mốc dữ liệu {{ brief.as_of|date:"d/m/Y H:i" }}</span>
+      </li>
+    {% empty %}
+      <li>Chưa có bản tin được lưu cho bộ lọc này.</li>
+    {% endfor %}
+  </ul>
+  {% if page.has_other_pages %}
+    <nav aria-label="Phân trang bản tin">
+      {% if page.has_previous %}<a href="?period={{ period }}&amp;page={{ page.previous_page_number }}">Trang trước</a>{% endif %}
+      <span>Trang {{ page.number }} / {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a href="?period={{ period }}&amp;page={{ page.next_page_number }}">Trang sau</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}

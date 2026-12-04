@@ -1,0 +1,37 @@
+{% extends "cafeflow/procurement_workspace.html" %}
+{% block procurement_content %}
+<header class="page-heading">
+  <div><a href="{% url 'procurement-plan-list' %}">Quay lại danh sách</a><h1>{{ plan.name }}</h1></div>
+  <div class="procurement-actions">
+    <a class="button" href="{% url 'procurement-scenario-create' plan.pk %}">Lập kịch bản</a>
+    <a href="{% url 'procurement-plan-edit' plan.pk %}">Chỉnh sửa kế hoạch</a>
+  </div>
+</header>
+<div class="procurement-columns">
+  <section class="card procurement-card">
+    <h2>Thông tin kế hoạch</h2>
+    <dl class="procurement-metrics">
+      <dt>Hàng hóa</dt><dd>{{ plan.commodity }}</dd>
+      <dt>Người sở hữu</dt><dd>{{ plan.owner.get_username }}</dd>
+      <dt>Ngày dự kiến</dt><dd>{{ plan.planned_for|date:"d/m/Y" }}</dd>
+      <dt>Khối lượng</dt><dd>{{ plan.quantity_kg }} kg</dd>
+      <dt>Ngân sách</dt><dd>{{ plan.budget_vnd }} VND</dd>
+      <dt>Phiên bản hiện hành</dt><dd>{{ plan.plan_version }}</dd>
+    </dl>
+  </section>
+  <section class="card procurement-card">
+    <h2>Lịch sử kịch bản</h2>
+    <ul class="procurement-records">
+      {% for row in page %}
+        <li class="procurement-history-item">
+          <a href="{% url 'procurement-snapshot-detail' plan.pk row.pk %}">Kịch bản {{ row.revision }}</a>
+          <p class="procurement-note"><time datetime="{{ row.created_at|date:'c' }}">{{ row.created_at|date:"d/m/Y H:i" }}</time> · Kế hoạch v{{ row.plan_version }}</p>
+        </li>
+      {% empty %}
+        <li>Chưa lưu kịch bản.</li>
+      {% endfor %}
+    </ul>
+    {% include "cafeflow/procurement_pagination.html" %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% load tz %}
+
+<section id="source-status" class="overview-section" aria-labelledby="source-status-title">
+  <h2 id="source-status-title">Tình trạng nguồn</h2>
+  {% timezone "Asia/Ho_Chi_Minh" %}
+    <p class="overview-state">
+      Tính tuổi dữ liệu tại
+      <time datetime="{{ source_status_reference|date:'c' }}">{{ source_status_reference|date:"d/m/Y H:i:s" }}</time>
+      (UTC+7). Chưa cấu hình ngưỡng quá hạn.
+    </p>
+    <div class="overview-grid source-grid">
+      {% for source in source_statuses %}
+        <article class="card overview-panel source-card">
+          <h3>{{ source.name }}</h3>
+          <p class="overview-state">{{ source.description }}</p>
+          {% if source.route %}
+            <dl class="overview-kpi-meta source-meta">
+              <dt>Kiểm tra gần nhất</dt>
+              <dd>
+                {% if source.run %}
+                  <time datetime="{{ source.run.started_at|date:'c' }}">{{ source.run.started_at|date:"d/m/Y H:i:s" }}</time>
+                {% else %}
+                  Chưa ghi nhận
+                {% endif %}
+              </dd>
+              <dt>Kết quả lần chạy</dt>
+              <dd><span class="source-result source-result--{{ source.result_style }}">{{ source.result_text }}</span></dd>
+            </dl>
+            {% if source.has_data %}
+              {% if source.result_style == "failure" %}
+                <p class="overview-state">Vẫn có dữ liệu hợp lệ từ lần thu thập trước.</p>
+              {% endif %}
+              {% for observation in source.observations %}
+                <div class="source-observation">
+                  {% if observation.label %}<h4>{{ observation.label }}</h4>{% endif %}
+                  {% if observation.effective %}
+                    <dl class="overview-kpi-meta source-meta">
+                      <dt>Hiệu lực</dt>
+                      <dd>
+                        {% if observation.date_only %}
+                          <time datetime="{{ observation.effective|date:'Y-m-d' }}">{{ observation.effective|date:"d/m/Y" }}</time>
+                        {% else %}
+                          <time datetime="{{ observation.effective|date:'c' }}">{{ observation.effective|date:"d/m/Y H:i:s" }}</time>
+                        {% endif %}
+                      </dd>
+                      <dt>Tuổi dữ liệu</dt>
+                      <dd>
+                        {% if observation.date_only %}
+                          {{ observation.age|floatformat:"0" }} ngày
+                        {% else %}
+                          {{ observation.age|floatformat:"2" }} giờ
+                        {% endif %}
+                      </dd>
+                    </dl>
+                  {% else %}
+                    <p class="overview-state">Chưa có dữ liệu hợp lệ.</p>
+                  {% endif %}
+                </div>
+              {% endfor %}
+              <details class="overview-details">
+                <summary>Xem thời điểm thu thập</summary>
+                <dl class="overview-kpi-meta source-meta">
+                  {% for observation in source.observations %}
+                    {% if observation.effective %}
+                      <dt>{{ observation.label|default:"Thu thập bản ghi" }}</dt>
+                      <dd>
+                        {% if observation.collected_at %}
+                          <time datetime="{{ observation.collected_at|date:'c' }}">{{ observation.collected_at|date:"d/m/Y H:i:s" }}</time>
+                        {% else %}
+                          Chưa ghi nhận thời điểm thu thập
+                        {% endif %}
+                      </dd>
+                    {% endif %}
+                  {% endfor %}
+                </dl>
+              </details>
+            {% else %}
+              <p class="overview-state">Chưa có dữ liệu hợp lệ.</p>
+            {% endif %}
+            <a class="source-link" href="{% url source.route %}">{% if source.route == "price-page" %}Xem dữ liệu ICO{% else %}Xem tỷ giá Vietcombank{% endif %}</a>
+          {% else %}
+            <p class="source-observation"><span class="source-result">Chưa có trạng thái thu thập tại đây</span></p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% endtimezone %}
+</section>

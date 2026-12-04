@@ -1,0 +1,30 @@
+{% extends "cafeflow/procurement_workspace.html" %}
+{% block procurement_content %}
+<header class="page-heading">
+  <div><h1>Kế hoạch thu mua</h1><p>Theo dõi ngân sách và các kịch bản đã lưu.</p></div>
+  <div class="procurement-actions">
+    <a class="button" href="{% url 'procurement-plan-create' %}">Tạo kế hoạch</a>
+    <a href="{% url 'procurement-page' %}">Tính tham chiếu nhanh</a>
+  </div>
+</header>
+{% if page.object_list %}
+  <ul class="procurement-records">
+    {% for plan in page %}
+      <li class="card procurement-card">
+        <h2><a href="{% url 'procurement-plan-detail' plan.pk %}">{{ plan.name }}</a></h2>
+        <dl class="procurement-metrics">
+          <dt>Hàng hóa</dt><dd>{{ plan.commodity }}</dd>
+          <dt>Ngày dự kiến</dt><dd>{{ plan.planned_for|date:"d/m/Y" }}</dd>
+          <dt>Khối lượng</dt><dd>{{ plan.quantity_kg }} kg</dd>
+          <dt>Ngân sách</dt><dd>{{ plan.budget_vnd }} VND</dd>
+          <dt>Người sở hữu</dt><dd>{{ plan.owner.get_username }}</dd>
+          <dt>Kịch bản</dt><dd>{% if plan.snapshot_count %}{{ plan.snapshot_count }} bản đã lưu{% else %}Chưa lưu kịch bản{% endif %}</dd>
+        </dl>
+      </li>
+    {% endfor %}
+  </ul>
+  {% include "cafeflow/procurement_pagination.html" %}
+{% else %}
+  <section class="card procurement-card"><h2>Chưa có kế hoạch</h2><p class="procurement-note">Tạo kế hoạch để lưu và đối chiếu kịch bản chi phí.</p></section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "cafeflow/procurement_workspace.html" %}
+{% block procurement_content %}
+<header class="page-heading">
+  <div>
+    <a href="{% url 'procurement-plan-detail' plan.pk %}">Quay lại lịch sử</a>
+    <h1>Kịch bản {{ row.revision }}</h1>
+    <p>{{ saved.plan.name }} · Phiên bản kế hoạch {{ row.plan_version }} · Đã lưu lúc {{ row.created_at|date:"d/m/Y H:i" }}</p>
+  </div>
+</header>
+<div class="procurement-columns">
+  <section class="card procurement-card">
+    <h2>Chi phí tại thời điểm lưu</h2>
+    <div class="procurement-total">
+      <span>Chi phí tham chiếu</span><strong>{{ amounts.total }} VND</strong>
+      {% if saved.cost.over_budget %}<span class="procurement-status procurement-status--over">Vượt ngân sách</span>{% endif %}
+    </div>
+    <dl class="procurement-metrics">
+      <dt>Khối lượng</dt><dd>{{ amounts.quantity }} kg</dd>
+      <dt>Ngân sách</dt><dd>{{ amounts.budget }} VND</dd>
+      <dt>Giá quy đổi</dt><dd>{{ amounts.price }} VND/kg</dd>
+      <dt>Chênh lệch</dt><dd>{{ amounts.delta }} VND ({{ amounts.percentage }}%)</dd>
+      <dt>Chế độ</dt><dd>{% if saved.selection_mode == "current_planning" %}Lập kế hoạch hiện tại{% else %}Tham chiếu lịch sử{% endif %}</dd>
+      <dt>Mốc tham chiếu</dt><dd><time datetime="{{ display.reference_at|date:'c' }}">{{ display.reference_at|date:"d/m/Y H:i" }}</time> (UTC+7)</dd>
+    </dl>
+    <p class="procurement-note">Kết quả được đọc từ bản ghi bất biến. Chi phí mang tính tham chiếu.</p>
+  </section>
+  <section class="card procurement-card">
+    <h2>Nguồn đã lưu</h2>
+    <dl class="procurement-metrics">
+      <dt>Nguồn giá</dt><dd>{{ saved.price.trace.source_name }} · {{ saved.price.series_name }}</dd>
+      <dt>Giá gốc</dt><dd>{{ amounts.original }} {{ display.unit }}</dd>
+      <dt>Quan sát giá</dt><dd>ID {{ saved.price.price_observation_id }} · Bản {{ saved.price.revision }}</dd>
+      <dt>Ngày hiệu lực giá</dt><dd><time datetime="{{ display.price_date|date:'Y-m-d' }}">{{ display.price_date|date:"d/m/Y" }}</time></dd>
+      {% if saved.fx %}
+        <dt>Nguồn FX</dt><dd>{{ saved.fx.trace.source_name }} · {{ display.fx_rate_label }}</dd>
+        <dt>Tỷ giá</dt><dd>{{ display.fx_value }} VND/USD</dd>
+        <dt>Quan sát FX</dt><dd>ID {{ saved.fx.fx_observation_id }} · Bản {{ saved.fx.revision }}</dd>
+        <dt>Hiệu lực FX</dt><dd><time datetime="{{ display.fx_effective_at|date:'c' }}">{{ display.fx_effective_at|date:"d/m/Y H:i" }}</time> (UTC+7)</dd>
+        <dt>Mốc chọn FX</dt><dd><time datetime="{{ display.fx_reference_at|date:'c' }}">{{ display.fx_reference_at|date:"d/m/Y H:i" }}</time> (UTC+7)</dd>
+      {% else %}
+        <dt>Tỷ giá</dt><dd>Không áp dụng</dd>
+      {% endif %}
+    </dl>
+  </section>
+</div>
+{% endblock %}

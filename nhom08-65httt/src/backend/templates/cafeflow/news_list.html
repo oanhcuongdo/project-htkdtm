@@ -1,0 +1,208 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Tin thị trường | CafeFlow{% endblock %}
+
+{% block section_title %}Tin thị trường{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'cafeflow/news.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<header class="page-heading">
+    <div>
+        <h1>Tin thị trường cà phê</h1>
+        <p>Theo dõi tin tức, nguồn tin và chất lượng dữ liệu.</p>
+    </div>
+</header>
+
+<section class="card news-filter">
+    <form method="get" action="{% url 'news-list' %}">
+        <div class="news-filter-grid">
+
+            <div class="field">
+                <label for="q">Từ khóa</label>
+                <input
+                    type="search"
+                    id="q"
+                    name="q"
+                    value="{{ filters.q|default:'' }}"
+                    placeholder="Nhập tiêu đề tin..."
+                >
+            </div>
+
+            <div class="field">
+                <label for="published_from">Từ ngày</label>
+                <input
+                    type="date"
+                    id="published_from"
+                    name="published_from"
+                    value="{{ filters.published_from|default:'' }}"
+                >
+            </div>
+
+            <div class="field">
+                <label for="published_to">Đến ngày</label>
+                <input
+                    type="date"
+                    id="published_to"
+                    name="published_to"
+                    value="{{ filters.published_to|default:'' }}"
+                >
+            </div>
+
+            <div class="field">
+                <label for="source">Nguồn tin</label>
+                <select id="source" name="source">
+                    <option value="">Tất cả nguồn</option>
+                    {% for source in sources %}
+                    <option
+                        value="{{ source.value }}"
+                        {% if filters.source == source.value %}selected{% endif %}
+                    >
+                        {{ source.label }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="topic">Chủ đề</label>
+                <select id="topic" name="topic">
+                    <option value="">Tất cả chủ đề</option>
+                    {% for topic in topics %}
+                    <option
+                        value="{{ topic.value }}"
+                        {% if filters.topic == topic.value %}selected{% endif %}
+                    >
+                        {{ topic.label }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <div class="news-filter-actions">
+            <button type="submit" class="button">
+                Áp dụng bộ lọc
+            </button>
+
+            <a href="{% url 'news-list' %}" class="news-reset">
+                Xóa bộ lọc
+            </a>
+        </div>
+    </form>
+</section>
+
+<section class="news-results">
+
+    <h2>Danh sách tin tức</h2>
+
+    {% if filter_error %}
+
+        <div class="card empty-state" role="alert">
+            <h2>Bộ lọc không hợp lệ</h2>
+            <p>{{ filter_error }}</p>
+        </div>
+
+    {% elif load_error %}
+
+        <div class="card empty-state" role="alert">
+            <h2>Không thể tải tin tức</h2>
+            <p>{{ load_error }}</p>
+        </div>
+
+    {% elif news_items %}
+
+        <div class="card table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Tiêu đề</th>
+                        <th>Nguồn</th>
+                        <th>Ngày đăng</th>
+                        <th>Chủ đề</th>
+                        <th>Chất lượng dữ liệu</th>
+                        <th>Phân tích AI</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for news in news_items %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'news-detail' news.id %}">
+                                {{ news.title }}
+                            </a>
+                        </td>
+
+                        <td>{{ news.source.name }}</td>
+
+                        <td>
+                            {% if news.published_at %}
+                                {{ news.published_at|date:"d/m/Y" }}
+                            {% else %}
+                                Chưa xác định
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if news.topic %}
+                                <span class="status">{{ news.topic }}</span>
+                            {% else %}
+                                Chưa xác định
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ news.get_quality_status_display }}
+                        </td>
+                        <td>Chưa phân tích AI</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <nav class="news-pagination" aria-label="Phân trang">
+
+            {% if page_obj.has_previous %}
+                <a href="?q={{ filters.q|urlencode }}&amp;source={{ filters.source|urlencode }}&amp;topic={{ filters.topic|urlencode }}&amp;published_from={{ filters.published_from|urlencode }}&amp;published_to={{ filters.published_to|urlencode }}&amp;page={{ page_obj.previous_page_number }}">
+                    Trang trước
+                </a>
+            {% endif %}
+
+            <span>
+                Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?q={{ filters.q|urlencode }}&amp;source={{ filters.source|urlencode }}&amp;topic={{ filters.topic|urlencode }}&amp;published_from={{ filters.published_from|urlencode }}&amp;published_to={{ filters.published_to|urlencode }}&amp;page={{ page_obj.next_page_number }}">
+                    Trang tiếp
+                </a>
+            {% endif %}
+
+        </nav>
+        {% endif %}
+
+    {% else %}
+
+        <div class="card empty-state">
+            {% if filters.q or filters.source or filters.topic or filters.published_from or filters.published_to %}
+                <h2>Không có tin phù hợp</h2>
+                <p>Thử thay đổi từ khóa hoặc điều kiện tìm kiếm.</p>
+            {% else %}
+                <h2>Chưa có tin thị trường</h2>
+            {% endif %}
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
