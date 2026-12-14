@@ -121,6 +121,10 @@ export function DetailPage() {
       </div>
 
       <RiskWarning listing={listing} />
+      <CostCalculator
+        key={listing.fact_id}
+        listing={listing}
+      />
 
 
       <section className="rounded-3xl border border-teal-100 bg-white p-5 sm:p-6">
