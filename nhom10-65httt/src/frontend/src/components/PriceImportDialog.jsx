@@ -1,7 +1,7 @@
 // Hộp thoại "Nhập từ file": tải CSV/Excel -> kiểm tra, làm sạch -> xem trước -> nạp vào Supabase.
 // Người phụ trách: Trịnh Thị Vân – thu thập và tiền xử lý dữ liệu.
 import React, { useMemo, useState } from 'react';
-import { AlertTriangle, CheckCircle2, Download, FileSpreadsheet, Upload, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Download, FileSpreadsheet, Sparkles, Upload, XCircle } from 'lucide-react';
 import { supabase } from '../services/supabase';
 import {
   MAX_ROWS,
@@ -11,10 +11,17 @@ import {
   tableToRows,
   validateRows,
 } from '../services/priceImport';
+import AiPriceCapture from './AiPriceCapture';
 import './priceImport.css';
 
 const PAGE_SIZE = 50;
 const INSERT_CHUNK = 200;
+const METHOD_LABELS = {
+  file: 'Nhập từ file',
+  ai_image: 'AI đọc ảnh chụp màn hình',
+  ai_text: 'AI đọc văn bản',
+  rule: 'Quy tắc (không dùng AI)',
+};
 const FILTERS = [
   ['all', 'Tất cả'],
   ['valid', 'Hợp lệ'],
@@ -46,6 +53,9 @@ async function readTable(file) {
 }
 
 export default function PriceImportDialog({ hotels, existing, onClose, onImported, notify }) {
+  const [mode, setMode] = useState('file'); // 'file' | 'ai'
+  const [method, setMethod] = useState('file');
+  const [extractInfo, setExtractInfo] = useState(null); // { seconds, warnings }
   const [fileName, setFileName] = useState('');
   const [defaultSource, setDefaultSource] = useState('Thu thập thủ công');
   const [parsed, setParsed] = useState(null); // { rows, missing, unknown }
@@ -70,10 +80,36 @@ export default function PriceImportDialog({ hotels, existing, onClose, onImporte
   const pageRows = visible.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const pages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
 
+  function resetResult() {
+    setParsed(null);
+    setDone(null);
+    setFileError('');
+    setExtractInfo(null);
+    setFilter('all');
+    setPage(1);
+  }
+
+  function switchMode(next) {
+    if (importing || next === mode) return;
+    resetResult();
+    setFileName('');
+    setMode(next);
+  }
+
+  function handleExtracted({ rows, label, method: usedMethod, seconds, warnings }) {
+    resetResult();
+    setMethod(usedMethod);
+    setFileName(label);
+    setExtractInfo({ seconds, warnings });
+    setParsed({ rows, missing: [], unknown: [] });
+  }
+
   async function handleFile(event) {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
+    setMethod('file');
+    setExtractInfo(null);
     setFileName(file.name);
     setFileError('');
     setParsed(null);
@@ -121,7 +157,7 @@ export default function PriceImportDialog({ hotels, existing, onClose, onImporte
     try {
       const { data: auth } = await supabase.auth.getUser();
       await supabase.from('data_import_logs').insert({
-        job_name: 'web_price_import',
+        job_name: method === 'file' ? 'web_price_import' : `web_price_capture_${method}`,
         target_table: 'room_price_snapshots',
         source_file: fileName,
         total_rows: summary.total,
@@ -129,7 +165,7 @@ export default function PriceImportDialog({ hotels, existing, onClose, onImporte
         duplicate_rows: summary.duplicate,
         invalid_rows: summary.invalid,
         status,
-        details: { default_source: defaultSource, warnings: summary.warnings, error: failure?.message || null },
+        details: { method, default_source: defaultSource, warnings: summary.warnings, error: failure?.message || null },
         executed_by: auth?.user?.id || null,
       });
     } catch { /* bảng nhật ký chưa có: bỏ qua */ }
@@ -138,7 +174,7 @@ export default function PriceImportDialog({ hotels, existing, onClose, onImporte
     setDone({ inserted, failure });
     if (inserted) onImported();
     if (failure) notify(`Đã nạp ${inserted}/${valid.length} dòng. Lỗi: ${failure.message}`, 'error');
-    else notify(`Đã nạp ${inserted} snapshot giá từ ${fileName}.`);
+    else notify(`Đã nạp ${inserted} snapshot giá (${METHOD_LABELS[method]}).`);
   }
 
   const summary = checked?.summary;
@@ -147,18 +183,25 @@ export default function PriceImportDialog({ hotels, existing, onClose, onImporte
   return <div className="modal-backdrop" role="presentation">
     <div className="modal-card import-dialog" role="dialog" aria-modal="true" aria-labelledby="price-import-title">
       <div className="modal-title">
-        <div><small>TIỀN XỬ LÝ DỮ LIỆU</small><h2 id="price-import-title">Nhập & kiểm tra giá phòng từ file</h2></div>
+        <div><small>THU THẬP & TIỀN XỬ LÝ DỮ LIỆU</small><h2 id="price-import-title">Nhập & kiểm tra giá phòng</h2></div>
         <button type="button" className="icon-button" aria-label="Đóng" onClick={onClose} disabled={importing}>×</button>
       </div>
 
+      <div className="import-mode" role="tablist">
+        <button type="button" role="tab" aria-selected={mode === 'file'} className={mode === 'file' ? 'active' : ''} onClick={() => switchMode('file')} disabled={importing}><FileSpreadsheet size={15} />Từ file Excel / CSV</button>
+        <button type="button" role="tab" aria-selected={mode === 'ai'} className={mode === 'ai' ? 'active' : ''} onClick={() => switchMode('ai')} disabled={importing}><Sparkles size={15} />Từ ảnh hoặc văn bản (AI)</button>
+      </div>
+
       <ol className="import-steps">
-        <li className={parsed ? 'done' : 'current'}>Tải file</li>
+        <li className={parsed ? 'done' : 'current'}>{mode === 'file' ? 'Tải file' : 'Trích xuất'}</li>
         <li className={checked ? 'done' : ''}>Kiểm tra & làm sạch</li>
         <li className={checked && !done ? 'current' : done ? 'done' : ''}>Xem trước</li>
         <li className={done ? 'done' : ''}>Nạp vào hệ thống</li>
       </ol>
 
-      <div className="import-upload">
+      {mode === 'ai' && <AiPriceCapture hotels={hotels} disabled={importing || Boolean(done)} onExtracted={handleExtracted} />}
+
+      {mode === 'file' && <><div className="import-upload">
         <label className="button button-primary upload-button">
           <Upload size={15} />{reading ? 'Đang đọc...' : 'Chọn file .xlsx / .csv'}
           <input type="file" accept=".xlsx,.csv,.txt" onChange={handleFile} disabled={reading || importing} />
@@ -174,12 +217,16 @@ export default function PriceImportDialog({ hotels, existing, onClose, onImporte
       </p>
       <label className="import-source">Nguồn mặc định (cho dòng để trống cột channel)
         <input value={defaultSource} maxLength={200} onChange={(e) => setDefaultSource(e.target.value)} disabled={importing} />
-      </label>
+      </label></>}
 
       {fileError && <div className="auth-error" role="alert">{fileError}</div>}
       {parsed?.unknown?.length > 0 && !fileError && <div className="import-note">Bỏ qua các cột không dùng: {parsed.unknown.join(', ')}</div>}
 
       {summary && <>
+        {extractInfo && <div className="import-extract-info">
+          <Sparkles size={14} /><span><b>{METHOD_LABELS[method]}</b> trích được <b>{parsed.rows.length}</b> dòng trong {extractInfo.seconds.toLocaleString('vi-VN', { maximumFractionDigits: 1 })} giây. Hãy đối chiếu với trang gốc trước khi nạp.</span>
+          {extractInfo.warnings.map((w) => <div key={w} className="import-extract-warning">{w}</div>)}
+        </div>}
         <div className="import-summary">
           <button type="button" className={filter === 'valid' ? 'active' : ''} onClick={() => { setFilter('valid'); setPage(1); }}><CheckCircle2 size={15} /><b>{summary.valid}</b>hợp lệ</button>
           <button type="button" className={filter === 'warning' ? 'active' : ''} onClick={() => { setFilter('warning'); setPage(1); }}><AlertTriangle size={15} /><b>{summary.warnings}</b>cảnh báo</button>
@@ -203,7 +250,7 @@ export default function PriceImportDialog({ hotels, existing, onClose, onImporte
             <td className="money-cell">{r.payload ? `${r.payload.price.toLocaleString('vi-VN')} ₫` : r.input.price || '—'}</td>
             <td>{r.payload?.stay_date || r.input.stayDate || '—'}</td>
             <td>{r.input.source || '—'}</td>
-            <td className="import-messages">{[...r.errors, ...r.warnings].map((m) => <div key={m}>{m}</div>)}</td>
+            <td className="import-messages">{[...r.errors, ...r.warnings].map((m) => <div key={m}>{m}</div>)}{(r.notes || []).map((m) => <div key={m} className="import-info">{m}</div>)}</td>
           </tr>)}</tbody>
         </table>{!pageRows.length && <div className="empty-state">Không có dòng nào.</div>}</div>
         {pages > 1 && <div className="import-pager">
@@ -218,7 +265,7 @@ export default function PriceImportDialog({ hotels, existing, onClose, onImporte
       </div>}
 
       <div className="modal-actions">
-        {checked && <button type="button" className="button button-outline" onClick={() => download(buildReportCsv(checked.results), `bao_cao_kiem_tra_${fileName.replace(/\.[^.]+$/, '')}.csv`)}>
+        {checked && <button type="button" className="button button-outline" onClick={() => download(buildReportCsv(checked.results), `bao_cao_kiem_tra_${(fileName.replace(/\.[^.]+$/, '') || 'du_lieu').replace(/[^\p{L}\p{N}_-]+/gu, '_')}.csv`)}>
           <Download size={15} />Tải báo cáo kiểm tra
         </button>}
         <button type="button" className="button button-outline" onClick={onClose} disabled={importing}>{done ? 'Đóng' : 'Hủy'}</button>

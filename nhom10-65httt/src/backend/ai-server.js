@@ -1,8 +1,17 @@
 import { createServer } from 'node:http';
+import {
+  ExtractionInputError,
+  buildExtractionRequest,
+  parseExtractionResponse,
+  validateExtractionInput,
+} from './modules/price-extraction.js';
 
-const GEMINI_MODEL = 'gemini-4-hydrogen';
+export const GEMINI_MODEL = 'gemini-4-hydrogen';
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 const MAX_BODY_BYTES = 64 * 1024;
+const MAX_EXTRACT_BODY_BYTES = 6 * 1024 * 1024; // ảnh chụp màn hình dạng base64
+const ANALYZE_PATH = '/api/ai/analyze';
+const EXTRACT_PATH = '/api/ai/extract';
 const MAX_METRICS = 15;
 const MAX_QUESTION_LENGTH = 1000;
 const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
@@ -23,7 +32,7 @@ function sendJson(response, status, payload) {
   response.end(JSON.stringify(payload));
 }
 
-async function readJsonBody(request) {
+async function readJsonBody(request, maxBytes = MAX_BODY_BYTES) {
   if (!request.headers['content-type']?.toLowerCase().startsWith('application/json')) {
     throw new HttpError(415, 'Yêu cầu phải có Content-Type application/json.');
   }
@@ -32,7 +41,7 @@ async function readJsonBody(request) {
   let size = 0;
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > MAX_BODY_BYTES) {
+    if (size > maxBytes) {
       throw new HttpError(413, 'Dữ liệu gửi lên vượt quá giới hạn cho phép.');
     }
     chunks.push(chunk);
@@ -106,7 +115,7 @@ export function createAiServer({
   return createServer(async (request, response) => {
     try {
       const pathname = new URL(request.url, 'http://localhost').pathname;
-      if (pathname !== '/api/ai/analyze') {
+      if (pathname !== ANALYZE_PATH && pathname !== EXTRACT_PATH) {
         sendJson(response, 404, { error: 'Không tìm thấy endpoint.' });
         return;
       }
@@ -119,11 +128,22 @@ export function createAiServer({
         throw new HttpError(503, 'Backend chưa cấu hình GEMINI_API_KEY trong tệp src/backend/.env.');
       }
 
-      const body = await readJsonBody(request);
-      validateMetrics(body.metrics);
-      if (typeof body.question !== 'undefined'
-        && (typeof body.question !== 'string' || body.question.length > MAX_QUESTION_LENGTH)) {
-        throw new HttpError(400, `Câu hỏi không được vượt quá ${MAX_QUESTION_LENGTH} ký tự.`);
+      const isExtract = pathname === EXTRACT_PATH;
+      const body = await readJsonBody(request, isExtract ? MAX_EXTRACT_BODY_BYTES : MAX_BODY_BYTES);
+      let extractionInput = null;
+      if (isExtract) {
+        try {
+          extractionInput = validateExtractionInput(body);
+        } catch (error) {
+          if (error instanceof ExtractionInputError) throw new HttpError(400, error.message);
+          throw error;
+        }
+      } else {
+        validateMetrics(body.metrics);
+        if (typeof body.question !== 'undefined'
+          && (typeof body.question !== 'string' || body.question.length > MAX_QUESTION_LENGTH)) {
+          throw new HttpError(400, `Câu hỏi không được vượt quá ${MAX_QUESTION_LENGTH} ký tự.`);
+        }
       }
 
       const authorization = request.headers.authorization || '';
@@ -166,12 +186,21 @@ export function createAiServer({
       if (!profile || !['user', 'admin'].includes(profile.role)) {
         throw new HttpError(403, 'Không tìm thấy quyền truy cập hợp lệ cho tài khoản.');
       }
+      if (isExtract && profile.role !== 'admin') {
+        throw new HttpError(403, 'Chỉ quản trị viên được thu thập dữ liệu giá bằng AI.');
+      }
 
-      const prompt = buildPrompt(body.metrics, body.question || '', profile.role);
+      const geminiBody = isExtract
+        ? buildExtractionRequest(extractionInput)
+        : {
+          contents: [{ parts: [{ text: buildPrompt(body.metrics, body.question || '', profile.role) }] }],
+          // Mô hình có suy nghĩ (thinking): token suy nghĩ tính chung vào maxOutputTokens, nên cần dư địa lớn
+          generationConfig: { temperature: 0.4, maxOutputTokens: 8192 },
+        };
       let geminiResponse;
       try {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 30_000);
+        const timeout = setTimeout(() => controller.abort(), 90_000);
         try {
           geminiResponse = await fetchImpl(GEMINI_ENDPOINT, {
             method: 'POST',
@@ -179,10 +208,7 @@ export function createAiServer({
               'Content-Type': 'application/json',
               'x-goog-api-key': apiKey,
             },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { temperature: 0.4, maxOutputTokens: 1024 },
-            }),
+            body: JSON.stringify(geminiBody),
             signal: controller.signal,
           });
         } finally {
@@ -206,7 +232,23 @@ export function createAiServer({
         );
       }
 
-      const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (isExtract) {
+        let extraction;
+        try {
+          extraction = parseExtractionResponse(result);
+        } catch (error) {
+          throw new HttpError(502, error.message);
+        }
+        sendJson(response, 200, extraction);
+        return;
+      }
+
+      // Ghép mọi phần văn bản, bỏ phần suy nghĩ (thought) nếu mô hình trả về
+      const reply = (result?.candidates?.[0]?.content?.parts || [])
+        .filter((part) => !part.thought && typeof part.text === 'string')
+        .map((part) => part.text)
+        .join('')
+        .trim();
       if (typeof reply !== 'string' || !reply.trim()) {
         throw new HttpError(502, 'AI không trả về nội dung phân tích.');
       }

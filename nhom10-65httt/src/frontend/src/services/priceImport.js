@@ -320,7 +320,9 @@ export function validateRows(rows, { hotels = [], existing = [], defaultSource =
     if (stay.value && observed.value && stay.value < observed.value) warnings.push('Ngày lưu trú trước ngày ghi nhận');
     if (!source) errors.push('Thiếu nguồn giá (cột channel/source)');
     if (sourceUrl && !/^https?:\/\//i.test(sourceUrl)) warnings.push('URL nguồn không bắt đầu bằng http(s)://');
-    if (taxFee > 0) warnings.push(`Đã cộng thuế/phí ${taxFee.toLocaleString('vi-VN')} vào giá`);
+    const notes = Array.isArray(row.notes) ? row.notes.filter(Boolean) : [];
+    if (taxFee > 0) notes.unshift(`Đã cộng thuế/phí ${taxFee.toLocaleString('vi-VN')} vào giá`);
+    if (Array.isArray(row.extraWarnings)) warnings.push(...row.extraWarnings.filter(Boolean));
 
     const payload = errors.length ? null : {
       hotel_id: hotel.id,
@@ -339,6 +341,7 @@ export function validateRows(rows, { hotels = [], existing = [], defaultSource =
       warnings,
       input: { hotel: hotelName, roomType, price: cleanText(row.price), stayDate: cleanText(row.stayDate), source },
       hotelName: hotel?.name || hotelName,
+      notes,
       payload,
     };
   });
@@ -392,10 +395,10 @@ const STATUS_LABELS = { valid: 'Hợp lệ', invalid: 'Lỗi', duplicate: 'Trùn
 
 /** Báo cáo kiểm tra dạng CSV (UTF-8 BOM, mở được bằng Excel). */
 export function buildReportCsv(results) {
-  const header = ['Dòng', 'Trạng thái', 'Khách sạn', 'Loại phòng', 'Giá gốc', 'Ngày lưu trú', 'Nguồn', 'Lỗi', 'Cảnh báo'];
+  const header = ['Dòng', 'Trạng thái', 'Khách sạn', 'Loại phòng', 'Giá gốc', 'Ngày lưu trú', 'Nguồn', 'Lỗi', 'Cảnh báo', 'Ghi chú'];
   const lines = results.map((r) => [
     r.rowNumber, STATUS_LABELS[r.status], r.input.hotel, r.input.roomType, r.input.price, r.input.stayDate, r.input.source,
-    r.errors.join('; '), r.warnings.join('; '),
+    r.errors.join('; '), r.warnings.join('; '), (r.notes || []).join('; '),
   ].map(csvCell).join(','));
   return `﻿sep=,\n${[header.join(','), ...lines].join('\n')}\n`;
 }

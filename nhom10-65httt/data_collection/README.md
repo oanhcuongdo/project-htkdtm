@@ -17,6 +17,8 @@ Thư mục này bổ trợ cho hệ thống đã tích hợp của nhóm (Supaba
 | `processed/hcmc_hotels_clean.csv` | 293 cơ sở lưu trú sau làm sạch |
 | `processed/hcmc_duplicates.csv` | 15 dòng trùng đã gộp |
 | `processed/hcmc_cleaning_log.md` | Nhật ký xử lý và thống kê chất lượng |
+| `ai_price_capture.md` | Thu thập giá bằng AI từ ảnh chụp màn hình: giải pháp, so sánh phương pháp, giới hạn |
+| `evaluation/` | Script đánh giá và so sánh 3 phương pháp trích xuất giá (Precision, Recall, F1) |
 
 ## Chạy
 
