@@ -30,7 +30,7 @@ def run_scheduled_job(limit_per_source: int = 20, check_active_limit: int = 30, 
     3. Kiểm tra vòng đời tin cũ để cập nhật closed_at (Days on Market)
     """
     logger.info("Bắt đầu chu kỳ thu thập & cập nhật dữ liệu định kỳ...")
-    pipeline = ETLPipeline(use_gemini=use_gemini)
+    pipeline = ETLPipeline(use_gemini=use_gemini, auto_embed=use_gemini)
     chotot = ChototScraper()
     pt123 = Phongtro123Scraper(fetch_details=True)
 

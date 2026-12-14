@@ -22,12 +22,13 @@ class Phongtro123Scraper(BaseScraper):
         self.fetch_details = fetch_details
 
     def _extract_acreage(self, text: str) -> Optional[float]:
-        """Trích xuất diện tích (m²) từ chuỗi text."""
-        match = re.search(r'(\d+(?:[.,]\d+)?)\s*m[²2]', text)
+        """Trích xuất diện tích (m²) từ chuỗi text (hỗ trợ cả '16 m 2' từ <sup>)."""
+        match = re.search(r'(\d+(?:[.,]\d+)?)\s*m\s*[²2]', text)
         if match:
             try:
-                val = match.group(1).replace(',', '.')
-                return float(val)
+                val = float(match.group(1).replace(',', '.'))
+                if 5.0 <= val <= 500.0:
+                    return val
             except ValueError:
                 pass
         return None
@@ -104,6 +105,16 @@ class Phongtro123Scraper(BaseScraper):
                     cnt = int(count_match.group(1))
                     detail["poster_total_listings"] = cnt
                     detail["poster_type"] = "moi_gioi" if cnt >= 5 else "chinh_chu"
+
+            # 5. Diện tích từ phần thông số chính của tin (tránh lấy nhầm tin liên quan)
+            h1 = soup.find("h1")
+            header_scope = h1.parent.get_text(" ", strip=True) if (h1 and h1.parent) else ""
+            detail_area = self._extract_acreage(header_scope) or self._extract_acreage(detail.get("description", ""))
+            if not detail_area:
+                main_el = soup.find("main") or soup
+                detail_area = self._extract_acreage(main_el.get_text(" ", strip=True)[:4000])
+            if detail_area:
+                detail["area"] = detail_area
 
             detail["raw_detail_html_len"] = len(resp.text)
         except Exception as e:
@@ -226,6 +237,8 @@ class Phongtro123Scraper(BaseScraper):
                             poster_name = detail["poster_name"]
                         if detail.get("poster_type"):
                             poster_type = detail["poster_type"]
+                        if not acreage and detail.get("area"):
+                            acreage = detail["area"]
                         self.sleep_rate_limit()
 
                     lat, lon = geocode_address_nominatim(street_address, district or "Hà Nội", ward)
@@ -252,6 +265,7 @@ class Phongtro123Scraper(BaseScraper):
                         "is_promoted": is_promoted,
                         "raw_payload": {
                             "ld_json": ld_data,
+                            "area": acreage,
                             "detail_description": desc.strip(),
                             "detail_images": images,
                             "detail_address": {"street": street_address, "ward": ward, "district": district},

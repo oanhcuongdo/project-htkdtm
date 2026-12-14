@@ -21,6 +21,11 @@ HANOI_DISTRICT_COORDS = {
     "Huyện Gia Lâm": (21.0200, 105.9300),
     "Huyện Hoài Đức": (21.0150, 105.7000),
     "Huyện Đông Anh": (21.1350, 105.8450),
+    "Huyện Thạch Thất": (21.0285, 105.5580),
+    "Huyện Sóc Sơn": (21.2570, 105.8490),
+    "Huyện Chương Mỹ": (20.9220, 105.7020),
+    "Huyện Thanh Oai": (20.8540, 105.7740),
+    "Thị xã Sơn Tây": (21.1390, 105.5050),
 }
 
 SPAM_PATTERNS = ("cắt lỗ", "giá sốc", "thuê gấp trong ngày", "siêu rẻ", "inbox nhận phòng", "ib ngay")
@@ -95,29 +100,56 @@ def parse_timestamp_to_dt(val: Any) -> Optional[datetime.datetime]:
     return None
 
 
-def normalize_district_name(district_raw: str) -> str:
+def normalize_district_name(district_raw: str, ward: str = "", street: str = "") -> str:
     """Chuẩn hóa tên quận/huyện thành format chuẩn có tiền tố Quận/Huyện."""
-    if not district_raw:
-        return "Quận Đống Đa"
-    d = district_raw.strip()
-
     districts = [
         "Đống Đa", "Cầu Giấy", "Thanh Xuân", "Hai Bà Trưng", "Ba Đình",
         "Hoàn Kiếm", "Hoàng Mai", "Nam Từ Liêm", "Bắc Từ Liêm",
         "Hà Đông", "Long Biên", "Tây Hồ",
     ]
-    suburbs = ["Thanh Trì", "Gia Lâm", "Hoài Đức", "Đông Anh", "Đan Phượng", "Sóc Sơn", "Thường Tín"]
+    suburbs = [
+        "Thanh Trì", "Gia Lâm", "Hoài Đức", "Đông Anh", "Đan Phượng",
+        "Sóc Sơn", "Thường Tín", "Thạch Thất", "Chương Mỹ", "Thanh Oai",
+    ]
 
-    for name in districts:
-        if name.lower() in d.lower():
-            return f"Quận {name}"
-    for name in suburbs:
-        if name.lower() in d.lower():
-            return f"Huyện {name}"
+    for candidate in (district_raw or "", ward or "", street or ""):
+        low = candidate.strip().lower()
+        if not low:
+            continue
+        for name in districts:
+            if name.lower() in low:
+                return f"Quận {name}"
+        for name in suburbs:
+            if name.lower() in low:
+                return f"Huyện {name}"
+        if "sơn tây" in low:
+            return "Thị xã Sơn Tây"
 
-    if not d.startswith("Quận ") and not d.startswith("Huyện "):
+    d = (district_raw or "").strip()
+    if not d or d.lower() in ("hà nội", "quận hà nội", "ha noi"):
+        return "Quận Đống Đa"
+    if not d.startswith(("Quận ", "Huyện ", "Thị xã ")):
         d = f"Quận {d}"
     return d
+
+
+def extract_area_from_text(title: str, desc: str) -> Optional[float]:
+    """Trích xuất diện tích hợp lệ (5 - 500 m²) từ tiêu đề/mô tả khi nguồn thiếu trường area."""
+    text = f"{title or ''}\n{desc or ''}".lower()
+    patterns = (
+        r'(?:diện\s*tích|dt|phòng\s*rộng|rộng)[:\s]*(\d+(?:[.,]\d+)?)\s*(?:m\s*[²2]|m\b|mét\s*vuông)',
+        r'(\d+(?:[.,]\d+)?)\s*(?:m\s*[²2]|mét\s*vuông|met\s*vuong)',
+    )
+    for pat in patterns:
+        m = re.search(pat, text)
+        if m:
+            try:
+                val = float(m.group(1).replace(",", "."))
+                if 5.0 <= val <= 500.0:
+                    return round(val, 2)
+            except ValueError:
+                continue
+    return None
 
 
 def infer_property_type(title: str, desc: str) -> str:
