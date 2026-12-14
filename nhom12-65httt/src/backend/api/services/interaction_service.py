@@ -13,6 +13,11 @@ from src.backend.api.schemas.listing import ListingCardDTO
 from src.backend.api.services.listing_service import FACT_EMBEDDED_SELECT, flatten_fact_row
 
 
+def _is_missing_schema_error(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return any(code in msg for code in ("42p01", "pgrst205", "pgrst204", "42703", "does not exist", "could not find"))
+
+
 def record_interaction(
     db: Client,
     payload: InteractionCreate,
@@ -38,34 +43,39 @@ def record_interaction(
                 "fact_id_snapshot": clean_fact_id,
                 "listing_snapshot": payload.metadata.get("listing_snapshot"),
             }).execute()
-        except Exception:
-            existing = (
+        except Exception as exc:
+            if not _is_missing_schema_error(exc):
+                existing = (
+                    db.table("user_wishlist")
+                    .select("fact_id_snapshot")
+                    .eq("user_id", user_id)
+                    .eq("fact_id_snapshot", clean_fact_id)
+                    .limit(1)
+                    .execute()
+                    .data
+                    or []
+                )
+                if existing:
+                    return InteractionResponse(fact_id=clean_fact_id, action_type=payload.action_type)
+                raise
+
+    if payload.action_type == "unwishlist" and user_id:
+        try:
+            removed = (
                 db.table("user_wishlist")
-                .select("fact_id_snapshot")
+                .delete()
                 .eq("user_id", user_id)
                 .eq("fact_id_snapshot", clean_fact_id)
-                .limit(1)
+                .select("fact_id_snapshot")
                 .execute()
                 .data
                 or []
             )
-            if existing:
+            if not removed:
                 return InteractionResponse(fact_id=clean_fact_id, action_type=payload.action_type)
-            raise
-
-    if payload.action_type == "unwishlist" and user_id:
-        removed = (
-            db.table("user_wishlist")
-            .delete()
-            .eq("user_id", user_id)
-            .eq("fact_id_snapshot", clean_fact_id)
-            .select("fact_id_snapshot")
-            .execute()
-            .data
-            or []
-        )
-        if not removed:
-            return InteractionResponse(fact_id=clean_fact_id, action_type=payload.action_type)
+        except Exception as exc:
+            if not _is_missing_schema_error(exc):
+                raise
 
     row: Dict[str, Any] = {
         "session_id": payload.session_id,
@@ -77,7 +87,14 @@ def record_interaction(
     if user_id:
         row["user_id"] = user_id
 
-    db.table("fact_user_interactions").insert(row).execute()
+    try:
+        db.table("fact_user_interactions").insert(row).execute()
+    except Exception as exc:
+        if not _is_missing_schema_error(exc):
+            raise
+        fallback_row = {k: v for k, v in row.items() if k != "fact_id_snapshot"}
+        if fallback_row.get("fact_id"):
+            db.table("fact_user_interactions").insert(fallback_row).execute()
 
     if payload.action_type in ("view", "wishlist", "unwishlist") and fact_res.data:
         cur = fact_res.data[0]
@@ -94,16 +111,45 @@ def record_interaction(
 
 
 def get_wishlist(db: Client, session_id: str, user_id: str) -> List[ListingCardDTO]:
-    """Lấy danh sách phòng đang nằm trong Wishlist của session_id."""
-    rows = (
-        db.table("user_wishlist")
-        .select("fact_id, fact_id_snapshot, listing_snapshot, created_at")
-        .eq("user_id", user_id)
-        .order("created_at", desc=True)
-        .execute()
-        .data
-        or []
-    )
+    """Lấy danh sách phòng đang nằm trong Wishlist của user_id (fallback sang interactions nếu chưa migrate)."""
+    rows: List[Dict[str, Any]] = []
+    try:
+        rows = (
+            db.table("user_wishlist")
+            .select("fact_id, fact_id_snapshot, listing_snapshot, created_at")
+            .eq("user_id", user_id)
+            .order("created_at", desc=True)
+            .execute()
+            .data
+            or []
+        )
+    except Exception as exc:
+        if not _is_missing_schema_error(exc):
+            raise
+        inter_rows = (
+            db.table("fact_user_interactions")
+            .select("fact_id, action_type, metadata, created_at")
+            .eq("user_id", user_id)
+            .in_("action_type", ["wishlist", "unwishlist"])
+            .order("created_at", desc=True)
+            .limit(200)
+            .execute()
+            .data
+            or []
+        )
+        seen: set = set()
+        for entry in inter_rows:
+            fid = entry.get("fact_id")
+            if not fid or fid in seen:
+                continue
+            seen.add(fid)
+            if entry.get("action_type") == "wishlist":
+                meta = entry.get("metadata") or {}
+                rows.append({
+                    "fact_id": fid,
+                    "fact_id_snapshot": fid,
+                    "listing_snapshot": meta.get("listing_snapshot"),
+                })
     active_ids = [str(entry.get("fact_id_snapshot") or entry.get("fact_id")) for entry in rows]
     if not active_ids:
         return []
