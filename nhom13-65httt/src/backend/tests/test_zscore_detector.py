@@ -334,3 +334,77 @@ def test_large_category_performance_and_exactness():
     assert np.isclose(res_ts.iloc[-1]["cat_std"], float(np.std(ref_last, ddof=1)), rtol=1e-9)
     assert np.isclose(res_ts.iloc[-1]["cat_median"], float(np.median(ref_last)), rtol=1e-9)
     assert np.isclose(res_ts.iloc[-1]["z_score"], expected_z, rtol=1e-9)
+
+
+def test_inferred_midnight_clock_does_not_trigger_late_night_while_real_midnight_still_does():
+    """
+    Phân biệt giao dịch thiếu giờ bị gán mặc định 00:00 (transaction_clock_inferred=True)
+    với giao dịch thực sự phát sinh lúc 00:00 (transaction_clock_inferred=False).
+    """
+    from ai_service.anomaly_detection.isolation_forest import AnomalyDetectionService
+
+    df = pd.DataFrame(
+        [
+            {"transaction_id": 1, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 10, "transaction_clock_inferred": False},
+            {"transaction_id": 2, "category_id": 2, "abs_amount": 1_250_000.0, "hour": 14, "transaction_clock_inferred": False},
+            {"transaction_id": 3, "category_id": 2, "abs_amount": 1_150_000.0, "hour": 16, "transaction_clock_inferred": False},
+            # Giao dịch thiếu giờ trên biên lai OCR (mặc định 00:00) -> không được gắn cờ giờ khuya
+            {"transaction_id": 4, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": True},
+            # Giao dịch thực sự phát sinh lúc 00:00 -> vẫn áp dụng quy tắc giờ khuya
+            {"transaction_id": 5, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": False},
+        ]
+    )
+
+    z_res = ZScoreDetector.compute_category_zscores(df)
+    assert bool(z_res.loc[z_res["transaction_id"] == 4, "is_zscore_anomaly"].iloc[0]) is False
+    assert bool(z_res.loc[z_res["transaction_id"] == 5, "is_zscore_anomaly"].iloc[0]) is True
+
+    ens_res = AnomalyDetectionService().score_dataframe(df, mode="batch")
+    assert float(ens_res.loc[ens_res["transaction_id"] == 4, "is_late_night"].iloc[0]) == 0.0
+    assert bool(ens_res.loc[ens_res["transaction_id"] == 4, "is_anomaly"].iloc[0]) is False
+    assert float(ens_res.loc[ens_res["transaction_id"] == 5, "is_late_night"].iloc[0]) == 1.0
+    assert bool(ens_res.loc[ens_res["transaction_id"] == 5, "is_anomaly"].iloc[0]) is True
+
+
+def test_inferred_clock_still_detects_statistical_zscore_spike():
+    """Giao dịch thiếu giờ (transaction_clock_inferred=True) nhưng chi tiêu đột biến > 2.5σ vẫn phải bị bắt bởi Z-score."""
+    df = pd.DataFrame(
+        [
+            {"transaction_id": 1, "category_id": 1, "abs_amount": 50_000.0, "hour": 12, "is_clock_inferred": False},
+            {"transaction_id": 2, "category_id": 1, "abs_amount": 52_000.0, "hour": 12, "is_clock_inferred": False},
+            {"transaction_id": 3, "category_id": 1, "abs_amount": 48_000.0, "hour": 12, "is_clock_inferred": False},
+            {"transaction_id": 4, "category_id": 1, "abs_amount": 51_000.0, "hour": 12, "is_clock_inferred": False},
+            {"transaction_id": 5, "category_id": 1, "abs_amount": 5_000_000.0, "hour": 0, "is_clock_inferred": True},
+        ]
+    )
+    res = ZScoreDetector.compute_category_zscores(df)
+    row5 = res.loc[res["transaction_id"] == 5].iloc[0]
+    assert float(row5["z_score"]) > ZScoreDetector.Z_THRESHOLD
+    assert bool(row5["is_zscore_anomaly"]) is True
+
+
+def test_clock_inferred_flag_handles_none_nan_na_and_strings_safely():
+    """Kiểm tra xử lý an toàn True, False, None, NaN, pd.NA và chuỗi ký tự cho cờ suy diễn giờ."""
+    df = pd.DataFrame(
+        [
+            {"transaction_id": 1, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": True},
+            {"transaction_id": 2, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": "true"},
+            {"transaction_id": 3, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": "1"},
+            {"transaction_id": 4, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": False},
+            {"transaction_id": 5, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": "false"},
+            {"transaction_id": 6, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": "0"},
+            {"transaction_id": 7, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": None},
+            {"transaction_id": 8, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": np.nan},
+            {"transaction_id": 9, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": pd.NA},
+            {"transaction_id": 10, "category_id": 2, "abs_amount": 1_200_000.0, "hour": 0, "transaction_clock_inferred": "unknown"},
+        ]
+    )
+    res = ZScoreDetector.compute_category_zscores(df)
+    flagged = dict(zip(res["transaction_id"], res["is_zscore_anomaly"]))
+    # True / "true" / "1" -> suy diễn giờ -> không gắn cờ giờ khuya
+    assert flagged[1] is False
+    assert flagged[2] is False
+    assert flagged[3] is False
+    # False / "false" / "0" / None / NaN / pd.NA / "unknown" -> giữ quy tắc giờ khuya hợp lệ
+    for tx_id in (4, 5, 6, 7, 8, 9, 10):
+        assert flagged[tx_id] is True

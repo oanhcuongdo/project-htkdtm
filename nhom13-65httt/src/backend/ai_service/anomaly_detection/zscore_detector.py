@@ -66,13 +66,39 @@ class ZScoreDetector:
                     return col
         return None
 
+    CLOCK_INFERRED_COLUMNS = ("transaction_clock_inferred", "is_clock_inferred", "clock_inferred")
+
+    @staticmethod
+    def _parse_bool_flag(value: object) -> bool:
+        """Chuyển đổi an toàn giá trị boolean/chuỗi/NA; chỉ trả True với giá trị khẳng định."""
+        if value is None or pd.isna(value):
+            return False
+        if isinstance(value, (bool, np.bool_)):
+            return bool(value)
+        if isinstance(value, (int, float, np.integer, np.floating)):
+            return float(value) == 1.0
+        if isinstance(value, str):
+            return value.strip().lower() in {"true", "1"}
+        return False
+
+    @classmethod
+    def _is_clock_inferred_series(cls, df: pd.DataFrame) -> pd.Series:
+        """Trả về mask True cho các dòng có giờ bị suy diễn mặc định (thiếu thông tin giờ gốc)."""
+        inferred = pd.Series(False, index=df.index, dtype=bool)
+        for col in cls.CLOCK_INFERRED_COLUMNS:
+            if col in df.columns:
+                col_mask = df[col].map(cls._parse_bool_flag).astype(bool)
+                inferred = inferred | col_mask
+        return inferred
+
     @classmethod
     def _is_late_night_series(cls, df: pd.DataFrame) -> pd.Series:
         if "hour" not in df.columns:
             return pd.Series(False, index=df.index, dtype=bool)
         hours = pd.to_numeric(df["hour"], errors="coerce").astype(float)
         finite_int = np.isfinite(hours) & (hours == np.floor(hours))
-        return finite_int & hours.isin(cls.LATE_NIGHT_HOURS)
+        inferred_clock = cls._is_clock_inferred_series(df)
+        return finite_int & hours.isin(cls.LATE_NIGHT_HOURS) & (~inferred_clock)
 
     @classmethod
     def _build_timestamp_keys(
