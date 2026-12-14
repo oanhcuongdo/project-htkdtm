@@ -55,10 +55,12 @@ def save_search_history(
 def get_search_history(
     session_id: str = Query(..., min_length=3, max_length=100),
     limit: int = Query(15, ge=1, le=50),
+    user: Optional[Dict[str, Any]] = Depends(get_current_user_optional),
     db: Client = Depends(get_db),
 ):
-    """Lấy lịch sử tìm kiếm gần đây của người dùng."""
-    return interaction_service.get_search_history(db=db, session_id=session_id, limit=limit)
+    """Lấy lịch sử tìm kiếm gần đây của người dùng (gộp theo tài khoản nếu đã đăng nhập)."""
+    user_id = user.get("sub") if user else None
+    return interaction_service.get_search_history(db=db, session_id=session_id, limit=limit, user_id=user_id)
 
 
 @router.delete("/search-history/{search_id}")

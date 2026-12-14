@@ -210,9 +210,31 @@ def save_search_history(
     )
 
 
-def get_search_history(db: Client, session_id: str, limit: int = 15) -> List[SearchHistoryDTO]:
-    """Lấy lịch sử tìm kiếm gần nhất theo session_id."""
-    rows = (
+def get_search_history(
+    db: Client,
+    session_id: str,
+    limit: int = 15,
+    user_id: Optional[str] = None,
+) -> List[SearchHistoryDTO]:
+    """Lấy lịch sử tìm kiếm gần nhất theo session_id và user_id (nếu đã đăng nhập)."""
+    rows: List[Dict[str, Any]] = []
+    seen_ids: set = set()
+    if user_id:
+        user_rows = (
+            db.table("search_history")
+            .select("*")
+            .eq("user_id", user_id)
+            .order("created_at", desc=True)
+            .limit(limit)
+            .execute()
+            .data
+            or []
+        )
+        for r in user_rows:
+            seen_ids.add(r.get("search_id"))
+            rows.append(r)
+
+    sess_rows = (
         db.table("search_history")
         .select("*")
         .eq("session_id", session_id)
@@ -222,6 +244,12 @@ def get_search_history(db: Client, session_id: str, limit: int = 15) -> List[Sea
         .data
         or []
     )
+    for r in sess_rows:
+        if r.get("search_id") not in seen_ids:
+            rows.append(r)
+
+    rows.sort(key=lambda r: str(r.get("created_at") or ""), reverse=True)
+    rows = rows[:limit]
     return [
         SearchHistoryDTO(
             search_id=r["search_id"],

@@ -25,10 +25,18 @@ class RecommendationContextRequest(BaseModel):
     limit: int = Field(default=6, ge=1, le=20)
 
 
+class ScoreBreakdownDTO(BaseModel):
+    behavioral: float = 0.0
+    semantic: float = 0.0
+    value_trust: float = 0.0
+    freshness: float = 0.0
+
+
 class SmartRecommendationItemDTO(ListingCardDTO):
     smart_score: float = 0.0
     reasons: List[str] = Field(default_factory=list)
     match_source: str = "value_trust"
+    score_breakdown: Optional[ScoreBreakdownDTO] = None
 
 
 class SmartRecommendationResponse(BaseModel):
