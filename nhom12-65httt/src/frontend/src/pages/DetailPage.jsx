@@ -18,6 +18,7 @@ import TrustScore from '../components/room/TrustScore';
 import RiskWarning from '../components/room/RiskWarning';
 import CostCalculator from '../components/room/CostCalculator';
 import CompareButton from '../components/compare/CompareButton';
+import RoomChecklist from '../components/room/RoomChecklist';
 
 const unavailableStatuses = new Set(['da_thue', 'het_phong', 'het_han', 'da_go', 'ngung_dang', 'ngung']);
 const amenityLabels = [
@@ -94,6 +95,9 @@ export function DetailPage() {
               <h1 className="mt-4 text-2xl font-bold leading-tight text-[#134E4A] sm:text-3xl">{listing.title}</h1>
               <p className="mt-3 flex items-start gap-2 text-sm text-slate-600"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />{[listing.street, listing.ward, listing.district].filter(Boolean).join(', ') || 'Chưa cập nhật địa chỉ chi tiết'}</p>
               <RoomInformation listing={listing} />
+              <div className="mt-4">
+                <CompareButton listing={listing} />
+              </div>
               {listing.description && <div className="mt-5"><h2 className="font-semibold text-slate-800">Mô tả</h2><p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-600">{listing.description}</p></div>}
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4"><span className="text-xs text-slate-500">Người đăng: {listing.poster_name || 'Chưa cập nhật'}</span>{listing.original_url && <a href={listing.original_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">Mở tin gốc</a>}</div>
@@ -125,6 +129,10 @@ export function DetailPage() {
       <CostCalculator
         key={listing.fact_id}
         listing={listing}
+      />
+      <RoomChecklist
+        key={listing.fact_id}
+        factId={listing.fact_id}
       />
 
 
