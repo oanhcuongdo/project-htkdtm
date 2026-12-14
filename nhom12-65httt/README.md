@@ -100,11 +100,17 @@ nhom12-65httt/
 ├── src/                         # Mã nguồn dự án
 │   ├── backend/                 # Backend API, Scraper, ETL & Database
 │   │   ├── api/
-│   │   │   └── main.py          # FastAPI REST endpoints
+│   │   │   ├── main.py          # FastAPI REST endpoints & CORS
+│   │   │   ├── dependencies.py  # Supabase client & HMAC-SHA256 RBAC
+│   │   │   ├── routers/         # listings, map, recommendations, interactions, reports, auth, bi, chatbot, admin_bi
+│   │   │   ├── schemas/         # Pydantic DTOs
+│   │   │   └── services/        # Nghiệp vụ & truy vấn Supabase
 │   │   ├── config/
 │   │   │   └── settings.py      # Đọc file .env và cấu hình tham số hệ thống
 │   │   ├── database/
-│   │   │   ├── schema.sql       # Toàn bộ mã nguồn DDL khởi tạo Star Schema
+│   │   │   ├── schema.sql       # Toàn bộ mã nguồn DDL khởi tạo Star Schema + pgvector
+│   │   │   ├── migrations_bi_chatbot.sql # Views RBAC & RPC execute_readonly_bi_query
+│   │   │   ├── migrations_wishlist_rls.sql # Migration đồng bộ user_wishlist & siết RLS
 │   │   │   └── supabase_client.py # Client kết nối Supabase chính thức
 │   │   ├── scraper/
 │   │   │   ├── base_scraper.py  # Abstract Base Class với rate limit, retry
@@ -112,10 +118,13 @@ nhom12-65httt/
 │   │   │   ├── phongtro123_scraper.py # Crawler HTML Phongtro123 Hà Nội
 │   │   │   └── osm_service.py   # Geocoding & khoảng cách các trường ĐH (TLU, BKHN...)
 │   │   ├── etl/
-│   │   │   ├── cleaner.py       # Chuẩn hóa giá, diện tích, phân loại, chấm điểm rủi ro
+│   │   │   ├── cleaner.py       # Chuẩn hóa giá, diện tích, quận, phân loại, chấm điểm rủi ro
+│   │   │   ├── gemini_extractor.py # Bóc tách chi phí & tiện nghi bằng Gemini Interactions API
+│   │   │   ├── embedding_service.py # Sinh vector 768 chiều (gemini-embedding-001)
 │   │   │   └── pipeline.py      # Pipeline điều phối nạp Staging & Star Schema
-│   │   └── run_pipeline.py      # Script chạy crawler & ETL nạp dữ liệu Supabase
-│   └── frontend/                # Ứng dụng Giao diện React (Vite) + Leaflet
+│   │   ├── run_pipeline.py      # Script chạy crawler, backfill Gemini & embedding
+│   │   └── scheduler.py         # Tác vụ định kỳ cập nhật dữ liệu & trạng thái tin
+│   └── frontend/                # Ứng dụng Giao diện React (Vite) + Tailwind + Leaflet
 │       └── README.md
 ├── danhsachnhom.md              # Phân công nhiệm vụ các thành viên Nhóm 12
 ├── README.md                    # Tài liệu hướng dẫn đồ án
@@ -172,10 +181,31 @@ python src/backend/run_pipeline.py --limit 50 --source chotot
 
 # 4. Thu thập riêng nguồn Phongtro123:
 python src/backend/run_pipeline.py --limit 50 --source phongtro123
+
+# 5. Làm giàu dữ liệu bằng Google Gemini & khôi phục diện tích còn thiếu:
+python src/backend/run_pipeline.py --backfill --fetch-missing-area
+
+# 6. Sinh / làm mới vector embedding 768 chiều cho AI Recommendation:
+python src/backend/run_pipeline.py --refresh-embeddings
 ```
 
-### 4.5. Truy vấn & Khai thác Dữ liệu trên Supabase
+### 4.5. Khởi chạy Backend, Frontend & Kiểm thử
+```bash
+# Chạy Backend FastAPI (cổng 8000):
+uvicorn src.backend.api.main:app --reload
+
+# Chạy Frontend React (cổng 5173):
+cd src/frontend
+npm install
+npm run dev
+
+# Chạy bộ kiểm thử Backend:
+python -m pytest -v
+```
+
+### 4.6. Truy vấn & Khai thác Dữ liệu trên Supabase
 Sau khi chạy pipeline, dữ liệu được tổ chức hoàn chỉnh tại bảng sự kiện và view phân tích:
 - Bảng thô: `staging_raw_listings`
-- Bảng phân tích: `fact_rental_listings`
+- Bảng phân tích: `fact_rental_listings` (tích hợp `embedding vector(768)` và RPC `match_listings` cho **AI Recommendation**)
 - View tổng hợp: `view_rental_market_analytics` (sẵn sàng kết nối Apache Superset hoặc Metabase)
+- Script migration bổ sung: `src/backend/database/migrations_bi_chatbot.sql` và `src/backend/database/migrations_wishlist_rls.sql`
