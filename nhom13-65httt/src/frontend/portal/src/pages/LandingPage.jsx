@@ -385,7 +385,7 @@ export default function LandingPage() {
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-boulder-ehakivi hover:bg-boulder-mustkivi text-boulder-mustkivi hover:text-white border border-boulder-mustkivi text-sm font-semibold transition-colors disabled:opacity-60"
                 >
                   <Sparkles className="w-4 h-4 text-estonia-blue group-hover:text-estonia-narva" />
-                  {demoLoading ? 'Đang vào bản Demo...' : 'Trải nghiệm Demo (776 GD thật)'}
+                  {demoLoading ? 'Đang vào bản Demo...' : 'Trải nghiệm Demo (Dữ liệu sao kê thật)'}
                 </button>
               </div>
 
@@ -883,7 +883,7 @@ export default function LandingPage() {
               </h2>
               <p className="mt-4 text-sm sm:text-base text-estonia-parnu leading-relaxed">
                 Tạo tài khoản riêng trong 15 giây để tải sao kê ngân hàng của bạn, hoặc trải nghiệm ngay tài khoản Demo
-                với 776 giao dịch thật & sao kê MB Bank chỉ với một cú nhấp chuột.
+                với dữ liệu sao kê MB Bank thật chỉ với một cú nhấp chuột.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">

@@ -247,7 +247,7 @@ export default function LoginPage() {
               className="w-full py-3 px-4 bg-estonia-haapsalu hover:bg-[#F9E3A6] text-boulder-mustkivi border border-[#E5CFA0] text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
             >
               <Sparkles className="w-4 h-4 text-estonia-blue shrink-0" />
-              Đăng nhập nhanh Tài khoản Demo (776 giao dịch mẫu + MB Bank thật)
+              Đăng nhập nhanh Tài khoản Demo (Dữ liệu sao kê MB Bank thật)
             </button>
           </div>
         </div>
