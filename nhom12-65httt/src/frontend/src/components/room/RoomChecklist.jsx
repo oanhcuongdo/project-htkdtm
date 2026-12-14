@@ -1,15 +1,84 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ClipboardCheck } from 'lucide-react';
 
 import {
-  CHECKLIST_GROUPS
+  CHECKLIST_GROUPS,
+  CHECKLIST_ITEMS
 } from '../../data/roomChecklist';
+
+
+const STORAGE_PREFIX = 'smartrent_room_checklist_v1:';
+
+const VALID_ITEM_IDS = new Set(
+  CHECKLIST_ITEMS.map(item => item.id)
+);
+
+// Doc trang thai checklist da luu
+function loadChecklist(storageKey) {
+  if (!storageKey) return [];
+
+  try {
+    const saved = localStorage.getItem(storageKey);
+
+    if (!saved) return [];
+
+    const parsed = JSON.parse(saved);
+
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+
+    return [
+      ...new Set(
+        parsed.filter(id => VALID_ITEM_IDS.has(id))
+      )
+    ];
+  } catch {
+    return [];
+  }
+}
+
 
 export default function RoomChecklist({ factId }) {
 
   // Danh sach ID cac tieu chi da kiem tra
-  const [completedIds, setCompletedIds] = useState([]);
+
+    const storageKey =
+    typeof factId === 'string' && factId.trim()
+        ? STORAGE_PREFIX + factId.trim().toLowerCase()
+        : null;
+
+    const [completedIds, setCompletedIds] = useState(
+    () => loadChecklist(storageKey)
+    );
+
+    const [storageError, setStorageError] = useState(false);
+
+
+    useEffect(() => {
+    if (!storageKey) {
+        setStorageError(true);
+        return;
+    }
+
+    try {
+        if (completedIds.length === 0) {
+        localStorage.removeItem(storageKey);
+        } else {
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(completedIds)
+        );
+        }
+
+        setStorageError(false);
+    } catch {
+        setStorageError(true);
+    }
+    }, [storageKey, completedIds]);
+
+
 
   // Cap nhat trang thai mot tieu chi
   function toggleItem(itemId) {
@@ -39,6 +108,21 @@ export default function RoomChecklist({ factId }) {
         Đánh dấu những nội dung bạn đã kiểm tra trực tiếp
         trước khi quyết định thuê phòng.
       </p>
+
+
+    <p
+    role="status"
+    className={`mt-3 text-xs ${
+        storageError
+        ? 'text-amber-700'
+        : 'text-teal-700'
+    }`}
+    >
+    {storageError
+        ? 'Không thể lưu checklist. Trạng thái có thể bị mất khi tải lại trang.'
+        : 'Checklist được lưu tự động trên trình duyệt này.'}
+    </p>
+
 
       {/* Danh sach nhom tieu chi */}
 
