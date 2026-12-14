@@ -17,6 +17,7 @@ import LandlordInfo from '../components/room/LandlordInfo';
 import TrustScore from '../components/room/TrustScore';
 import RiskWarning from '../components/room/RiskWarning';
 import CostCalculator from '../components/room/CostCalculator';
+import CompareButton from '../components/compare/CompareButton';
 
 const unavailableStatuses = new Set(['da_thue', 'het_phong', 'het_han', 'da_go', 'ngung_dang', 'ngung']);
 const amenityLabels = [

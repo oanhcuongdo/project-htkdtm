@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useSession } from '../../contexts/SessionContext';
 import { fetchWishlist, trackInteraction } from '../../services/interactionService';
 import { formatPricePerM2, formatVND } from '../../utils/formatters';
+import CompareButton from '../compare/CompareButton';
 
 const FALLBACK_IMAGE =
   'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80';
@@ -108,6 +109,9 @@ export function ListingCard({ listing, layout = 'grid', badgePrefix = 'Phù hợ
         <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
           <div><p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">Tổng chi phí ước tính</p><p className="mt-0.5 text-xs font-bold text-slate-700">{formatVND(listing.estimated_total_cost || listing.price)}</p></div>
           <Link to={`/listings/${listing.fact_id}`} className="inline-flex min-h-9 items-center rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 transition hover:bg-teal-100">Xem chi tiết</Link>
+        </div>
+        <div className="mt-3">
+          <CompareButton listing={listing} />
         </div>
       </div>
     </article>
