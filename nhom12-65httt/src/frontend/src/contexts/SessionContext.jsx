@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { fetchMe } from '../services/authService';
 
 const SessionContext = createContext(null);
@@ -14,7 +15,9 @@ function getOrCreateSessionId() {
 }
 
 export function SessionProvider({ children }) {
+  const queryClient = useQueryClient();
   const [sessionId] = useState(getOrCreateSessionId);
+  const [sessionNotice, setSessionNotice] = useState('');
   const [user, setUser] = useState(() => {
     try {
       const saved = localStorage.getItem('smartrent_user');
@@ -23,6 +26,12 @@ export function SessionProvider({ children }) {
       return null;
     }
   });
+
+  const clearPersonalCaches = useCallback(() => {
+    queryClient.invalidateQueries({ queryKey: ['smart-recommendations'] });
+    queryClient.invalidateQueries({ queryKey: ['wishlist'] });
+    queryClient.invalidateQueries({ queryKey: ['search-history'] });
+  }, [queryClient]);
 
   useEffect(() => {
     const token = localStorage.getItem('smartrent_token');
@@ -36,20 +45,35 @@ export function SessionProvider({ children }) {
           localStorage.removeItem('smartrent_token');
           localStorage.removeItem('smartrent_user');
           setUser(null);
+          clearPersonalCaches();
         });
     }
-  }, []);
+  }, [clearPersonalCaches]);
+
+  useEffect(() => {
+    const handleExpired = () => {
+      setUser(null);
+      setSessionNotice('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.');
+      clearPersonalCaches();
+    };
+    window.addEventListener('smartrent:auth-expired', handleExpired);
+    return () => window.removeEventListener('smartrent:auth-expired', handleExpired);
+  }, [clearPersonalCaches]);
 
   const setAuthSession = (token, userProfile) => {
     localStorage.setItem('smartrent_token', token);
     localStorage.setItem('smartrent_user', JSON.stringify(userProfile));
+    setSessionNotice('');
     setUser(userProfile);
+    clearPersonalCaches();
   };
 
   const logout = () => {
     localStorage.removeItem('smartrent_token');
     localStorage.removeItem('smartrent_user');
+    setSessionNotice('');
     setUser(null);
+    queryClient.clear();
   };
 
   return (
@@ -58,6 +82,8 @@ export function SessionProvider({ children }) {
         sessionId,
         user,
         isAdmin: user?.role === 'admin',
+        sessionNotice,
+        clearSessionNotice: () => setSessionNotice(''),
         setAuthSession,
         logout,
       }}

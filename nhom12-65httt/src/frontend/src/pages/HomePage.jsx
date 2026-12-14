@@ -5,6 +5,7 @@ import { useLocation } from 'react-router-dom';
 import { EmptyState } from '../components/common/EmptyState';
 import { ListingSkeleton } from '../components/common/ListingSkeleton';
 import { ListingCard } from '../components/listing/ListingCard';
+import { SmartRecommendationSection } from '../components/recommendation/SmartRecommendationSection';
 import { useSession } from '../contexts/SessionContext';
 import { fetchListings, parseNaturalSearch } from '../services/listingService';
 import { saveSearchHistory } from '../services/interactionService';
@@ -152,6 +153,8 @@ export function HomePage() {
           <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><label htmlFor="natural-search" className="text-sm font-bold text-[#134E4A]">Tìm bằng ngôn ngữ tự nhiên</label>{naturalProvider && <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-teal-800 ring-1 ring-teal-100">{naturalProvider === 'gemini' ? 'Gemini AI' : 'Phân tích thông minh'}</span>}</div><p className="mt-0.5 text-xs text-slate-500">Ví dụ: “Phòng dưới 5 triệu ở Cầu Giấy, có điều hòa và WC riêng”</p><div className="mt-3 flex flex-col gap-2 sm:flex-row"><input id="natural-search" value={naturalQuery} onChange={(e) => setNaturalQuery(e.target.value)} placeholder="Mô tả phòng bạn đang tìm..." className="min-h-11 min-w-0 flex-1 rounded-xl border border-teal-100 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-600" /><button type="submit" disabled={parsingNatural || !naturalQuery.trim()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 disabled:cursor-wait disabled:opacity-60"><Sparkles className="h-4 w-4" />{parsingNatural ? 'Đang phân tích…' : 'Phân tích & tìm'}</button></div>{naturalError && <p role="alert" className="mt-2 text-xs font-medium text-rose-700">{naturalError}</p>}{naturalNotice && <p role="status" className="mt-2 text-xs font-medium text-amber-800">{naturalNotice}</p>}</div>
         </div>
       </form>
+
+      <SmartRecommendationSection limit={3} collapsible showFullPageLink showBreakdownByDefault={false} />
 
       <form onSubmit={apply} className="rounded-3xl border border-teal-100 bg-white p-5 shadow-xs sm:p-6">
         <div className="mb-4 flex items-center gap-2 text-sm font-bold text-[#134E4A]"><SlidersHorizontal className="h-4 w-4 text-[#0F766E]" /> Bộ lọc tìm kiếm</div>

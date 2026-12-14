@@ -309,10 +309,16 @@ CREATE POLICY "Allow public read-only access to dim_landlord" ON public.dim_land
 CREATE POLICY "Allow public read-only access to fact_rental_listings" ON public.fact_rental_listings FOR SELECT USING (true);
 CREATE POLICY "Allow full access for service role on fact_rental_listings" ON public.fact_rental_listings FOR ALL USING (true) WITH CHECK (true);
 
-CREATE POLICY "Allow public access to user_profiles" ON public.user_profiles FOR ALL USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "Allow public access to user_profiles" ON public.user_profiles;
+CREATE POLICY "Allow read user_profiles for backend auth" ON public.user_profiles FOR SELECT USING (true);
+CREATE POLICY "Allow self register user role only" ON public.user_profiles FOR INSERT WITH CHECK (role = 'user');
+DROP POLICY IF EXISTS "Allow public access to fact_user_interactions" ON public.fact_user_interactions;
 CREATE POLICY "Allow public access to fact_user_interactions" ON public.fact_user_interactions FOR ALL USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "Allow public access to user_wishlist" ON public.user_wishlist;
 CREATE POLICY "Allow public access to user_wishlist" ON public.user_wishlist FOR ALL USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "Allow public access to search_history" ON public.search_history;
 CREATE POLICY "Allow public access to search_history" ON public.search_history FOR ALL USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "Allow public access to listing_reports" ON public.listing_reports;
 CREATE POLICY "Allow public access to listing_reports" ON public.listing_reports FOR ALL USING (true) WITH CHECK (true);
 
 -- 7. VIEW PHÂN TÍCH TỔNG HỢP (Superset & Backend API)

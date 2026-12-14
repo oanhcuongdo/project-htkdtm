@@ -10,16 +10,19 @@ from supabase import Client
 from src.backend.api.dependencies import validate_uuid
 from src.backend.api.schemas.recommendation import (
     RecommendationContextRequest,
+    ScoreBreakdownDTO,
     SmartRecommendationItemDTO,
     SmartRecommendationResponse,
 )
 from src.backend.api.services.listing_service import FACT_EMBEDDED_SELECT, flatten_fact_row
+from src.backend.api.services.natural_search_service import _fallback_parse
 from src.backend.etl.embedding_service import (
     EMBEDDING_DIMENSIONS,
     GeminiEmbeddingService,
     cosine_similarity,
     parse_pgvector,
 )
+from src.backend.scraper.osm_service import HANOI_UNIVERSITIES
 
 logger = logging.getLogger(__name__)
 
@@ -189,6 +192,20 @@ def _load_user_signals(
                     saved_ids.add(str(fid))
         except Exception:
             pass
+        try:
+            user_searches = (
+                db.table("search_history")
+                .select("*")
+                .eq("user_id", user_id)
+                .order("created_at", desc=True)
+                .limit(15)
+                .execute()
+                .data
+                or []
+            )
+            searches.extend(user_searches)
+        except Exception:
+            pass
 
     if session_id:
         try:
@@ -210,7 +227,7 @@ def _load_user_signals(
         except Exception:
             pass
         try:
-            searches = (
+            sess_searches = (
                 db.table("search_history")
                 .select("*")
                 .eq("session_id", session_id)
@@ -220,10 +237,65 @@ def _load_user_signals(
                 .data
                 or []
             )
+            seen_search_keys = {(s.get("search_id"), s.get("raw_query"), s.get("created_at")) for s in searches}
+            for s in sess_searches:
+                skey = (s.get("search_id"), s.get("raw_query"), s.get("created_at"))
+                if skey not in seen_search_keys:
+                    searches.append(s)
         except Exception:
             pass
 
+    searches.sort(key=lambda s: str(s.get("created_at") or ""), reverse=True)
+    searches = searches[:15]
     return interactions, saved_ids, searches
+
+
+UNI_ALIASES = (
+    ("thuy loi", "Đại học Thủy Lợi (TLU)"),
+    ("tlu", "Đại học Thủy Lợi (TLU)"),
+    ("bach khoa", "Đại học Bách Khoa Hà Nội"),
+    ("kinh te quoc dan", "Đại học Kinh Tế Quốc Dân (NEU)"),
+    ("neu", "Đại học Kinh Tế Quốc Dân (NEU)"),
+    ("xay dung", "Đại học Xây Dựng"),
+    ("ngan hang", "Học viện Ngân Hàng"),
+    ("ngoai thuong", "Đại học Ngoại Thương (FTU)"),
+    ("ftu", "Đại học Ngoại Thương (FTU)"),
+    ("giao thong", "Đại học Giao Thông Vận Tải (UTC)"),
+    ("utc", "Đại học Giao Thông Vận Tải (UTC)"),
+    ("quoc gia", "Đại học Quốc Gia Hà Nội (VNU)"),
+    ("vnu", "Đại học Quốc Gia Hà Nội (VNU)"),
+    ("su pham", "Đại học Sư Phạm Hà Nội"),
+    ("thuong mai", "Đại học Thương Mại (TMU)"),
+    ("tmu", "Đại học Thương Mại (TMU)"),
+    ("bao chi", "Học viện Báo Chí và Tuyên Truyền"),
+    ("buu chinh", "Học viện Bưu Chính Viễn Thông (PTIT)"),
+    ("ptit", "Học viện Bưu Chính Viễn Thông (PTIT)"),
+    ("kien truc", "Đại học Kiến Trúc Hà Nội"),
+    ("cong nghiep", "Đại học Công Nghiệp Hà Nội (HaUI)"),
+    ("haui", "Đại học Công Nghiệp Hà Nội (HaUI)"),
+    ("y ha noi", "Đại học Y Hà Nội"),
+    ("dai hoc ha noi", "Đại học Hà Nội (HANU)"),
+    ("hanu", "Đại học Hà Nội (HANU)"),
+)
+
+
+def _infer_context_hints(context_note: Optional[str]) -> Dict[str, Any]:
+    """Trích xuất ngân sách, diện tích, quận, tiện nghi và trường ĐH từ mô tả ngữ cảnh tự do."""
+    if not context_note or len(context_note.strip()) < 3:
+        return {}
+    parsed = _fallback_parse(context_note.strip())
+    folded = _fold(context_note)
+    for alias, uni_name in UNI_ALIASES:
+        if alias in folded:
+            parsed["target_university"] = uni_name
+            break
+    if not parsed.get("target_university"):
+        for uni in HANOI_UNIVERSITIES:
+            short = _fold(uni["name"].replace("Đại học ", "").replace("Học viện ", "").split("(")[0])
+            if short and short in folded:
+                parsed["target_university"] = uni["name"]
+                break
+    return parsed
 
 
 def _build_user_profile(
@@ -323,15 +395,32 @@ def _build_user_profile(
                     amenity_weights[col] += 0.6 * w
                     total_pos_weight = max(total_pos_weight, 1.0)
 
-    # Explicit context overrides/supplements implicit profile.
-    for dist in request.preferred_districts:
+    has_behavior = bool(price_pairs or district_weights or type_weights or searches)
+
+    # Explicit context overrides/supplements implicit profile, plus inferred context_note hints.
+    context_hints = _infer_context_hints(request.context_note)
+    effective_districts = list(request.preferred_districts) or (
+        [context_hints["district"]] if context_hints.get("district") else []
+    )
+    effective_university = request.target_university or context_hints.get("target_university")
+    effective_budget = request.max_budget or context_hints.get("max_price")
+    effective_min_area = request.min_area or context_hints.get("min_area")
+
+    for dist in effective_districts:
         if dist.strip():
             district_weights[_fold(dist)] += 5.0
-    if request.target_university and request.target_university.strip():
-        uni_weights[_fold(request.target_university)] += 6.0
+    if effective_university and effective_university.strip():
+        uni_weights[_fold(effective_university)] += 6.0
+    if context_hints.get("property_type"):
+        type_weights[str(context_hints["property_type"])] += 3.0
+    for am in context_hints.get("amenities") or []:
+        col = am if str(am).startswith("has_") else f"has_{am}"
+        if col in AMENITY_FIELDS:
+            amenity_weights[col] += 3.0
+            total_pos_weight = max(total_pos_weight, 3.0)
 
-    target_budget = request.max_budget or _weighted_median(price_pairs) or _weighted_median(search_budgets)
-    target_area = request.min_area or (
+    target_budget = effective_budget or _weighted_median(price_pairs) or _weighted_median(search_budgets)
+    target_area = effective_min_area or (
         sum(a * w for a, w in area_pairs) / sum(w for _, w in area_pairs) if area_pairs else None
     )
 
@@ -349,7 +438,6 @@ def _build_user_profile(
         if weight > 0
     }
 
-    has_behavior = bool(price_pairs or district_weights or type_weights or searches)
     has_explicit_context = bool(
         request.target_university
         or request.preferred_districts
@@ -363,6 +451,10 @@ def _build_user_profile(
         "viewed_ids": viewed_ids,
         "target_budget": target_budget,
         "target_area": target_area,
+        "effective_max_budget": effective_budget,
+        "effective_min_area": effective_min_area,
+        "inferred_amenities": context_hints.get("amenities") or [],
+        "inferred_university": context_hints.get("target_university"),
         "district_weights": dict(district_weights),
         "uni_weights": dict(uni_weights),
         "type_weights": dict(type_weights),
@@ -382,15 +474,17 @@ def _score_behavioral_fit(
     reasons: List[str] = []
 
     target_budget = profile.get("target_budget")
+    explicit_budget = profile.get("effective_max_budget") or request.max_budget
+    explicit_min_area = profile.get("effective_min_area") or request.min_area
     price = float(item.get("price") or 0)
     if target_budget and price > 0:
-        if request.max_budget:
-            if price <= request.max_budget:
-                fit = 1.0 - max(0.0, (request.max_budget - price) / max(request.max_budget * 2.5, 1.0)) * 0.25
+        if explicit_budget:
+            if price <= explicit_budget:
+                fit = 1.0 - max(0.0, (explicit_budget - price) / max(explicit_budget * 2.5, 1.0)) * 0.25
                 signals.append(fit)
-                reasons.append(f"Trong ngân sách ≤ {round(request.max_budget / 1_000_000, 1)}tr")
+                reasons.append(f"Trong ngân sách ≤ {round(explicit_budget / 1_000_000, 1)}tr")
             else:
-                over_ratio = (price - request.max_budget) / max(request.max_budget, 1.0)
+                over_ratio = (price - explicit_budget) / max(explicit_budget, 1.0)
                 signals.append(max(0.0, 1.0 - over_ratio * 2.2))
         else:
             diff_ratio = abs(price - target_budget) / max(target_budget * 0.45, 800_000)
@@ -402,8 +496,8 @@ def _score_behavioral_fit(
     target_area = profile.get("target_area")
     area = item.get("area")
     if target_area and area is not None:
-        if request.min_area:
-            signals.append(1.0 if float(area) >= request.min_area else max(0.0, float(area) / request.min_area))
+        if explicit_min_area:
+            signals.append(1.0 if float(area) >= explicit_min_area else max(0.0, float(area) / explicit_min_area))
         else:
             signals.append(max(0.0, 1.0 - abs(float(area) - target_area) / max(target_area * 0.5, 6.0)))
 
@@ -649,6 +743,12 @@ def get_smart_recommendations(
             "smart_score": smart_score,
             "reasons": reasons[:3],
             "match_source": match_source,
+            "score_breakdown": ScoreBreakdownDTO(
+                behavioral=round(min(100.0, max(0.0, behav_score * 100.0)), 1),
+                semantic=round(min(100.0, max(0.0, sem_score * 100.0)), 1),
+                value_trust=round(min(100.0, max(0.0, val_score * 100.0)), 1),
+                freshness=round(min(100.0, max(0.0, unseen_score * 100.0)), 1),
+            ),
         }
         enriched.pop("_vector", None)
         scored.append(enriched)
@@ -671,6 +771,8 @@ def get_smart_recommendations(
     profile_summary = {
         "target_budget": round(profile["target_budget"]) if profile.get("target_budget") else None,
         "preferred_districts": [k for k, _ in sorted(profile["district_weights"].items(), key=lambda x: x[1], reverse=True)[:3]],
+        "inferred_university": profile.get("inferred_university"),
+        "inferred_amenities": profile.get("inferred_amenities") or [],
         "priority": request.priority,
         "interactions_used": len(interactions),
         "searches_used": len(searches),

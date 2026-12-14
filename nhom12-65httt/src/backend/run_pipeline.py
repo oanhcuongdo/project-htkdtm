@@ -29,7 +29,10 @@ def main():
     parser.add_argument("--page", type=int, default=1, help="Trang bắt đầu cho Phongtro123")
     parser.add_argument("--target", type=int, default=None, help="Mục tiêu tổng số tin cần đạt trong Fact table (vd: 250)")
     parser.add_argument("--backfill", action="store_true", help="Làm giàu lại dữ liệu hiện có từ staging_raw_listings")
+    parser.add_argument("--force-gemini", action="store_true", help="Chạy lại Gemini kể cả các tin đã có extraction_source='gemini'")
+    parser.add_argument("--fetch-missing-area", action="store_true", help="Truy cập trang chi tiết Phongtro123 để khôi phục diện tích còn thiếu")
     parser.add_argument("--backfill-embeddings", action="store_true", help="Sinh vector embedding 768 chiều cho các tin chưa có embedding")
+    parser.add_argument("--refresh-embeddings", action="store_true", help="Sinh lại vector embedding 768 chiều cho toàn bộ tin active")
     parser.add_argument("--check-active", type=int, default=0, help="Kiểm tra trạng thái còn/hết hạn của N tin đang active")
     parser.add_argument("--skip-gemini", action="store_true", help="Chạy ETL bằng Regex fallback, bỏ qua gọi API Gemini")
     parser.add_argument("--fast-pt123", action="store_true", help="Không truy cập trang chi tiết Phongtro123 (cào nhanh)")
@@ -45,17 +48,20 @@ def main():
         return
 
     client = get_supabase_client()
-    pipeline = ETLPipeline(use_gemini=not args.skip_gemini)
+    pipeline = ETLPipeline(use_gemini=not args.skip_gemini, auto_embed=not args.skip_gemini)
 
     if args.backfill:
         logger.info("Chạy Backfill làm giàu dữ liệu từ staging_raw_listings...")
-        stats = pipeline.backfill_from_staging()
+        stats = pipeline.backfill_from_staging(
+            skip_existing_gemini=not args.force_gemini,
+            fetch_missing_area=args.fetch_missing_area,
+        )
         print(f"Hoàn tất Backfill: {stats}")
         return
 
-    if args.backfill_embeddings:
+    if args.backfill_embeddings or args.refresh_embeddings:
         logger.info("Chạy Backfill vector embedding cho fact_rental_listings...")
-        stats = backfill_listing_embeddings(client)
+        stats = backfill_listing_embeddings(client, only_missing=not args.refresh_embeddings)
         print(f"Hoàn tất Backfill Embeddings: {stats}")
         return
 

@@ -368,5 +368,84 @@ def test_recommendation_routes_registered_and_replace_501_stub():
         body = resp.json()
         assert len(body["items"]) == 1
         assert "smart_score" in body["items"][0]
+        assert "score_breakdown" in body["items"][0]
     finally:
         app.dependency_overrides.clear()
+
+
+def test_user_id_loads_search_history_across_sessions():
+    cau_giay = _make_listing(
+        "aaaa0000-0000-0000-0000-000000000001",
+        "Phòng trọ Cầu Giấy gần công viên",
+        3_800_000,
+        "Quận Cầu Giấy",
+        poster_name="Chủ CG",
+    )
+    ha_dong = _make_listing(
+        "bbbb0000-0000-0000-0000-000000000002",
+        "Phòng trọ Hà Đông xa trung tâm",
+        3_800_000,
+        "Quận Hà Đông",
+        poster_name="Chủ HĐ",
+    )
+    db = FakeSupabase(
+        {
+            "fact_rental_listings": [ha_dong, cau_giay],
+            "search_history": [
+                {
+                    "search_id": 99,
+                    "user_id": "user-uuid-123",
+                    "session_id": "old_device_session",
+                    "raw_query": "Phòng Cầu Giấy dưới 4tr",
+                    "parsed_filters": {"district": "Cầu Giấy", "max_price": 4_000_000},
+                    "created_at": "2026-12-01T10:00:00+00:00",
+                }
+            ],
+        }
+    )
+    res = recommendation_service.get_smart_recommendations(
+        db,
+        RecommendationContextRequest(session_id="new_device_session", limit=3),
+        user_id="user-uuid-123",
+    )
+    assert res.has_personalization is True
+    assert res.profile_summary.get("searches_used") == 1
+    assert res.items[0].fact_id == cau_giay["fact_id"]
+
+
+def test_context_note_infers_constraints_and_returns_score_breakdown():
+    match_room = _make_listing(
+        "cccc0000-0000-0000-0000-000000000001",
+        "Phòng trọ Cầu Giấy điều hòa giá tốt",
+        3_500_000,
+        "Quận Cầu Giấy",
+        has_air_conditioner=True,
+        price_diff_rate=-10.0,
+        poster_name="Chủ A",
+    )
+    expensive_other = _make_listing(
+        "dddd0000-0000-0000-0000-000000000002",
+        "Căn hộ Đống Đa giá cao",
+        7_500_000,
+        "Quận Đống Đa",
+        has_air_conditioner=False,
+        price_diff_rate=15.0,
+        poster_name="Chủ B",
+    )
+    db = FakeSupabase({"fact_rental_listings": [expensive_other, match_room]})
+    res = recommendation_service.get_smart_recommendations(
+        db,
+        RecommendationContextRequest(
+            session_id="sess_ctx_parse",
+            context_note="Phòng Cầu Giấy dưới 4 triệu có điều hòa",
+            limit=3,
+        ),
+    )
+    assert res.items[0].fact_id == match_room["fact_id"]
+    assert res.profile_summary.get("target_budget") == 4_000_000
+    assert "quan cau giay" in res.profile_summary.get("preferred_districts", []) or "cau giay" in res.profile_summary.get("preferred_districts", [])
+    bd = res.items[0].score_breakdown
+    assert bd is not None
+    assert 0 <= bd.behavioral <= 100
+    assert 0 <= bd.value_trust <= 100
+    assert 0 <= bd.freshness <= 100

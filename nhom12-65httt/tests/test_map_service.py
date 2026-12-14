@@ -13,7 +13,7 @@ from src.backend.api.services import map_service
 
 
 def test_map_routes_registered():
-    paths = {route.path for route in app.routes}
+    paths = set(app.openapi()["paths"].keys())
     assert "/api/map/universities" in paths
     assert "/api/map/geocode" in paths
     assert "/api/map/amenities" in paths

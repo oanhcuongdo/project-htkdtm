@@ -12,12 +12,14 @@ from src.backend.etl.cleaner import (
     compute_price_diff_rate,
     estimate_monthly_total_cost,
     extract_amenities,
+    extract_area_from_text,
     infer_property_type,
     is_valid_listing,
     normalize_district_name,
     normalize_title_for_dedup,
     parse_timestamp_to_dt,
 )
+from src.backend.etl.embedding_service import backfill_listing_embeddings
 from src.backend.etl.gemini_extractor import GeminiRentalExtractor
 from src.backend.scraper.osm_service import find_nearest_university
 
@@ -36,9 +38,10 @@ class ETLPipeline:
     khử trùng lặp đa nguồn, tính toán chỉ số thị trường và nạp Star Schema trên Supabase.
     """
 
-    def __init__(self, use_gemini: bool = True):
+    def __init__(self, use_gemini: bool = True, auto_embed: bool = True):
         self.client = get_supabase_client()
         self.extractor = GeminiRentalExtractor() if use_gemini else None
+        self.auto_embed = auto_embed
         self._property_type_cache: Dict[str, int] = {}
         self._time_cache: set = set()
         self._location_cache: Dict[Tuple[str, str, str], int] = {}
@@ -209,17 +212,19 @@ class ETLPipeline:
                 price_val = float(ld["priceRange"])
             except (TypeError, ValueError):
                 pass
-        desc = raw.get("detail_description") or ld.get("description") or ""
+        title = (ld.get("name") or "").strip()
+        desc = (raw.get("detail_description") or ld.get("description") or "").strip()
         images = raw.get("detail_images") or ([ld["image"]] if ld.get("image") else [])
         addr_obj = ld.get("address") if isinstance(ld.get("address"), dict) else {}
+        area_val = raw.get("area") or extract_area_from_text(title, desc)
         return {
             "source": source,
             "external_id": external_id,
-            "title": (ld.get("name") or "").strip(),
-            "description": desc.strip(),
+            "title": title,
+            "description": desc,
             "original_url": ld.get("url") or "",
             "price": price_val,
-            "area": None,
+            "area": area_val,
             "district": detail_addr.get("district") or "",
             "ward": detail_addr.get("ward") or "",
             "street": detail_addr.get("street") or addr_obj.get("streetAddress") or "",
@@ -328,7 +333,7 @@ class ETLPipeline:
                 title = item.get("title", "")
                 desc = item.get("description", "")
                 price = float(item.get("price") or 0.0)
-                area = float(item["area"]) if item.get("area") else None
+                area = float(item["area"]) if item.get("area") else extract_area_from_text(title, desc)
                 original_price = float(item["original_price"]) if item.get("original_price") else None
 
                 # 1. Thời gian (dim_time)
@@ -338,9 +343,9 @@ class ETLPipeline:
                 time_id = self._ensure_dim_time(target_date)
 
                 # 2. Vị trí (dim_location)
-                district = normalize_district_name(item.get("district", ""))
                 ward = item.get("ward") or ""
                 street = item.get("street") or ""
+                district = normalize_district_name(item.get("district", ""), ward=ward, street=street)
                 lat = item.get("latitude")
                 lon = item.get("longitude")
                 if (lat is None or lon is None) and district in HANOI_DISTRICT_COORDS:
@@ -471,6 +476,8 @@ class ETLPipeline:
 
         if loaded_count > 0:
             self.recalculate_price_diff_rates()
+            if self.auto_embed:
+                backfill_listing_embeddings(self.client, limit=loaded_count)
 
         logger.info(
             "ETL hoàn tất: nạp %d tin (trùng lặp đa nguồn: %d, loại bỏ không hợp lệ: %d).",
@@ -532,13 +539,66 @@ class ETLPipeline:
             logger.error("Lỗi khi tính lại price_diff_rate: %s", e)
             return 0
 
-    def backfill_from_staging(self, limit: Optional[int] = None) -> Dict[str, int]:
+    def repair_locations(self) -> int:
+        """Chuẩn hóa tên quận/huyện bị nhiễu và bổ sung tọa độ + trường ĐH gần nhất cho dim_location."""
+        updated = 0
+        try:
+            rows = self.client.table("dim_location").select("*").execute().data or []
+            for row in rows:
+                orig_district = row.get("district") or ""
+                clean_district = normalize_district_name(
+                    orig_district,
+                    ward=row.get("ward") or "",
+                    street=row.get("street") or "",
+                )
+                lat = row.get("latitude")
+                lon = row.get("longitude")
+                if (lat is None or lon is None) and clean_district in HANOI_DISTRICT_COORDS:
+                    lat, lon = HANOI_DISTRICT_COORDS[clean_district]
+                nearest_uni = row.get("nearest_university")
+                dist_km = row.get("distance_to_university_km")
+                if lat is not None and lon is not None and (not nearest_uni or dist_km is None):
+                    nearest_uni, dist_km = find_nearest_university(float(lat), float(lon))
+
+                changes: Dict[str, Any] = {}
+                if clean_district != orig_district:
+                    changes["district"] = clean_district
+                if lat is not None and row.get("latitude") is None:
+                    changes["latitude"] = lat
+                if lon is not None and row.get("longitude") is None:
+                    changes["longitude"] = lon
+                if nearest_uni and nearest_uni != row.get("nearest_university"):
+                    changes["nearest_university"] = nearest_uni
+                if dist_km is not None and dist_km != row.get("distance_to_university_km"):
+                    changes["distance_to_university_km"] = dist_km
+
+                if changes:
+                    self.client.table("dim_location").update(changes).eq("location_id", row["location_id"]).execute()
+                    updated += 1
+        except Exception as e:
+            logger.warning("Lỗi khi chuẩn hóa dim_location: %s", e)
+        if updated:
+            logger.info("Đã sửa/bổ sung %d bản ghi dim_location.", updated)
+        return updated
+
+    def backfill_from_staging(
+        self,
+        limit: Optional[int] = None,
+        skip_existing_gemini: bool = True,
+        fetch_missing_area: bool = False,
+    ) -> Dict[str, int]:
         """
         Làm giàu lại dữ liệu hiện có từ bảng staging_raw_listings:
-        - Cập nhật các trường thật từ raw_payload (Chợ Tốt / Phongtro123)
+        - Chuẩn hóa dim_location, bổ sung diện tích/tọa độ còn thiếu
         - Chạy Gemini/Regex bóc tách chi phí điện, nước, cọc, dịch vụ, tiện nghi
         - Khử trùng lặp đa nguồn và tính lại price_diff_rate
         """
+        self.repair_locations()
+        pt123_detail_scraper = None
+        if fetch_missing_area:
+            from src.backend.scraper.phongtro123_scraper import Phongtro123Scraper
+            pt123_detail_scraper = Phongtro123Scraper(fetch_details=True)
+
         q = self.client.table("staging_raw_listings").select("source, external_id, raw_payload")
         if limit:
             q = q.limit(limit)
@@ -546,7 +606,11 @@ class ETLPipeline:
 
         fact_res = (
             self.client.table("fact_rental_listings")
-            .select("fact_id, source, external_id, title, description, price, area, images, amenity_id, landlord_id, location_id, dim_location(district), dim_landlord(phone_masked)")
+            .select(
+                "fact_id, source, external_id, title, description, original_url, price, area, "
+                "extraction_source, images, amenity_id, landlord_id, location_id, "
+                "dim_location(district), dim_landlord(phone_masked)"
+            )
             .execute()
         )
         facts_map = {(f["source"], str(f["external_id"])): f for f in (fact_res.data or [])}
@@ -554,7 +618,15 @@ class ETLPipeline:
         seen_title_loc: Dict[Tuple[str, str, int], str] = {}
         seen_phone_price: Dict[Tuple[str, str], str] = {}
 
-        stats = {"total": len(staging_rows), "updated": 0, "gemini": 0, "regex": 0, "duplicates": 0}
+        stats = {
+            "total": len(staging_rows),
+            "updated": 0,
+            "gemini": 0,
+            "regex": 0,
+            "skipped_gemini": 0,
+            "recovered_area": 0,
+            "duplicates": 0,
+        }
 
         for row in staging_rows:
             source = row["source"]
@@ -564,23 +636,27 @@ class ETLPipeline:
                 continue
 
             item = self._extract_item_from_raw(source, ext_id, row.get("raw_payload") or {})
-            # Giữ giá trị đã có nếu raw thiếu
             item["title"] = item.get("title") or fact.get("title") or ""
             item["description"] = item.get("description") or fact.get("description") or ""
             item["price"] = item.get("price") or fact.get("price") or 0
-            item["area"] = item.get("area") or fact.get("area")
+            item["area"] = fact.get("area") or item.get("area") or extract_area_from_text(item["title"], item["description"])
             item["images"] = item.get("images") or fact.get("images") or []
+            orig_url = item.get("original_url") or fact.get("original_url") or ""
 
-            fees, amenities = self._extract_fees_and_amenities(item)
-            if fees["extraction_source"] == "gemini":
-                stats["gemini"] += 1
-            else:
-                stats["regex"] += 1
+            if not item["area"] and pt123_detail_scraper and source == "phongtro123" and orig_url:
+                detail = pt123_detail_scraper.fetch_detail(orig_url)
+                if detail.get("area"):
+                    item["area"] = detail["area"]
+                    stats["recovered_area"] += 1
+                if detail.get("description") and len(detail["description"]) > len(item["description"]):
+                    item["description"] = detail["description"]
+                pt123_detail_scraper.sleep_rate_limit()
 
-            district = (fact.get("dim_location") or {}).get("district") or normalize_district_name(item.get("district", ""))
+            district = normalize_district_name(
+                (fact.get("dim_location") or {}).get("district") or item.get("district", "")
+            )
             phone_masked = (fact.get("dim_landlord") or {}).get("phone_masked") or ""
 
-            # Kiểm tra trùng lặp đa nguồn
             norm_t = normalize_title_for_dedup(item["title"])
             price_val = float(item["price"] or 0)
             price_bucket = int(round(price_val / 100_000))
@@ -598,6 +674,25 @@ class ETLPipeline:
                 if phone_masked:
                     seen_phone_price[(phone_masked, f"{district}_{price_bucket}")] = fact["fact_id"]
 
+            area_val = float(item["area"]) if item.get("area") else None
+            price_per_m2 = round(price_val / area_val, 2) if (area_val and area_val > 0 and price_val > 0) else None
+
+            if skip_existing_gemini and fact.get("extraction_source") == "gemini":
+                stats["skipped_gemini"] += 1
+                patch: Dict[str, Any] = {"is_duplicate": is_dup, "duplicate_group_id": dup_group}
+                if area_val and not fact.get("area"):
+                    patch["area"] = area_val
+                    patch["price_per_m2"] = price_per_m2
+                self.client.table("fact_rental_listings").update(patch).eq("fact_id", fact["fact_id"]).execute()
+                stats["updated"] += 1
+                continue
+
+            fees, amenities = self._extract_fees_and_amenities(item)
+            if fees["extraction_source"] == "gemini":
+                stats["gemini"] += 1
+            else:
+                stats["regex"] += 1
+
             orig_dt = parse_timestamp_to_dt(item.get("orig_published_at") or item.get("published_at"))
             bump_dt = parse_timestamp_to_dt(item.get("published_at"))
 
@@ -607,7 +702,7 @@ class ETLPipeline:
             comp_score = calculate_completeness_score({
                 "title": item["title"],
                 "price": price_val,
-                "area": item["area"],
+                "area": area_val,
                 "district": district,
                 "description": item["description"],
                 "images": item["images"],
@@ -617,6 +712,8 @@ class ETLPipeline:
             })
 
             update_payload = {
+                "area": area_val,
+                "price_per_m2": price_per_m2,
                 "original_price": float(item["original_price"]) if item.get("original_price") else None,
                 "deposit_amount": fees["deposit_amount"],
                 "electricity_cost": fees["electricity_cost"],
