@@ -90,6 +90,7 @@ class TelegramReceiptProcessor:
             "unassigned_bank_name": transaction.unassigned_bank_name,
             "transaction_type": transaction.transaction_type,
             "transaction_message": transaction.transaction_message,
+            "field_statuses": metadata.get("receipt_field_statuses", {}),
         }
         if summary["status"] == "receipt_failed":
             return {

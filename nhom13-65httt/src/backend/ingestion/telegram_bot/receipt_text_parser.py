@@ -27,6 +27,7 @@ class ReceiptTextParser(ReceiptDescriptionExtractor):
         merchant = self._extract_merchant(normalized_text)
         transaction_status = self._extract_transaction_status(normalized_text)
         details = self._extract_receipt_details(normalized_text)
+        field_statuses = self._extract_receipt_field_statuses(normalized_text, details)
         message_description = details["transaction_message"]
         if message_description:
             message_description = re.sub(r"\s+", " ", message_description).strip()
@@ -59,6 +60,7 @@ class ReceiptTextParser(ReceiptDescriptionExtractor):
                 "transaction_date_inferred": inferred_date,
                 "transaction_clock_inferred": inferred_clock,
                 "transaction_status": transaction_status,
+                "receipt_field_statuses": field_statuses,
             },
             sender_account_number=details["sender_account_number"],
             receiver_account_number=details["receiver_account_number"],

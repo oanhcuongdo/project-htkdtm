@@ -21,6 +21,24 @@ class ReceiptFieldExtractor(ReceiptTextNormalizer):
         r"Phí(?:\s*(?:giao\s*dịch|dịch\s*vụ|chuyển\s*tiền))?|Fee|"
         r"Hình\s*thức(?:\s*chuyển)?"
     )
+    SENDER_ACCOUNT_LABELS = (
+        r"Số\s*tài\s*khoản\s*(?:người\s*gửi|gửi|chuyển)|"
+        r"Tài\s*khoản\s*(?:người\s*gửi|gửi|chuyển)|"
+        r"From\s*account|Sender\s*account|Từ\s*tài\s*khoản"
+    )
+    RECEIVER_ACCOUNT_LABELS = (
+        r"Số\s*tài\s*khoản\s*(?:người\s*nhận|nhận)|"
+        r"Tài\s*khoản\s*(?:người\s*nhận|nhận)|"
+        r"To\s*account|Receiver\s*account|Đến\s*tài\s*khoản"
+    )
+    SENDER_BANK_LABELS = (
+        r"Ngân\s*hàng\s*(?:người\s*gửi|gửi|chuyển)|"
+        r"From\s*bank|Sender\s*bank|Ngân\s*hàng\s*chuyển"
+    )
+    RECEIVER_BANK_LABELS = (
+        r"Ngân\s*hàng\s*(?:người\s*nhận|nhận)|"
+        r"To\s*bank|Receiver\s*bank"
+    )
 
     @classmethod
     def _extract_labeled_value(
@@ -73,6 +91,50 @@ class ReceiptFieldExtractor(ReceiptTextNormalizer):
                 return " ".join(values)
         return None
 
+    @classmethod
+    def _has_labeled_field(
+        cls,
+        normalized_text: str,
+        label_pattern: str,
+        excluded_label_patterns: Tuple[str, ...] = (),
+    ) -> bool:
+        label_re = re.compile(
+            rf"^\s*(?:{cls._fold_diacritics(label_pattern)})"
+            r"(?:\s*[:：\-–]\s*|\s+|$)",
+            re.IGNORECASE,
+        )
+        excluded_res = tuple(
+            re.compile(
+                rf"^\s*(?:{cls._fold_diacritics(pattern)})"
+                r"(?:\s*[:：\-–]|\s|$)",
+                re.IGNORECASE,
+            )
+            for pattern in excluded_label_patterns
+        )
+        for line in normalized_text.splitlines():
+            folded_line = cls._fold_diacritics(line)
+            if any(pattern.match(folded_line) for pattern in excluded_res):
+                continue
+            if label_re.match(folded_line):
+                return True
+        return False
+
+    @classmethod
+    def _field_recognition_status(
+        cls,
+        normalized_text: str,
+        value: Optional[str],
+        label_pattern: str,
+        excluded_label_patterns: Tuple[str, ...] = (),
+    ) -> str:
+        if value and value.strip():
+            return "RECOGNIZED"
+        if cls._has_labeled_field(
+            normalized_text, label_pattern, excluded_label_patterns
+        ):
+            return "UNCLEAR"
+        return "LABEL_NOT_FOUND"
+
     @staticmethod
     def _extract_account_number(value: Optional[str]) -> Optional[str]:
         if not value:
@@ -84,34 +146,16 @@ class ReceiptFieldExtractor(ReceiptTextNormalizer):
 
     @classmethod
     def _extract_receipt_details(cls, normalized_text: str) -> dict[str, Optional[str]]:
-        sender_account_labels = (
-            r"Số\s*tài\s*khoản\s*(?:người\s*gửi|gửi|chuyển)|"
-            r"Tài\s*khoản\s*(?:người\s*gửi|gửi|chuyển)|"
-            r"From\s*account|Sender\s*account|Từ\s*tài\s*khoản"
-        )
-        receiver_account_labels = (
-            r"Số\s*tài\s*khoản\s*(?:người\s*nhận|nhận)|"
-            r"Tài\s*khoản\s*(?:người\s*nhận|nhận)|"
-            r"To\s*account|Receiver\s*account|Đến\s*tài\s*khoản"
-        )
-        sender_bank_labels = (
-            r"Ngân\s*hàng\s*(?:người\s*gửi|gửi|chuyển)|"
-            r"From\s*bank|Sender\s*bank|Ngân\s*hàng\s*chuyển"
-        )
-        receiver_bank_labels = (
-            r"Ngân\s*hàng\s*(?:người\s*nhận|nhận)|"
-            r"To\s*bank|Receiver\s*bank"
-        )
         sender_account = cls._extract_labeled_value(
-            normalized_text, sender_account_labels
+            normalized_text, cls.SENDER_ACCOUNT_LABELS
         )
         receiver_account = cls._extract_labeled_value(
-            normalized_text, receiver_account_labels
+            normalized_text, cls.RECEIVER_ACCOUNT_LABELS
         )
-        sender_bank = cls._extract_labeled_value(normalized_text, sender_bank_labels)
-        receiver_bank = cls._extract_labeled_value(normalized_text, receiver_bank_labels)
+        sender_bank = cls._extract_labeled_value(normalized_text, cls.SENDER_BANK_LABELS)
+        receiver_bank = cls._extract_labeled_value(normalized_text, cls.RECEIVER_BANK_LABELS)
 
-        return {
+        fields = {
             "reference_code": cls._extract_labeled_value(
                 normalized_text,
                 r"Mã\s*(?:giao\s*dịch|GD)|Transaction\s*(?:ID|code)|"
@@ -123,7 +167,7 @@ class ReceiptFieldExtractor(ReceiptTextNormalizer):
                 cls._extract_labeled_value(
                     normalized_text,
                     r"Số\s*tài\s*khoản|Tài\s*khoản|Account(?:\s*(?:number|no\.?))?",
-                    (sender_account_labels, receiver_account_labels),
+                    (cls.SENDER_ACCOUNT_LABELS, cls.RECEIVER_ACCOUNT_LABELS),
                 )
             ),
             "sender_bank_name": sender_bank,
@@ -131,7 +175,7 @@ class ReceiptFieldExtractor(ReceiptTextNormalizer):
             "unassigned_bank_name": cls._extract_labeled_value(
                 normalized_text,
                 r"Ngân\s*hàng|Bank",
-                (sender_bank_labels, receiver_bank_labels),
+                (cls.SENDER_BANK_LABELS, cls.RECEIVER_BANK_LABELS),
             ),
             "transaction_type": cls._extract_labeled_value(
                 normalized_text,
@@ -142,5 +186,54 @@ class ReceiptFieldExtractor(ReceiptTextNormalizer):
                 r"Nội\s*dung(?:\s*giao\s*dịch)?|Lời\s*nhắn(?:\s*giao\s*dịch)?|"
                 r"Message|Description|Details",
                 include_continuation=True,
+            ),
+        }
+        return fields
+
+    @classmethod
+    def _extract_receipt_field_statuses(
+        cls, normalized_text: str, fields: dict[str, Optional[str]]
+    ) -> dict[str, str]:
+        return {
+            "reference_code": cls._field_recognition_status(
+                normalized_text,
+                fields["reference_code"],
+                r"Mã\s*(?:giao\s*dịch|GD)|Transaction\s*(?:ID|code)|"
+                r"Reference(?:\s*(?:No\.?|number))?",
+            ),
+            "sender_account_number": cls._field_recognition_status(
+                normalized_text, fields["sender_account_number"], cls.SENDER_ACCOUNT_LABELS
+            ),
+            "receiver_account_number": cls._field_recognition_status(
+                normalized_text, fields["receiver_account_number"], cls.RECEIVER_ACCOUNT_LABELS
+            ),
+            "unassigned_account_number": cls._field_recognition_status(
+                normalized_text,
+                fields["unassigned_account_number"],
+                r"Số\s*tài\s*khoản|Tài\s*khoản|Account(?:\s*(?:number|no\.?))?",
+                (cls.SENDER_ACCOUNT_LABELS, cls.RECEIVER_ACCOUNT_LABELS),
+            ),
+            "sender_bank_name": cls._field_recognition_status(
+                normalized_text, fields["sender_bank_name"], cls.SENDER_BANK_LABELS
+            ),
+            "receiver_bank_name": cls._field_recognition_status(
+                normalized_text, fields["receiver_bank_name"], cls.RECEIVER_BANK_LABELS
+            ),
+            "unassigned_bank_name": cls._field_recognition_status(
+                normalized_text,
+                fields["unassigned_bank_name"],
+                r"Ngân\s*hàng|Bank",
+                (cls.SENDER_BANK_LABELS, cls.RECEIVER_BANK_LABELS),
+            ),
+            "transaction_type": cls._field_recognition_status(
+                normalized_text,
+                fields["transaction_type"],
+                r"Loại\s*giao\s*dịch|Transaction\s*type|Type\s*of\s*transaction",
+            ),
+            "transaction_message": cls._field_recognition_status(
+                normalized_text,
+                fields["transaction_message"],
+                r"Nội\s*dung(?:\s*giao\s*dịch)?|Lời\s*nhắn(?:\s*giao\s*dịch)?|"
+                r"Message|Description|Details",
             ),
         }
