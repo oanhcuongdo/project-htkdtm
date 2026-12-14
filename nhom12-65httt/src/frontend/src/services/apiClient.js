@@ -17,3 +17,18 @@ apiClient.interceptors.request.use((config) => {
   }
   return config;
 });
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error?.response?.status;
+    const url = error?.config?.url || '';
+    const isAuthEndpoint = url.includes('/api/auth/login') || url.includes('/api/auth/register');
+    if (status === 401 && !isAuthEndpoint && localStorage.getItem('smartrent_token')) {
+      localStorage.removeItem('smartrent_token');
+      localStorage.removeItem('smartrent_user');
+      window.dispatchEvent(new CustomEvent('smartrent:auth-expired'));
+    }
+    return Promise.reject(error);
+  },
+);
