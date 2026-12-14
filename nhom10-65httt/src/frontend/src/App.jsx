@@ -831,7 +831,7 @@ function InsightWorkbench({ role = 'user' }) {
             <div className="scenario-controls">
               <label>
                 <span>Giá dự kiến: <b>{money(targetPrice)} ₫</b></span>
-                <input type="range" min="0" max={Math.max(10000000, targetPrice * 2)} step="100000" value={targetPrice} onChange={(event) => setTargetPrice(Number(event.target.value))} />
+                <input type="range" min="0" max={Math.max(10000000, (selectedInsight?.targetPrice || selectedHotel.base || 0)* 2)} step="100000" value={targetPrice} onChange={(event) => setTargetPrice(Number(event.target.value))} />
               </label>
               <label>
                 <span>Công suất mục tiêu: <b>{targetOccupancy}%</b></span>
