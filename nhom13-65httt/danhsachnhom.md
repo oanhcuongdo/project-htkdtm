@@ -6,7 +6,7 @@
 
 ## Thành viên và nhiệm vụ
 
-| STT | Họ và Tên | Mã Sinh Viên | Lớp Sinh Hoạt | Vai Trò | Nhiệm Vụ Phân Công | Tỷ Lệ Đóng Góp (%) | Email |
+| STT | Họ và Tên | Mã Sinh Viên | Lớp Sinh Hoạt | Vai Trò |  | Tỷ Lệ Đóng Góp (%) | Email |
 | :-: | :--- | :-: | :-: | :--- | :--- | :-: | :--- |
 | 1 | [Thiều Quang Gia Bảo] | [2351160507] | [65HTTT] | Nhóm trưởng | Điều phối công việc và quản lý nhánh GitHub của nhóm; thiết kế kiến trúc tổng thể, mô hình dữ liệu Star Schema trên PostgreSQL và môi trường Docker Compose; tích hợp các thành phần,Xây dựng luồng thu thập giao dịch từ email thông báo biến động số dư và tệp sao kê CSV/PDF. | 100% | giabao2005.vn@gmail.com |
 | 2 | [Nguyễn Thị Khanh] | [2351160531] | [65HTTT] | Thành viên | Kết nối PostgreSQL với Apache Superset; định nghĩa các chỉ số và bộ dữ liệu phân tích; xây dựng dashboard tổng quan dòng tiền, hành vi chi tiêu, dự báo và cảnh báo; chuẩn bị nội dung trình bày và demo. | 100% | ntkhanh.201105@gmail.com |

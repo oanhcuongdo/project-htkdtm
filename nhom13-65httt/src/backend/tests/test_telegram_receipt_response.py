@@ -48,6 +48,11 @@ def test_success_response_shows_image_date_time_and_payment_status():
                 "date": "2026-11-23",
                 "time": "09:15:00",
                 "transaction_status": "SUCCESS",
+                "field_statuses": {
+                    "reference_code": "RECOGNIZED",
+                    "sender_account_number": "RECOGNIZED",
+                    "transaction_message": "RECOGNIZED",
+                },
                 "reference_code": "TX-123",
                 "sender_account_number": "0123456789",
                 "receiver_account_number": "9876543210",
@@ -65,12 +70,15 @@ def test_success_response_shows_image_date_time_and_payment_status():
     assert "Ngày: 2026-11-23" in response
     assert "Giờ: 09:15:00" in response
     assert "Mã giao dịch: TX-123" in response
+    assert "Mã giao dịch: TX-123 (Đã nhận diện)" in response
     assert "Tài khoản người gửi: 0123456789" in response
+    assert "Tài khoản người gửi: 0123456789 (Đã nhận diện)" in response
     assert "Tài khoản người nhận: 9876543210" in response
     assert "Ngân hàng gửi: Vietcombank" in response
     assert "Ngân hàng nhận: Techcombank" in response
     assert "Loại giao dịch: Chuyển tiền" in response
     assert "Nội dung/lời nhắn: Thanh toán tiền nhà" in response
+    assert "Nội dung/lời nhắn: Thanh toán tiền nhà (Đã nhận diện)" in response
     assert "Thanh toán: Thanh toán:" not in response
 
 
@@ -83,6 +91,11 @@ def test_receipt_response_labels_missing_details_instead_of_leaving_them_blank()
                 "date": "2026-11-23",
                 "time": "09:15:00",
                 "transaction_status": "UNKNOWN",
+                "field_statuses": {
+                    "reference_code": "LABEL_NOT_FOUND",
+                    "sender_account_number": "UNCLEAR",
+                    "transaction_message": "LABEL_NOT_FOUND",
+                },
             },
         },
         message_id=45,
@@ -96,6 +109,9 @@ def test_receipt_response_labels_missing_details_instead_of_leaving_them_blank()
     assert "Ngân hàng nhận: Chưa rõ" in response
     assert "Loại giao dịch: Chưa rõ" in response
     assert "Nội dung/lời nhắn: Không có/không nhận diện được" in response
+    assert "Mã giao dịch: Chưa rõ (Không thấy nhãn trong văn bản OCR)" in response
+    assert "Tài khoản người gửi: Chưa rõ (Có nhãn nhưng chưa đọc rõ giá trị)" in response
+    assert "Nội dung/lời nhắn: Không có/không nhận diện được (Không thấy nhãn trong văn bản OCR)" in response
 
 
 def test_staging_repository_saves_structured_receipt_fields(monkeypatch):
@@ -124,6 +140,9 @@ def test_staging_repository_saves_structured_receipt_fields(monkeypatch):
     transaction.receiver_bank_name = "Techcombank"
     transaction.transaction_type = "Chuyển tiền"
     transaction.transaction_message = "Thanh toán tiền nhà"
+    transaction.raw_metadata["receipt_field_statuses"] = {
+        "reference_code": "RECOGNIZED",
+    }
 
     assert ReceiptStagingRepository.save_ocr_result("file-id", 123, "ocr", transaction)
     assert "extracted_sender_account_number" in session.query
@@ -134,6 +153,23 @@ def test_staging_repository_saves_structured_receipt_fields(monkeypatch):
     assert session.params["receiver_bank"] == "Techcombank"
     assert session.params["transaction_type"] == "Chuyển tiền"
     assert session.params["transaction_message"] == "Thanh toán tiền nhà"
+
+
+def test_processor_passes_extraction_statuses_to_response():
+    transaction = _transaction("SUCCESS")
+    transaction.raw_metadata["receipt_field_statuses"] = {
+        "reference_code": "LABEL_NOT_FOUND",
+        "transaction_message": "UNCLEAR",
+    }
+    result = TelegramReceiptProcessor._build_result(
+        transaction,
+        {"status": "success", "failed": False, "inserted": 1, "deduplicated": 0},
+    )
+
+    assert result["extracted"]["field_statuses"] == {
+        "reference_code": "LABEL_NOT_FOUND",
+        "transaction_message": "UNCLEAR",
+    }
 
 
 def test_unknown_payment_status_is_not_reported_as_success():

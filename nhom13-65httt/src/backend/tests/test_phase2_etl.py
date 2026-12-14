@@ -196,6 +196,10 @@ def test_receipt_parser_extracts_labeled_transaction_details():
     assert dto.transaction_type == "Chuyển tiền"
     assert dto.transaction_message == "Thanh toan tien nha"
     assert "Thanh toan tien nha" in dto.raw_description
+    statuses = dto.raw_metadata["receipt_field_statuses"]
+    assert statuses["reference_code"] == "RECOGNIZED"
+    assert statuses["sender_account_number"] == "RECOGNIZED"
+    assert statuses["transaction_message"] == "RECOGNIZED"
 
 
 def test_receipt_parser_does_not_assign_unlabeled_account_to_a_party():
@@ -211,6 +215,26 @@ def test_receipt_parser_does_not_assign_unlabeled_account_to_a_party():
     assert dto.unassigned_account_number == "197370273646"
     assert dto.transaction_type == "Nạp tiền"
     assert dto.transaction_message is None
+    statuses = dto.raw_metadata["receipt_field_statuses"]
+    assert statuses["sender_account_number"] == "LABEL_NOT_FOUND"
+    assert statuses["receiver_account_number"] == "LABEL_NOT_FOUND"
+    assert statuses["unassigned_account_number"] == "RECOGNIZED"
+    assert statuses["transaction_message"] == "LABEL_NOT_FOUND"
+
+
+def test_receipt_parser_marks_present_label_with_unreadable_value():
+    dto = ReceiptOCREngine().parse_receipt_text(
+        "Tài khoản người gửi: ???\n"
+        "Loại giao dịch:\n"
+        "Tổng tiền: 20.000 VND"
+    )
+
+    assert dto is not None
+    assert dto.sender_account_number is None
+    assert dto.transaction_type is None
+    statuses = dto.raw_metadata["receipt_field_statuses"]
+    assert statuses["sender_account_number"] == "UNCLEAR"
+    assert statuses["transaction_type"] == "UNCLEAR"
 
 
 def test_receipt_parser_recognizes_unaccented_field_labels():
