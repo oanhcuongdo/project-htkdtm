@@ -27,7 +27,7 @@
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | **NLP Classifier** | Holdout 58 mẫu (`288` mẫu curated, 15 lớp, `StratifiedGroupKFold`) | Weighted F1 / Accuracy | **F1 = 89.80%**, Acc = **89.66%** | Cô lập TF-IDF theo fold, `0` rò rỉ nhóm | Đạt ($\ge 85\%$) |
 | **NLP Classifier** | Benchmark độc lập 75 mẫu (15 danh mục × 5) | Weighted F1 / Accuracy | **F1 = 97.31%**, Acc = **97.33%** | Model cũ 13 lớp: F1 **82.13%** (thiếu ID 9, 11) | Đạt ($\ge 85\%$) |
-| **Anomaly Detection** | Benchmark 104 giao dịch (10 bất thường, 94 bình thường) | F1 / Precision / Recall | **Ensemble F1 = 0.9474** (`P=1.00, R=0.90, FP=0, FN=1`) | Z-Score đơn lẻ: `F1 = 0.75`; IF `historical`: `F1 = 0.8571` | Đạt |
+| **Anomaly Detection** | Benchmark 104 giao dịch (10 bất thường, 94 bình thường) | F1 / Precision / Recall | **Ensemble F1 = 0.9474** (`P=1.00, R=0.90, FP=0, FN=1`) | Z-Score đơn lẻ: `F1 = 0.8571`; IF `batch`: `F1 = 0.4286`; IF `historical`: `F1 = 0.5000` | Đạt |
 | **Forecasting (30 ngày)** | 304 ngày / 10 tháng, 3-fold walk-forward 30 ngày (`seed=42`) | Total 30d MAPE / Daily MAE / CI 95% | **30d MAPE = 2.25%**, Daily MAE = **57,550 VND**, CI 95% phủ **93.33%** | Bản cũ (double-counting): **34.96%**; `Moving_Average_30d`: 5.20% (Daily MAE 455k) | Đạt ($< 15\%$) |
 | **Forecasting (Tháng)** | 10 tháng đầy đủ, 3 tháng backtest nhân quả (`seed=42`) | Monthly MAPE / sMAPE | **MAPE = 2.45%**, sMAPE = **2.43%** | `Moving_Average_3m`: 2.69%; `Naive_Last_Month`: 4.68% | Đạt ($< 15\%$) |
 | **Burn-rate Analyzer** | 6 kịch bản nghiệp vụ biên (`SAFE`, `WARNING`, `DANGER`, `INFO`, năm nhuận) | Độ chính xác kịch bản | **6/6 PASS** | Kiểm chứng nhất quán giữa API `/burn-rate`, `/kpi-summary` và `vw_burn_rate_gauge` | Đạt |
@@ -43,7 +43,8 @@ docker build -t htkdtm-backend-test:final -f nhom13-65httt/src/backend/Dockerfil
 docker run --rm --network none -e PYTHONPATH=/app htkdtm-backend-test:final \
   python -m pytest tests/ -v -p no:cacheprovider
 ```
-- Kết quả nghiệm thu cuối: **137 passed, 3 skipped, 1 warning** (3 test bỏ qua là bộ tích hợp PostgreSQL cần biến `RUN_PG_INTEGRATION=1`; 1 cảnh báo duy nhất từ thư viện FastAPI/Starlette bên ngoài).
+- Kết quả nghiệm thu tại mốc bàn giao (`bdd6855`): **137 passed, 3 skipped, 1 warning** (3 test bỏ qua là bộ tích hợp PostgreSQL chạy riêng đạt **3/3 passed**).
+- Kết quả đối chiếu sau khi nhóm cập nhật đến `9b8ad6f` (gồm sửa Heatmap và refactor Telegram OCR): toàn bộ **100% test thuộc phạm vi AI, Security, Scheduler, ETL và PostgreSQL/BI đều PASS**; riêng `tests/test_telegram_bot_download.py` có 2 lỗi `AttributeError` do refactor tách `telegram_file_downloader.py` chưa cập nhật target `monkeypatch` (thuộc phạm vi Telegram Bot).
 
 ### 3.2. Chạy kiểm thử tích hợp thực tế trên PostgreSQL biệt lập
 Khởi chạy container tạm `postgres:17-alpine` nạp `nhom13-65httt/src/database/init_database.sql` trên một Docker network cô lập, sau đó chạy:
@@ -88,3 +89,4 @@ docker run --rm --network none -e PYTHONPATH=/app htkdtm-backend-test:final \
    - Số liệu benchmark dựa trên dữ liệu giả lập (cần thu thập thêm dữ liệu người dùng thật để hiệu chỉnh khi vận hành thực tế).
    - Chi phí cố định hiện nhận diện dựa trên 3 `category_id` seed `(2, 3, 10)` với tối thiểu 3 tháng lịch sử.
    - Các giao dịch có `amount` rất lớn nhưng xuất hiện lần đầu ở người dùng mới (dưới 3 mẫu lịch sử trong danh mục) sẽ dựa vào luật giờ khuya hoặc Isolation Forest thay vì Z-Score.
+   - Bảng `fact_transactions` hiện chưa có cột lưu trạng thái suy diễn giờ (`transaction_clock_inferred` từ OCR/CSV); ở tầng `ZScoreDetector`/`AnomalyDetectionService` đã hỗ trợ bỏ qua quy tắc giờ khuya khi đầu vào có cột cờ `transaction_clock_inferred=True`, nhưng dữ liệu đọc từ PostgreSQL hiện có mặc định chưa phân biệt được giao dịch thật lúc `00:00` với giao dịch bị gán mặc định `00:00` nếu chưa bổ sung cột này vào schema.
