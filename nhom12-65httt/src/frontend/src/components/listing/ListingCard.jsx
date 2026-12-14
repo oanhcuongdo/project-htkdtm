@@ -1,4 +1,4 @@
-import { GraduationCap, Heart, MapPin } from 'lucide-react';
+import { GraduationCap, Heart, MapPin, X } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useSession } from '../../contexts/SessionContext';
@@ -8,7 +8,13 @@ import { formatPricePerM2, formatVND } from '../../utils/formatters';
 const FALLBACK_IMAGE =
   'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80';
 
-export function ListingCard({ listing, layout = 'grid', badgePrefix = 'Phù hợp' }) {
+export function ListingCard({
+  listing,
+  layout = 'grid',
+  badgePrefix = 'Phù hợp',
+  onDismiss,
+  showScoreBreakdown = false,
+}) {
   const coverImage = listing.images?.[0] || FALLBACK_IMAGE;
   const { sessionId, user } = useSession();
   const queryClient = useQueryClient();
@@ -87,6 +93,23 @@ export function ListingCard({ listing, layout = 'grid', badgePrefix = 'Phù hợ
             </div>
           )}
 
+          {showScoreBreakdown && listing.score_breakdown && (
+            <div className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-xl bg-slate-50 p-2 text-[10px] text-slate-600 tabular-nums-data">
+              <div>
+                <span className="block text-slate-400">Hành vi</span>
+                <strong className="text-[#134E4A]">{Math.round(listing.score_breakdown.behavioral)}%</strong>
+              </div>
+              <div>
+                <span className="block text-slate-400">Ngữ nghĩa</span>
+                <strong className="text-[#0369A1]">{Math.round(listing.score_breakdown.semantic)}%</strong>
+              </div>
+              <div>
+                <span className="block text-slate-400">Giá & An toàn</span>
+                <strong className="text-emerald-700">{Math.round(listing.score_breakdown.value_trust)}%</strong>
+              </div>
+            </div>
+          )}
+
           <div className="mt-3 space-y-1.5 text-xs text-slate-500">
             <p className="flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#0F766E]" aria-hidden="true" />
@@ -107,7 +130,20 @@ export function ListingCard({ listing, layout = 'grid', badgePrefix = 'Phù hợ
         </div>
         <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
           <div><p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">Tổng chi phí ước tính</p><p className="mt-0.5 text-xs font-bold text-slate-700">{formatVND(listing.estimated_total_cost || listing.price)}</p></div>
-          <Link to={`/listings/${listing.fact_id}`} className="inline-flex min-h-9 items-center rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 transition hover:bg-teal-100">Xem chi tiết</Link>
+          <div className="flex items-center gap-1.5">
+            {onDismiss && (
+              <button
+                type="button"
+                onClick={() => onDismiss(listing.fact_id)}
+                title="Ít quan tâm · Đổi gợi ý khác"
+                aria-label="Bỏ qua gợi ý này"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+            <Link to={`/listings/${listing.fact_id}`} className="inline-flex min-h-9 items-center rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 transition hover:bg-teal-100">Xem chi tiết</Link>
+          </div>
         </div>
       </div>
     </article>
