@@ -4,7 +4,15 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.config import settings
 from api.dependencies import check_db_connection
-from api.routers import ai_routes, analytics_routes, auth_routes, chat_routes, ingestion_routes, sources_routes
+from api.routers import (
+    ai_routes,
+    analytics_routes,
+    auth_routes,
+    chat_routes,
+    ingestion_routes,
+    sources_routes,
+    transactions_routes,
+)
 from api.security import ensure_demo_user_ready
 from scheduler.cron_jobs import start_scheduler, stop_scheduler
 
@@ -39,6 +47,7 @@ app.include_router(sources_routes.router)
 app.include_router(ingestion_routes.router)
 app.include_router(ai_routes.router)
 app.include_router(analytics_routes.router)
+app.include_router(transactions_routes.router)
 app.include_router(chat_routes.router)
 
 

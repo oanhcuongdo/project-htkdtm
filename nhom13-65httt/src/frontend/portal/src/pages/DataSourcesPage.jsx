@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { CheckCircle2, Cpu, FileSpreadsheet, Image as ImageIcon, Mail, Save, Send, ShieldCheck, UploadCloud } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, CheckCircle2, Cpu, FileSpreadsheet, Image as ImageIcon, Mail, Save, Send, ShieldCheck, UploadCloud } from 'lucide-react'
 import api from '../api/client'
 import BrokenLine from '../components/brand/BrokenLine'
 
@@ -264,6 +265,15 @@ export default function DataSourcesPage() {
                       {uploadResult.etl_summary?.data_quality_passed ? 'ĐẠT 100%' : 'Cần kiểm tra'}
                     </strong>
                   </p>
+                  <div className="pt-2">
+                    <Link
+                      to={`/cashflow?source=${uploadResult.file_name?.toLowerCase().endsWith('.pdf') ? 'PDF' : 'CSV'}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-estonia-blue hover:bg-estonia-paldiski text-white text-xs font-semibold transition-colors"
+                    >
+                      Xem chi tiết dòng tiền vừa nạp
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </>
               )}
             </div>
@@ -311,6 +321,15 @@ export default function DataSourcesPage() {
                     Số tiền: <strong>{Number(ocrResult.extracted?.amount || 0).toLocaleString('vi-VN')} VND</strong> • Đối
                     tác: <strong>{ocrResult.extracted?.merchant || 'Khác'}</strong>
                   </p>
+                  <div className="pt-2">
+                    <Link
+                      to="/cashflow?source=TELEGRAM"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-estonia-blue hover:bg-estonia-paldiski text-white text-xs font-semibold transition-colors"
+                    >
+                      Xem chi tiết trong sổ dòng tiền
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </>
               )}
             </div>

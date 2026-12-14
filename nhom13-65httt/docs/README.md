@@ -27,6 +27,7 @@ Kho tài liệu này chứa toàn bộ các đặc tả kỹ thuật, kiến tr�
 | **18** | [18_tong_hop_danh_gia_va_ban_giao_module_ai.md](18_tong_hop_danh_gia_va_ban_giao_module_ai.md) | - Tổng hợp kết quả đánh giá 4 module AI (NLP, Anomaly, Forecasting, Burn-rate), kiểm chứng PostgreSQL & 8 BI Views, hướng dẫn vận hành/kiểm thử và tài liệu bàn giao bảo vệ đồ án. |
 | **19** | [19_huong_dan_cai_dat_telegram_bot_ocr.md](19_huong_dan_cai_dat_telegram_bot_ocr.md) | - Cài đặt, cấu hình token/chat ID, chạy Telegram Bot OCR bằng Docker Compose và xử lý sự cố. |
 | **20** | [20_phuong_phap_xay_dung_luong_telegram_bot_ocr.md](20_phuong_phap_xay_dung_luong_telegram_bot_ocr.md) | - Sơ đồ luồng Telegram → OCR → parser → staging → ETL; phương pháp chuẩn hóa, mở rộng và kiểm thử. |
+| **21** | [21_thiet_ke_tab_chi_tiet_dong_tien.md](21_thiet_ke_tab_chi_tiet_dong_tien.md) | - Thiết kế tab mới **Chi tiết Dòng tiền (`/cashflow`)** giúp xem chi tiết từng dòng giao dịch sau khi upload CSV/Excel/PDF/OCR, lọc đa chiều, xem đối soát chi tiết, sửa danh mục AI và xuất CSV sạch (cô lập theo `user_id`). |
 
 ---
 

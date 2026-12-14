@@ -2,6 +2,7 @@ import React from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { useAuth } from './context/AuthContext'
+import CashflowDetailPage from './pages/CashflowDetailPage'
 import ChatAIPage from './pages/ChatAIPage'
 import DashboardPage from './pages/DashboardPage'
 import DataSourcesPage from './pages/DataSourcesPage'
@@ -39,6 +40,7 @@ export default function App() {
         }
       >
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/cashflow" element={<CashflowDetailPage />} />
         <Route path="/chat" element={<ChatAIPage />} />
         <Route path="/data-sources" element={<DataSourcesPage />} />
       </Route>
