@@ -21,9 +21,7 @@ import AiInsightsPanel from './components/AiInsightsPanel';
 import { buildSmartInsights, calculateRevenueScenario } from './services/kpiInsights';
 import { buildPricePositionData, detectPriceAnomalies } from './services/priceAnomalies';
 import { buildHotelPerformanceMatrix, buildHotelPerformanceRadar } from './services/dashboardCharts';
-<<<<<<< HEAD
 import { applyTheme, getInitialTheme, toggleTheme } from './services/theme';
-=======
 import {
   buildDataQualitySummary,
   buildSystemOverview,
@@ -33,7 +31,6 @@ import {
 } from './services/dashboardAnalytics';
 import { searchHotels } from './services/hotelSearch';
 import { useHotelFavorites } from './data/useHotelFavorites';
->>>>>>> 1d5d36ddef0930f4a950957b513b4d95175a1964
 
 const money = (value) => new Intl.NumberFormat('vi-VN').format(value || 0);
 const compactMoney = (value) => `${(value / 1000000).toFixed(1)} tr`;
@@ -214,19 +211,6 @@ function App() {
           <button className="icon-button mobile-menu" onClick={() => setSidebarOpen(true)} aria-label="Mở menu"><Menu size={19} /></button>
           <div className="breadcrumb"><span>Hotel BI</span><ChevronRight size={14} /><b>{currentTitle}</b></div>
           <div className="topbar-actions">
-<<<<<<< HEAD
-            <label className="search-box"><Search size={16} /><input placeholder="Tìm khách sạn, báo cáo..." aria-label="Tìm kiếm" onKeyDown={(event) => { if (event.key === 'Enter' && event.currentTarget.value.trim()) notify(`Đã tìm kiếm: ${event.currentTarget.value}`); }} /></label>
-            <label className="period-select"><CalendarDays size={15} /><select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Khoảng thời gian"><option>12 tháng qua</option><option>6 tháng qua</option><option>3 tháng qua</option><option>Năm 2025</option></select><ChevronDown size={14} /></label>
-            <button
-              type="button"
-              className="icon-button theme-toggle"
-              aria-label={theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
-              title={theme === 'dark' ? 'Chế độ sáng' : 'Chế độ tối (Dark Mode)'}
-              onClick={handleToggleTheme}
-            >
-              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-            </button>
-=======
             <div
               className={`global-search ${searchOpen ? 'search-active' : ''}`}
               onBlur={(event) => {
@@ -261,7 +245,15 @@ function App() {
               </div>}
             </div>
             {location.pathname === '/' && <label className="period-select"><CalendarDays size={15} /><select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Khoảng thời gian"><option>12 tháng qua</option><option>6 tháng qua</option><option>3 tháng qua</option><option>{`Năm ${DASHBOARD_YEAR}`}</option></select><ChevronDown size={14} /></label>}
->>>>>>> 1d5d36ddef0930f4a950957b513b4d95175a1964
+            <button
+              type="button"
+              className="icon-button theme-toggle"
+              aria-label={theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
+              title={theme === 'dark' ? 'Chế độ sáng' : 'Chế độ tối (Dark Mode)'}
+              onClick={handleToggleTheme}
+            >
+              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
             <button className="icon-button notification-button" aria-label="Thông báo" onClick={() => notify('Bạn đang xem dữ liệu mới nhất')}><Bell size={18} /><i /></button>
             {user ? (
               <div className="user-profile">
@@ -300,12 +292,8 @@ function App() {
                 <Route path="/reports" element={role === 'admin' ? <Reports notify={notify} /> : <AccessDenied />} />
                 <Route path="/data" element={role === 'admin' ? <DataManagement notify={notify} /> : <AccessDenied />} />
                 <Route path="/users" element={role === 'admin' ? <UserManagement notify={notify} /> : <AccessDenied />} />
-<<<<<<< HEAD
                 <Route path="/settings" element={<SettingsPage notify={notify} theme={theme} onToggleTheme={handleToggleTheme} />} />
-=======
-                <Route path="/settings" element={<SettingsPage notify={notify} />} />
                 <Route path="/profile" element={user ? <ProfilePage notify={notify} /> : <Navigate to="/login" replace />} />
->>>>>>> 1d5d36ddef0930f4a950957b513b4d95175a1964
                 <Route path="*" element={<Dashboard period={period} />} />
               </Routes>}
           <footer className="footer"><span>Hotel Business Intelligence <b>·</b> Hệ thống hỗ trợ quyết định kinh doanh</span><span>© {DASHBOARD_YEAR} Hotel BI <i />{source === 'unconfigured' ? 'Chưa cấu hình nguồn dữ liệu' : 'Nguồn dữ liệu Supabase'}</span></footer>
@@ -1419,9 +1407,6 @@ function AccessDenied() {
   return <div className="panel access-denied"><Shield size={22} /><h2>Chỉ quản trị viên được truy cập</h2><p>Quyền được xác thực lại ở Supabase, không chỉ ẩn giao diện.</p><Link className="button button-outline" to="/">Quay lại dashboard</Link></div>;
 }
 
-<<<<<<< HEAD
-function SettingsPage({ notify, theme, onToggleTheme }) {
-=======
 function ProfilePage({ notify }) {
   const { user, role } = useAuth();
   const [password, setPassword] = useState('');
@@ -1487,8 +1472,7 @@ function ProfilePage({ notify }) {
   </>;
 }
 
-function SettingsPage({ notify }) {
->>>>>>> 1d5d36ddef0930f4a950957b513b4d95175a1964
+function SettingsPage({ notify, theme, onToggleTheme }) {
   const { source } = useHotelData();
   const [compact, setCompact] = useState(false);
   const [notifications, setNotifications] = useState(true);
