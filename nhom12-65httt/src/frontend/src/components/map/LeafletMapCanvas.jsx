@@ -1,6 +1,6 @@
 import L from 'leaflet';
-import 'leaflet.heat';
-import 'leaflet.markercluster';
+import { HeatLayer } from 'leaflet.heat';
+import { MarkerClusterGroup } from 'leaflet.markercluster';
 import { useEffect, useRef, useState } from 'react';
 import { formatVND } from '../../utils/formatters';
 
@@ -223,7 +223,7 @@ export function LeafletMapCanvas({
     markersByIdRef.current.clear();
 
     const group = showCluster
-      ? L.markerClusterGroup({
+      ? new MarkerClusterGroup({
           chunkedLoading: true,
           maxClusterRadius: 48,
           spiderfyOnMaxZoom: true,
@@ -317,8 +317,8 @@ export function LeafletMapCanvas({
       heatmapLayerRef.current = null;
     }
 
-    if (showHeatmap && heatmapPoints.length > 0 && typeof L.heatLayer === 'function') {
-      heatmapLayerRef.current = L.heatLayer(heatmapPoints, {
+    if (showHeatmap && heatmapPoints.length > 0) {
+      heatmapLayerRef.current = new HeatLayer(heatmapPoints, {
         radius: 26,
         blur: 18,
         maxZoom: 16,

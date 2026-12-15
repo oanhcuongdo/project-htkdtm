@@ -60,8 +60,8 @@ export function MapFilterBar({
   };
 
   return (
-    <section className="rounded-2xl border border-teal-100 bg-white p-4 shadow-xs">
-      <div className="grid gap-3 lg:grid-cols-12">
+    <section className="rounded-2xl border border-teal-100 bg-white p-3 shadow-xs sm:p-3.5">
+      <div className="grid gap-2.5 lg:grid-cols-12">
         {/* Chọn trường đại học */}
         <div className="lg:col-span-4">
           <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#134E4A]">
@@ -156,7 +156,7 @@ export function MapFilterBar({
       </div>
 
       {/* Hàng 2: Bán kính + Bật/tắt lớp bản đồ */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-100 pt-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-xs font-semibold text-[#475569]">
             Bán kính quanh {targetLocation?.label ? `"${targetLocation.label}"` : 'điểm mốc'}:

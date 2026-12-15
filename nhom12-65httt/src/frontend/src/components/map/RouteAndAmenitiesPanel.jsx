@@ -25,9 +25,9 @@ export function RouteAndAmenitiesPanel({
   amenitiesCenterLabel,
 }) {
   return (
-    <section className="grid gap-4 lg:grid-cols-2">
+    <section className="grid gap-3 lg:grid-cols-2">
       {/* Khối tính toán khoảng cách & thời gian di chuyển OSRM */}
-      <div className="rounded-2xl border border-teal-100 bg-white p-4 shadow-xs">
+      <div className="rounded-2xl border border-teal-100 bg-white p-3.5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="flex items-center gap-1.5 text-sm font-bold text-[#134E4A]">
@@ -93,7 +93,7 @@ export function RouteAndAmenitiesPanel({
       </div>
 
       {/* Khối tiện ích xung quanh từ OpenStreetMap */}
-      <div className="rounded-2xl border border-teal-100 bg-white p-4 shadow-xs">
+      <div className="rounded-2xl border border-teal-100 bg-white p-3.5 shadow-xs">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-bold text-[#134E4A]">

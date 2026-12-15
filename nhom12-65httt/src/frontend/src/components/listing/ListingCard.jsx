@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useSession } from '../../contexts/SessionContext';
 import { fetchWishlist, trackInteraction } from '../../services/interactionService';
 import { formatPricePerM2, formatVND } from '../../utils/formatters';
+import CompareButton from '../compare/CompareButton';
 
 const FALLBACK_IMAGE =
   'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80';
@@ -72,7 +73,7 @@ export function ListingCard({
 
           <Link
             to={`/listings/${listing.fact_id}`}
-            className="line-clamp-2 text-[15px] font-bold leading-snug text-[#134E4A] transition-colors hover:text-[#0369A1]"
+            className={`block text-[15px] font-bold leading-snug text-[#134E4A] transition-colors hover:text-[#0369A1] line-clamp-2 ${compact ? '' : 'min-h-[2.625rem]'}`}
           >
             {listing.title}
           </Link>
@@ -128,9 +129,12 @@ export function ListingCard({
           </div>
           {amenities.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{amenities.map((amenity) => <span key={amenity} className="rounded-lg bg-slate-50 px-2 py-1 text-[10px] font-medium text-slate-600">{amenity}</span>)}</div>}
         </div>
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-          <div><p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">Tổng chi phí ước tính</p><p className="mt-0.5 text-xs font-bold text-slate-700">{formatVND(listing.estimated_total_cost || listing.price)}</p></div>
-          <div className="flex items-center gap-1.5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+          <div className="min-w-0">
+            <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">Tổng chi phí ước tính</p>
+            <p className="mt-0.5 text-xs font-bold text-slate-700">{formatVND(listing.estimated_total_cost || listing.price)}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
             {onDismiss && (
               <button
                 type="button"
@@ -142,7 +146,8 @@ export function ListingCard({
                 <X className="h-4 w-4" />
               </button>
             )}
-            <Link to={`/listings/${listing.fact_id}`} className="inline-flex min-h-9 items-center rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 transition hover:bg-teal-100">Xem chi tiết</Link>
+            <CompareButton listing={listing} compact />
+            <Link to={`/listings/${listing.fact_id}`} className="inline-flex min-h-9 items-center whitespace-nowrap rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 transition hover:bg-teal-100">Xem chi tiết</Link>
           </div>
         </div>
       </div>

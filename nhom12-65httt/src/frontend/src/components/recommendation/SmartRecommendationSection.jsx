@@ -221,7 +221,7 @@ export function SmartRecommendationSection({
   return (
     <section
       aria-label="Gợi ý thông minh dành riêng cho bạn"
-      className="rounded-3xl border border-teal-200/80 bg-gradient-to-br from-white via-[#F0FDFA] to-sky-50/60 p-5 shadow-xs sm:p-6"
+      className="rounded-3xl border border-teal-200/80 bg-gradient-to-br from-white via-[#F0FDFA] to-sky-50/60 p-4 shadow-xs sm:p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">

@@ -1,9 +1,16 @@
+import csv
+import datetime
+import io
 import logging
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any, Dict, List, Optional, Tuple
+from fastapi import HTTPException, status
 from supabase import Client
 
+from src.backend.api.dependencies import validate_uuid
 from src.backend.api.schemas.admin_bi import (
+    AdminListingStatusResponse,
     AnomalyListResponse,
     AnomalyListingDTO,
     AnomalyRecalculateResponse,
@@ -197,6 +204,7 @@ def recalculate_market_anomalies(db: Client) -> AnomalyRecalculateResponse:
         .select(
             "fact_id, title, description, price, area, price_per_m2, deposit_amount, "
             "electricity_cost, water_cost, images, is_promoted, is_duplicate, property_type_id, "
+            "completeness_score, price_diff_rate, risk_score, "
             "dim_location(district)"
         )
         .execute()
@@ -215,11 +223,11 @@ def recalculate_market_anomalies(db: Client) -> AnomalyRecalculateResponse:
     report_counts = _fetch_report_counts(db)
     group_avg, district_avg = _compute_area_benchmarks(rows)
 
-    updated = 0
     high_cnt = 0
     med_cnt = 0
     low_cnt = 0
     comp_total = 0.0
+    pending_updates: List[Tuple[str, Dict[str, Any]]] = []
 
     for r in rows:
         fid = str(r["fact_id"])
@@ -238,15 +246,47 @@ def recalculate_market_anomalies(db: Client) -> AnomalyRecalculateResponse:
         else:
             low_cnt += 1
 
+        old_comp = r.get("completeness_score")
+        old_diff = r.get("price_diff_rate")
+        old_risk = r.get("risk_score")
+        needs_update = (
+            old_comp is None
+            or old_diff is None
+            or old_risk is None
+            or round(float(old_comp), 2) != round(float(metrics["completeness_score"]), 2)
+            or round(float(old_diff), 2) != round(float(metrics["price_diff_rate"]), 2)
+            or round(float(old_risk), 2) != round(float(metrics["risk_score"]), 2)
+        )
+        if needs_update:
+            pending_updates.append((
+                fid,
+                {
+                    "completeness_score": metrics["completeness_score"],
+                    "price_diff_rate": metrics["price_diff_rate"],
+                    "risk_score": metrics["risk_score"],
+                },
+            ))
+
+    def _apply_update(item: Tuple[str, Dict[str, Any]]) -> bool:
+        fid_item, payload_item = item
         try:
-            db.table("fact_rental_listings").update({
-                "completeness_score": metrics["completeness_score"],
-                "price_diff_rate": metrics["price_diff_rate"],
-                "risk_score": metrics["risk_score"],
-            }).eq("fact_id", fid).execute()
-            updated += 1
+            db.table("fact_rental_listings").update(payload_item).eq("fact_id", fid_item).execute()
+            return True
         except Exception as e:
-            logger.warning("Không thể cập nhật anomaly metrics cho %s: %s", fid, e)
+            logger.warning("Không thể cập nhật anomaly metrics cho %s: %s", fid_item, e)
+            return False
+
+    updated = 0
+    if len(pending_updates) <= 3:
+        for item in pending_updates:
+            if _apply_update(item):
+                updated += 1
+    else:
+        with ThreadPoolExecutor(max_workers=10) as executor:
+            futures = [executor.submit(_apply_update, item) for item in pending_updates]
+            for fut in as_completed(futures):
+                if fut.result():
+                    updated += 1
 
     avg_comp = round(comp_total / len(rows), 2)
     return AnomalyRecalculateResponse(
@@ -255,7 +295,7 @@ def recalculate_market_anomalies(db: Client) -> AnomalyRecalculateResponse:
         medium_risk_count=med_cnt,
         low_risk_count=low_cnt,
         avg_completeness_score=avg_comp,
-        message=f"Đã rà soát và cập nhật chỉ số bất thường cho {updated} tin đăng.",
+        message=f"Đã rà soát {len(rows)} tin đăng (cập nhật thay đổi cho {updated} tin).",
     )
 
 
@@ -361,3 +401,90 @@ def list_market_anomalies(
         avg_risk_score=round(risk_sum / total, 2) if total else 0.0,
     )
     return AnomalyListResponse(summary=summary, items=items)
+
+
+def export_market_anomalies_csv(
+    db: Client,
+    min_risk_score: float = 25.0,
+    limit: int = 200,
+) -> str:
+    """Xuất danh sách tin đăng bất thường/rủi ro cao sang chuỗi CSV chuẩn UTF-8 BOM."""
+    result = list_market_anomalies(db=db, min_risk_score=min_risk_score, limit=limit)
+    buffer = io.StringIO()
+    buffer.write("\ufeff")
+    writer = csv.writer(buffer)
+    writer.writerow([
+        "fact_id",
+        "title",
+        "district",
+        "type_name",
+        "price",
+        "area",
+        "price_per_m2",
+        "price_diff_rate",
+        "completeness_score",
+        "risk_score",
+        "risk_level",
+        "risk_flags",
+        "report_count",
+        "is_active",
+        "original_url",
+    ])
+
+    for item in result.items:
+        writer.writerow([
+            item.fact_id,
+            item.title,
+            item.district or "",
+            item.type_name or "",
+            item.price,
+            item.area if item.area is not None else "",
+            item.price_per_m2 if item.price_per_m2 is not None else "",
+            item.price_diff_rate,
+            item.completeness_score,
+            item.risk_score,
+            item.risk_level,
+            " | ".join(item.risk_flags),
+            item.report_count,
+            item.is_active,
+            item.original_url or "",
+        ])
+
+    return buffer.getvalue()
+
+
+def update_listing_active_status(
+    db: Client,
+    fact_id: str,
+    is_active: bool,
+) -> AdminListingStatusResponse:
+    """Quản trị viên ẩn hoặc khôi phục hiển thị một tin đăng rủi ro/bất thường."""
+    clean_fact_id = validate_uuid(fact_id, "fact_id")
+    existing = (
+        db.table("fact_rental_listings")
+        .select("fact_id, is_active, room_status")
+        .eq("fact_id", clean_fact_id)
+        .limit(1)
+        .execute()
+    )
+    if not existing.data:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Không tìm thấy tin đăng cần cập nhật trạng thái.",
+        )
+
+    now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    new_room_status = "con_trong" if is_active else "het_han"
+    update_payload: Dict[str, Any] = {
+        "is_active": is_active,
+        "room_status": new_room_status,
+        "closed_at": None if is_active else now_iso,
+    }
+    db.table("fact_rental_listings").update(update_payload).eq("fact_id", clean_fact_id).execute()
+
+    return AdminListingStatusResponse(
+        fact_id=clean_fact_id,
+        is_active=is_active,
+        room_status=new_room_status,
+        message="Đã khôi phục hiển thị tin đăng." if is_active else "Đã ẩn tin đăng vi phạm khỏi thị trường.",
+    )

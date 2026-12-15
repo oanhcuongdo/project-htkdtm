@@ -198,12 +198,12 @@ export function MapPage() {
   }, []);
 
   return (
-    <div className="space-y-4">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+    <div className="space-y-3">
+      <header className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#134E4A]">Bản đồ & Phân tích vị trí</h1>
-          <p className="mt-0.5 text-sm text-[#475569]">
-            Trực quan hóa phòng trọ Hà Nội với Leaflet, tìm theo bán kính trường học, Heatmap giá thuê, tiện ích OSM và chỉ đường OSRM.
+          <h1 className="text-xl font-bold text-[#134E4A] sm:text-2xl">Bản đồ &amp; Phân tích vị trí</h1>
+          <p className="text-xs text-[#475569] sm:text-sm">
+            Tìm phòng theo bán kính trường học, Heatmap giá thuê, tiện ích OSM và lộ trình OSRM.
           </p>
         </div>
 
