@@ -3,7 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } fro
 import {
   Activity, Bell, Building2, CalendarDays, ChevronDown, ChevronLeft, ChevronRight,
   ChevronsLeft, CircleHelp, Download, FileBarChart2, Filter, LayoutDashboard, LogOut,
-  Menu, Pencil, Plus, Search, Settings, Shield, Star, TableProperties, Target, Trash2,
+  Menu, Moon, Pencil, Plus, Search, Settings, Shield, Star, Sun, TableProperties, Target, Trash2,
   TrendingUp, Upload, Users, Sparkles,
 } from 'lucide-react';
 import {
@@ -21,6 +21,7 @@ import AiInsightsPanel from './components/AiInsightsPanel';
 import { buildSmartInsights, calculateRevenueScenario } from './services/kpiInsights';
 import { buildPricePositionData, detectPriceAnomalies } from './services/priceAnomalies';
 import { buildHotelPerformanceMatrix, buildHotelPerformanceRadar } from './services/dashboardCharts';
+import { applyTheme, getInitialTheme, toggleTheme } from './services/theme';
 
 const money = (value) => new Intl.NumberFormat('vi-VN').format(value || 0);
 const compactMoney = (value) => `${(value / 1000000).toFixed(1)} tr`;
@@ -78,6 +79,7 @@ const isPathInGroup = (group, path) => group.paths.some((item) =>
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [theme, setTheme] = useState(getInitialTheme);
   const [period, setPeriod] = useState('12 tháng qua');
   const [toast, setToast] = useState(null);
   const { user, role, loading: authLoading, error: authError, signOut } = useAuth();
@@ -103,6 +105,18 @@ function App() {
       setOpenNavGroups((current) => ({ ...current, [activeGroup.id]: true }));
     }
   }, [location.pathname]);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((current) => {
+      const next = toggleTheme(current);
+      notify(next === 'dark' ? 'Đã bật chế độ tối (Dark Mode)' : 'Đã chuyển sang chế độ sáng');
+      return next;
+    });
+  };
 
   if (authLoading) return <div className="auth-loading">Đang khởi tạo phiên làm việc...</div>;
   if (location.pathname === '/login') return <AuthPage mode="login" />;
@@ -162,6 +176,15 @@ function App() {
           <div className="topbar-actions">
             <label className="search-box"><Search size={16} /><input placeholder="Tìm khách sạn, báo cáo..." aria-label="Tìm kiếm" onKeyDown={(event) => { if (event.key === 'Enter' && event.currentTarget.value.trim()) notify(`Đã tìm kiếm: ${event.currentTarget.value}`); }} /></label>
             <label className="period-select"><CalendarDays size={15} /><select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Khoảng thời gian"><option>12 tháng qua</option><option>6 tháng qua</option><option>3 tháng qua</option><option>Năm 2025</option></select><ChevronDown size={14} /></label>
+            <button
+              type="button"
+              className="icon-button theme-toggle"
+              aria-label={theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
+              title={theme === 'dark' ? 'Chế độ sáng' : 'Chế độ tối (Dark Mode)'}
+              onClick={handleToggleTheme}
+            >
+              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
             <button className="icon-button notification-button" aria-label="Thông báo" onClick={() => notify('Bạn đang xem dữ liệu mới nhất')}><Bell size={18} /><i /></button>
             {user ? (
               <div className="user-profile">
@@ -196,7 +219,7 @@ function App() {
                 <Route path="/reports" element={role === 'admin' ? <Reports notify={notify} /> : <AccessDenied />} />
                 <Route path="/data" element={role === 'admin' ? <DataManagement notify={notify} /> : <AccessDenied />} />
                 <Route path="/users" element={role === 'admin' ? <UserManagement notify={notify} /> : <AccessDenied />} />
-                <Route path="/settings" element={<SettingsPage notify={notify} />} />
+                <Route path="/settings" element={<SettingsPage notify={notify} theme={theme} onToggleTheme={handleToggleTheme} />} />
                 <Route path="*" element={<Dashboard period={period} />} />
               </Routes>}
           <footer className="footer"><span>Hotel Business Intelligence <b>·</b> Hệ thống hỗ trợ quyết định kinh doanh</span><span>© 2025 Hotel BI <i />{source === 'unconfigured' ? 'Chưa cấu hình nguồn dữ liệu' : 'Nguồn dữ liệu Supabase'}</span></footer>
@@ -1264,13 +1287,13 @@ function AccessDenied() {
   return <div className="panel access-denied"><Shield size={22} /><h2>Chỉ quản trị viên được truy cập</h2><p>Quyền được xác thực lại ở Supabase, không chỉ ẩn giao diện.</p><Link className="button button-outline" to="/">Quay lại dashboard</Link></div>;
 }
 
-function SettingsPage({ notify }) {
+function SettingsPage({ notify, theme, onToggleTheme }) {
   const { source } = useHotelData();
   const [compact, setCompact] = useState(false);
   const [notifications, setNotifications] = useState(true);
   return <>
     <PageHeading eyebrow="TÙY CHỈNH HỆ THỐNG" title="Cài đặt" description="Quản lý tùy chọn giao diện và trải nghiệm Hotel BI." />
-    <Panel title="Tùy chọn giao diện" subtitle="Các thiết lập được áp dụng trong phiên hiện tại"><div className="settings-list"><div><span><b>Giao diện thu gọn</b><small>Hiển thị thêm nội dung trên màn hình</small></span><button className={`toggle ${compact ? 'on' : ''}`} onClick={() => setCompact(!compact)} aria-label="Bật giao diện thu gọn"><i /></button></div><div><span><b>Thông báo trong ứng dụng</b><small>Nhận thông tin khi thao tác hoàn tất</small></span><button className={`toggle ${notifications ? 'on' : ''}`} onClick={() => setNotifications(!notifications)} aria-label="Bật thông báo"><i /></button></div><div><span><b>Đơn vị tiền tệ</b><small>Đơn vị hiển thị giá phòng và doanh thu</small></span><span className="setting-value">Việt Nam đồng (₫)</span></div><div><span><b>Nguồn dữ liệu</b><small>Nguồn đang được sử dụng</small></span><span className="setting-value">{source === 'supabase' ? 'Supabase' : 'Chưa cấu hình'}</span></div></div><div className="settings-save"><button className="button button-primary" onClick={() => notify('Đã lưu tùy chọn trong phiên hiện tại')}>Lưu tùy chọn</button></div></Panel>
+    <Panel title="Tùy chọn giao diện" subtitle="Các thiết lập được áp dụng trong phiên hiện tại"><div className="settings-list"><div><span><b>Chế độ tối (Dark Mode)</b><small>Giảm độ chói khi sử dụng trong môi trường thiếu sáng</small></span><button type="button" className={`toggle ${theme === 'dark' ? 'on' : ''}`} onClick={onToggleTheme} aria-label="Bật chế độ tối"><i /></button></div><div><span><b>Giao diện thu gọn</b><small>Hiển thị thêm nội dung trên màn hình</small></span><button className={`toggle ${compact ? 'on' : ''}`} onClick={() => setCompact(!compact)} aria-label="Bật giao diện thu gọn"><i /></button></div><div><span><b>Thông báo trong ứng dụng</b><small>Nhận thông tin khi thao tác hoàn tất</small></span><button className={`toggle ${notifications ? 'on' : ''}`} onClick={() => setNotifications(!notifications)} aria-label="Bật thông báo"><i /></button></div><div><span><b>Đơn vị tiền tệ</b><small>Đơn vị hiển thị giá phòng và doanh thu</small></span><span className="setting-value">Việt Nam đồng (₫)</span></div><div><span><b>Nguồn dữ liệu</b><small>Nguồn đang được sử dụng</small></span><span className="setting-value">{source === 'supabase' ? 'Supabase' : 'Chưa cấu hình'}</span></div></div><div className="settings-save"><button className="button button-primary" onClick={() => notify('Đã lưu tùy chọn trong phiên hiện tại')}>Lưu tùy chọn</button></div></Panel>
   </>;
 }
 

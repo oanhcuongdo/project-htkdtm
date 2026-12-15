@@ -118,11 +118,17 @@ Dashboard hiển thị 6 thẻ KPI tóm tắt theo khoảng thời gian đang ch
 - **Breakpoint `<= 650px`:** `.kpi-grid`, `.metric-strip`, `.data-stats` chuyển về lưới 2 cột; `.dashboard-grid` và `.price-chart-grid` xếp dọc 1 cột; `.hotel-grid` hiển thị 1 cột; `.filter-bar` cho phép cuộn ngang gọn trên màn hình nhỏ.
 - **Chế độ in/xuất PDF (`@media print`):** tự động ẩn `.sidebar`, `.topbar`, `.demo-banner`, `.footer`, `.button`, `.filter-bar`, `.page-actions` và áp dụng `break-inside: avoid` cho `.panel`, `.metric-card`, `.kpi-card` để nội dung báo cáo và biểu đồ in thành PDF sạch sẽ.
 
+### 4.3. Chế độ tối (Dark Mode — `services/theme.js`, `darkmode.css`)
+- **Quản lý và lưu trữ trạng thái (`services/theme.js`):** tự động đọc lựa chọn đã lưu trong `localStorage` (`hotel-bi-theme`), fallback về `prefers-color-scheme` của hệ điều hành và cập nhật thuộc tính `data-theme="dark"` + `colorScheme` trên `document.documentElement` ngay từ `main.jsx`.
+- **Điều khiển chuyển đổi:** hỗ trợ bật/tắt nhanh qua nút biểu tượng Mặt trăng/Mặt trời (`.theme-toggle`) trên thanh Topbar và công tắc trong trang Cài đặt (`/settings`).
+- **Phạm vi giao diện (`darkmode.css`):** đồng bộ bảng màu tối cho toàn bộ dashboard, thẻ KPI, bảng dữ liệu, modal nhập liệu, trang đăng nhập/đăng ký, hệ thống lưới/trục/chú thích biểu đồ Recharts và tự động khôi phục nền sáng khi in PDF (`@media print`).
+
 ---
 
-## 5. Kiểm Thử Logic Trực Quan Hóa (`tests/dashboardCharts.test.js`)
+## 5. Kiểm Thử Logic Giao Diện Và Trực Quan Hóa (`tests/dashboardCharts.test.js`, `tests/theme.test.js`)
 
-Logic tính toán cho biểu đồ ma trận và radar trên Dashboard được kiểm thử tự động bằng `node --test`:
+Logic tính toán cho biểu đồ ma trận, radar và chuyển đổi giao diện được kiểm thử tự động bằng `node --test`:
 - Kiểm tra chia đúng 4 góc phần tư (`leader`, `optimize-rate`, `balance-demand`, `improve`) theo trung vị công suất và trung vị `RevPAR`.
 - Kiểm tra xếp hạng top khách sạn theo `RevPAR` và chuẩn hóa độc lập từng chỉ số về thang `100` cho biểu đồ `RadarChart`.
 - Kiểm tra trả về trạng thái rỗng an toàn khi đầu vào chưa có dữ liệu KPI hợp lệ.
+- Kiểm tra logic `getInitialTheme`, `toggleTheme` và `applyTheme` cho Dark Mode (`tests/theme.test.js`).

@@ -6,6 +6,10 @@ import { AuthProvider } from './auth/AuthContext.jsx';
 import { HotelDataProvider } from './data/HotelDataProvider.jsx';
 import './styles.css';
 import './auth.css';
+import './darkmode.css';
+import { applyTheme, getInitialTheme } from './services/theme.js';
+
+applyTheme(getInitialTheme());
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
