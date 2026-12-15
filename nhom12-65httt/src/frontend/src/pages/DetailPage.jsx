@@ -18,6 +18,9 @@ import LandlordInfo from '../components/room/LandlordInfo';
 import TrustScore from '../components/room/TrustScore';
 import RiskWarning from '../components/room/RiskWarning';
 import CostCalculator from '../components/room/CostCalculator';
+import CompareButton from '../components/compare/CompareButton';
+import RoomChecklist from '../components/room/RoomChecklist';
+import ReportButton from '../components/report/ReportButton';
 
 const unavailableStatuses = new Set(['da_thue', 'het_phong', 'het_han', 'da_go', 'ngung_dang', 'ngung']);
 const amenityLabels = [
@@ -141,6 +144,13 @@ export function DetailPage() {
               <h1 className="mt-4 text-2xl font-bold leading-tight text-[#134E4A] sm:text-3xl">{listing.title}</h1>
               <p className="mt-3 flex items-start gap-2 text-sm text-slate-600"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />{[listing.street, listing.ward, listing.district].filter(Boolean).join(', ') || 'Chưa cập nhật địa chỉ chi tiết'}</p>
               <RoomInformation listing={listing} />
+              <div className="mt-4 flex flex-wrap items-start gap-3">
+                <CompareButton listing={listing} />
+                <ReportButton
+                  key={`report:${listing.fact_id}:${sessionId}`}
+                  listing={listing}
+                />
+              </div>
               {listing.description && <div className="mt-5"><h2 className="font-semibold text-slate-800">Mô tả</h2><p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-600">{listing.description}</p></div>}
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
@@ -191,8 +201,16 @@ export function DetailPage() {
       </div>
 
       <RiskWarning listing={listing} />
+      <CostCalculator
+        key={`cost:${listing.fact_id}`}
+        listing={listing}
+      />
 
-
+      <RoomChecklist
+        key={`checklist:${listing.fact_id}`}
+        factId={listing.fact_id}
+      />
+      
       <section className="rounded-3xl border border-teal-100 bg-white p-5 sm:p-6">
         <div className="mb-4 flex items-center gap-2"><Sparkles className="h-5 w-5 text-amber-500" /><div><h2 className="text-lg font-bold text-[#134E4A]">{unavailable ? 'Phòng thay thế phù hợp' : 'Phòng tương tự'}</h2><p className="text-xs text-slate-500">{unavailable ? 'Các tin còn hoạt động được xếp hạng theo mức độ phù hợp với phòng này.' : 'Xếp hạng theo giá, diện tích, khu vực, loại phòng và tiện nghi.'}</p></div></div>
         {recommendations.isLoading ? <p className="py-8 text-center text-sm text-slate-500">Đang tìm phòng phù hợp…</p> : recommendations.isError ? <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">Chưa tải được danh sách gợi ý. Bạn vẫn có thể tiếp tục tìm phòng từ trang chủ.</p> : recommendations.data?.length ? <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{recommendations.data.map((item) => <ListingCard key={item.fact_id} listing={item} />)}</div> : <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">Chưa có tin đang hoạt động đủ phù hợp để đề xuất.</p>}

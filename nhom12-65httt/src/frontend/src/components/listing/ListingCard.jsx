@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useSession } from '../../contexts/SessionContext';
 import { fetchWishlist, trackInteraction } from '../../services/interactionService';
 import { formatPricePerM2, formatVND } from '../../utils/formatters';
+import CompareButton from '../compare/CompareButton';
 
 const FALLBACK_IMAGE =
   'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80';
@@ -144,6 +145,9 @@ export function ListingCard({
             )}
             <Link to={`/listings/${listing.fact_id}`} className="inline-flex min-h-9 items-center rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 transition hover:bg-teal-100">Xem chi tiết</Link>
           </div>
+        </div>
+        <div className="mt-3">
+          <CompareButton listing={listing} />
         </div>
       </div>
     </article>

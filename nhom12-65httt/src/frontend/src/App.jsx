@@ -11,11 +11,13 @@ const WishlistPage = lazy(() => import('./pages/WishlistPage').then((module) => 
 const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage').then((module) => ({ default: module.AnalyticsPage })));
 const AdminPage = lazy(() => import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })));
 const LoginPage = lazy(() => import('./pages/LoginPage').then((module) => ({ default: module.LoginPage })));
+import { CompareProvider } from './contexts/CompareContext';
 
 export default function App() {
   return (
-    <AppShell>
-      <Suspense fallback={<div className="flex min-h-72 items-center justify-center"><div className="flex items-center gap-3 rounded-2xl border border-teal-100 bg-white px-5 py-4 text-sm font-medium text-teal-800 shadow-sm"><span className="h-4 w-4 animate-spin rounded-full border-2 border-teal-200 border-t-teal-700" />Đang mở trang…</div></div>}>
+    <CompareProvider>
+      <AppShell>
+        <Suspense fallback={<div className="flex min-h-72 items-center justify-center"><div className="flex items-center gap-3 rounded-2xl border border-teal-100 bg-white px-5 py-4 text-sm font-medium text-teal-800 shadow-sm"><span className="h-4 w-4 animate-spin rounded-full border-2 border-teal-200 border-t-teal-700" />Đang mở trang…</div></div>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/recommendations" element={<RecommendationsPage />} />
@@ -29,5 +31,6 @@ export default function App() {
         </Routes>
       </Suspense>
     </AppShell>
+    </CompareProvider>
   );
 }
