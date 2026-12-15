@@ -1,4 +1,0 @@
-# Bản sao lưu và báo cáo sinh ra từ công cụ db-tools.js (chứa dữ liệu, không commit)
-backups/
-reports/
-.env
