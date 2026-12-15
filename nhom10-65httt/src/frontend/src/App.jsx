@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
-  Activity, Bell, Building2, CalendarDays, ChevronDown, ChevronLeft, ChevronRight,
+  Activity, Bell, Building2, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Heart,
   ChevronsLeft, CircleHelp, Download, FileBarChart2, Filter, LayoutDashboard, LogOut,
   Menu, Moon, Pencil, Plus, Search, Settings, Shield, Star, Sun, TableProperties, Target, Trash2,
   TrendingUp, Upload, Users, Sparkles,
@@ -21,11 +21,24 @@ import AiInsightsPanel from './components/AiInsightsPanel';
 import { buildSmartInsights, calculateRevenueScenario } from './services/kpiInsights';
 import { buildPricePositionData, detectPriceAnomalies } from './services/priceAnomalies';
 import { buildHotelPerformanceMatrix, buildHotelPerformanceRadar } from './services/dashboardCharts';
+<<<<<<< HEAD
 import { applyTheme, getInitialTheme, toggleTheme } from './services/theme';
+=======
+import {
+  buildDataQualitySummary,
+  buildSystemOverview,
+  calculatePercentChange,
+  getDashboardPeriodRanges,
+  isDateInRange,
+} from './services/dashboardAnalytics';
+import { searchHotels } from './services/hotelSearch';
+import { useHotelFavorites } from './data/useHotelFavorites';
+>>>>>>> 1d5d36ddef0930f4a950957b513b4d95175a1964
 
 const money = (value) => new Intl.NumberFormat('vi-VN').format(value || 0);
 const compactMoney = (value) => `${(value / 1000000).toFixed(1)} tr`;
 const compactRevenue = (value) => `${(value / 1000000000).toFixed(1)} tỷ`;
+const DASHBOARD_YEAR = 2026;
 const ESTIMATED_FIELD_LABELS = {
   area: 'khu vực',
   stars: 'hạng sao',
@@ -41,12 +54,13 @@ const NAV_GROUPS = [
     id: 'analysis',
     label: 'Phân tích kinh doanh',
     icon: Activity,
-    paths: ['/prices', '/revenue', '/performance', '/hotels', '/competitors'],
+    paths: ['/prices', '/revenue', '/performance', '/hotels', '/competitors', '/favorites'],
     items: [
       { label: 'Phân tích giá phòng', path: '/prices', icon: TrendingUp },
       { label: 'Phân tích doanh thu', path: '/revenue', icon: FileBarChart2 },
       { label: 'Hiệu quả vận hành khách sạn', path: '/performance', icon: Target },
       { label: 'Danh sách khách sạn', path: '/hotels', icon: Building2 },
+      { label: 'Khách sạn yêu thích', path: '/favorites', icon: Heart, userOnly: true },
       { label: 'So sánh khách sạn', path: '/competitors', icon: Activity },
     ],
   },
@@ -81,18 +95,43 @@ function App() {
   const [collapsed, setCollapsed] = useState(false);
   const [theme, setTheme] = useState(getInitialTheme);
   const [period, setPeriod] = useState('12 tháng qua');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
   const [toast, setToast] = useState(null);
+  const searchInputRef = useRef(null);
   const { user, role, loading: authLoading, error: authError, signOut } = useAuth();
+  const { favoriteHotelIds, favoriteError, toggleFavorite } = useHotelFavorites(user?.id);
   const { source, loading, error, refresh, hotels, priceRecords, performanceRecords } = useHotelData();
   const location = useLocation();
+  const navigate = useNavigate();
+  const searchResults = useMemo(() => {
+    return searchHotels(hotels, searchTerm, 6);
+  }, [hotels, searchTerm]);
   const [openNavGroups, setOpenNavGroups] = useState(() => ({
     analysis: isPathInGroup(NAV_GROUPS[0], location.pathname),
     intelligence: isPathInGroup(NAV_GROUPS[1], location.pathname),
     management: role === 'admin' && isPathInGroup(NAV_GROUPS[2], location.pathname),
   }));
-  const currentTitle = [HOME_NAV, ...NAV_GROUPS.flatMap((group) => group.items)]
-    .find((item) => item.path === location.pathname)?.label || 'Chi tiết khách sạn';
+  const currentTitle = location.pathname === '/profile'
+    ? 'Hồ sơ cá nhân'
+    : [HOME_NAV, ...NAV_GROUPS.flatMap((group) => group.items)]
+      .find((item) => item.path === location.pathname)?.label || 'Chi tiết khách sạn';
   const notify = (message, type = 'success') => { setToast({ message, type }); window.setTimeout(() => setToast(null), 2800); };
+  const submitHotelSearch = (event) => {
+    event.preventDefault();
+    const query = searchTerm.trim();
+    if (!query) return;
+    setSearchOpen(false);
+    if (searchResults.length) {
+      navigate(`/hotels/${searchResults[0].id}`);
+      return;
+    }
+    navigate(`/hotels?search=${encodeURIComponent(query)}`);
+  };
+  const openHotel = (hotel) => {
+    setSearchOpen(false);
+    navigate(`/hotels/${hotel.id}`);
+  };
   const hasEstimates = showEstimateLabels && (
     hotels.some((hotel) => hotel.estimatedFields?.length)
     || priceRecords.some((record) => record.source?.startsWith('ƯỚC TÍNH'))
@@ -138,6 +177,7 @@ function App() {
             const GroupIcon = group.icon;
             const expanded = openNavGroups[group.id];
             const active = isPathInGroup(group, location.pathname);
+            const visibleItems = group.items.filter((item) => !item.userOnly || role !== 'admin');
             return (
               <div className={`nav-group ${expanded ? 'expanded' : ''} ${active ? 'contains-active' : ''}`} key={group.id}>
                 <button
@@ -148,11 +188,11 @@ function App() {
                 >
                   <GroupIcon size={17} strokeWidth={1.8} />
                   <span>{group.label}</span>
-                  <small>{group.items.length}</small>
+                  <small>{visibleItems.length}</small>
                   <ChevronDown size={14} className="nav-group-chevron" />
                 </button>
                 {expanded && <div className="nav-group-items">
-                  {group.items.map(({ label, path, icon: ItemIcon }) => (
+                  {visibleItems.map(({ label, path, icon: ItemIcon }) => (
                     <NavLink key={path} to={path} className={({ isActive }) => `nav-group-link ${isActive ? 'active' : ''}`} onClick={() => setSidebarOpen(false)}>
                       <ItemIcon size={15} strokeWidth={1.8} /><span>{label}</span>
                     </NavLink>
@@ -174,6 +214,7 @@ function App() {
           <button className="icon-button mobile-menu" onClick={() => setSidebarOpen(true)} aria-label="Mở menu"><Menu size={19} /></button>
           <div className="breadcrumb"><span>Hotel BI</span><ChevronRight size={14} /><b>{currentTitle}</b></div>
           <div className="topbar-actions">
+<<<<<<< HEAD
             <label className="search-box"><Search size={16} /><input placeholder="Tìm khách sạn, báo cáo..." aria-label="Tìm kiếm" onKeyDown={(event) => { if (event.key === 'Enter' && event.currentTarget.value.trim()) notify(`Đã tìm kiếm: ${event.currentTarget.value}`); }} /></label>
             <label className="period-select"><CalendarDays size={15} /><select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Khoảng thời gian"><option>12 tháng qua</option><option>6 tháng qua</option><option>3 tháng qua</option><option>Năm 2025</option></select><ChevronDown size={14} /></label>
             <button
@@ -185,11 +226,49 @@ function App() {
             >
               {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
+=======
+            <div
+              className={`global-search ${searchOpen ? 'search-active' : ''}`}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setSearchOpen(false);
+              }}
+            >
+              <form className="search-box" role="search" onSubmit={submitHotelSearch} onClick={() => {
+                setSearchOpen(true);
+                window.requestAnimationFrame(() => searchInputRef.current?.focus());
+              }}>
+                <Search size={16} />
+                <input
+                  ref={searchInputRef}
+                  value={searchTerm}
+                  onChange={(event) => { setSearchTerm(event.target.value); setSearchOpen(true); }}
+                  onFocus={() => setSearchOpen(true)}
+                  onKeyDown={(event) => { if (event.key === 'Escape') setSearchOpen(false); }}
+                  placeholder="Tìm khách sạn..."
+                  aria-label="Tìm khách sạn"
+                  aria-autocomplete="list"
+                  aria-controls="hotel-search-results"
+                  aria-expanded={searchOpen && Boolean(searchTerm.trim())}
+                />
+              </form>
+              {searchOpen && searchTerm.trim() && <div className="search-results" id="hotel-search-results" role="listbox">
+                {searchResults.length
+                  ? searchResults.map((hotel) => <button type="button" role="option" key={hotel.id} onClick={() => openHotel(hotel)}>
+                    <span><b>{hotel.name}</b><small>{hotel.area ? `${hotel.area}, ` : ''}{hotel.city}</small></span>
+                    <ChevronRight size={14} />
+                  </button>)
+                  : <div className="search-empty">Không tìm thấy khách sạn. Nhấn Enter để mở danh sách đã lọc.</div>}
+              </div>}
+            </div>
+            {location.pathname === '/' && <label className="period-select"><CalendarDays size={15} /><select value={period} onChange={(event) => setPeriod(event.target.value)} aria-label="Khoảng thời gian"><option>12 tháng qua</option><option>6 tháng qua</option><option>3 tháng qua</option><option>{`Năm ${DASHBOARD_YEAR}`}</option></select><ChevronDown size={14} /></label>}
+>>>>>>> 1d5d36ddef0930f4a950957b513b4d95175a1964
             <button className="icon-button notification-button" aria-label="Thông báo" onClick={() => notify('Bạn đang xem dữ liệu mới nhất')}><Bell size={18} /><i /></button>
             {user ? (
               <div className="user-profile">
-                <div className="avatar">{(user.email || 'U').slice(0, 1).toUpperCase()}</div>
-                <div className="user-copy"><b>{user.email}</b><small>{role === 'admin' ? 'Quản trị viên' : 'Người dùng'}</small></div>
+                <Link to="/profile" className="profile-link" aria-label="Mở hồ sơ cá nhân">
+                  <div className="avatar">{(user.email || 'U').slice(0, 1).toUpperCase()}</div>
+                  <div className="user-copy"><b>{user.email}</b><small className={`role-indicator ${role}`}>{role === 'admin' ? 'Quản trị viên' : 'Người dùng'}</small></div>
+                </Link>
                 <button className="icon-button auth-logout" aria-label="Đăng xuất" onClick={() => signOut().then(() => notify('Đã đăng xuất')).catch((signOutError) => notify(signOutError.message, 'error'))}><LogOut size={15} /></button>
               </div>
             ) : (
@@ -201,7 +280,8 @@ function App() {
           </div>
         </header>
         <div className="page-wrap">
-          <div className="demo-banner"><Building2 size={14} /><span>{source === 'unconfigured' ? <><b>Chưa cấu hình Supabase</b> — Chưa có nguồn dữ liệu. Cấu hình biến môi trường để xem dữ liệu đã nhập.</> : <><b>Đang dùng dữ liệu Supabase</b> — Các chỉ số chỉ hiển thị khi có bản ghi nguồn tương ứng.</>}</span>{source === 'supabase' && <button className="banner-refresh" onClick={refresh}>Làm mới dữ liệu</button>}</div>
+          {source === 'unconfigured' && <div className="demo-banner"><Building2 size={14} /><span><b>Chưa cấu hình Supabase</b> — Chưa có nguồn dữ liệu. Cấu hình biến môi trường để xem dữ liệu đã nhập.</span></div>}
+          {favoriteError && <div className="auth-error app-auth-error" role="alert">{favoriteError}</div>}
           {hasEstimates && <div className="estimate-notice">Dữ liệu được gắn nhãn ƯỚC TÍNH chỉ mang tính tham khảo, chưa được xác minh và không phải giá niêm yết.</div>}
           {authError && <div className="auth-error app-auth-error" role="alert">{authError}</div>}
           {loading ? <div className="panel data-state"><span className="loading-spinner" />Đang tải dữ liệu từ Supabase...</div>
@@ -212,17 +292,23 @@ function App() {
                 <Route path="/anomalies" element={<PriceAnomalyAnalysis />} />
                 <Route path="/revenue" element={<RevenueAnalysis />} />
                 <Route path="/performance" element={<Performance />} />
-                <Route path="/hotels" element={<HotelAnalysis notify={notify} />} />
+                <Route path="/hotels" element={<HotelAnalysis notify={notify} favoriteHotelIds={favoriteHotelIds} onToggleFavorite={toggleFavorite} />} />
+                <Route path="/favorites" element={role === 'admin' ? <AccessDenied /> : <HotelAnalysis notify={notify} favoritesOnly favoriteHotelIds={favoriteHotelIds} onToggleFavorite={toggleFavorite} />} />
                 <Route path="/hotels/:hotelId" element={<HotelDetail />} />
                 <Route path="/competitors" element={<CompetitorAnalysis notify={notify} />} />
                 <Route path="/insights" element={<InsightWorkbench role={role} />} />
                 <Route path="/reports" element={role === 'admin' ? <Reports notify={notify} /> : <AccessDenied />} />
                 <Route path="/data" element={role === 'admin' ? <DataManagement notify={notify} /> : <AccessDenied />} />
                 <Route path="/users" element={role === 'admin' ? <UserManagement notify={notify} /> : <AccessDenied />} />
+<<<<<<< HEAD
                 <Route path="/settings" element={<SettingsPage notify={notify} theme={theme} onToggleTheme={handleToggleTheme} />} />
+=======
+                <Route path="/settings" element={<SettingsPage notify={notify} />} />
+                <Route path="/profile" element={user ? <ProfilePage notify={notify} /> : <Navigate to="/login" replace />} />
+>>>>>>> 1d5d36ddef0930f4a950957b513b4d95175a1964
                 <Route path="*" element={<Dashboard period={period} />} />
               </Routes>}
-          <footer className="footer"><span>Hotel Business Intelligence <b>·</b> Hệ thống hỗ trợ quyết định kinh doanh</span><span>© 2025 Hotel BI <i />{source === 'unconfigured' ? 'Chưa cấu hình nguồn dữ liệu' : 'Nguồn dữ liệu Supabase'}</span></footer>
+          <footer className="footer"><span>Hotel Business Intelligence <b>·</b> Hệ thống hỗ trợ quyết định kinh doanh</span><span>© {DASHBOARD_YEAR} Hotel BI <i />{source === 'unconfigured' ? 'Chưa cấu hình nguồn dữ liệu' : 'Nguồn dữ liệu Supabase'}</span></footer>
         </div>
       </main>
       {toast && <div className={`toast ${toast.type === 'error' ? 'toast-error' : ''}`}><span className="toast-check">{toast.type === 'error' ? '!' : '✓'}</span>{toast.message}</div>}
@@ -329,25 +415,25 @@ function summarizePerformance(records) {
 function Dashboard({ period, role }) {
   const { hotels, priceRecords, performanceRecords } = useHotelData();
   const monthsToShow = period === '3 tháng qua' ? 3 : period === '6 tháng qua' ? 6 : 12;
-  const cutoff = new Date();
-  if (period === 'Năm 2025') {
-    cutoff.setFullYear(2025, 0, 1);
-  } else {
-    cutoff.setMonth(cutoff.getMonth() - monthsToShow);
-  }
+  const { current: currentRange, previous: previousRange } = getDashboardPeriodRanges(
+    period,
+    new Date(),
+    DASHBOARD_YEAR,
+  );
   const pricesForPeriod = priceRecords.filter((record) => {
-    const capturedAt = new Date(record.capturedAt || record.date);
-    return period === 'Năm 2025'
-      ? capturedAt.getFullYear() === 2025
-      : capturedAt >= cutoff;
+    return isDateInRange(record.capturedAt || record.date, currentRange);
+  });
+  const previousPricesForPeriod = priceRecords.filter((record) => {
+    return isDateInRange(record.capturedAt || record.date, previousRange);
   });
   const performanceForPeriod = performanceRecords.filter((record) => {
-    const reportMonth = new Date(record.month);
-    return period === 'Năm 2025'
-      ? reportMonth.getFullYear() === 2025
-      : reportMonth >= cutoff;
+    return isDateInRange(record.month, currentRange);
+  });
+  const previousPerformanceForPeriod = performanceRecords.filter((record) => {
+    return isDateInRange(record.month, previousRange);
   });
   const performanceSummary = summarizePerformance(performanceForPeriod);
+  const previousPerformanceSummary = summarizePerformance(previousPerformanceForPeriod);
   const performanceChartData = performanceSummary.monthly.slice(-monthsToShow);
   const performancePeriodLabel = period;
   const pricesByMonth = new Map();
@@ -388,14 +474,19 @@ function Dashboard({ period, role }) {
     .map((hotel) => ({ ...hotel, price: hotel.price / 1000000 }));
   const performanceMatrix = buildHotelPerformanceMatrix(performanceSummary.hotels);
   const performanceRadar = buildHotelPerformanceRadar(performanceSummary.hotels);
+  const systemOverview = buildSystemOverview(hotels, priceRecords, performanceRecords);
+  const priceChange = pricesForPeriod.length && previousPricesForPeriod.length
+    ? calculatePercentChange(avgPrice, averagePrice(previousPricesForPeriod))
+    : null;
+  const performanceChange = (metric) => performanceForPeriod.length && previousPerformanceForPeriod.length
+    ? calculatePercentChange(performanceSummary.total[metric], previousPerformanceSummary.total[metric])
+    : null;
   const radarColors = ['#3268e9', '#26a780', '#df9a43'];
   const kpis = [
-    { label: 'Tổng khách sạn', value: String(hotels.length), unit: 'cơ sở trong Supabase', note: 'Danh mục', icon: Building2, color: 'blue' },
-    { label: 'Bản ghi giá phòng', value: String(priceRecords.length), unit: 'snapshot', note: 'Nguồn dữ liệu', icon: TableProperties, color: 'violet' },
-    { label: 'Giá phòng trung bình', value: avgPrice === null ? '—' : compactMoney(avgPrice), unit: avgPrice === null ? 'Chưa có snapshot' : 'triệu VNĐ / snapshot', note: 'Đã ghi nhận', icon: TrendingUp, color: 'cyan' },
-    { label: 'Doanh thu phòng', value: performanceForPeriod.length ? compactRevenue(performanceSummary.total.revenue) : '—', unit: performanceForPeriod.length ? performancePeriodLabel : 'Chưa có dữ liệu vận hành', note: 'Vận hành', icon: FileBarChart2, color: 'green' },
-    { label: 'Công suất phòng', value: performanceForPeriod.length ? `${performanceSummary.total.occupancy.toFixed(1)}%` : '—', unit: 'Đêm phòng đã bán / khả dụng', note: 'Vận hành', icon: Users, color: 'orange' },
-    { label: 'RevPAR', value: performanceForPeriod.length ? compactMoney(performanceSummary.total.revpar) : '—', unit: performanceForPeriod.length ? 'triệu VNĐ / đêm khả dụng' : 'Chưa có dữ liệu vận hành', note: 'Vận hành', icon: Target, color: 'pink' },
+    { label: 'Giá phòng trung bình', value: avgPrice === null ? '—' : compactMoney(avgPrice), unit: avgPrice === null ? 'Chưa có snapshot' : 'triệu VNĐ / snapshot', change: priceChange, note: 'Chưa đủ dữ liệu kỳ trước', icon: TrendingUp, color: 'cyan' },
+    { label: 'Doanh thu phòng', value: performanceForPeriod.length ? compactRevenue(performanceSummary.total.revenue) : '—', unit: performanceForPeriod.length ? performancePeriodLabel : 'Chưa có dữ liệu vận hành', change: performanceChange('revenue'), note: 'Chưa đủ dữ liệu kỳ trước', icon: FileBarChart2, color: 'green' },
+    { label: 'Công suất phòng', value: performanceForPeriod.length ? `${performanceSummary.total.occupancy.toFixed(1)}%` : '—', unit: 'Đêm phòng đã bán / khả dụng', change: performanceChange('occupancy'), note: 'Chưa đủ dữ liệu kỳ trước', icon: Users, color: 'orange' },
+    { label: 'RevPAR', value: performanceForPeriod.length ? compactMoney(performanceSummary.total.revpar) : '—', unit: performanceForPeriod.length ? 'triệu VNĐ / đêm khả dụng' : 'Chưa có dữ liệu vận hành', change: performanceChange('revpar'), note: 'Chưa đủ dữ liệu kỳ trước', icon: Target, color: 'pink' },
   ];
   const isAdmin = role === 'admin';
   return <>
@@ -409,8 +500,27 @@ function Dashboard({ period, role }) {
         ? <Link className="button button-primary" to="/data"><TableProperties size={15} />Kiểm tra dữ liệu</Link>
         : <Link className="button button-outline" to="/competitors"><Activity size={15} />So sánh khách sạn</Link>}
     />
-    <div className="kpi-grid">{kpis.map(({ label, value, unit, note, icon: Icon, color }) => <div className="kpi-card" key={label}><div className="kpi-top"><span>{label}</span><span className={`kpi-icon ${color}`}><Icon size={17} /></span></div><div className="kpi-value">{value}</div><div className="kpi-bottom"><span>{unit}</span><span className="trend neutral">{note}</span></div></div>)}</div>
-    <div className="dashboard-grid">
+    <div className="dashboard-context">
+      <span><Building2 size={14} />{hotels.length} khách sạn</span>
+      <span><TableProperties size={14} />{priceRecords.length} snapshot giá</span>
+    </div>
+    <div className="kpi-grid">{kpis.map(({ label, value, unit, change, note, icon: Icon, color }) => <div className="kpi-card" key={label}><div className="kpi-top"><span>{label}</span><span className={`kpi-icon ${color}`}><Icon size={17} /></span></div><div className="kpi-value">{value}</div><div className="kpi-bottom"><span>{unit}</span><span className={`kpi-comparison ${change === null || change === undefined ? 'neutral' : change > 0 ? 'increase' : change < 0 ? 'decrease' : 'neutral'}`}>{change === null || change === undefined ? note : `${change > 0 ? '+' : ''}${change.toFixed(1)}% kỳ trước`}</span></div></div>)}</div>
+    {isAdmin && <Panel
+      title="Tổng quan hệ thống"
+      subtitle="Quy mô dữ liệu hiện có trong danh mục"
+      className="system-overview-panel"
+      action={<Link className="button button-outline" to="/data">Kiểm tra dữ liệu</Link>}
+    >
+      <div className="system-overview-grid">
+        <div><span>Khách sạn</span><b>{systemOverview.hotelCount}</b><small>Trong danh mục</small></div>
+        <div><span>Snapshot giá</span><b>{systemOverview.priceSnapshotCount}</b><small>Giá phòng đã ghi nhận</small></div>
+        <div><span>Bản ghi vận hành</span><b>{systemOverview.performanceRecordCount}</b><small>Dữ liệu theo tháng</small></div>
+        <div><span>Cập nhật giá gần nhất</span><b className="overview-date">{systemOverview.latestSnapshotAt ? new Date(systemOverview.latestSnapshotAt).toLocaleDateString('vi-VN') : '—'}</b><small>{systemOverview.latestSnapshotAt ? new Date(systemOverview.latestSnapshotAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : 'Chưa có snapshot'}</small></div>
+      </div>
+    </Panel>}
+    <details className="dashboard-details">
+      <summary><span><b>Phân tích chi tiết</b><small>7 biểu đồ về xu hướng giá, doanh thu và hiệu suất</small></span><ChevronDown size={16} /></summary>
+      <div className="dashboard-grid">
       <Panel title="Xu hướng giá phòng ghi nhận" subtitle="Giá trung bình theo tháng ghi nhận · VNĐ"><ChartLegend entries={[['#3268e9', 'Giá snapshot']]} />{chartData.length ? <div className="chart-area"><ResponsiveContainer width="100%" height="100%"><LineChart data={chartData} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#929bac', fontSize: 11 }} /><YAxis axisLine={false} tickLine={false} tick={{ fill: '#929bac', fontSize: 11 }} tickFormatter={(value) => `${(value / 1000000).toFixed(0)}tr`} width={38} /><Tooltip content={<ChartTooltip />} /><Line type="monotone" dataKey="avgPrice" name="Giá snapshot" stroke="#3268e9" strokeWidth={2.5} dot={{ r: 3, fill: '#fff', strokeWidth: 2 }} activeDot={{ r: 5 }} /></LineChart></ResponsiveContainer></div> : <EmptyData />}</Panel>
       <Panel title="Phân khúc khách sạn" subtitle="Chỉ các khách sạn có hạng sao được ghi nhận">{segmentData.length ? <><div className="segment-chart"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={segmentData} dataKey="value" nameKey="name" innerRadius={57} outerRadius={80} paddingAngle={4} stroke="none">{segmentData.map((item) => <Cell key={item.name} fill={item.color} />)}</Pie><Tooltip formatter={(value) => `${value}%`} /></PieChart></ResponsiveContainer><div className="donut-label"><b>{knownStars.length}</b><span>có hạng sao</span></div></div><div className="segment-legend">{segmentData.map((item) => <div key={item.name}><span><i style={{ background: item.color }} />{item.name}</span><b>{item.value}%</b></div>)}</div></> : <EmptyData />}</Panel>
       <Panel title="Doanh thu phòng" subtitle="Tổng hợp theo tháng · VNĐ">{performanceChartData.length ? <div className="chart-area"><ResponsiveContainer width="100%" height="100%"><BarChart data={performanceChartData}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} /><YAxis tickFormatter={compactRevenue} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={44} /><Tooltip content={<ChartTooltip />} /><Bar dataKey="revenue" name="Doanh thu phòng" fill="#27a77a" radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer></div> : <EmptyData>Chưa có dữ liệu doanh thu được cung cấp.</EmptyData>}</Panel>
@@ -477,7 +587,8 @@ function Dashboard({ period, role }) {
         </> : <EmptyData>Chưa có dữ liệu vận hành để so sánh các khách sạn.</EmptyData>}
       </Panel>
       <Panel title="Công suất phòng" subtitle="Đêm phòng đã bán / khả dụng" className="panel-full">{performanceChartData.length ? <div className="chart-area"><ResponsiveContainer width="100%" height="100%"><LineChart data={performanceChartData}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} /><YAxis domain={[0, 100]} tickFormatter={(value) => `${value}%`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={38} /><Tooltip formatter={(value) => [`${Number(value).toFixed(1)}%`, 'Công suất']} /><Line dataKey="occupancy" name="Công suất phòng" stroke="#7298f5" strokeWidth={2.5} dot={false} /></LineChart></ResponsiveContainer></div> : <EmptyData>Chưa có dữ liệu công suất phòng.</EmptyData>}</Panel>
-    </div>
+      </div>
+    </details>
   </>;
 }
 
@@ -735,19 +846,10 @@ function InsightWorkbench({ role = 'user' }) {
     () => buildSmartInsights(hotels, priceRecords, performanceRecords),
     [hotels, priceRecords, performanceRecords],
   );
-  const duplicateCount = useMemo(() => {
-    const seen = new Map();
-    let duplicates = 0;
-    priceRecords.forEach((record) => {
-      const key = `${record.hotelId}|${record.roomType}|${record.stayDate || record.date}`;
-      seen.set(key, (seen.get(key) || 0) + 1);
-    });
-    seen.forEach((count) => { if (count > 1) duplicates += count - 1; });
-    return duplicates;
-  }, [priceRecords]);
-  const incompleteCount = priceRecords.filter((record) =>
-    !record.hotel || !record.roomType || !record.price || !record.date,
-  ).length;
+  const dataQuality = useMemo(
+    () => buildDataQualitySummary(priceRecords, hotels),
+    [priceRecords, hotels],
+  );
   const [selectedId, setSelectedId] = useState(null);
   const [targetOccupancy, setTargetOccupancy] = useState(75);
   const [targetPrice, setTargetPrice] = useState(0);
@@ -801,8 +903,8 @@ function InsightWorkbench({ role = 'user' }) {
 
     {role === 'admin' && (
       <div className="admin-control-strip">
-        <Metric label="Bản ghi trùng" value={money(duplicateCount)} note="Cần kiểm tra trước khi phân tích" />
-        <Metric label="Bản ghi thiếu dữ liệu" value={money(incompleteCount)} note="Thiếu khách sạn, giá hoặc ngày" />
+        <Metric label="Bản ghi trùng" value={money(dataQuality.duplicateCount)} note="Cần kiểm tra trước khi phân tích" />
+        <Metric label="Bản ghi thiếu dữ liệu" value={money(dataQuality.incompleteCount)} note="Thiếu khách sạn, giá hoặc ngày" />
         <Metric label="Cần can thiệp" value={money(insights.filter((item) => item.type === 'warning' || item.type === 'risk').length)} note="Công suất/rủi ro giá" />
         <Metric label="Cơ hội tăng giá" value={money(insights.filter((item) => item.type === 'growth').length)} note="Cần xác nhận trước khi áp dụng" />
       </div>
@@ -854,7 +956,7 @@ function InsightWorkbench({ role = 'user' }) {
             <div className="scenario-controls">
               <label>
                 <span>Giá dự kiến: <b>{money(targetPrice)} ₫</b></span>
-                <input type="range" min="0" max={Math.max(10000000, targetPrice * 2)} step="100000" value={targetPrice} onChange={(event) => setTargetPrice(Number(event.target.value))} />
+                <input type="range" min="0" max={Math.max(10000000, (selectedInsight?.targetPrice || selectedHotel.base || 0)* 2)} step="100000" value={targetPrice} onChange={(event) => setTargetPrice(Number(event.target.value))} />
               </label>
               <label>
                 <span>Công suất mục tiêu: <b>{targetOccupancy}%</b></span>
@@ -893,18 +995,24 @@ function InsightWorkbench({ role = 'user' }) {
   </>;
 }
 
-function HotelAnalysis({ notify }) {
+function HotelAnalysis({ notify, favoritesOnly = false, favoriteHotelIds = [], onToggleFavorite }) {
   const { hotels, cities, refresh } = useHotelData();
   const { role } = useAuth();
+  const [searchParams] = useSearchParams();
+  const searchFromUrl = searchParams.get('search') || '';
   const [city, setCity] = useState('Tất cả');
   const [star, setStar] = useState('Tất cả');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(searchFromUrl);
   const [editingHotel, setEditingHotel] = useState(null);
   const [showHotelEditor, setShowHotelEditor] = useState(false);
-  const filtered = hotels.filter((hotel) =>
+  useEffect(() => setQuery(searchFromUrl), [searchFromUrl]);
+  const visibleHotels = favoritesOnly
+    ? hotels.filter((hotel) => favoriteHotelIds.includes(String(hotel.id)))
+    : hotels;
+  const searchedHotels = query.trim() ? searchHotels(visibleHotels, query) : visibleHotels;
+  const filtered = searchedHotels.filter((hotel) =>
     (city === 'Tất cả' || hotel.city === city) &&
-    (star === 'Tất cả' || `${hotel.stars} sao` === star) &&
-    hotel.name.toLowerCase().includes(query.toLowerCase()));
+    (star === 'Tất cả' || `${hotel.stars} sao` === star));
   const removeHotel = async (hotel) => {
     if (!window.confirm(`Xóa ${hotel.name}? Các snapshot giá liên quan cũng sẽ bị xóa.`)) return;
     try {
@@ -917,8 +1025,22 @@ function HotelAnalysis({ notify }) {
     }
   };
   return <>
-    <PageHeading eyebrow="DANH MỤC KHÁCH SẠN" title="Phân tích khách sạn" description={showEstimateLabels ? 'Các trường ước tính được gắn nhãn riêng; không phải thông tin đã xác minh.' : 'Phân tích danh mục khách sạn và các trường dữ liệu đã nhập.'} action={<div className="heading-actions"><span className="result-count">{filtered.length} khách sạn</span>{role === 'admin' && <button className="button button-primary" onClick={() => { setEditingHotel(null); setShowHotelEditor(true); }}><Plus size={15} />Thêm khách sạn</button>}</div>} />
-    <div className="filter-bar"><div className="filter-title"><Filter size={15} />Lọc danh mục</div><SelectFilter label="Thành phố" value={city} options={cities} onChange={setCity} /><SelectFilter label="Hạng sao" value={star} options={['2 sao', '3 sao', '4 sao', '5 sao']} onChange={setStar} /><label className="table-search"><Search size={14} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Tên khách sạn..." /></label></div>
+    <PageHeading
+      eyebrow={favoritesOnly ? 'KHÔNG GIAN CÁ NHÂN' : 'DANH MỤC KHÁCH SẠN'}
+      title={favoritesOnly ? 'Khách sạn yêu thích' : 'Phân tích khách sạn'}
+      description={favoritesOnly
+        ? 'Lưu lại những khách sạn bạn muốn theo dõi trên tài khoản này.'
+        : showEstimateLabels
+          ? 'Các trường ước tính được gắn nhãn riêng; không phải thông tin đã xác minh.'
+          : 'Phân tích danh mục khách sạn và các trường dữ liệu đã nhập.'}
+      action={<div className="heading-actions">
+        <span className="result-count">{filtered.length} khách sạn</span>
+        {favoritesOnly
+          ? <Link className="button button-outline" to="/hotels"><Building2 size={14} />Khám phá khách sạn</Link>
+          : role === 'admin' && <button className="button button-primary" onClick={() => { setEditingHotel(null); setShowHotelEditor(true); }}><Plus size={15} />Thêm khách sạn</button>}
+      </div>}
+    />
+    <div className="filter-bar"><div className="filter-title"><Filter size={15} />Lọc danh mục</div><SelectFilter label="Thành phố" value={city} options={cities} onChange={setCity} /><SelectFilter label="Hạng sao" value={star} options={['2 sao', '3 sao', '4 sao', '5 sao']} onChange={setStar} /><label className="table-search"><Search size={14} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Tên, thành phố, khu vực..." /></label></div>
     <div className="hotel-grid">{filtered.map((hotel) => {
       const cover = hotel.imageUrl
         ? `linear-gradient(180deg,transparent 35%,rgba(13,25,45,.62)),url("${hotel.imageUrl}")`
@@ -934,12 +1056,22 @@ function HotelAnalysis({ notify }) {
             <div className="room-chips">{hotel.roomTypes.slice(0, 3).map((type) => <span key={type}>{type}</span>)}</div>
           </div>
         </Link>
+        {role !== 'admin' && <button
+          type="button"
+          className={`hotel-favorite-button ${favoriteHotelIds.includes(String(hotel.id)) ? 'active' : ''}`}
+          onClick={() => onToggleFavorite?.(hotel.id)}
+          aria-label={`${favoriteHotelIds.includes(String(hotel.id)) ? 'Bỏ khỏi' : 'Thêm vào'} khách sạn yêu thích: ${hotel.name}`}
+          aria-pressed={favoriteHotelIds.includes(String(hotel.id))}
+          title={favoriteHotelIds.includes(String(hotel.id)) ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}
+        ><Heart size={16} fill={favoriteHotelIds.includes(String(hotel.id)) ? 'currentColor' : 'none'} /></button>}
         {role === 'admin' && <div className="hotel-admin-actions">
           <button className="button button-outline" onClick={() => { setEditingHotel(hotel); setShowHotelEditor(true); }}><Pencil size={13} />Sửa</button>
           <button className="button button-outline delete-action" onClick={() => removeHotel(hotel)}><Trash2 size={13} />Xóa</button>
         </div>}
       </article>;
-    })}{filtered.length === 0 && <EmptyData />}</div>
+    })}{filtered.length === 0 && <EmptyData>{favoritesOnly && favoriteHotelIds.length === 0
+      ? 'Bạn chưa lưu khách sạn nào. Hãy khám phá danh mục và nhấn biểu tượng trái tim để thêm.'
+      : 'Không tìm thấy khách sạn phù hợp.'}</EmptyData>}</div>
     {showHotelEditor && <HotelEditor hotel={editingHotel} onClose={() => setShowHotelEditor(false)} onSaved={refresh} notify={notify} />}
   </>;
 }
@@ -1287,7 +1419,76 @@ function AccessDenied() {
   return <div className="panel access-denied"><Shield size={22} /><h2>Chỉ quản trị viên được truy cập</h2><p>Quyền được xác thực lại ở Supabase, không chỉ ẩn giao diện.</p><Link className="button button-outline" to="/">Quay lại dashboard</Link></div>;
 }
 
+<<<<<<< HEAD
 function SettingsPage({ notify, theme, onToggleTheme }) {
+=======
+function ProfilePage({ notify }) {
+  const { user, role } = useAuth();
+  const [password, setPassword] = useState('');
+  const [passwordConfirmation, setPasswordConfirmation] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const formatDate = (value) => {
+    if (!value) return 'Chưa có thông tin';
+    const date = new Date(value);
+    return Number.isFinite(date.getTime()) ? date.toLocaleString('vi-VN') : 'Chưa có thông tin';
+  };
+
+  async function handlePasswordUpdate(event) {
+    event.preventDefault();
+    setError('');
+    if (password.length < 8) {
+      setError('Mật khẩu mới cần có ít nhất 8 ký tự.');
+      return;
+    }
+    if (password !== passwordConfirmation) {
+      setError('Mật khẩu xác nhận chưa khớp.');
+      return;
+    }
+    if (!supabase) {
+      setError('Supabase chưa được cấu hình.');
+      return;
+    }
+
+    setBusy(true);
+    try {
+      const { error: updateError } = await supabase.auth.updateUser({ password });
+      if (updateError) throw updateError;
+      setPassword('');
+      setPasswordConfirmation('');
+      notify('Mật khẩu đã được cập nhật.');
+    } catch (updateError) {
+      setError(updateError.message || 'Không thể cập nhật mật khẩu.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <>
+    <PageHeading eyebrow="TÀI KHOẢN" title="Hồ sơ cá nhân" description="Xem thông tin tài khoản và cập nhật mật khẩu đăng nhập." />
+    <div className="profile-grid">
+      <Panel title="Thông tin tài khoản" subtitle="Thông tin xác thực từ phiên đăng nhập">
+        <div className="profile-details">
+          <div><span>Email</span><b>{user?.email || 'Chưa xác nhận'}</b></div>
+          <div><span>Vai trò</span><b>{role === 'admin' ? 'Quản trị viên' : 'Người dùng'}</b></div>
+          <div><span>Ngày tạo tài khoản</span><b>{formatDate(user?.created_at)}</b></div>
+          <div><span>Đăng nhập gần nhất</span><b>{formatDate(user?.last_sign_in_at)}</b></div>
+        </div>
+      </Panel>
+      <Panel title="Đổi mật khẩu" subtitle="Mật khẩu mới cần có ít nhất 8 ký tự">
+        <form className="profile-password-form" onSubmit={handlePasswordUpdate}>
+          {error && <div className="auth-error" role="alert">{error}</div>}
+          <label>Mật khẩu mới<input type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+          <label>Xác nhận mật khẩu mới<input type="password" autoComplete="new-password" minLength={8} required value={passwordConfirmation} onChange={(event) => setPasswordConfirmation(event.target.value)} /></label>
+          <button type="submit" className="button button-primary" disabled={busy}>{busy ? 'Đang cập nhật...' : 'Cập nhật mật khẩu'}</button>
+        </form>
+      </Panel>
+    </div>
+  </>;
+}
+
+function SettingsPage({ notify }) {
+>>>>>>> 1d5d36ddef0930f4a950957b513b4d95175a1964
   const { source } = useHotelData();
   const [compact, setCompact] = useState(false);
   const [notifications, setNotifications] = useState(true);

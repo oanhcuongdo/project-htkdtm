@@ -171,6 +171,19 @@ test('phân tích dữ liệu nhập CSV/Excel hỗ trợ cột tiếng Anh, ti�
   );
 });
 
+test('dữ liệu nhập thiếu ngày mặc định về năm 2026', () => {
+  const imported = parseImportedPriceRows(
+    [
+      ['hotel', 'roomType', 'price'],
+      ['Hotel 1', 'Suite', '2500000'],
+    ],
+    hotels,
+    months,
+  );
+
+  assert.equal(imported[0].date, '2026-01-15');
+});
+
 test('tạo nội dung CSV có UTF-8 BOM và escape dấu ngoặc kép đúng chuẩn', () => {
   const csv = buildCsvContent([{ hotel: 'Hotel "A"', price: 2500000 }]);
   assert.ok(csv.startsWith('\ufeffhotel,price\r\n'));

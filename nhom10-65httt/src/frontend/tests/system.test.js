@@ -46,6 +46,7 @@ test('App.jsx khai báo đầy đủ các tuyến đường (routes) và tích h
     'path="/reports"',
     'path="/data"',
     'path="/settings"',
+    'path="/profile"',
   ];
 
   for (const route of expectedRoutes) {
