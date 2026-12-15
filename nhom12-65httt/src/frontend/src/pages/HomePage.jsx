@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { BookmarkCheck, Grid2X2, List, MapPin, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { Grid2X2, List, MapPin, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { EmptyState } from '../components/common/EmptyState';
 import { ListingSkeleton } from '../components/common/ListingSkeleton';
 import { ListingCard } from '../components/listing/ListingCard';
-import { SmartRecommendationSection } from '../components/recommendation/SmartRecommendationSection';
 import { useSession } from '../contexts/SessionContext';
 import { fetchListings, parseNaturalSearch } from '../services/listingService';
 import { saveSearchHistory } from '../services/interactionService';
@@ -18,7 +17,7 @@ const AMENITIES = [
 const INITIAL = { q: '', district: '', property_type: '', min_price: '', max_price: '', min_area: '', max_area: '', amenities: [], lat: '', lon: '', radius_km: '' };
 
 export function HomePage() {
-  const { sessionId } = useSession();
+  const { sessionId, user } = useSession();
   const queryClient = useQueryClient();
   const location = useLocation();
   const [draft, setDraft] = useState(INITIAL);
@@ -32,6 +31,8 @@ export function HomePage() {
   const [parsingNatural, setParsingNatural] = useState(false);
   const [naturalError, setNaturalError] = useState('');
   const [naturalNotice, setNaturalNotice] = useState('');
+  const [clarificationQuestions, setClarificationQuestions] = useState([]);
+  const [clarificationAnswer, setClarificationAnswer] = useState('');
   const [filterError, setFilterError] = useState('');
   const lastHistoryKey = useRef('');
   useEffect(() => {
@@ -52,7 +53,7 @@ export function HomePage() {
   useEffect(() => {
     if (!data || isFetching) return;
     const { page: _page, ...searchFilters } = params;
-    const historyKey = JSON.stringify([searchFilters, activeSearchLabel]);
+    const historyKey = JSON.stringify([user?.user_id || sessionId, searchFilters, activeSearchLabel]);
     if (lastHistoryKey.current === historyKey) return;
     lastHistoryKey.current = historyKey;
     const rawQuery = activeSearchLabel || filters.q || [filters.district, filters.property_type].filter(Boolean).join(' · ') || 'Tất cả phòng trọ';
@@ -61,7 +62,7 @@ export function HomePage() {
       .catch(() => {});
   // Store one entry per criteria/sort combination, not while paging.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, isFetching, params, filters, sessionId, queryClient, activeSearchLabel]);
+  }, [data, isFetching, params, filters, sessionId, user?.user_id, queryClient, activeSearchLabel]);
 
   const update = (key, value) => {
     setFilterError('');
@@ -88,7 +89,19 @@ export function HomePage() {
     setFilters({ ...draft, amenities: [...draft.amenities] });
   };
   const toggleAmenity = (key) => update('amenities', draft.amenities.includes(key) ? draft.amenities.filter((v) => v !== key) : [...draft.amenities, key]);
-  const reset = () => { setDraft(INITIAL); setFilters(INITIAL); setActiveSearchLabel(''); setFilterError(''); setPage(1); };
+  const reset = () => {
+    setDraft(INITIAL);
+    setFilters(INITIAL);
+    setNaturalQuery('');
+    setNaturalProvider('');
+    setNaturalError('');
+    setNaturalNotice('');
+    setClarificationQuestions([]);
+    setClarificationAnswer('');
+    setActiveSearchLabel('');
+    setFilterError('');
+    setPage(1);
+  };
   const activeFilters = [
     filters.q && ['Từ khóa', filters.q, 'q'],
     filters.district && ['Khu vực', filters.district, 'district'],
@@ -100,15 +113,16 @@ export function HomePage() {
     filters.amenities.length && ['Tiện nghi', `${filters.amenities.length} tiêu chí`, 'amenities'],
     filters.radius_km && ['Bán kính', `${filters.radius_km} km`, 'radius_km'],
   ].filter(Boolean);
-  const applyNaturalSearch = async (event) => {
-    event.preventDefault();
-    if (!naturalQuery.trim()) return;
+  const runNaturalSearch = async (query) => {
+    if (!query.trim()) return;
     setParsingNatural(true);
     setNaturalError('');
     setNaturalNotice('');
     try {
-      const result = await parseNaturalSearch(naturalQuery.trim());
+      const result = await parseNaturalSearch(query.trim());
       setNaturalProvider(result.provider || '');
+      setClarificationQuestions(result.follow_up_questions || []);
+      setClarificationAnswer('');
       const parsed = result.filters || {};
       const next = {
         ...INITIAL,
@@ -118,22 +132,34 @@ export function HomePage() {
       setDraft(next);
       setFilters(next);
       setPage(1);
-      setActiveSearchLabel(naturalQuery.trim());
+      setNaturalQuery(query.trim());
+      setActiveSearchLabel(query.trim());
       const notices = [];
       if (result.provider !== 'gemini') notices.push('Gemini ch\u01b0a được cấu hình hoặc tạm thời không khả dụng; hệ thống đã dùng bộ phân tích cục bộ.');
       if (result.needs_clarification) notices.push('Y\u00eau c\u1ea7u ch\u01b0a r\u00f5 ti\u00eau ch\u00ed. B\u1ea1n c\u00f3 th\u1ec3 ch\u1ec9nh b\u1ed9 l\u1ecdc b\u00ean d\u01b0\u1edbi r\u1ed3i t\u00ecm l\u1ea1i.');
       setNaturalNotice(notices.join(' '));
     } catch {
-      const fallback = { ...INITIAL, q: naturalQuery.trim() };
+      const fallback = { ...INITIAL, q: query.trim() };
       setNaturalProvider('local');
+      setClarificationQuestions([]);
       setDraft(fallback);
       setFilters(fallback);
       setPage(1);
-      setActiveSearchLabel(naturalQuery.trim());
+      setNaturalQuery(query.trim());
+      setActiveSearchLabel(query.trim());
       setNaturalNotice('AI t\u1ea1m th\u1eddi kh\u00f4ng kh\u1ea3 d\u1ee5ng. H\u1ec7 th\u1ed1ng \u0111ang t\u00ecm theo t\u1eeb kh\u00f3a; b\u1ea1n c\u00f3 th\u1ec3 ch\u1ec9nh b\u1ed9 l\u1ecdc b\u00ean d\u01b0\u1edbi.');
     } finally {
       setParsingNatural(false);
     }
+  };
+  const applyNaturalSearch = (event) => {
+    event.preventDefault();
+    runNaturalSearch(naturalQuery);
+  };
+  const answerClarification = (event) => {
+    event.preventDefault();
+    if (!clarificationAnswer.trim()) return;
+    runNaturalSearch(`${naturalQuery} ${clarificationAnswer}`);
   };
 
   return (
@@ -154,7 +180,12 @@ export function HomePage() {
         </div>
       </form>
 
-      <SmartRecommendationSection limit={3} collapsible showFullPageLink showBreakdownByDefault={false} />
+      {clarificationQuestions.length > 0 && <form onSubmit={answerClarification} className="rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
+        <h2 className="text-sm font-bold text-amber-950">Để tìm sát nhu cầu hơn</h2>
+        <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-amber-900">{clarificationQuestions.map((question) => <li key={question}>{question}</li>)}</ul>
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row"><input value={clarificationAnswer} onChange={(event) => setClarificationAnswer(event.target.value)} placeholder="Bổ sung câu trả lời, ví dụ: Cầu Giấy, tối đa 5 triệu" className="min-h-10 min-w-0 flex-1 rounded-xl border border-amber-200 bg-white px-3 py-2 text-sm outline-none focus:border-amber-500" /><button type="submit" disabled={parsingNatural || !clarificationAnswer.trim()} className="min-h-10 rounded-xl bg-amber-800 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Cập nhật bộ lọc</button></div>
+      </form>}
+
 
       <form onSubmit={apply} className="rounded-3xl border border-teal-100 bg-white p-5 shadow-xs sm:p-6">
         <div className="mb-4 flex items-center gap-2 text-sm font-bold text-[#134E4A]"><SlidersHorizontal className="h-4 w-4 text-[#0F766E]" /> Bộ lọc tìm kiếm</div>
@@ -171,7 +202,7 @@ export function HomePage() {
           <button type="button" onClick={() => setDraft((current) => ({ ...current, lat: '21.0285', lon: '105.8542', radius_km: current.radius_km || '3' }))} className="mt-3 rounded-lg border border-teal-100 bg-white px-3 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-50">Dùng tâm Hà Nội · 3 km</button>
         </details>
         {filterError && <p role="alert" className="mt-3 rounded-xl bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700">{filterError}</p>}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><button type="button" onClick={reset} className="text-sm font-medium text-slate-500 hover:text-teal-700">Xóa bộ lọc</button><button type="submit" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0F766E] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#115E59]"><Search className="h-4 w-4" /> Tìm phòng</button></div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><button type="button" onClick={reset} className="inline-flex min-h-10 items-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-teal-600 hover:bg-teal-50 hover:text-teal-800">Xóa bộ lọc</button><button type="submit" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0F766E] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#115E59]"><Search className="h-4 w-4" /> Tìm phòng</button></div>
       </form>
 
       {activeFilters.length > 0 && <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-teal-100 bg-white/80 px-4 py-3"><span className="mr-1 text-xs font-semibold text-slate-500">Đang lọc:</span>{activeFilters.map(([label, value, key]) => <button key={key} type="button" onClick={() => { const cleared = { ...filters, [key]: key === 'amenities' ? [] : '' }; setFilters(cleared); setDraft((current) => ({ ...current, [key]: key === 'amenities' ? [] : '' })); setActiveSearchLabel(''); setPage(1); }} className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800 transition hover:bg-teal-100"><span className="text-teal-600">{label}:</span><span>{value}</span><X className="h-3 w-3" /></button>)}</div>}
@@ -184,7 +215,6 @@ export function HomePage() {
         {isLoading ? <ListingSkeleton count={6} /> : isError ? <EmptyState title="Không kết nối được tới máy chủ API" description="Hãy kiểm tra backend FastAPI tại cổng 8000." /> : !data?.items?.length ? <EmptyState title="Chưa tìm thấy phòng phù hợp" description="Thử nới rộng khoảng giá hoặc bỏ bớt một vài tiêu chí lọc." /> : <div className={layout === 'grid' ? 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3' : 'grid grid-cols-1 gap-4'}>{data.items.map((item) => <ListingCard key={item.fact_id} listing={item} layout={layout} />)}</div>}
         {data?.total_pages > 1 && <nav aria-label="Phân trang kết quả" className="mt-6 flex items-center justify-center gap-2"><button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="min-h-10 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 disabled:opacity-40">Trước</button><span className="px-2 text-sm text-slate-600">{page} / {data.total_pages}</span><button type="button" disabled={page >= data.total_pages} onClick={() => setPage((p) => p + 1)} className="min-h-10 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 disabled:opacity-40">Tiếp</button></nav>}
       </section>
-      <div className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-xs text-slate-500"><BookmarkCheck className="h-4 w-4 text-teal-700" /> Bộ lọc của bạn được lưu vào lịch sử tìm kiếm trên thiết bị này.</div>
     </div>
   );
 }

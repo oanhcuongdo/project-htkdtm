@@ -15,10 +15,11 @@ import {
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useSession } from '../../contexts/SessionContext';
+import { SearchAlertsButton } from './SearchAlertsButton';
 
 export function Navbar({ onOpenChat }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { user, isAdmin, logout } = useSession();
+  const { user, isAdmin, logout, sessionId } = useSession();
 
   const navItems = [
     { to: '/', label: 'Trang chủ', icon: Building2 },
@@ -96,6 +97,7 @@ export function Navbar({ onOpenChat }) {
           )}
         </div>
 
+        <div className="absolute right-16 top-3 lg:static"><SearchAlertsButton sessionId={sessionId} userId={user?.user_id} /></div>
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}

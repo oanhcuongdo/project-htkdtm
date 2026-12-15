@@ -67,6 +67,13 @@ def get_search_history(
 def delete_search_history(
     search_id: int,
     session_id: str = Query(..., min_length=3, max_length=100),
+    user: Optional[Dict[str, Any]] = Depends(get_current_user_optional),
     db: Client = Depends(get_db),
 ):
-    return interaction_service.delete_search_history(db=db, session_id=session_id, search_id=search_id)
+    user_id = user.get("sub") if user else None
+    return interaction_service.delete_search_history(
+        db=db,
+        session_id=session_id,
+        search_id=search_id,
+        user_id=user_id,
+    )

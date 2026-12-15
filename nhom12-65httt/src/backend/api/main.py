@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from src.backend.api.routers import admin_bi, auth, bi, chatbot, interactions, listings, map as map_router, recommendations, reports, stubs
+from src.backend.api.routers import admin_bi, alerts, auth, bi, chatbot, interactions, listings, map as map_router, recommendations, reports, stubs
 from src.backend.config.settings import settings
 
 app = FastAPI(
@@ -26,6 +26,7 @@ app.include_router(listings.router)
 app.include_router(map_router.router)
 app.include_router(recommendations.router)
 app.include_router(interactions.router)
+app.include_router(alerts.router)
 app.include_router(reports.router)
 app.include_router(admin_bi.router)
 app.include_router(bi.router)

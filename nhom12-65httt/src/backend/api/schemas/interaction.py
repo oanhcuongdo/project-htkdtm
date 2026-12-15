@@ -29,3 +29,12 @@ class SearchHistoryDTO(BaseModel):
     parsed_filters: Dict[str, Any] = Field(default_factory=dict)
     results_count: int = 0
     created_at: Optional[str] = None
+
+
+class SearchNotificationDTO(BaseModel):
+    id: str
+    kind: Literal["price_change"]
+    title: str
+    message: str
+    fact_id: Optional[str] = None
+    created_at: Optional[str] = None

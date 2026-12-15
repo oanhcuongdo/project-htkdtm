@@ -190,39 +190,47 @@ def _matching_score(
     lon: Optional[float],
     radius_km: Optional[float],
 ) -> float:
-    """Rank matching listings with stated criteria and listing quality."""
-    criteria = []
+    """Score each listing against this request's active criteria, plus listing quality."""
+    criteria: List[tuple[float, float]] = []
     price = item.get("price") or 0
     area = item.get("area")
     if min_price is not None or max_price is not None:
         if min_price is not None and max_price is not None and max_price > min_price:
-            criteria.append(max(0.0, 1 - abs(price - (min_price + max_price) / 2) / ((max_price - min_price) / 2)))
+            score = max(0.0, 1 - abs(price - (min_price + max_price) / 2) / ((max_price - min_price) / 2))
         elif max_price is not None:
-            criteria.append(min(1.0, max_price / max(price, 1)))
+            score = max(0.0, 1 - price / max(max_price, 1))
         else:
-            criteria.append(min(1.0, price / max(min_price or 1, 1)))
+            score = min(1.0, (min_price or 1) / max(price, 1))
+        criteria.append((score, 25.0))
     if min_area is not None or max_area is not None:
         if area is None:
-            criteria.append(0.0)
+            score = 0.0
         elif min_area is not None and max_area is not None and max_area > min_area:
-            criteria.append(max(0.0, 1 - abs(area - (min_area + max_area) / 2) / ((max_area - min_area) / 2)))
+            score = max(0.0, 1 - abs(area - (min_area + max_area) / 2) / ((max_area - min_area) / 2))
         elif min_area is not None:
-            criteria.append(min(1.0, area / max(min_area * 1.5, 1)))
+            score = min(1.0, (min_area or 1) / max(area, 1))
         else:
-            criteria.append(min(1.0, (max_area or 0) / max(area, 1)))
+            score = max(0.0, 1 - area / max(max_area or 1, 1))
+        criteria.append((score, 20.0))
     if district or ward:
-        criteria.append(1.0)
+        location_match = float(
+            (not district or district.casefold() in str(item.get("district") or "").casefold())
+            and (not ward or ward.casefold() in str(item.get("ward") or "").casefold())
+        )
+        criteria.append((location_match, 15.0))
     if property_type:
-        criteria.append(1.0)
+        criteria.append((float(item.get("type_code") == property_type), 10.0))
     if q:
         text = f"{item.get('title', '')} {item.get('district', '')} {item.get('ward', '')} {item.get('street', '')}".lower()
         terms = [term for term in q.lower().split() if len(term) > 2]
-        criteria.append(sum(term in text for term in terms) / len(terms) if terms else 1.0)
+        score = sum(term in text for term in terms) / len(terms) if terms else 1.0
+        criteria.append((score, 15.0))
     if amenity_keys:
-        criteria.append(sum(bool(item.get(k if k.startswith("has_") else f"has_{k}")) for k in amenity_keys) / len(amenity_keys))
+        score = sum(bool(item.get(k if k.startswith("has_") else f"has_{k}")) for k in amenity_keys) / len(amenity_keys)
+        criteria.append((score, 10.0))
     if lat is not None and lon is not None and radius_km:
         distance = item.get("distance_to_target_km")
-        criteria.append(max(0.0, 1 - (float(distance or 0) / radius_km)))
+        criteria.append((max(0.0, 1 - (float(distance or 0) / radius_km)), 15.0))
 
     quality = (
         min(100.0, float(item.get("completeness_score") or 0)) * 0.45
@@ -230,8 +238,52 @@ def _matching_score(
         + (5.0 if item.get("is_verified_seller") else 0.0)
         + max(0.0, 10.0 - float(item.get("risk_score") or 0) * 0.1)
     )
-    criterion_score = sum(criteria) / len(criteria) * 70 if criteria else 40.0
-    return round(min(100.0, criterion_score + quality * 0.30), 1)
+    if not criteria:
+        return round(min(100.0, quality / 85.0 * 100.0), 1)
+    active_weight = sum(weight for _, weight in criteria)
+    preference_score = sum(score * weight for score, weight in criteria) / active_weight * 100.0
+    quality_score = min(100.0, quality / 85.0 * 100.0)
+    return round(preference_score * 0.85 + quality_score * 0.15, 1)
+
+
+def _matching_reasons(
+    item: Dict[str, Any],
+    q: Optional[str],
+    district: Optional[str],
+    ward: Optional[str],
+    property_type: Optional[str],
+    min_price: Optional[float],
+    max_price: Optional[float],
+    min_area: Optional[float],
+    max_area: Optional[float],
+    amenity_keys: List[str],
+    radius_km: Optional[float],
+) -> List[str]:
+    reasons: List[str] = []
+    if district:
+        reasons.append(f"Đúng khu vực {item.get('district') or district}")
+    if ward:
+        reasons.append(f"Đúng phường {item.get('ward') or ward}")
+    if property_type:
+        reasons.append(f"Đúng loại {item.get('type_name') or property_type.replace('_', ' ')}")
+    if min_price is not None or max_price is not None:
+        reasons.append("Giá nằm trong ngân sách")
+    if min_area is not None or max_area is not None:
+        reasons.append("Diện tích phù hợp")
+    if amenity_keys:
+        reasons.append(f"Đủ {len(amenity_keys)} tiện nghi đã chọn")
+    if radius_km is not None and item.get("distance_to_target_km") is not None:
+        reasons.append(f"Cách vị trí tìm kiếm {item['distance_to_target_km']:.1f} km")
+    if q:
+        reasons.append("Khớp từ khóa tìm kiếm")
+    if not reasons:
+        if item.get("landlord_trust_score", 0) >= 7:
+            reasons.append("Chủ tin đăng có độ tin cậy tốt")
+        if item.get("risk_score", 0) <= 20:
+            reasons.append("Mức rủi ro tin thấp")
+        if item.get("completeness_score", 0) >= 70:
+            reasons.append("Tin có thông tin đầy đủ")
+    return reasons[:3]
 
 
 def list_listings(
@@ -287,6 +339,10 @@ def list_listings(
             flat["matching_score"] = _matching_score(
                 flat, q, district, ward, property_type, min_price, max_price,
                 min_area, max_area, amenity_keys, lat, lon, radius_km,
+            )
+            flat["reasons"] = _matching_reasons(
+                flat, q, district, ward, property_type, min_price, max_price,
+                min_area, max_area, amenity_keys, radius_km,
             )
             filtered.append(flat)
 

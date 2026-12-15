@@ -37,11 +37,14 @@ def record_interaction(
 
     if payload.action_type == "wishlist" and user_id:
         try:
+            snapshot = dict(payload.metadata.get("listing_snapshot") or {})
+            snapshot.setdefault("saved_price", snapshot.get("price"))
+            snapshot.setdefault("_alert_last_price", snapshot.get("price"))
             db.table("user_wishlist").insert({
                 "user_id": user_id,
                 "fact_id": clean_fact_id,
                 "fact_id_snapshot": clean_fact_id,
-                "listing_snapshot": payload.metadata.get("listing_snapshot"),
+                "listing_snapshot": snapshot,
             }).execute()
         except Exception as exc:
             if not _is_missing_schema_error(exc):
@@ -167,6 +170,13 @@ def get_wishlist(db: Client, session_id: str, user_id: str) -> List[ListingCardD
         str(entry.get("fact_id_snapshot") or entry.get("fact_id")): entry.get("listing_snapshot")
         for entry in rows
     }
+    for entry in rows:
+        fact_id = str(entry.get("fact_id_snapshot") or entry.get("fact_id"))
+        listing = by_id.get(fact_id)
+        if not listing:
+            continue
+        snapshot = entry.get("listing_snapshot") or {}
+        listing.saved_price = snapshot.get("saved_price", snapshot.get("price", listing.price))
     for fact_id in active_ids:
         if fact_id not in by_id:
             snapshot = snapshot_by_id.get(fact_id) or {}
@@ -231,6 +241,8 @@ def get_search_history(
             or []
         )
         for r in user_rows:
+            if (r.get("parsed_filters") or {}).get("_saved_search"):
+                continue
             seen_ids.add(r.get("search_id"))
             rows.append(r)
 
@@ -238,6 +250,7 @@ def get_search_history(
         db.table("search_history")
         .select("*")
         .eq("session_id", session_id)
+        .is_("user_id", "null")
         .order("created_at", desc=True)
         .limit(limit)
         .execute()
@@ -245,7 +258,7 @@ def get_search_history(
         or []
     )
     for r in sess_rows:
-        if r.get("search_id") not in seen_ids:
+        if not (r.get("parsed_filters") or {}).get("_saved_search") and r.get("search_id") not in seen_ids:
             rows.append(r)
 
     rows.sort(key=lambda r: str(r.get("created_at") or ""), reverse=True)
@@ -263,12 +276,34 @@ def get_search_history(
     ]
 
 
-def delete_search_history(db: Client, session_id: str, search_id: int) -> Dict[str, Any]:
-    result = (
+def delete_search_history(
+    db: Client,
+    session_id: str,
+    search_id: int,
+    user_id: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Delete a search-history entry owned by the caller."""
+    if user_id:
+        owned_result = (
+            db.table("search_history")
+            .delete()
+            .eq("search_id", search_id)
+            .eq("user_id", user_id)
+            .select("search_id")
+            .execute()
+        )
+        if owned_result.data:
+            return {"status": "ok", "search_id": search_id, "deleted": True}
+
+    # Guest history belongs to its browser session. An authenticated caller may
+    # also remove guest searches created in the same session before signing in.
+    session_result = (
         db.table("search_history")
         .delete()
         .eq("search_id", search_id)
         .eq("session_id", session_id)
+        .is_("user_id", "null")
+        .select("search_id")
         .execute()
     )
-    return {"status": "ok", "search_id": search_id, "deleted": bool(result.data)}
+    return {"status": "ok", "search_id": search_id, "deleted": bool(session_result.data)}
