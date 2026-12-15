@@ -11,7 +11,7 @@ class RawTransactionDTO:
     amount: float  # Dương (>0) là tiền vào, Âm (<0) là tiền ra
     direction: str  # 'INCOME' | 'EXPENSE' | 'TRANSFER'
     raw_description: str
-    source_type: str  # 'EMAIL' | 'CSV' | 'PDF' | 'TELEGRAM'
+    source_type: str  # 'EMAIL' | 'CSV' | 'PDF' | 'TELEGRAM' | 'MANUAL' | 'OPEN_BANKING'
     user_id: int = 1
     account_number_mask: Optional[str] = None
     counterparty_name: Optional[str] = None

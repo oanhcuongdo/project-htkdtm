@@ -25,6 +25,7 @@ import api from '../api/client'
 import BrokenLine from '../components/brand/BrokenLine'
 
 const SOURCE_LABELS = {
+  OPEN_BANKING: 'API Ngân hàng (SePay)',
   CSV: 'Sao kê CSV/Excel',
   PDF: 'Sao kê PDF',
   TELEGRAM: 'OCR Biên lai / Telegram',
@@ -291,7 +292,7 @@ export default function CashflowDetailPage() {
             <BrokenLine color="#0030DE" className="w-32 h-2.5" strokeWidth={2.5} />
           </div>
           <p className="text-xs text-boulder-kabelikivi">
-            Kiểm chứng từng giao dịch tiền vào / tiền ra từ sao kê CSV, Excel, PDF, Email và OCR Biên lai của riêng tài khoản bạn.
+            Kiểm chứng từng giao dịch tiền vào / tiền ra từ Open Banking API (SePay), sao kê CSV, Excel, PDF, Email và OCR Biên lai của riêng tài khoản bạn.
           </p>
         </div>
 

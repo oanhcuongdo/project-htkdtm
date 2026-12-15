@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS fact_transactions (
     transaction_type VARCHAR(100),
     transaction_message TEXT,
     transaction_status VARCHAR(50),
-    source_type VARCHAR(20) NOT NULL CHECK (source_type IN ('EMAIL', 'CSV', 'PDF', 'TELEGRAM', 'MANUAL')),
+    source_type VARCHAR(20) NOT NULL CHECK (source_type IN ('EMAIL', 'CSV', 'PDF', 'TELEGRAM', 'MANUAL', 'OPEN_BANKING')),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 

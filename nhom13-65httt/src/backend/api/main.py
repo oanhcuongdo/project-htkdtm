@@ -10,6 +10,7 @@ from api.routers import (
     auth_routes,
     chat_routes,
     ingestion_routes,
+    open_banking_routes,
     sources_routes,
     transactions_routes,
 )
@@ -44,6 +45,7 @@ app.add_middleware(
 # Gắn toàn bộ các router nghiệp vụ
 app.include_router(auth_routes.router)
 app.include_router(sources_routes.router)
+app.include_router(open_banking_routes.router)
 app.include_router(ingestion_routes.router)
 app.include_router(ai_routes.router)
 app.include_router(analytics_routes.router)
@@ -83,6 +85,7 @@ def system_status():
             "auth_multi_user": "active",
             "user_data_sources": "active",
             "ingestion_email": "active",
+            "ingestion_open_banking_sepay": "active",
             "ingestion_statement": "active",
             "ingestion_telegram_ocr": "active",
             "etl_deduplication": "active",

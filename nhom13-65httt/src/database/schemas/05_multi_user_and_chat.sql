@@ -25,7 +25,7 @@ SELECT setval('users_user_id_seq', GREATEST((SELECT COALESCE(MAX(user_id), 1) FR
 CREATE TABLE IF NOT EXISTS user_data_sources (
     source_id SERIAL PRIMARY KEY,
     user_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
-    source_type VARCHAR(50) NOT NULL CHECK (source_type IN ('CSV_UPLOAD', 'EMAIL_IMAP', 'TELEGRAM_OCR')),
+    source_type VARCHAR(50) NOT NULL CHECK (source_type IN ('CSV_UPLOAD', 'EMAIL_IMAP', 'TELEGRAM_OCR', 'OPEN_BANKING_SEPAY')),
     display_name VARCHAR(150) NOT NULL,
     config_encrypted TEXT,
     is_enabled BOOLEAN DEFAULT TRUE,

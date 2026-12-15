@@ -21,7 +21,7 @@ from api.security import get_current_user
 router = APIRouter(prefix="/api/v1/transactions", tags=["Cashflow Detail Ledger"])
 
 VALID_DIRECTIONS = {"INCOME", "EXPENSE", "TRANSFER"}
-VALID_SOURCES = {"CSV", "PDF", "EMAIL", "TELEGRAM", "MANUAL"}
+VALID_SOURCES = {"CSV", "PDF", "EMAIL", "TELEGRAM", "MANUAL", "OPEN_BANKING"}
 SORT_CLAUSES = {
     "date_desc": "d.full_date DESC, f.created_at DESC, f.transaction_id DESC",
     "date_asc": "d.full_date ASC, f.created_at ASC, f.transaction_id ASC",
@@ -76,7 +76,7 @@ def _build_filters(
         if s_val not in VALID_SOURCES:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"source_type '{source_type}' không hợp lệ. Chỉ chấp nhận: CSV, PDF, EMAIL, TELEGRAM, MANUAL.",
+                detail=f"source_type '{source_type}' không hợp lệ. Chỉ chấp nhận: CSV, PDF, EMAIL, TELEGRAM, MANUAL, OPEN_BANKING.",
             )
         clauses.append("f.source_type = :source_type")
         params["source_type"] = s_val

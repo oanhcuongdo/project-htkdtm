@@ -1,6 +1,21 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, CheckCircle2, Cpu, FileSpreadsheet, Image as ImageIcon, Mail, Save, Send, ShieldCheck, UploadCloud } from 'lucide-react'
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Cpu,
+  FileSpreadsheet,
+  Image as ImageIcon,
+  KeyRound,
+  Mail,
+  RefreshCw,
+  Save,
+  Send,
+  ShieldCheck,
+  UploadCloud,
+  Webhook,
+} from 'lucide-react'
 import api from '../api/client'
 import BrokenLine from '../components/brand/BrokenLine'
 
@@ -10,6 +25,18 @@ export default function DataSourcesPage() {
   const [ocrResult, setOcrResult] = useState(null)
   const [aiStatus, setAiStatus] = useState(null)
   const [busy, setBusy] = useState('')
+
+  // Form cấu hình SePay Open Banking API
+  const [sepayToken, setSepayToken] = useState('')
+  const [sepayTokenMasked, setSepayTokenMasked] = useState('')
+  const [sepayHasToken, setSepayHasToken] = useState(false)
+  const [sepayAccountFilter, setSepayAccountFilter] = useState('')
+  const [sepayWebhookSecret, setSepayWebhookSecret] = useState('')
+  const [sepayWebhookEndpoint, setSepayWebhookEndpoint] = useState('')
+  const [sepayGeneratedSecret, setSepayGeneratedSecret] = useState('')
+  const [sepayEnabled, setSepayEnabled] = useState(true)
+  const [sepaySyncResult, setSepaySyncResult] = useState(null)
+  const [showWebhookBox, setShowWebhookBox] = useState(false)
 
   // Form cấu hình IMAP & Telegram
   const [imapEmail, setImapEmail] = useState('')
@@ -22,13 +49,25 @@ export default function DataSourcesPage() {
   const loadSources = async () => {
     try {
       const res = await api.get('/sources')
-      setSources(res.data.sources || [])
-      const imap = res.data.sources.find((s) => s.source_type === 'EMAIL_IMAP')
+      const list = res.data.sources || []
+      setSources(list)
+
+      const sepay = list.find((s) => s.source_type === 'OPEN_BANKING_SEPAY')
+      if (sepay) {
+        setSepayEnabled(sepay.is_configured ? sepay.is_enabled : true)
+        setSepayHasToken(Boolean(sepay.config_masked?.has_api_token))
+        setSepayTokenMasked(sepay.config_masked?.sepay_api_token || '')
+        setSepayAccountFilter(sepay.config_masked?.sepay_account_number || '')
+        setSepayWebhookEndpoint(sepay.config_masked?.webhook_endpoint || '')
+      }
+
+      const imap = list.find((s) => s.source_type === 'EMAIL_IMAP')
       if (imap) {
         setImapEnabled(imap.is_enabled)
         setImapEmail(imap.config_masked?.imap_email || '')
       }
-      const tg = res.data.sources.find((s) => s.source_type === 'TELEGRAM_OCR')
+
+      const tg = list.find((s) => s.source_type === 'TELEGRAM_OCR')
       if (tg) {
         setTgEnabled(tg.is_enabled)
         setTgChatId(tg.config_masked?.telegram_chat_id || '')
@@ -41,6 +80,69 @@ export default function DataSourcesPage() {
   useEffect(() => {
     loadSources()
   }, [])
+
+  const saveSePayConfig = async () => {
+    const res = await api.post('/sources/configure', {
+      source_type: 'OPEN_BANKING_SEPAY',
+      is_enabled: sepayEnabled,
+      sepay_api_token: sepayToken.trim() || undefined,
+      sepay_account_number: sepayAccountFilter.trim(),
+      sepay_webhook_secret: sepayWebhookSecret.trim() || undefined,
+    })
+    setSaveMsg(res.data.message)
+    if (res.data.webhook_secret_once) {
+      setSepayGeneratedSecret(res.data.webhook_secret_once)
+    }
+    if (res.data.webhook_endpoint) {
+      setSepayWebhookEndpoint(res.data.webhook_endpoint)
+    }
+    setSepayToken('')
+    setSepayWebhookSecret('')
+    await loadSources()
+    return res.data
+  }
+
+  const handleSaveSePay = async (e) => {
+    e.preventDefault()
+    if (!sepayToken.trim() && !sepayHasToken) {
+      setSepaySyncResult({ error: 'Vui lòng dán API Token lấy từ SePay (Cấu hình Công ty -> API Access).' })
+      return
+    }
+    setBusy('sepay-save')
+    setSaveMsg('')
+    setSepaySyncResult(null)
+    try {
+      await saveSePayConfig()
+    } catch (err) {
+      setSepaySyncResult({ error: err.response?.data?.detail || 'Lỗi lưu cấu hình SePay API.' })
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const handleSyncSePay = async () => {
+    setBusy('sepay-sync')
+    setSepaySyncResult(null)
+    setSaveMsg('')
+    try {
+      // Nếu người dùng vừa dán token mới mà chưa bấm Lưu, tự động lưu mã hóa trước khi đồng bộ
+      if (sepayToken.trim()) {
+        await saveSePayConfig()
+      }
+      const res = await api.post('/sources/sepay/sync', {
+        limit: 50,
+        account_number: sepayAccountFilter.trim() || null,
+      })
+      setSepaySyncResult(res.data)
+      loadSources()
+    } catch (err) {
+      setSepaySyncResult({
+        error: err.response?.data?.detail || 'Không thể đồng bộ giao dịch từ SePay API.',
+      })
+    } finally {
+      setBusy('')
+    }
+  }
 
   const handleStatementUpload = async (e) => {
     const file = e.target.files?.[0]
@@ -149,7 +251,7 @@ export default function DataSourcesPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="text-left">
           <p className="text-xs font-semibold uppercase tracking-widest text-estonia-blue mb-1">
-            Thu thập dữ liệu không xâm phạm
+            Thu thập dữ liệu không xâm phạm & Open Banking API
           </p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-boulder-mustkivi">
             Trung tâm Kết nối Nguồn Ngân hàng
@@ -158,7 +260,7 @@ export default function DataSourcesPage() {
             <BrokenLine color="#0030DE" className="w-32 h-2.5" strokeWidth={2.5} />
           </div>
           <p className="text-sm text-boulder-majakivi">
-            Tùy chọn cách lấy dữ liệu an toàn — dữ liệu tách biệt hoàn toàn theo tài khoản của bạn.
+            Kết nối trực tiếp Open Banking API (SePay) hoặc tải lên sao kê — dữ liệu tách biệt hoàn toàn theo tài khoản của bạn.
           </p>
         </div>
         <button
@@ -187,19 +289,19 @@ export default function DataSourcesPage() {
 
       {saveMsg && (
         <div className="p-3.5 rounded-limestone bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          {saveMsg}
+          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          <span>{saveMsg}</span>
         </div>
       )}
 
-      {/* Thống kê trạng thái 3 kênh */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* Thống kê trạng thái 4 kênh */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         {sources.map((src) => (
           <div key={src.source_type} className="bg-boulder-ehakivi p-5 rounded-limestone border border-boulder-hellamaa">
-            <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-xs font-bold text-estonia-blue">{src.source_type}</span>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span className="font-mono text-[11px] font-bold text-estonia-blue truncate">{src.source_type}</span>
               <span
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${
                   src.is_enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-boulder-pahkla text-boulder-kabelikivi'
                 }`}
               >
@@ -215,7 +317,196 @@ export default function DataSourcesPage() {
         ))}
       </div>
 
-      {/* Kênh 1 & Kênh 2: Upload Sao kê & OCR Hóa đơn */}
+      {/* Kênh nổi bật: Kết nối API Ngân hàng trực tiếp (SePay Open Banking) */}
+      <div className="bg-boulder-ehakivi p-6 rounded-limestone border-2 border-estonia-blue/30 space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-xl bg-estonia-blue text-white flex items-center justify-center shrink-0">
+              <Building2 className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="font-display font-bold text-boulder-mustkivi text-base">
+                  1. Kết nối API Ngân hàng trực tiếp (SePay Open Banking)
+                </h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-estonia-parnu text-estonia-blue text-[11px] font-semibold">
+                  Khuyên dùng • Tự động
+                </span>
+              </div>
+              <p className="text-xs text-boulder-kabelikivi mt-0.5">
+                Lấy giao dịch thật trực tiếp từ MB Bank, Techcombank, Vietcombank, ACB, VPBank... qua API Token (chỉ đọc, mã hóa Fernet).
+              </p>
+            </div>
+          </div>
+
+          <label className="inline-flex items-center gap-2 text-xs font-semibold text-boulder-majakivi cursor-pointer">
+            <input
+              type="checkbox"
+              checked={sepayEnabled}
+              onChange={(e) => setSepayEnabled(e.target.checked)}
+              className="w-4 h-4 accent-estonia-blue"
+            />
+            Kích hoạt kênh SePay
+          </label>
+        </div>
+
+        <form onSubmit={handleSaveSePay} className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <div className="lg:col-span-5">
+            <label className="block text-xs font-semibold text-boulder-mustkivi mb-1.5">
+              SePay API Token{' '}
+              {sepayHasToken && (
+                <span className="font-mono font-normal text-emerald-700 ml-1">
+                  (Đã lưu: {sepayTokenMasked || '••••••••'})
+                </span>
+              )}
+            </label>
+            <div className="relative">
+              <KeyRound className="w-4 h-4 text-boulder-kabelikivi absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="password"
+                value={sepayToken}
+                onChange={(e) => setSepayToken(e.target.value)}
+                placeholder={
+                  sepayHasToken
+                    ? 'Đã lưu token an toàn (để trống nếu giữ nguyên)'
+                    : 'Dán API Token từ SePay -> Cấu hình Công ty -> API Access'
+                }
+                className="w-full pl-10 pr-3.5 py-2.5 text-sm font-mono border border-boulder-hellamaa rounded-xl bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue focus:ring-2 focus:ring-estonia-parnu"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-3">
+            <label className="block text-xs font-semibold text-boulder-mustkivi mb-1.5">
+              Lọc theo số TK (tùy chọn)
+            </label>
+            <input
+              type="text"
+              value={sepayAccountFilter}
+              onChange={(e) => setSepayAccountFilter(e.target.value)}
+              placeholder="Để trống = lấy tất cả TK"
+              className="w-full px-3.5 py-2.5 text-sm font-mono border border-boulder-hellamaa rounded-xl bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue focus:ring-2 focus:ring-estonia-parnu"
+            />
+          </div>
+
+          <div className="lg:col-span-4 flex flex-wrap gap-2.5">
+            <button
+              type="submit"
+              disabled={busy === 'sepay-save' || busy === 'sepay-sync'}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-boulder-mustkivi hover:bg-boulder-majakivi disabled:opacity-60 text-white text-xs font-semibold transition-colors"
+            >
+              <Save className="w-3.5 h-3.5" />
+              {busy === 'sepay-save' ? 'Đang lưu...' : 'Lưu API Token'}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSyncSePay}
+              disabled={busy === 'sepay-sync' || busy === 'sepay-save' || (!sepayHasToken && !sepayToken.trim())}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-estonia-blue hover:bg-estonia-paldiski disabled:opacity-50 text-white text-xs font-semibold transition-colors"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${busy === 'sepay-sync' ? 'animate-spin' : ''}`} />
+              {busy === 'sepay-sync' ? 'Đang đồng bộ từ SePay...' : 'Đồng bộ giao dịch ngay từ SePay'}
+            </button>
+          </div>
+        </form>
+
+        {/* Kết quả đồng bộ SePay */}
+        {sepaySyncResult && (
+          <div className="p-4 rounded-xl bg-boulder-pahkla border border-boulder-hellamaa text-xs space-y-2">
+            {sepaySyncResult.error ? (
+              <p className="text-rose-600 font-medium">{sepaySyncResult.error}</p>
+            ) : (
+              <>
+                <p className="font-semibold text-emerald-700">✓ {sepaySyncResult.message}</p>
+                <p className="tabular-nums-vnd text-boulder-majakivi">
+                  Giao thức: <strong className="font-mono uppercase">SePay API {sepaySyncResult.api_version}</strong> • Đọc từ SePay:{' '}
+                  <strong>{sepaySyncResult.fetched_count}</strong> • Nạp mới:{' '}
+                  <strong className="text-emerald-700">{sepaySyncResult.etl_summary?.inserted}</strong> • Khử trùng lặp:{' '}
+                  <strong className="text-amber-700">{sepaySyncResult.etl_summary?.deduplicated}</strong> • 5 luật Data Quality:{' '}
+                  <strong className="text-estonia-blue">
+                    {sepaySyncResult.etl_summary?.data_quality_passed ? 'ĐẠT 100%' : 'Cần kiểm tra'}
+                  </strong>
+                </p>
+
+                {Array.isArray(sepaySyncResult.bank_accounts) && sepaySyncResult.bank_accounts.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {sepaySyncResult.bank_accounts.map((acc, idx) => (
+                      <span
+                        key={`${acc.bank_name}-${idx}`}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-boulder-ehakivi border border-boulder-hellamaa font-mono text-[11px] text-boulder-mustkivi"
+                      >
+                        <Building2 className="w-3 h-3 text-estonia-blue" />
+                        {acc.bank_name} ({acc.account_number_mask})
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div className="pt-2">
+                  <Link
+                    to="/cashflow?source=OPEN_BANKING"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-estonia-blue hover:bg-estonia-paldiski text-white text-xs font-semibold transition-colors"
+                  >
+                    Xem chi tiết dòng tiền vừa đồng bộ từ SePay
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* Khối nâng cao: Webhook thời gian thực (tùy chọn cho public server / ngrok) */}
+        <div className="pt-2 border-t border-boulder-pahkla">
+          <button
+            type="button"
+            onClick={() => setShowWebhookBox((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-boulder-majakivi hover:text-estonia-blue"
+          >
+            <Webhook className="w-3.5 h-3.5 text-estonia-blue" />
+            {showWebhookBox ? 'Ẩn cấu hình Webhook thời gian thực' : 'Tùy chọn nâng cao: Cấu hình Webhook nhận giao dịch tức thì (khi triển khai có tên miền/ngrok)'}
+          </button>
+
+          {showWebhookBox && (
+            <div className="mt-3 p-4 rounded-xl bg-boulder-pahkla/70 border border-boulder-hellamaa text-xs space-y-3">
+              <p className="text-boulder-majakivi">
+                Nếu bạn muốn SePay tự bắn thông báo ngay khi có biến động số dư (mục <strong>Tích hợp WebHooks</strong> trên SePay), hãy cấu hình:
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <span className="block text-[11px] font-semibold text-boulder-kabelikivi mb-1">
+                    Đường dẫn Webhook (POST JSON)
+                  </span>
+                  <code className="block px-3 py-2 rounded-lg bg-boulder-ehakivi border border-boulder-hellamaa font-mono text-[11px] text-boulder-mustkivi break-all">
+                    {sepayWebhookEndpoint || '/api/v1/webhooks/open-banking/sepay/<user_id>'}
+                  </code>
+                </div>
+                <div>
+                  <span className="block text-[11px] font-semibold text-boulder-kabelikivi mb-1">
+                    Đổi Webhook API Key (khớp mục Chứng thực: API Key trên SePay)
+                  </span>
+                  <input
+                    type="password"
+                    value={sepayWebhookSecret}
+                    onChange={(e) => setSepayWebhookSecret(e.target.value)}
+                    placeholder="Để trống để hệ thống tự tạo khóa bí mật"
+                    className="w-full px-3 py-2 text-xs font-mono border border-boulder-hellamaa rounded-lg bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue"
+                  />
+                </div>
+              </div>
+              {sepayGeneratedSecret && (
+                <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                  <strong>Khóa Webhook API Key vừa tạo (chỉ hiển thị 1 lần):</strong>{' '}
+                  <code className="font-mono select-all">{sepayGeneratedSecret}</code>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Kênh 2 & Kênh 3: Upload Sao kê & OCR Hóa đơn */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-boulder-ehakivi p-6 rounded-limestone border border-boulder-hellamaa">
           <div className="flex items-center gap-3 mb-4">
@@ -224,9 +515,9 @@ export default function DataSourcesPage() {
             </div>
             <div>
               <h3 className="font-display font-bold text-boulder-mustkivi text-sm">
-                1. Tải lên Sao kê Ngân hàng (Excel / CSV / PDF)
+                2. Tải lên Sao kê Ngân hàng (Excel / CSV / PDF)
               </h3>
-              <p className="text-xs text-boulder-kabelikivi">Hỗ trợ Sổ phụ MB Bank (.xlsx), Vietcombank, Techcombank, MoMo</p>
+              <p className="text-xs text-boulder-kabelikivi">Hỗ trợ Sổ phụ MB Bank (.xlsx), Vietcombank, Techcombank, ACB, MoMo</p>
             </div>
           </div>
 
@@ -287,7 +578,7 @@ export default function DataSourcesPage() {
             </div>
             <div>
               <h3 className="font-display font-bold text-boulder-mustkivi text-sm">
-                2. Quét Ảnh Hóa Đơn / Biên Lai (OCR Tiếng Việt)
+                3. Quét Ảnh Hóa Đơn / Biên Lai (OCR Tiếng Việt)
               </h3>
               <p className="text-xs text-boulder-kabelikivi">Tesseract OCR tự động đọc số tiền, ngày giờ và tên cửa hàng</p>
             </div>
@@ -337,7 +628,7 @@ export default function DataSourcesPage() {
         </div>
       </div>
 
-      {/* Kênh 3 & 4: Cấu hình Email IMAP & Telegram Bot */}
+      {/* Kênh 4 & 5: Cấu hình Email IMAP & Telegram Bot */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form
           onSubmit={handleSaveImap}
@@ -350,7 +641,7 @@ export default function DataSourcesPage() {
               </div>
               <div>
                 <h3 className="font-display font-bold text-boulder-mustkivi text-sm">
-                  3. Đồng bộ Email Biến động Số dư (IMAP)
+                  4. Đồng bộ Email Biến động Số dư (IMAP)
                 </h3>
                 <p className="text-xs text-boulder-kabelikivi">Chỉ đọc (Read-only), mã hóa App Password bằng Fernet</p>
               </div>
@@ -400,7 +691,7 @@ export default function DataSourcesPage() {
                 <Send className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-boulder-mustkivi text-sm">4. Kết nối Bot Telegram Cá nhân</h3>
+                <h3 className="font-display font-bold text-boulder-mustkivi text-sm">5. Kết nối Bot Telegram Cá nhân</h3>
                 <p className="text-xs text-boulder-kabelikivi">Nhận cảnh báo bất thường & gửi ảnh biên lai từ điện thoại</p>
               </div>
             </div>

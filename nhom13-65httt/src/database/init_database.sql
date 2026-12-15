@@ -139,7 +139,7 @@ CREATE TABLE IF NOT EXISTS fact_transactions (
     transaction_type VARCHAR(100),
     transaction_message TEXT,
     transaction_status VARCHAR(50),
-    source_type VARCHAR(20) NOT NULL CHECK (source_type IN ('EMAIL', 'CSV', 'PDF', 'TELEGRAM', 'MANUAL')),
+    source_type VARCHAR(20) NOT NULL CHECK (source_type IN ('EMAIL', 'CSV', 'PDF', 'TELEGRAM', 'MANUAL', 'OPEN_BANKING')),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -228,7 +228,7 @@ SELECT setval('users_user_id_seq', GREATEST((SELECT COALESCE(MAX(user_id), 1) FR
 CREATE TABLE IF NOT EXISTS user_data_sources (
     source_id SERIAL PRIMARY KEY,
     user_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
-    source_type VARCHAR(50) NOT NULL CHECK (source_type IN ('CSV_UPLOAD', 'EMAIL_IMAP', 'TELEGRAM_OCR')),
+    source_type VARCHAR(50) NOT NULL CHECK (source_type IN ('CSV_UPLOAD', 'EMAIL_IMAP', 'TELEGRAM_OCR', 'OPEN_BANKING_SEPAY')),
     display_name VARCHAR(150) NOT NULL,
     config_encrypted TEXT,
     is_enabled BOOLEAN DEFAULT TRUE,
