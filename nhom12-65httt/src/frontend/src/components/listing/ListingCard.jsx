@@ -129,9 +129,12 @@ export function ListingCard({
           </div>
           {amenities.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{amenities.map((amenity) => <span key={amenity} className="rounded-lg bg-slate-50 px-2 py-1 text-[10px] font-medium text-slate-600">{amenity}</span>)}</div>}
         </div>
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-          <div><p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">Tổng chi phí ước tính</p><p className="mt-0.5 text-xs font-bold text-slate-700">{formatVND(listing.estimated_total_cost || listing.price)}</p></div>
-          <div className="flex items-center gap-1.5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+          <div className="min-w-0">
+            <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">Tổng chi phí ước tính</p>
+            <p className="mt-0.5 text-xs font-bold text-slate-700">{formatVND(listing.estimated_total_cost || listing.price)}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
             {onDismiss && (
               <button
                 type="button"
@@ -143,11 +146,9 @@ export function ListingCard({
                 <X className="h-4 w-4" />
               </button>
             )}
-            <Link to={`/listings/${listing.fact_id}`} className="inline-flex min-h-9 items-center rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 transition hover:bg-teal-100">Xem chi tiết</Link>
+            <CompareButton listing={listing} compact />
+            <Link to={`/listings/${listing.fact_id}`} className="inline-flex min-h-9 items-center whitespace-nowrap rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 transition hover:bg-teal-100">Xem chi tiết</Link>
           </div>
-        </div>
-        <div className="mt-3">
-          <CompareButton listing={listing} />
         </div>
       </div>
     </article>

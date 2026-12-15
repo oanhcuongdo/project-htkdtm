@@ -9,7 +9,7 @@ import {
   isValidCompareId
 } from '../../utils/compareUtils';
 
-export default function CompareButton({ listing }) {
+export default function CompareButton({ listing, compact = false }) {
   const {
     addRoom,
     removeRoom,
@@ -39,7 +39,11 @@ export default function CompareButton({ listing }) {
         onClick={handleCompare}
         disabled={invalid || (!selected && isFull)}
         aria-pressed={selected}
-        className={`inline-flex min-h-9 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${
+        className={`inline-flex items-center gap-1.5 whitespace-nowrap border font-semibold transition ${
+          compact
+            ? 'min-h-9 rounded-lg px-2.5 py-2 text-xs'
+            : 'min-h-10 rounded-xl px-4 py-2 text-sm'
+        } ${
           selected
             ? 'border-teal-200 bg-teal-50 text-teal-800'
             : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -47,8 +51,8 @@ export default function CompareButton({ listing }) {
       >
 
         {selected
-          ? <Check className="h-4 w-4" />
-          : <Plus className="h-4 w-4" />}
+          ? <Check className="h-4 w-4 shrink-0" />
+          : <Plus className="h-4 w-4 shrink-0" />}
 
         {invalid
           ? 'Mã phòng không hợp lệ'
@@ -60,7 +64,7 @@ export default function CompareButton({ listing }) {
 
       </button>
 
-      {count > 0 && (
+      {!compact && count > 0 && (
         <Link
           to="/compare"
           className="text-xs font-semibold text-teal-700 hover:underline"
