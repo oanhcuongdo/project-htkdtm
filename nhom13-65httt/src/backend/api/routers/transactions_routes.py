@@ -23,8 +23,8 @@ router = APIRouter(prefix="/api/v1/transactions", tags=["Cashflow Detail Ledger"
 VALID_DIRECTIONS = {"INCOME", "EXPENSE", "TRANSFER"}
 VALID_SOURCES = {"CSV", "PDF", "EMAIL", "TELEGRAM", "MANUAL"}
 SORT_CLAUSES = {
-    "date_desc": "d.full_date DESC, d.hour DESC, f.transaction_id DESC",
-    "date_asc": "d.full_date ASC, d.hour ASC, f.transaction_id ASC",
+    "date_desc": "d.full_date DESC, f.created_at DESC, f.transaction_id DESC",
+    "date_asc": "d.full_date ASC, f.created_at ASC, f.transaction_id ASC",
     "amount_desc": "ABS(f.amount) DESC, d.full_date DESC, f.transaction_id DESC",
     "amount_asc": "ABS(f.amount) ASC, d.full_date DESC, f.transaction_id DESC",
 }
@@ -141,6 +141,7 @@ SELECT
     d.day_name,
     f.amount::FLOAT AS amount,
     ABS(f.amount)::FLOAT AS abs_amount,
+    f.balance_after::FLOAT AS balance_after,
     f.direction,
     c.category_id,
     c.category_name,
@@ -225,6 +226,22 @@ def list_transactions(
     total_expense = float(summary_row["total_expense"]) if summary_row else 0.0
     total_pages = max(1, math.ceil(total_items / page_size)) if total_items > 0 else 1
 
+    # Lấy số dư hiện tại mới nhất của user từ giao dịch gần nhất có balance_after
+    latest_balance_row = db.execute(
+        text(f"""
+            SELECT
+                f.balance_after::FLOAT AS current_balance,
+                d.full_date::TEXT AS balance_as_of,
+                a.account_name AS balance_account,
+                a.bank_name AS balance_bank
+            {BASE_JOIN_SQL}
+            WHERE f.user_id = :uid AND f.balance_after IS NOT NULL
+            ORDER BY d.full_date DESC, f.created_at DESC, f.transaction_id DESC
+            LIMIT 1
+        """),
+        {"uid": uid},
+    ).mappings().first()
+
     offset = (page - 1) * page_size
     list_params = {**params, "lim": page_size, "off": offset}
     rows = db.execute(
@@ -247,6 +264,10 @@ def list_transactions(
             "total_pages": total_pages,
         },
         "summary": {
+            "current_balance": round(float(latest_balance_row["current_balance"]), 2) if latest_balance_row else None,
+            "current_balance_as_of": latest_balance_row["balance_as_of"] if latest_balance_row else None,
+            "current_balance_account": latest_balance_row["balance_account"] if latest_balance_row else None,
+            "current_balance_bank": latest_balance_row["balance_bank"] if latest_balance_row else None,
             "total_income": round(total_income, 2),
             "total_expense": round(total_expense, 2),
             "net_cashflow": round(total_income - total_expense, 2),
@@ -385,6 +406,7 @@ def export_transactions_csv(
         "Giờ",
         "Chiều",
         "Số tiền (VND)",
+        "Số dư sau GD (VND)",
         "Danh mục",
         "Đối tác",
         "Số TK đối tác",
@@ -398,12 +420,14 @@ def export_transactions_csv(
     ])
 
     for r in rows:
+        bal = "" if r["balance_after"] is None else int(round(float(r["balance_after"])))
         writer.writerow([
             r["transaction_id"],
             r["full_date"],
             f"{int(r['hour']):02d}:00",
             r["direction"],
             int(round(float(r["amount"]))),
+            bal,
             r["category_name"],
             r["counterparty_name"],
             r["counterparty_account_mask"],

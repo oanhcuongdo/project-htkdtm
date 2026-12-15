@@ -283,17 +283,34 @@ export default function CashflowDetailPage() {
         </div>
       </div>
 
-      {/* 4 Thẻ tổng hợp động theo bộ lọc hiện tại */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* 5 Thẻ tổng hợp: Số dư hiện tại (Hero Estonian Blue) + 4 chỉ số dòng tiền theo bộ lọc */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="bg-estonia-blue text-white p-5 rounded-limestone border border-estonia-blue">
+          <div className="flex items-center justify-between text-xs font-semibold text-estonia-parnu mb-2">
+            <span>SỐ DƯ HIỆN TẠI</span>
+            <Wallet className="w-4 h-4 text-estonia-narva" />
+          </div>
+          <div className="font-display text-2xl font-bold text-white tabular-nums-vnd">
+            {summary.current_balance !== null && summary.current_balance !== undefined
+              ? formatVnd(summary.current_balance)
+              : 'Chưa có'}
+          </div>
+          <p className="text-xs text-estonia-parnu mt-1.5 font-mono truncate">
+            {summary.current_balance_as_of
+              ? `${formatDateVN(summary.current_balance_as_of)} • ${summary.current_balance_bank || 'Ngân hàng'}`
+              : 'Từ cột Số dư sao kê CSV/Excel'}
+          </p>
+        </div>
+
         <div className="bg-boulder-ehakivi p-5 rounded-limestone border border-boulder-hellamaa">
           <div className="flex items-center justify-between text-xs font-semibold text-boulder-kabelikivi mb-2">
             <span>TỔNG TIỀN VÀO (+)</span>
             <ArrowUpRight className="w-4 h-4 text-emerald-600" />
           </div>
-          <div className="font-display text-2xl font-bold text-emerald-700 tabular-nums-vnd">
+          <div className="font-display text-xl font-bold text-emerald-700 tabular-nums-vnd">
             {formatVnd(summary.total_income, true)}
           </div>
-          <p className="text-xs text-boulder-kabelikivi mt-1.5">Không tính chuyển khoản nội bộ</p>
+          <p className="text-xs text-boulder-kabelikivi mt-1.5">Không tính chuyển nội bộ</p>
         </div>
 
         <div className="bg-boulder-ehakivi p-5 rounded-limestone border border-boulder-hellamaa">
@@ -301,7 +318,7 @@ export default function CashflowDetailPage() {
             <span>TỔNG TIỀN RA (-)</span>
             <ArrowDownRight className="w-4 h-4 text-rose-600" />
           </div>
-          <div className="font-display text-2xl font-bold text-rose-700 tabular-nums-vnd">
+          <div className="font-display text-xl font-bold text-rose-700 tabular-nums-vnd">
             {summary.total_expense > 0 ? `-${formatVnd(summary.total_expense)}` : '0 đ'}
           </div>
           <p className="text-xs text-boulder-kabelikivi mt-1.5">Tổng chi thực theo bộ lọc</p>
@@ -309,31 +326,31 @@ export default function CashflowDetailPage() {
 
         <div className="bg-boulder-ehakivi p-5 rounded-limestone border border-boulder-hellamaa">
           <div className="flex items-center justify-between text-xs font-semibold text-boulder-kabelikivi mb-2">
-            <span>DÒNG TIỀN RÒNG (THU − CHI)</span>
-            <Wallet className="w-4 h-4 text-estonia-blue" />
+            <span>DÒNG TIỀN RÒNG</span>
+            <ArrowLeftRight className="w-4 h-4 text-estonia-blue" />
           </div>
           <div
-            className={`font-display text-2xl font-bold tabular-nums-vnd ${
+            className={`font-display text-xl font-bold tabular-nums-vnd ${
               Number(summary.net_cashflow || 0) >= 0 ? 'text-estonia-blue' : 'text-rose-700'
             }`}
           >
             {formatVnd(summary.net_cashflow, true)}
           </div>
           <p className="text-xs text-boulder-kabelikivi mt-1.5 tabular-nums-vnd">
-            Chuyển nội bộ: {formatVnd(summary.internal_transfer_total)}
+            Nội bộ: {formatVnd(summary.internal_transfer_total)}
           </p>
         </div>
 
         <div className="bg-boulder-ehakivi p-5 rounded-limestone border border-boulder-hellamaa">
           <div className="flex items-center justify-between text-xs font-semibold text-boulder-kabelikivi mb-2">
-            <span>SỐ GIAO DỊCH KHỚP LỌC</span>
-            <ArrowLeftRight className="w-4 h-4 text-boulder-mustkivi" />
+            <span>SỐ GIAO DỊCH</span>
+            <Database className="w-4 h-4 text-boulder-mustkivi" />
           </div>
-          <div className="font-display text-2xl font-bold text-boulder-mustkivi tabular-nums-vnd">
+          <div className="font-display text-xl font-bold text-boulder-mustkivi tabular-nums-vnd">
             {Number(summary.transaction_count || 0).toLocaleString('vi-VN')}
           </div>
           <p className="text-xs text-boulder-kabelikivi mt-1.5">
-            {summary.anomaly_count || 0} giao dịch bị AI đánh dấu bất thường
+            {summary.anomaly_count || 0} giao dịch bất thường AI
           </p>
         </div>
       </div>
@@ -577,6 +594,7 @@ export default function CashflowDetailPage() {
                     <th className="px-4 py-3 text-left font-semibold whitespace-nowrap">Ngày giờ</th>
                     <th className="px-4 py-3 text-left font-semibold whitespace-nowrap">Chiều</th>
                     <th className="px-4 py-3 text-right font-semibold whitespace-nowrap">Số tiền (VND)</th>
+                    <th className="px-4 py-3 text-right font-semibold whitespace-nowrap">Số dư sau GD</th>
                     <th className="px-4 py-3 text-left font-semibold whitespace-nowrap">Đối tác & Ngân hàng</th>
                     <th className="px-4 py-3 text-left font-semibold whitespace-nowrap">Danh mục AI</th>
                     <th className="px-4 py-3 text-left font-semibold min-w-[220px]">Nội dung giao dịch</th>
@@ -628,6 +646,12 @@ export default function CashflowDetailPage() {
                           }`}
                         >
                           {formatVnd(tx.amount, true)}
+                        </td>
+
+                        <td className="px-4 py-3 text-right whitespace-nowrap font-mono font-semibold text-boulder-mustkivi tabular-nums-vnd">
+                          {tx.balance_after !== null && tx.balance_after !== undefined
+                            ? formatVnd(tx.balance_after)
+                            : '—'}
                         </td>
 
                         <td className="px-4 py-3 whitespace-nowrap">
@@ -761,6 +785,14 @@ export default function CashflowDetailPage() {
                 <p className="text-xs text-boulder-majakivi mt-2 font-mono">
                   {formatDateVN(selectedTx.full_date)} lúc {String(selectedTx.hour).padStart(2, '0')}:00 ({selectedTx.day_name})
                 </p>
+                {selectedTx.balance_after !== null && selectedTx.balance_after !== undefined && (
+                  <div className="mt-3 pt-3 border-t border-boulder-hellamaa/80 flex items-center justify-between text-xs">
+                    <span className="text-boulder-kabelikivi font-semibold">Số dư sau giao dịch</span>
+                    <span className="font-mono font-bold text-estonia-blue tabular-nums-vnd">
+                      {formatVnd(selectedTx.balance_after)}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {selectedTx.is_anomaly && (

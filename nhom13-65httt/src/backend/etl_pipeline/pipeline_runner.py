@@ -81,7 +81,7 @@ class ETLPipelineRunner:
                     db.execute(
                         text("""
                             INSERT INTO fact_transactions (
-                                user_id, date_id, category_id, account_id, merchant_id, amount, direction,
+                                user_id, date_id, category_id, account_id, merchant_id, amount, balance_after, direction,
                                 raw_description, clean_description, counterparty_name,
                                 counterparty_account_mask, counterparty_bank, is_internal_transfer,
                                 is_anomaly, anomaly_score, reference_code, sender_account_number,
@@ -89,7 +89,7 @@ class ETLPipelineRunner:
                                 receiver_bank_name, unassigned_bank_name, transaction_type,
                                 transaction_message, transaction_status, source_type, created_at
                             ) VALUES (
-                                :uid, :date_id, :cat_id, :acc_id, :merch_id, :amount, :direction,
+                                :uid, :date_id, :cat_id, :acc_id, :merch_id, :amount, :balance_after, :direction,
                                 :raw_desc, :clean_desc, :cp_name,
                                 :cp_acc, :cp_bank, :is_internal,
                                 FALSE, 0.0, :ref_code, :sender_account, :receiver_account,
@@ -105,6 +105,7 @@ class ETLPipelineRunner:
                             "acc_id": account_id,
                             "merch_id": merch_id,
                             "amount": norm_amount,
+                            "balance_after": dto.balance_after,
                             "direction": norm_dir,
                             "raw_desc": DataCleaner.normalize_unicode(dto.raw_description),
                             "clean_desc": clean_desc,

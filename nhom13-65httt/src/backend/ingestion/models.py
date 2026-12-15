@@ -18,6 +18,7 @@ class RawTransactionDTO:
     counterparty_account_mask: Optional[str] = None
     counterparty_bank: Optional[str] = None
     reference_code: Optional[str] = None
+    balance_after: Optional[float] = None
     raw_metadata: Dict[str, Any] = field(default_factory=dict)
     sender_account_number: Optional[str] = None
     receiver_account_number: Optional[str] = None

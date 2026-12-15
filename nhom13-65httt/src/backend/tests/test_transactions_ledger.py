@@ -49,6 +49,13 @@ def test_list_transactions_binds_jwt_user_id_and_computes_net_cashflow():
         "internal_transfer_total": 500000.0,
         "anomaly_count": 1,
     }
+    balance_res = MagicMock()
+    balance_res.mappings.return_value.first.return_value = {
+        "current_balance": 488671.0,
+        "balance_as_of": "2026-11-20",
+        "balance_account": "Tài khoản MBBank",
+        "balance_bank": "MBBank",
+    }
     items_res = MagicMock()
     items_res.mappings.return_value.all.return_value = [
         {
@@ -61,6 +68,7 @@ def test_list_transactions_binds_jwt_user_id_and_computes_net_cashflow():
             "day_name": "Thứ Tư",
             "amount": -3500000.0,
             "abs_amount": 3500000.0,
+            "balance_after": 488671.0,
             "direction": "EXPENSE",
             "category_id": 1,
             "category_name": "Ăn uống",
@@ -88,7 +96,7 @@ def test_list_transactions_binds_jwt_user_id_and_computes_net_cashflow():
             "created_at": "2026-10-21T14:00:00+00:00",
         }
     ]
-    fake_db.execute.side_effect = [summary_res, items_res]
+    fake_db.execute.side_effect = [summary_res, balance_res, items_res]
 
     app.dependency_overrides[get_current_user] = lambda: {"user_id": 9, "email": "u9@test.local"}
     app.dependency_overrides[get_db] = lambda: fake_db
@@ -98,18 +106,21 @@ def test_list_transactions_binds_jwt_user_id_and_computes_net_cashflow():
         assert resp.status_code == 200
         body = resp.json()
         assert body["user_id"] == 9
+        assert body["summary"]["current_balance"] == 488671.0
+        assert body["summary"]["current_balance_as_of"] == "2026-11-20"
         assert body["summary"]["total_income"] == 10000000.0
         assert body["summary"]["total_expense"] == 3500000.0
         assert body["summary"]["net_cashflow"] == 6500000.0
         assert body["summary"]["anomaly_count"] == 1
         assert len(body["items"]) == 1
+        assert body["items"][0]["balance_after"] == 488671.0
 
-        # Xác minh tham số SQL bind đúng uid = 9
+        # Xác minh tham số SQL bind đúng uid = 9 trên mọi truy vấn
         for call in fake_db.execute.call_args_list:
             bound_params = call.args[1]
             assert bound_params["uid"] == 9
-            assert bound_params["source_type"] == "CSV"
-            assert bound_params["kw"] == "%HA%"
+        assert fake_db.execute.call_args_list[0].args[1]["source_type"] == "CSV"
+        assert fake_db.execute.call_args_list[0].args[1]["kw"] == "%HA%"
     finally:
         app.dependency_overrides.clear()
 
@@ -147,6 +158,7 @@ def test_export_csv_returns_utf8_bom_and_headers():
             "hour": 14,
             "direction": "EXPENSE",
             "amount": -6053200.0,
+            "balance_after": 488671.0,
             "category_name": "Chuyển khoản",
             "counterparty_name": "HA KIEU LIEN",
             "counterparty_account_mask": "****6868",
@@ -169,7 +181,8 @@ def test_export_csv_returns_utf8_bom_and_headers():
         assert resp.status_code == 200
         assert "text/csv" in resp.headers["content-type"]
         assert resp.text.startswith("\ufeff")
-        assert "Mã GD,Ngày,Giờ,Chiều,Số tiền (VND)" in resp.text
+        assert "Mã GD,Ngày,Giờ,Chiều,Số tiền (VND),Số dư sau GD (VND)" in resp.text
+        assert "488671" in resp.text
         assert "HA KIEU LIEN" in resp.text
         assert "****6868" in resp.text
     finally:

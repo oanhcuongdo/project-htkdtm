@@ -189,6 +189,17 @@ class StatementTabularParser:
         counterparty_col = find_column("đơn vị thụ hưởng/ đơn vị chuyển", "beneficiary/applicant")
         counterparty_acc_col = find_column("tài khoản", "account")
         counterparty_bank_col = find_column("ngân hàng đối tác", "remitter bank")
+        balance_col = find_column(
+            "số dư lũy kế",
+            "số dư",
+            "số dư sau gd",
+            "số dư sau giao dịch",
+            "accumulated balance",
+            "running balance",
+            "balance",
+            "ending balance",
+            "closing balance",
+        )
 
         for idx, row in df.iterrows():
             raw_date = row.get(date_col) if date_col else None
@@ -238,6 +249,13 @@ class StatementTabularParser:
             cp_acc_mask = f"****{raw_cp_acc[-4:]}" if len(raw_cp_acc) >= 4 else (raw_cp_acc or None)
             cp_bank = str(row.get(counterparty_bank_col)).strip() if counterparty_bank_col and pd.notna(row.get(counterparty_bank_col)) else None
 
+            raw_bal = row.get(balance_col) if balance_col else None
+            balance_after: Optional[float] = None
+            if raw_bal is not None and not (isinstance(raw_bal, float) and pd.isna(raw_bal)):
+                bal_str = str(raw_bal).strip()
+                if bal_str and bal_str != "-":
+                    balance_after = self._parse_money(bal_str)
+
             dto = RawTransactionDTO(
                 bank_name=bank_name,
                 account_number_mask=acc_mask,
@@ -248,6 +266,7 @@ class StatementTabularParser:
                 counterparty_name=counterparty,
                 counterparty_account_mask=cp_acc_mask,
                 counterparty_bank=cp_bank,
+                balance_after=balance_after,
                 reference_code=ref_code,
                 source_type="CSV",
                 raw_metadata={"file_name": file_name, "row_number": int(idx) + 1},
