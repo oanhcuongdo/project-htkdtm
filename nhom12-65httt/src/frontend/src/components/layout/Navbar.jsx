@@ -56,7 +56,7 @@ export function Navbar({ onOpenChat }) {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-[13px] font-medium transition-colors ${
+                  `inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-xl px-2 py-2 text-[13px] font-medium transition-colors xl:px-2.5 ${
                     isActive ? 'bg-[#0F766E] text-white' : 'text-[#134E4A] hover:bg-teal-50'
                   }`
                 }
