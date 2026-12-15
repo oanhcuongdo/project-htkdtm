@@ -72,40 +72,71 @@ class StatementTabularParser:
             return None
 
     @staticmethod
-    def _detect_bank_and_header(df_raw: pd.DataFrame) -> Tuple[str, Optional[str], int]:
-        """Tự động nhận diện ngân hàng, số tài khoản và dòng chứa tiêu đề cột trong file Excel/CSV."""
-        bank_name = "MBBank"
+    def _detect_bank_and_header(df_raw: pd.DataFrame, file_name: str = "") -> Tuple[str, Optional[str], int]:
+        """Tự động nhận diện 15+ ngân hàng/ví VN, số tài khoản và dòng chứa tiêu đề cột trong file Excel/CSV."""
+        bank_name = None
         acc_mask = None
         header_idx = 0
+
+        bank_patterns = [
+            ("MBBank", ("quân đội", "military commercial", "mbbank", "mb bank")),
+            ("VCB", ("vietcombank", "ngoại thương", "joint stock commercial bank for foreign trade")),
+            ("Techcombank", ("techcombank", "kỹ thương")),
+            ("VietinBank", ("vietinbank", "công thương", "vietin bank")),
+            ("BIDV", ("bidv", "đầu tư và phát triển")),
+            ("Agribank", ("agribank", "nông nghiệp và phát triển nông thôn")),
+            ("ACB", ("á châu", "asia commercial", " acb ", "ngân hàng acb")),
+            ("VPBank", ("vpbank", "việt nam thịnh vượng", "vp bank")),
+            ("TPBank", ("tpbank", "tiên phong", "tp bank")),
+            ("Sacombank", ("sacombank", "sài gòn thương tín")),
+            ("VIB", ("quốc tế vib", "ngân hàng quốc tế", "vib bank")),
+            ("SHB", ("sài gòn - hà nội", "shb bank")),
+            ("HDBank", ("hdbank", "phát triển thành phố hồ chí minh")),
+            ("OCB", ("phương đông", "ocb bank")),
+            ("MSB", ("hàng hải", "msb bank")),
+            ("MoMo", ("momo", "m_service")),
+            ("ZaloPay", ("zalopay", "zion")),
+        ]
+
+        def _match_bank(text_low: str) -> Optional[str]:
+            padded = f" {text_low} "
+            for canonical, keywords in bank_patterns:
+                if any(kw in padded for kw in keywords):
+                    return canonical
+            return None
 
         for idx, row in df_raw.head(30).iterrows():
             row_text = " ".join(str(x) for x in row.values if pd.notna(x))
             low = row_text.lower()
 
-            if "quân đội" in low or "military commercial" in low or "mbbank" in low:
-                bank_name = "MBBank"
-            elif "vietcombank" in low or "ngoại thương" in low:
-                bank_name = "VCB"
-            elif "techcombank" in low or "kỹ thương" in low:
-                bank_name = "Techcombank"
-            elif "momo" in low:
-                bank_name = "MoMo"
+            if bank_name is None:
+                detected = _match_bank(low)
+                if detected:
+                    bank_name = detected
 
-            acc_m = re.search(r"(?:Tài khoản|Account No)\s*[:/\-]*\s*(\d{6,20})", row_text, re.IGNORECASE)
-            if acc_m:
-                acc_mask = f"****{acc_m.group(1)[-4:]}"
+            if acc_mask is None:
+                acc_m = re.search(
+                    r"(?:Số tài khoản|Tài khoản|Account\s*No\.?|Account\s*Number|STK)\s*[:/\-#]*\s*([A-Z0-9]{6,20})",
+                    row_text,
+                    re.IGNORECASE,
+                )
+                if acc_m and sum(ch.isdigit() for ch in acc_m.group(1)) >= 4:
+                    acc_mask = f"****{acc_m.group(1)[-4:]}"
 
             # Dòng tiêu đề chuẩn của bảng giao dịch
-            has_date = any(term in low for term in ("ngày giao dịch", "transaction date", "date"))
+            has_date = any(term in low for term in ("ngày giao dịch", "transaction date", "date", "ngày gd"))
             has_amount = any(
                 term in low
-                for term in ("phát sinh nợ", "phát sinh có", "debit", "credit", "số tiền", "amount")
+                for term in ("phát sinh nợ", "phát sinh có", "debit", "credit", "số tiền", "amount", "ghi nợ", "ghi có")
             )
             if has_date and has_amount:
                 header_idx = int(idx)
                 break
 
-        return bank_name, acc_mask, header_idx
+        if bank_name is None and file_name:
+            bank_name = _match_bank(file_name.lower())
+
+        return bank_name or "Ngân hàng khác", acc_mask, header_idx
 
     def parse_file(self, file_path: str, save_to_staging: bool = True) -> List[RawTransactionDTO]:
         ext = os.path.splitext(file_path)[1].lower()
@@ -147,7 +178,7 @@ class StatementTabularParser:
         if df_raw.empty:
             raise ValueError("File sao kê không có dữ liệu.")
 
-        bank_name, acc_mask, header_idx = self._detect_bank_and_header(df_raw)
+        bank_name, acc_mask, header_idx = self._detect_bank_and_header(df_raw, file_name=file_name)
 
         # Đặt dòng header chuẩn và đọc dữ liệu từ phía dưới
         headers = [str(c).strip() if pd.notna(c) else f"col_{i}" for i, c in enumerate(df_raw.iloc[header_idx])]

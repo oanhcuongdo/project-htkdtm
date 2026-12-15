@@ -70,16 +70,51 @@ class DataNormalizer:
 
     @staticmethod
     def resolve_account_id(db: Session, bank_name: str, account_mask: Optional[str] = None, user_id: int = 1) -> int:
-        row = db.execute(
-            text("SELECT account_id FROM dim_account WHERE user_id = :uid AND LOWER(bank_name) = LOWER(:bank) LIMIT 1"),
-            {"uid": user_id, "bank": bank_name},
-        ).first()
-        if row:
-            return int(row[0])
+        clean_bank = (bank_name or "Ngân hàng khác").strip()
+        clean_mask = (account_mask or "").strip() or None
 
-        acc_type = "EWALLET" if bank_name.lower() in ("momo", "zalopay", "shopeepay") else (
-            "CASH" if bank_name.upper() == "CASH" else "BANK"
+        if clean_mask:
+            # 1. Tìm chính xác theo (user_id, bank_name, account_number_mask) để tách biệt nhiều STK cùng 1 ngân hàng
+            exact_row = db.execute(
+                text("""
+                    SELECT account_id FROM dim_account
+                    WHERE user_id = :uid AND LOWER(bank_name) = LOWER(:bank)
+                      AND account_number_mask = :mask
+                    LIMIT 1
+                """),
+                {"uid": user_id, "bank": clean_bank, "mask": clean_mask},
+            ).first()
+            if exact_row:
+                return int(exact_row[0])
+
+            # 2. Nếu user có tài khoản cùng ngân hàng nhưng chưa gắn STK (NULL / N/A), cập nhật mask cho tài khoản đó
+            unmasked_row = db.execute(
+                text("""
+                    SELECT account_id FROM dim_account
+                    WHERE user_id = :uid AND LOWER(bank_name) = LOWER(:bank)
+                      AND (account_number_mask IS NULL OR account_number_mask IN ('', 'N/A'))
+                    LIMIT 1
+                """),
+                {"uid": user_id, "bank": clean_bank},
+            ).first()
+            if unmasked_row:
+                db.execute(
+                    text("UPDATE dim_account SET account_number_mask = :mask WHERE account_id = :aid"),
+                    {"mask": clean_mask, "aid": int(unmasked_row[0])},
+                )
+                return int(unmasked_row[0])
+        else:
+            row = db.execute(
+                text("SELECT account_id FROM dim_account WHERE user_id = :uid AND LOWER(bank_name) = LOWER(:bank) LIMIT 1"),
+                {"uid": user_id, "bank": clean_bank},
+            ).first()
+            if row:
+                return int(row[0])
+
+        acc_type = "EWALLET" if clean_bank.lower() in ("momo", "zalopay", "shopeepay") else (
+            "CASH" if clean_bank.upper() == "CASH" else "BANK"
         )
+        display_name = f"Tài khoản {clean_bank} ({clean_mask})" if clean_mask else f"Tài khoản {clean_bank}"
         inserted = db.execute(
             text("""
                 INSERT INTO dim_account (user_id, account_name, bank_name, account_number_mask, account_type, currency, is_active)
@@ -88,9 +123,9 @@ class DataNormalizer:
             """),
             {
                 "uid": user_id,
-                "acc_name": f"Tài khoản {bank_name}",
-                "bank_name": bank_name,
-                "mask": account_mask or "****0000",
+                "acc_name": display_name,
+                "bank_name": clean_bank,
+                "mask": clean_mask or "N/A",
                 "acc_type": acc_type,
             },
         ).first()

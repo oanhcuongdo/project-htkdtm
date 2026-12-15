@@ -51,6 +51,7 @@ def _build_filters(
     direction: Optional[str],
     source_type: Optional[str],
     category_id: Optional[int],
+    account_id: Optional[int],
     date_from: Optional[str],
     date_to: Optional[str],
     search: Optional[str],
@@ -83,6 +84,10 @@ def _build_filters(
     if category_id is not None:
         clauses.append("f.category_id = :category_id")
         params["category_id"] = int(category_id)
+
+    if account_id is not None:
+        clauses.append("f.account_id = :account_id")
+        params["account_id"] = int(account_id)
 
     parsed_from = _parse_iso_date(date_from, "date_from")
     parsed_to = _parse_iso_date(date_to, "date_to")
@@ -150,8 +155,10 @@ SELECT
     COALESCE(NULLIF(TRIM(f.counterparty_name), ''), m.merchant_name, 'Khác / Cá nhân') AS counterparty_name,
     COALESCE(NULLIF(TRIM(f.counterparty_account_mask), ''), 'N/A') AS counterparty_account_mask,
     COALESCE(NULLIF(TRIM(f.counterparty_bank), ''), '') AS counterparty_bank,
+    a.account_id,
     a.account_name,
     a.bank_name,
+    COALESCE(NULLIF(TRIM(a.account_number_mask), ''), 'N/A') AS account_number_mask,
     COALESCE(f.clean_description, f.raw_description) AS clean_description,
     f.raw_description,
     f.reference_code,
@@ -177,6 +184,7 @@ def list_transactions(
     direction: Optional[str] = Query(default=None),
     source_type: Optional[str] = Query(default=None),
     category_id: Optional[int] = Query(default=None, ge=1),
+    account_id: Optional[int] = Query(default=None, ge=1),
     date_from: Optional[str] = Query(default=None),
     date_to: Optional[str] = Query(default=None),
     search: Optional[str] = Query(default=None),
@@ -186,7 +194,7 @@ def list_transactions(
     current_user: dict = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Lấy sổ chi tiết dòng tiền của riêng user đang đăng nhập (phân trang + bộ lọc + tổng hợp)."""
+    """Lấy sổ chi tiết dòng tiền của riêng user đang đăng nhập (hỗ trợ đa tài khoản ngân hàng)."""
     uid = int(current_user["user_id"])
     order_clause = SORT_CLAUSES.get(sort_by)
     if not order_clause:
@@ -200,6 +208,7 @@ def list_transactions(
         direction=direction,
         source_type=source_type,
         category_id=category_id,
+        account_id=account_id,
         date_from=date_from,
         date_to=date_to,
         search=search,
@@ -226,21 +235,61 @@ def list_transactions(
     total_expense = float(summary_row["total_expense"]) if summary_row else 0.0
     total_pages = max(1, math.ceil(total_items / page_size)) if total_items > 0 else 1
 
-    # Lấy số dư hiện tại mới nhất của user từ giao dịch gần nhất có balance_after
-    latest_balance_row = db.execute(
+    # Lấy số dư mới nhất của TỪNG tài khoản ngân hàng của user bằng DISTINCT ON (f.account_id)
+    bal_params: Dict[str, Any] = {"uid": uid}
+    bal_acc_clause = ""
+    if account_id is not None:
+        bal_acc_clause = " AND f.account_id = :account_id"
+        bal_params["account_id"] = int(account_id)
+
+    account_balance_rows = db.execute(
         text(f"""
-            SELECT
-                f.balance_after::FLOAT AS current_balance,
-                d.full_date::TEXT AS balance_as_of,
-                a.account_name AS balance_account,
-                a.bank_name AS balance_bank
-            {BASE_JOIN_SQL}
-            WHERE f.user_id = :uid AND f.balance_after IS NOT NULL
-            ORDER BY d.full_date DESC, f.created_at DESC, f.transaction_id DESC
-            LIMIT 1
+            SELECT DISTINCT ON (f.account_id)
+                f.account_id,
+                a.account_name,
+                a.bank_name,
+                COALESCE(NULLIF(TRIM(a.account_number_mask), ''), 'N/A') AS account_number_mask,
+                f.balance_after::FLOAT AS balance,
+                d.full_date::TEXT AS balance_as_of
+            FROM fact_transactions f
+            JOIN dim_date d ON f.date_id = d.date_id
+            JOIN dim_account a ON f.account_id = a.account_id
+            WHERE f.user_id = :uid AND f.balance_after IS NOT NULL{bal_acc_clause}
+            ORDER BY f.account_id, d.full_date DESC, f.created_at DESC, f.transaction_id DESC
         """),
-        {"uid": uid},
-    ).mappings().first()
+        bal_params,
+    ).mappings().all()
+
+    account_balances = [
+        {
+            "account_id": int(r["account_id"]),
+            "account_name": r["account_name"],
+            "bank_name": r["bank_name"],
+            "account_number_mask": r["account_number_mask"],
+            "balance": round(float(r["balance"]), 2),
+            "balance_as_of": r["balance_as_of"],
+        }
+        for r in account_balance_rows
+    ]
+    if account_balances:
+        current_balance = round(sum(b["balance"] for b in account_balances), 2)
+        latest_entry = max(account_balances, key=lambda b: b["balance_as_of"] or "")
+        current_balance_as_of = latest_entry["balance_as_of"]
+        current_balance_account = (
+            latest_entry["account_name"]
+            if len(account_balances) == 1
+            else f"{len(account_balances)} tài khoản ngân hàng"
+        )
+        current_balance_bank = (
+            latest_entry["bank_name"]
+            if len(account_balances) == 1
+            else " + ".join(dict.fromkeys(b["bank_name"] for b in account_balances))
+        )
+    else:
+        current_balance = None
+        current_balance_as_of = None
+        current_balance_account = None
+        current_balance_bank = None
 
     offset = (page - 1) * page_size
     list_params = {**params, "lim": page_size, "off": offset}
@@ -264,10 +313,11 @@ def list_transactions(
             "total_pages": total_pages,
         },
         "summary": {
-            "current_balance": round(float(latest_balance_row["current_balance"]), 2) if latest_balance_row else None,
-            "current_balance_as_of": latest_balance_row["balance_as_of"] if latest_balance_row else None,
-            "current_balance_account": latest_balance_row["balance_account"] if latest_balance_row else None,
-            "current_balance_bank": latest_balance_row["balance_bank"] if latest_balance_row else None,
+            "current_balance": current_balance,
+            "current_balance_as_of": current_balance_as_of,
+            "current_balance_account": current_balance_account,
+            "current_balance_bank": current_balance_bank,
+            "account_balances": account_balances,
             "total_income": round(total_income, 2),
             "total_expense": round(total_expense, 2),
             "net_cashflow": round(total_income - total_expense, 2),
@@ -284,7 +334,7 @@ def get_filter_metadata(
     current_user: dict = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Trả về danh sách danh mục chuẩn và số lượng giao dịch theo từng nguồn dữ liệu của user."""
+    """Trả về danh mục chuẩn, danh sách tài khoản ngân hàng và thống kê nguồn dữ liệu của user."""
     uid = int(current_user["user_id"])
     categories = db.execute(
         text("""
@@ -305,10 +355,28 @@ def get_filter_metadata(
         {"uid": uid},
     ).mappings().all()
 
+    accounts = db.execute(
+        text("""
+            SELECT
+                a.account_id,
+                a.account_name,
+                a.bank_name,
+                COALESCE(NULLIF(TRIM(a.account_number_mask), ''), 'N/A') AS account_number_mask,
+                COUNT(f.transaction_id)::INT AS tx_count
+            FROM fact_transactions f
+            JOIN dim_account a ON f.account_id = a.account_id
+            WHERE f.user_id = :uid
+            GROUP BY a.account_id, a.account_name, a.bank_name, a.account_number_mask
+            ORDER BY tx_count DESC, a.account_id ASC
+        """),
+        {"uid": uid},
+    ).mappings().all()
+
     return {
         "user_id": uid,
         "categories": [dict(c) for c in categories],
         "sources": [dict(s) for s in sources],
+        "accounts": [dict(a) for a in accounts],
     }
 
 
@@ -362,6 +430,7 @@ def export_transactions_csv(
     direction: Optional[str] = Query(default=None),
     source_type: Optional[str] = Query(default=None),
     category_id: Optional[int] = Query(default=None, ge=1),
+    account_id: Optional[int] = Query(default=None, ge=1),
     date_from: Optional[str] = Query(default=None),
     date_to: Optional[str] = Query(default=None),
     search: Optional[str] = Query(default=None),
@@ -379,6 +448,7 @@ def export_transactions_csv(
         direction=direction,
         source_type=source_type,
         category_id=category_id,
+        account_id=account_id,
         date_from=date_from,
         date_to=date_to,
         search=search,

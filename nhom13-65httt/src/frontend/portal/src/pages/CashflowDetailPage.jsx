@@ -6,6 +6,7 @@ import {
   ArrowLeftRight,
   ArrowRight,
   ArrowUpRight,
+  Building2,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -58,6 +59,7 @@ export default function CashflowDetailPage() {
   // Bộ lọc (hỗ trợ mở sẵn từ ?source=CSV sau khi upload sao kê)
   const [sourceType, setSourceType] = useState(searchParams.get('source') || '')
   const [direction, setDirection] = useState(searchParams.get('direction') || '')
+  const [accountId, setAccountId] = useState(searchParams.get('account_id') || '')
   const [categoryId, setCategoryId] = useState('')
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
@@ -72,6 +74,11 @@ export default function CashflowDetailPage() {
   // Dữ liệu
   const [items, setItems] = useState([])
   const [summary, setSummary] = useState({
+    current_balance: null,
+    current_balance_as_of: null,
+    current_balance_account: null,
+    current_balance_bank: null,
+    account_balances: [],
     total_income: 0,
     total_expense: 0,
     net_cashflow: 0,
@@ -82,6 +89,7 @@ export default function CashflowDetailPage() {
   const [pagination, setPagination] = useState({ page: 1, page_size: 20, total_items: 0, total_pages: 1 })
   const [categories, setCategories] = useState([])
   const [sourceStats, setSourceStats] = useState([])
+  const [accounts, setAccounts] = useState([])
   const [loading, setLoading] = useState(true)
   const [exporting, setExporting] = useState(false)
 
@@ -99,13 +107,14 @@ export default function CashflowDetailPage() {
     }
   }, [searchParams])
 
-  // Tải metadata danh mục & thống kê nguồn
+  // Tải metadata danh mục, tài khoản ngân hàng & thống kê nguồn
   useEffect(() => {
     api
       .get('/transactions/categories')
       .then((res) => {
         setCategories(res.data.categories || [])
         setSourceStats(res.data.sources || [])
+        setAccounts(res.data.accounts || [])
       })
       .catch((err) => console.error(err))
   }, [])
@@ -123,13 +132,26 @@ export default function CashflowDetailPage() {
       }
       if (sourceType) params.source_type = sourceType
       if (direction) params.direction = direction
+      if (accountId) params.account_id = accountId
       if (categoryId) params.category_id = categoryId
       if (dateFrom) params.date_from = dateFrom
       if (dateTo) params.date_to = dateTo
       if (appliedSearch) params.search = appliedSearch
       return params
     },
-    [sourceType, direction, categoryId, dateFrom, dateTo, appliedSearch, onlyAnomalies, includeInternal, sortBy, page]
+    [
+      sourceType,
+      direction,
+      accountId,
+      categoryId,
+      dateFrom,
+      dateTo,
+      appliedSearch,
+      onlyAnomalies,
+      includeInternal,
+      sortBy,
+      page,
+    ]
   )
 
   const fetchTransactions = useCallback(async () => {
@@ -159,6 +181,7 @@ export default function CashflowDetailPage() {
   const handleResetFilters = () => {
     setSourceType('')
     setDirection('')
+    setAccountId('')
     setCategoryId('')
     setDateFrom('')
     setDateTo('')
@@ -240,8 +263,18 @@ export default function CashflowDetailPage() {
   }
 
   const hasActiveFilters = Boolean(
-    sourceType || direction || categoryId || dateFrom || dateTo || appliedSearch || onlyAnomalies || !includeInternal
+    sourceType ||
+      direction ||
+      accountId ||
+      categoryId ||
+      dateFrom ||
+      dateTo ||
+      appliedSearch ||
+      onlyAnomalies ||
+      !includeInternal
   )
+  const accountBalances = summary.account_balances || []
+  const isMultiAccountView = !accountId && accounts.length > 1
 
   return (
     <div className="space-y-6">
@@ -283,11 +316,11 @@ export default function CashflowDetailPage() {
         </div>
       </div>
 
-      {/* 5 Thẻ tổng hợp: Số dư hiện tại (Hero Estonian Blue) + 4 chỉ số dòng tiền theo bộ lọc */}
+      {/* 5 Thẻ tổng hợp: Tổng số dư hiện tại (Hero Estonian Blue) + 4 chỉ số dòng tiền theo bộ lọc */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div className="bg-estonia-blue text-white p-5 rounded-limestone border border-estonia-blue">
           <div className="flex items-center justify-between text-xs font-semibold text-estonia-parnu mb-2">
-            <span>SỐ DƯ HIỆN TẠI</span>
+            <span>{accountId ? 'SỐ DƯ TÀI KHOẢN' : accountBalances.length > 1 ? 'TỔNG SỐ DƯ HIỆN TẠI' : 'SỐ DƯ HIỆN TẠI'}</span>
             <Wallet className="w-4 h-4 text-estonia-narva" />
           </div>
           <div className="font-display text-2xl font-bold text-white tabular-nums-vnd">
@@ -355,6 +388,93 @@ export default function CashflowDetailPage() {
         </div>
       </div>
 
+      {/* Dải số dư chi tiết từng Tài khoản Ngân hàng (nhấp để lọc nhanh theo tài khoản) */}
+      {accounts.length > 0 && (
+        <div className="bg-boulder-ehakivi p-4 rounded-limestone border border-boulder-hellamaa">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-boulder-mustkivi">
+              <Building2 className="w-4 h-4 text-estonia-blue" />
+              Số dư theo từng tài khoản ngân hàng ({accounts.length})
+            </span>
+            {accountId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setAccountId('')
+                  setPage(1)
+                }}
+                className="text-xs font-semibold text-estonia-blue hover:text-estonia-paldiski"
+              >
+                Xem gộp tất cả tài khoản
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                setAccountId('')
+                setPage(1)
+              }}
+              className={`px-4 py-2.5 rounded-xl border text-left transition-colors ${
+                !accountId
+                  ? 'bg-estonia-parnu/60 border-estonia-blue text-boulder-mustkivi'
+                  : 'bg-boulder-pahkla/60 border-boulder-hellamaa text-boulder-majakivi hover:border-estonia-blue'
+              }`}
+            >
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-estonia-blue">Tất cả tài khoản</div>
+              <div className="font-display font-bold text-sm text-boulder-mustkivi tabular-nums-vnd mt-0.5">
+                {accounts.reduce((acc, a) => acc + Number(a.tx_count || 0), 0).toLocaleString('vi-VN')} giao dịch
+              </div>
+            </button>
+
+            {accounts.map((acc) => {
+              const balInfo = accountBalances.find((b) => b.account_id === acc.account_id)
+              const selected = String(acc.account_id) === String(accountId)
+              return (
+                <button
+                  key={acc.account_id}
+                  type="button"
+                  onClick={() => {
+                    setAccountId(selected ? '' : String(acc.account_id))
+                    setPage(1)
+                  }}
+                  className={`px-4 py-2.5 rounded-xl border text-left transition-colors ${
+                    selected
+                      ? 'bg-estonia-blue border-estonia-blue text-white'
+                      : 'bg-boulder-ehakivi border-boulder-hellamaa text-boulder-mustkivi hover:border-estonia-blue'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 text-xs font-semibold">
+                    <span>{acc.bank_name}</span>
+                    {acc.account_number_mask && acc.account_number_mask !== 'N/A' && (
+                      <span
+                        className={`font-mono text-[11px] ${
+                          selected ? 'text-estonia-parnu' : 'text-boulder-kabelikivi'
+                        }`}
+                      >
+                        {acc.account_number_mask}
+                      </span>
+                    )}
+                  </div>
+                  <div
+                    className={`font-display font-bold text-sm tabular-nums-vnd mt-0.5 ${
+                      selected ? 'text-white' : 'text-estonia-blue'
+                    }`}
+                  >
+                    {balInfo ? formatVnd(balInfo.balance) : `${acc.tx_count} GD`}
+                  </div>
+                  <div className={`text-[10px] font-mono ${selected ? 'text-estonia-parnu' : 'text-boulder-kabelikivi'}`}>
+                    {balInfo?.balance_as_of ? `Đến ${formatDateVN(balInfo.balance_as_of)} • ` : ''}
+                    {acc.tx_count} GD
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Thanh bộ lọc đa chiều */}
       <div className="bg-boulder-ehakivi p-5 rounded-limestone border border-boulder-hellamaa space-y-4">
         {/* Hàng 1: Tìm kiếm + Chiều dòng tiền */}
@@ -399,8 +519,28 @@ export default function CashflowDetailPage() {
           </div>
         </div>
 
-        {/* Hàng 2: Nguồn nạp, Danh mục, Khoảng ngày, Sắp xếp & Toggles */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-3 border-t border-boulder-pahkla">
+        {/* Hàng 2: Tài khoản ngân hàng, Nguồn nạp, Danh mục, Khoảng ngày, Sắp xếp */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-3 border-t border-boulder-pahkla">
+          <div>
+            <label className="block text-[11px] font-semibold text-boulder-kabelikivi mb-1">Tài khoản ngân hàng</label>
+            <select
+              value={accountId}
+              onChange={(e) => {
+                setAccountId(e.target.value)
+                setPage(1)
+              }}
+              className="w-full px-3 py-2 text-xs font-medium border border-boulder-hellamaa rounded-xl bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue"
+            >
+              <option value="">Tất cả tài khoản</option>
+              {accounts.map((a) => (
+                <option key={a.account_id} value={a.account_id}>
+                  {a.bank_name}
+                  {a.account_number_mask && a.account_number_mask !== 'N/A' ? ` (${a.account_number_mask})` : ''} • {a.tx_count} GD
+                </option>
+              ))}
+            </select>
+          </div>
+
           <div>
             <label className="block text-[11px] font-semibold text-boulder-kabelikivi mb-1">Nguồn dữ liệu</label>
             <select
@@ -649,9 +789,19 @@ export default function CashflowDetailPage() {
                         </td>
 
                         <td className="px-4 py-3 text-right whitespace-nowrap font-mono font-semibold text-boulder-mustkivi tabular-nums-vnd">
-                          {tx.balance_after !== null && tx.balance_after !== undefined
-                            ? formatVnd(tx.balance_after)
-                            : '—'}
+                          <div>
+                            {tx.balance_after !== null && tx.balance_after !== undefined
+                              ? formatVnd(tx.balance_after)
+                              : '—'}
+                          </div>
+                          {isMultiAccountView && (
+                            <div className="text-[10px] font-normal text-boulder-kabelikivi">
+                              {tx.bank_name}
+                              {tx.account_number_mask && tx.account_number_mask !== 'N/A'
+                                ? ` ${tx.account_number_mask}`
+                                : ''}
+                            </div>
+                          )}
                         </td>
 
                         <td className="px-4 py-3 whitespace-nowrap">

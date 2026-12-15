@@ -50,12 +50,24 @@ def test_list_transactions_binds_jwt_user_id_and_computes_net_cashflow():
         "anomaly_count": 1,
     }
     balance_res = MagicMock()
-    balance_res.mappings.return_value.first.return_value = {
-        "current_balance": 488671.0,
-        "balance_as_of": "2026-11-20",
-        "balance_account": "Tài khoản MBBank",
-        "balance_bank": "MBBank",
-    }
+    balance_res.mappings.return_value.all.return_value = [
+        {
+            "account_id": 2,
+            "account_name": "MB Bank Quân Đội",
+            "bank_name": "MBBank",
+            "account_number_mask": "****0000",
+            "balance": 1115522.0,
+            "balance_as_of": "2026-12-15",
+        },
+        {
+            "account_id": 6,
+            "account_name": "Tài khoản VCB (****4663)",
+            "bank_name": "VCB",
+            "account_number_mask": "****4663",
+            "balance": 5000000.0,
+            "balance_as_of": "2026-12-10",
+        },
+    ]
     items_res = MagicMock()
     items_res.mappings.return_value.all.return_value = [
         {
@@ -106,8 +118,9 @@ def test_list_transactions_binds_jwt_user_id_and_computes_net_cashflow():
         assert resp.status_code == 200
         body = resp.json()
         assert body["user_id"] == 9
-        assert body["summary"]["current_balance"] == 488671.0
-        assert body["summary"]["current_balance_as_of"] == "2026-11-20"
+        assert body["summary"]["current_balance"] == 6115522.0
+        assert body["summary"]["current_balance_as_of"] == "2026-12-15"
+        assert len(body["summary"]["account_balances"]) == 2
         assert body["summary"]["total_income"] == 10000000.0
         assert body["summary"]["total_expense"] == 3500000.0
         assert body["summary"]["net_cashflow"] == 6500000.0
@@ -187,3 +200,28 @@ def test_export_csv_returns_utf8_bom_and_headers():
         assert "****6868" in resp.text
     finally:
         app.dependency_overrides.clear()
+
+
+def test_csv_parser_detects_multiple_vietnamese_banks_and_account_masks():
+    import pandas as pd
+    from ingestion.statement_parser.csv_parser import StatementTabularParser
+
+    df_bidv = pd.DataFrame([
+        ["NGÂN HÀNG TMCP ĐẦU TƯ VÀ PHÁT TRIỂN VIỆT NAM (BIDV)", "", ""],
+        ["Số tài khoản: 2151000998877", "", ""],
+        ["Ngày giao dịch", "Phát sinh nợ", "Số dư"],
+    ])
+    bank, mask, h_idx = StatementTabularParser._detect_bank_and_header(df_bidv)
+    assert bank == "BIDV"
+    assert mask == "****8877"
+    assert h_idx == 2
+
+    df_acb = pd.DataFrame([
+        ["SAO KÊ TÀI KHOẢN NGÂN HÀNG Á CHÂU", "", ""],
+        ["Account No: 1882994455", "", ""],
+        ["Transaction Date", "Amount", "Balance"],
+    ])
+    bank2, mask2, h_idx2 = StatementTabularParser._detect_bank_and_header(df_acb)
+    assert bank2 == "ACB"
+    assert mask2 == "****4455"
+    assert h_idx2 == 2
