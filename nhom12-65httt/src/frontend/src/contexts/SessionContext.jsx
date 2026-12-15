@@ -14,6 +14,18 @@ function getOrCreateSessionId() {
   return id;
 }
 
+function clearBiChatHistory() {
+  try {
+    Object.keys(sessionStorage).forEach((k) => {
+      if (k.startsWith('smartrent_bi_chat_')) {
+        sessionStorage.removeItem(k);
+      }
+    });
+  } catch {
+    // Bỏ qua nếu trình duyệt chặn sessionStorage
+  }
+}
+
 export function SessionProvider({ children }) {
   const queryClient = useQueryClient();
   const [sessionId] = useState(getOrCreateSessionId);
@@ -44,6 +56,7 @@ export function SessionProvider({ children }) {
         .catch(() => {
           localStorage.removeItem('smartrent_token');
           localStorage.removeItem('smartrent_user');
+          clearBiChatHistory();
           setUser(null);
           clearPersonalCaches();
         });
@@ -52,6 +65,7 @@ export function SessionProvider({ children }) {
 
   useEffect(() => {
     const handleExpired = () => {
+      clearBiChatHistory();
       setUser(null);
       setSessionNotice('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.');
       clearPersonalCaches();
@@ -71,6 +85,7 @@ export function SessionProvider({ children }) {
   const logout = () => {
     localStorage.removeItem('smartrent_token');
     localStorage.removeItem('smartrent_user');
+    clearBiChatHistory();
     setSessionNotice('');
     setUser(null);
     queryClient.clear();
