@@ -167,7 +167,7 @@ export function parseImportedPriceRows(rows, hotels, months, sourceName = 'impor
       const date =
         rawDate instanceof Date
           ? rawDate.toISOString().slice(0, 10)
-          : String(rawDate || '2025-01-15').trim();
+          : String(rawDate || '2026-01-15').trim();
       const hotel = hotels.find((item) => item.name.toLowerCase() === hotelName.toLowerCase());
       const price =
         typeof rawPrice === 'number'
