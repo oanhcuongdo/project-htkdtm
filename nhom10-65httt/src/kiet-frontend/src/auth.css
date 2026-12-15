@@ -1,0 +1,264 @@
+.auth-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: #64738a;
+  font-size: 13px;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at top left, #eaf0ff, transparent 40%), #f5f7fb;
+}
+
+.auth-card {
+  width: min(430px, 100%);
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  box-shadow: 0 16px 50px #17294112;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 30px;
+}
+
+.auth-brand > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.auth-brand b {
+  font: 800 17px Manrope, sans-serif;
+  color: #172941;
+}
+
+.auth-brand b span {
+  color: #3268e9;
+}
+
+.auth-brand small {
+  color: #8495ad;
+  font-size: 8px;
+  letter-spacing: 1.55px;
+}
+
+.auth-heading h1 {
+  margin: 0 0 7px;
+  color: #1c2d45;
+  font: 700 23px Manrope, sans-serif;
+}
+
+.auth-heading p {
+  margin: 0 0 20px;
+  color: #8994a4;
+  font-size: 11px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 15px;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 6px;
+  color: #68778d;
+  font-size: 10px;
+}
+
+.auth-form label > small {
+  color: #929cac;
+  font-size: 9px;
+}
+
+.auth-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid #e3e8f0;
+  border-radius: 6px;
+  color: #8994a4;
+}
+
+.auth-input:focus-within {
+  border-color: #9fb6ee;
+  box-shadow: 0 0 0 3px #3268e914;
+}
+
+.auth-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #344258;
+  background: transparent;
+  font-size: 11px;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 3px;
+}
+
+.auth-switch,
+.auth-public-link {
+  display: block;
+  margin: 17px 0 0;
+  color: #8994a4;
+  text-align: center;
+  font-size: 10px;
+}
+
+.auth-switch a,
+.auth-public-link {
+  color: #3268e9;
+}
+
+.auth-public-link {
+  margin-top: 12px;
+}
+
+.auth-error,
+.auth-message {
+  margin: 0 0 14px;
+  padding: 10px 11px;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.auth-error {
+  color: #a53d3d;
+  background: #fff0f0;
+  border: 1px solid #f3d0d0;
+}
+
+.auth-message {
+  color: #24785f;
+  background: #eef9f4;
+  border: 1px solid #d4eee2;
+}
+
+.app-auth-error {
+  margin-top: -12px;
+}
+
+.auth-header-actions,
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-logout {
+  margin-left: 4px;
+}
+
+.hotel-card-link {
+  display: block;
+}
+
+.hotel-admin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 0 12px 12px;
+}
+
+.hotel-admin-actions .button {
+  height: 28px;
+  font-size: 9px;
+}
+
+.hotel-editor {
+  max-height: min(90vh, 760px);
+  overflow: auto;
+}
+
+.hotel-editor .auth-error {
+  margin-bottom: 0;
+}
+
+.access-denied {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 36px 16px;
+  text-align: center;
+}
+
+.access-denied > svg {
+  color: #d39b29;
+}
+
+.access-denied h2 {
+  margin: 0;
+  color: #293950;
+  font: 700 15px Manrope, sans-serif;
+}
+
+.access-denied p {
+  margin: 0 0 7px;
+  color: #8994a4;
+  font-size: 10px;
+}
+
+.table-wrap select {
+  min-height: 28px;
+  padding: 0 7px;
+  border: 1px solid #e3e8f0;
+  border-radius: 5px;
+  background: #fff;
+  color: #45556c;
+  font-size: 10px;
+}
+
+.estimate-badge {
+  display: inline-flex;
+  width: fit-content;
+  margin: 3px 0 7px;
+  padding: 4px 7px;
+  border: 1px solid #f1d8a8;
+  border-radius: 999px;
+  color: #825a13;
+  background: #fff8e9;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.estimate-notice {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #f1d8a8;
+  border-radius: 7px;
+  color: #765314;
+  background: #fff8e9;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .auth-card {
+    padding: 23px 20px;
+  }
+
+  .auth-header-actions {
+    gap: 5px;
+  }
+
+  .auth-header-actions .button {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+}
