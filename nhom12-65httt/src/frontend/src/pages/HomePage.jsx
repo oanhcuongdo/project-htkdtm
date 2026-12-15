@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { BookmarkCheck, Grid2X2, List, MapPin, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { BookmarkCheck, ChevronDown, ChevronUp, Grid2X2, List, MapPin, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { EmptyState } from '../components/common/EmptyState';
 import { ListingSkeleton } from '../components/common/ListingSkeleton';
@@ -33,6 +33,7 @@ export function HomePage() {
   const [naturalError, setNaturalError] = useState('');
   const [naturalNotice, setNaturalNotice] = useState('');
   const [filterError, setFilterError] = useState('');
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const lastHistoryKey = useRef('');
   useEffect(() => {
     const saved = location.state?.filters;
@@ -136,42 +137,132 @@ export function HomePage() {
     }
   };
 
+  const advancedFilterCount = [
+    filters.min_price,
+    filters.max_price,
+    filters.min_area,
+    filters.max_area,
+    filters.amenities.length > 0 ? '1' : '',
+    filters.radius_km,
+  ].filter(Boolean).length;
+
   return (
-    <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#134E4A] via-[#0F766E] to-[#0369A1] px-6 py-8 text-white shadow-sm sm:px-9 sm:py-10">
+    <div className="space-y-5">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#134E4A] via-[#0F766E] to-[#0369A1] px-5 py-6 text-white shadow-sm sm:px-8 sm:py-7">
         <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full border-[36px] border-white/10" />
-        <div className="relative max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold"><Search className="h-3.5 w-3.5" /> SMARTRENT · HÀ NỘI</span>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Tìm nơi ở phù hợp với bạn</h1>
-          <p className="mt-2 max-w-xl text-sm text-teal-50 sm:text-base">Lọc theo ngân sách, vị trí và tiện nghi. So sánh nhanh những căn phòng phù hợp nhất.</p>
+        <div className="relative max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold"><Search className="h-3.5 w-3.5" /> SMARTRENT · HÀ NỘI</span>
+            {naturalProvider && <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-white">{naturalProvider === 'gemini' ? 'Gemini AI' : 'Phân tích thông minh'}</span>}
+          </div>
+          <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Tìm nơi ở phù hợp với bạn</h1>
+          <p className="mt-1.5 max-w-2xl text-sm text-teal-50">Mô tả nhu cầu bằng tiếng Việt tự nhiên hoặc dùng bộ lọc bên dưới để tìm và so sánh phòng phù hợp.</p>
+
+          <form onSubmit={applyNaturalSearch} className="mt-4">
+            <label htmlFor="natural-search" className="sr-only">Tìm bằng ngôn ngữ tự nhiên</label>
+            <div className="flex flex-col gap-2 rounded-2xl bg-white/12 p-2 backdrop-blur-xs sm:flex-row sm:items-center">
+              <div className="relative flex-1">
+                <Sparkles className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-teal-100" />
+                <input
+                  id="natural-search"
+                  value={naturalQuery}
+                  onChange={(e) => setNaturalQuery(e.target.value)}
+                  placeholder="Vd: Phòng dưới 5 triệu ở Cầu Giấy, có điều hòa và WC riêng..."
+                  className="min-h-11 w-full rounded-xl bg-white px-3.5 pl-10 text-sm text-slate-800 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-teal-300"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={parsingNatural || !naturalQuery.trim()}
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#134E4A] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0D3B38] disabled:cursor-wait disabled:opacity-60"
+              >
+                <Sparkles className="h-4 w-4" />
+                {parsingNatural ? 'Đang phân tích…' : 'Phân tích & tìm'}
+              </button>
+            </div>
+            {naturalError && <p role="alert" className="mt-2 rounded-lg bg-rose-950/60 px-3 py-1.5 text-xs font-medium text-rose-100">{naturalError}</p>}
+            {naturalNotice && <p role="status" className="mt-2 rounded-lg bg-amber-950/40 px-3 py-1.5 text-xs font-medium text-amber-100">{naturalNotice}</p>}
+          </form>
         </div>
       </section>
 
-      <form onSubmit={applyNaturalSearch} className="rounded-2xl border border-teal-200 bg-gradient-to-r from-teal-50 to-white p-4 sm:p-5">
-        <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white"><Sparkles className="h-4 w-4" /></div>
-          <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><label htmlFor="natural-search" className="text-sm font-bold text-[#134E4A]">Tìm bằng ngôn ngữ tự nhiên</label>{naturalProvider && <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-teal-800 ring-1 ring-teal-100">{naturalProvider === 'gemini' ? 'Gemini AI' : 'Phân tích thông minh'}</span>}</div><p className="mt-0.5 text-xs text-slate-500">Ví dụ: “Phòng dưới 5 triệu ở Cầu Giấy, có điều hòa và WC riêng”</p><div className="mt-3 flex flex-col gap-2 sm:flex-row"><input id="natural-search" value={naturalQuery} onChange={(e) => setNaturalQuery(e.target.value)} placeholder="Mô tả phòng bạn đang tìm..." className="min-h-11 min-w-0 flex-1 rounded-xl border border-teal-100 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-600" /><button type="submit" disabled={parsingNatural || !naturalQuery.trim()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 disabled:cursor-wait disabled:opacity-60"><Sparkles className="h-4 w-4" />{parsingNatural ? 'Đang phân tích…' : 'Phân tích & tìm'}</button></div>{naturalError && <p role="alert" className="mt-2 text-xs font-medium text-rose-700">{naturalError}</p>}{naturalNotice && <p role="status" className="mt-2 text-xs font-medium text-amber-800">{naturalNotice}</p>}</div>
-        </div>
-      </form>
-
       <SmartRecommendationSection limit={3} collapsible showFullPageLink showBreakdownByDefault={false} />
 
-      <form onSubmit={apply} className="rounded-3xl border border-teal-100 bg-white p-5 shadow-xs sm:p-6">
-        <div className="mb-4 flex items-center gap-2 text-sm font-bold text-[#134E4A]"><SlidersHorizontal className="h-4 w-4 text-[#0F766E]" /> Bộ lọc tìm kiếm</div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="sm:col-span-2"><span className="mb-1 block text-xs font-semibold text-slate-600">Từ khóa</span><input value={draft.q} onChange={(e) => update('q', e.target.value)} placeholder="Tên phòng, đường, phường..." className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-teal-600" /></label>
-          <label><span className="mb-1 block text-xs font-semibold text-slate-600">Quận / huyện</span><input value={draft.district} onChange={(e) => update('district', e.target.value)} placeholder="Ví dụ: Cầu Giấy" className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-teal-600" /></label>
-          <label><span className="mb-1 block text-xs font-semibold text-slate-600">Loại phòng</span><select value={draft.property_type} onChange={(e) => update('property_type', e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="">Tất cả loại phòng</option><option value="phong_tro">Phòng trọ / nhà trọ</option><option value="chung_cu_mini">Chung cư mini</option><option value="nha_nguyen_can">Nhà nguyên căn</option><option value="ktx_sleepbox">KTX / Sleepbox</option><option value="can_ho">Căn hộ</option></select></label>
-          {[["min_price", "Giá từ (₫/tháng)"], ["max_price", "Giá đến (₫/tháng)"], ["min_area", "Diện tích từ (m²)"], ["max_area", "Diện tích đến (m²)"]].map(([key, label]) => <label key={key}><span className="mb-1 block text-xs font-semibold text-slate-600">{label}</span><input type="number" min="0" value={draft[key]} onChange={(e) => update(key, e.target.value)} placeholder="Không giới hạn" className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-teal-600" /></label>)}
+      <form onSubmit={apply} className="rounded-3xl border border-teal-100 bg-white p-4 shadow-xs sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#134E4A]">
+            <SlidersHorizontal className="h-4 w-4 text-[#0F766E]" /> Bộ lọc tìm kiếm
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowAdvancedFilters((v) => !v)}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#134E4A] transition hover:bg-teal-50"
+          >
+            {showAdvancedFilters ? 'Thu gọn lọc nâng cao' : `Lọc nâng cao${advancedFilterCount > 0 ? ` (${advancedFilterCount})` : ''}`}
+            {showAdvancedFilters ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          </button>
         </div>
-        <div className="mt-4"><span className="mb-2 block text-xs font-semibold text-slate-600">Tiện nghi</span><div className="flex flex-wrap gap-2">{AMENITIES.map(([key, label]) => <button key={key} type="button" onClick={() => toggleAmenity(key)} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${draft.amenities.includes(key) ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-200 text-slate-600 hover:border-teal-500'}`}>{label}</button>)}</div></div>
-        <details className="mt-4 rounded-xl bg-slate-50 px-3 py-2.5">
-          <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-semibold text-slate-600"><MapPin className="h-4 w-4 text-teal-700" /> Tìm trong bán kính quanh tọa độ</summary>
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3"><label className="text-xs text-slate-600">Vĩ độ<input type="number" step="any" value={draft.lat} onChange={(e) => update('lat', e.target.value)} placeholder="21.0285" className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" /></label><label className="text-xs text-slate-600">Kinh độ<input type="number" step="any" value={draft.lon} onChange={(e) => update('lon', e.target.value)} placeholder="105.8542" className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" /></label><label className="text-xs text-slate-600">Bán kính (km)<input type="number" min="0.1" max="50" step="0.1" value={draft.radius_km} onChange={(e) => update('radius_km', e.target.value)} placeholder="3" className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" /></label></div>
-          <button type="button" onClick={() => setDraft((current) => ({ ...current, lat: '21.0285', lon: '105.8542', radius_km: current.radius_km || '3' }))} className="mt-3 rounded-lg border border-teal-100 bg-white px-3 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-50">Dùng tâm Hà Nội · 3 km</button>
-        </details>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+          <label className="lg:col-span-5">
+            <span className="mb-1 block text-xs font-semibold text-slate-600">Từ khóa</span>
+            <input value={draft.q} onChange={(e) => update('q', e.target.value)} placeholder="Tên phòng, đường, phường..." className="min-h-10 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-teal-600" />
+          </label>
+          <label className="lg:col-span-3">
+            <span className="mb-1 block text-xs font-semibold text-slate-600">Quận / huyện</span>
+            <input value={draft.district} onChange={(e) => update('district', e.target.value)} placeholder="Ví dụ: Cầu Giấy" className="min-h-10 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-teal-600" />
+          </label>
+          <label className="lg:col-span-2">
+            <span className="mb-1 block text-xs font-semibold text-slate-600">Loại phòng</span>
+            <select value={draft.property_type} onChange={(e) => update('property_type', e.target.value)} className="min-h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+              <option value="">Tất cả loại phòng</option>
+              <option value="phong_tro">Phòng trọ / nhà trọ</option>
+              <option value="chung_cu_mini">Chung cư mini</option>
+              <option value="nha_nguyen_can">Nhà nguyên căn</option>
+              <option value="ktx_sleepbox">KTX / Sleepbox</option>
+              <option value="can_ho">Căn hộ</option>
+            </select>
+          </label>
+          <div className="flex items-center gap-2 lg:col-span-2">
+            <button type="submit" className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F766E] px-4 py-2 text-sm font-bold text-white shadow-xs hover:bg-[#115E59]">
+              <Search className="h-4 w-4" /> Tìm phòng
+            </button>
+            {activeFilters.length > 0 && (
+              <button type="button" onClick={reset} title="Xóa bộ lọc" className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                Xóa
+              </button>
+            )}
+          </div>
+        </div>
+
+        {showAdvancedFilters && (
+          <div className="mt-4 space-y-4 border-t border-slate-100 pt-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[["min_price", "Giá từ (₫/tháng)"], ["max_price", "Giá đến (₫/tháng)"], ["min_area", "Diện tích từ (m²)"], ["max_area", "Diện tích đến (m²)"]].map(([key, label]) => (
+                <label key={key}>
+                  <span className="mb-1 block text-xs font-semibold text-slate-600">{label}</span>
+                  <input type="number" min="0" value={draft[key]} onChange={(e) => update(key, e.target.value)} placeholder="Không giới hạn" className="min-h-10 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-teal-600" />
+                </label>
+              ))}
+            </div>
+            <div>
+              <span className="mb-2 block text-xs font-semibold text-slate-600">Tiện nghi</span>
+              <div className="flex flex-wrap gap-2">
+                {AMENITIES.map(([key, label]) => (
+                  <button key={key} type="button" onClick={() => toggleAmenity(key)} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${draft.amenities.includes(key) ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-200 text-slate-600 hover:border-teal-500'}`}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <details className="rounded-xl bg-slate-50 px-3 py-2.5">
+              <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-semibold text-slate-600"><MapPin className="h-4 w-4 text-teal-700" /> Tìm trong bán kính quanh tọa độ</summary>
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3"><label className="text-xs text-slate-600">Vĩ độ<input type="number" step="any" value={draft.lat} onChange={(e) => update('lat', e.target.value)} placeholder="21.0285" className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" /></label><label className="text-xs text-slate-600">Kinh độ<input type="number" step="any" value={draft.lon} onChange={(e) => update('lon', e.target.value)} placeholder="105.8542" className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" /></label><label className="text-xs text-slate-600">Bán kính (km)<input type="number" min="0.1" max="50" step="0.1" value={draft.radius_km} onChange={(e) => update('radius_km', e.target.value)} placeholder="3" className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" /></label></div>
+              <button type="button" onClick={() => setDraft((current) => ({ ...current, lat: '21.0285', lon: '105.8542', radius_km: current.radius_km || '3' }))} className="mt-3 rounded-lg border border-teal-100 bg-white px-3 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-50">Dùng tâm Hà Nội · 3 km</button>
+            </details>
+          </div>
+        )}
         {filterError && <p role="alert" className="mt-3 rounded-xl bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700">{filterError}</p>}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><button type="button" onClick={reset} className="text-sm font-medium text-slate-500 hover:text-teal-700">Xóa bộ lọc</button><button type="submit" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0F766E] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#115E59]"><Search className="h-4 w-4" /> Tìm phòng</button></div>
       </form>
 
       {activeFilters.length > 0 && <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-teal-100 bg-white/80 px-4 py-3"><span className="mr-1 text-xs font-semibold text-slate-500">Đang lọc:</span>{activeFilters.map(([label, value, key]) => <button key={key} type="button" onClick={() => { const cleared = { ...filters, [key]: key === 'amenities' ? [] : '' }; setFilters(cleared); setDraft((current) => ({ ...current, [key]: key === 'amenities' ? [] : '' })); setActiveSearchLabel(''); setPage(1); }} className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800 transition hover:bg-teal-100"><span className="text-teal-600">{label}:</span><span>{value}</span><X className="h-3 w-3" /></button>)}</div>}

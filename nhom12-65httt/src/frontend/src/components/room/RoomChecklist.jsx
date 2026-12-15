@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import {
   ClipboardCheck,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   RotateCcw
 } from 'lucide-react';
 
@@ -68,6 +70,7 @@ export default function RoomChecklist({ factId }) {
   );
 
   const [storageError, setStorageError] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   // ==========================================
   // TU DONG LUU TRANG THAI CHECKLIST
@@ -150,37 +153,31 @@ export default function RoomChecklist({ factId }) {
 
       {/* TIEU DE */}
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <ClipboardCheck className="h-6 w-6 shrink-0 text-teal-700" />
+          <div>
+            <h2 className="text-lg font-bold text-[#134E4A]">
+              Checklist đi xem phòng
+            </h2>
+            <p className="text-xs text-slate-500">
+              {storageError
+                ? 'Không thể lưu checklist trên trình duyệt.'
+                : 'Lưu tự động trên trình duyệt · Đánh dấu tiêu chí đã kiểm tra trực tiếp.'}
+            </p>
+          </div>
+        </div>
 
-        <ClipboardCheck className="h-6 w-6 shrink-0 text-teal-700" />
-
-        <h2 className="text-lg font-bold text-[#134E4A]">
-          Checklist đi xem phòng
-        </h2>
-
+        <button
+          type="button"
+          onClick={() => setExpanded(prev => !prev)}
+          aria-expanded={expanded}
+          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-3.5 py-2 text-xs font-semibold text-[#134E4A] transition hover:bg-teal-100 sm:text-sm"
+        >
+          {expanded ? 'Thu gọn chi tiết' : `Mở checklist (${CHECKLIST_TOTAL} tiêu chí)`}
+          {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+        </button>
       </div>
-
-      <p className="mt-3 text-sm leading-6 text-slate-500">
-        Đánh dấu những nội dung bạn đã kiểm tra trực tiếp
-        trước khi quyết định thuê phòng.
-      </p>
-
-      {/* TRANG THAI LUU DU LIEU */}
-
-      <p
-        role="status"
-        className={`mt-3 text-xs ${
-          storageError
-            ? 'text-amber-700'
-            : 'text-teal-700'
-        }`}
-      >
-
-        {storageError
-          ? 'Không thể lưu checklist. Trạng thái có thể bị mất khi tải lại trang.'
-          : 'Checklist được lưu tự động trên trình duyệt này.'}
-
-      </p>
 
       {/* TIEN DO TONG THE */}
 
@@ -245,7 +242,9 @@ export default function RoomChecklist({ factId }) {
 
       {/* DANH SACH NHOM TIEU CHI */}
 
-      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
+      {expanded && (
+        <>
+          <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
 
         {CHECKLIST_GROUPS.map(group => {
 
@@ -412,18 +411,20 @@ export default function RoomChecklist({ factId }) {
 
       </div>
 
-      {/* LUU Y */}
+          {/* LUU Y */}
 
-      <div className="mt-4 rounded-xl bg-slate-50 p-4">
+          <div className="mt-4 rounded-xl bg-slate-50 p-4">
 
-        <p className="text-xs leading-5 text-slate-500">
-          Việc đánh dấu chỉ xác nhận bạn đã kiểm tra nội dung,
-          không đồng nghĩa phòng đã đáp ứng yêu cầu của tiêu chí.
-          Hãy cân nhắc kết quả kiểm tra thực tế trước khi quyết định
-          thuê phòng hoặc đặt cọc.
-        </p>
+            <p className="text-xs leading-5 text-slate-500">
+              Việc đánh dấu chỉ xác nhận bạn đã kiểm tra nội dung,
+              không đồng nghĩa phòng đã đáp ứng yêu cầu của tiêu chí.
+              Hãy cân nhắc kết quả kiểm tra thực tế trước khi quyết định
+              thuê phòng hoặc đặt cọc.
+            </p>
 
-      </div>
+          </div>
+        </>
+      )}
 
     </section>
   );

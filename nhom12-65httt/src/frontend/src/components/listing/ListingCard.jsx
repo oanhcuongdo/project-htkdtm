@@ -73,7 +73,7 @@ export function ListingCard({
 
           <Link
             to={`/listings/${listing.fact_id}`}
-            className="line-clamp-2 text-[15px] font-bold leading-snug text-[#134E4A] transition-colors hover:text-[#0369A1]"
+            className={`block text-[15px] font-bold leading-snug text-[#134E4A] transition-colors hover:text-[#0369A1] line-clamp-2 ${compact ? '' : 'min-h-[2.625rem]'}`}
           >
             {listing.title}
           </Link>

@@ -95,7 +95,6 @@ export function DetailPage() {
                   listing={listing}
                 />
               </div>
-              {listing.description && <div className="mt-5"><h2 className="font-semibold text-slate-800">Mô tả</h2><p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-600">{listing.description}</p></div>}
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
               <span className="text-xs text-slate-500">Người đăng: {listing.poster_name || 'Chưa cập nhật'}</span>
@@ -113,6 +112,13 @@ export function DetailPage() {
           </div>
         </div>
       </article>
+
+      {listing.description && (
+        <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <h2 className="text-base font-bold text-[#134E4A]">Mô tả chi tiết</h2>
+          <p className="mt-2.5 whitespace-pre-line text-sm leading-6 text-slate-600">{listing.description}</p>
+        </section>
+      )}
       
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
 

@@ -183,7 +183,7 @@ export default function ReportButton({ listing }) {
   // ==========================================
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
 
       {/* NUT BAO CAO */}
 
@@ -196,7 +196,7 @@ export default function ReportButton({ listing }) {
           pending ||
           reported
         }
-        className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition ${
+        className={`inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-xl border px-4 py-2 text-sm font-semibold transition ${
           reported
             ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
             : 'border-red-200 bg-white text-red-700 hover:bg-red-50'
