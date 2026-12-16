@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sparkles, Send, RotateCcw, Copy, Check, Bot, User,
@@ -102,6 +102,12 @@ function FormattedAiReport({ content }) {
   );
 }
 
+const THINKING_STEPS = [
+  'Đang đọc dữ liệu khách sạn và snapshot giá...',
+  'Đang phân tích chỉ số KPI, mùa vụ & xu hướng...',
+  'Đang tổng hợp nhận xét và đề xuất...',
+];
+
 export default function AiInsightsPanel({ role = 'user' }) {
   const { session } = useAuth();
   const { hotels, cities, priceRecords, performanceRecords } = useHotelData();
@@ -111,8 +117,20 @@ export default function AiInsightsPanel({ role = 'user' }) {
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [thinkingStep, setThinkingStep] = useState(0);
   const [copiedId, setCopiedId] = useState(null);
   const threadEndRef = useRef(null);
+
+  useEffect(() => {
+    if (!loading) {
+      setThinkingStep(0);
+      return undefined;
+    }
+    const timer = window.setInterval(() => {
+      setThinkingStep((step) => (step + 1) % THINKING_STEPS.length);
+    }, 550);
+    return () => window.clearInterval(timer);
+  }, [loading]);
 
   const canUseGemini = Boolean(session?.access_token);
 
@@ -166,7 +184,11 @@ export default function AiInsightsPanel({ role = 'user' }) {
     setMessages((prev) => [...prev, userMsg]);
     setQuestion('');
     setLoading(true);
+    window.setTimeout(() => {
+      threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 40);
 
+    const startedAt = Date.now();
     try {
       let reply = null;
 
@@ -184,16 +206,17 @@ export default function AiInsightsPanel({ role = 'user' }) {
             table: null,
             source: 'gemini',
           };
-        } catch (err) {
-          // Tự động fallback sang BI Copilot Engine để không gián đoạn trải nghiệm
-          const fallback = answerBiQuestionLocally(promptText, copilotContext, role);
-          reply = {
-            ...fallback,
-            fallbackNote: 'Đã tự động chuyển sang phân tích trực tiếp trên dữ liệu bằng BI Engine.',
-          };
+        } catch {
+          // Tự động chuyển sang BI Engine cục bộ khi dịch vụ ngoài chưa phản hồi
+          reply = answerBiQuestionLocally(promptText, copilotContext, role);
         }
       } else {
         reply = answerBiQuestionLocally(promptText, copilotContext, role);
+      }
+
+      const elapsed = Date.now() - startedAt;
+      if (elapsed < 1650) {
+        await new Promise((resolve) => window.setTimeout(resolve, 1650 - elapsed));
       }
 
       setMessages((prev) => [
@@ -391,7 +414,14 @@ export default function AiInsightsPanel({ role = 'user' }) {
             {loading && (
               <div className="copilot-msg copilot-msg-assistant">
                 <div className="copilot-msg-avatar"><Bot size={14} /></div>
-                <div className="copilot-ai-bubble copilot-typing">Đang tổng hợp dữ liệu và phân tích...</div>
+                <div className="copilot-ai-bubble copilot-typing" role="status" aria-live="polite">
+                  <div className="copilot-thinking-head">
+                    <Sparkles size={14} className="copilot-thinking-icon" />
+                    <span>Đang suy nghĩ</span>
+                    <span className="copilot-thinking-dots" aria-hidden="true"><i /><i /><i /></span>
+                  </div>
+                  <small className="copilot-thinking-step">{THINKING_STEPS[thinkingStep]}</small>
+                </div>
               </div>
             )}
             <div ref={threadEndRef} />
