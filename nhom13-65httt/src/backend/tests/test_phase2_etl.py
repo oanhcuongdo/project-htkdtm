@@ -1,4 +1,5 @@
 from datetime import datetime
+import pytest
 from rapidfuzz.distance import JaroWinkler
 from ingestion.email_collector.parsers import parse_bank_email
 from ingestion.telegram_bot.ocr_engine import ReceiptOCREngine
@@ -11,6 +12,12 @@ def test_normalizer_preserves_explicit_transfer_direction():
 
     assert amount == -125000
     assert direction == "TRANSFER"
+
+
+@pytest.mark.parametrize("direction", ["UNKNOWN", "", "income"])
+def test_normalizer_rejects_unknown_transaction_direction(direction):
+    with pytest.raises(ValueError, match="Chiều giao dịch không hợp lệ"):
+        DataNormalizer.normalize_amount_and_direction(125000, direction, False)
 
 
 def test_parse_vcb_email():

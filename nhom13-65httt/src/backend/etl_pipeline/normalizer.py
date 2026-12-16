@@ -98,6 +98,9 @@ class DataNormalizer:
 
     @staticmethod
     def normalize_amount_and_direction(amount: float, direction: str, is_internal: bool):
+        if direction not in {"INCOME", "EXPENSE", "TRANSFER"}:
+            raise ValueError(f"Chiều giao dịch không hợp lệ: {direction!r}")
+
         abs_val = abs(float(amount))
         if is_internal:
             return -abs_val, "TRANSFER"
