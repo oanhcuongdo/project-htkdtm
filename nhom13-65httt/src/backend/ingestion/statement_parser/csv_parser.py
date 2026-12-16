@@ -195,8 +195,13 @@ class StatementTabularParser:
         counterparty_acc_col = find_column("tài khoản", "account")
         counterparty_bank_col = find_column("ngân hàng đối tác", "remitter bank")
 
+        if date_col is None:
+            raise ValueError("Không tìm thấy cột ngày giao dịch trong file sao kê.")
+        if not any((debit_col, credit_col, amount_col)):
+            raise ValueError("Không tìm thấy cột số tiền giao dịch trong file sao kê.")
+
         for idx, row in df.iterrows():
-            raw_date = row.get(date_col) if date_col else None
+            raw_date = row.get(date_col)
             if pd.isna(raw_date) or not str(raw_date).strip():
                 continue
 
