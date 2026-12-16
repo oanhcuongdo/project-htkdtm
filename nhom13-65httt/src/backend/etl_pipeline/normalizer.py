@@ -136,6 +136,8 @@ class DataNormalizer:
         abs_val = abs(float(amount))
         if is_internal:
             return -abs_val, "TRANSFER"
+        if direction == "TRANSFER":
+            return -abs_val, "TRANSFER"
         if direction == "INCOME":
             return abs_val, "INCOME"
         return -abs_val, "EXPENSE"

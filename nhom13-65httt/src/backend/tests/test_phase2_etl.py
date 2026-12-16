@@ -3,6 +3,14 @@ from rapidfuzz.distance import JaroWinkler
 from ingestion.email_collector.parsers import parse_bank_email
 from ingestion.telegram_bot.ocr_engine import ReceiptOCREngine
 from etl_pipeline.cleaner import DataCleaner
+from etl_pipeline.normalizer import DataNormalizer
+
+
+def test_normalizer_preserves_explicit_transfer_direction():
+    amount, direction = DataNormalizer.normalize_amount_and_direction(125000, "TRANSFER", False)
+
+    assert amount == -125000
+    assert direction == "TRANSFER"
 
 
 def test_parse_vcb_email():
