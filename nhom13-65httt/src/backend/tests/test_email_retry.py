@@ -1,6 +1,8 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
+import pytest
+
 import ingestion.email_collector.imap_client as imap_client
 from ingestion.models import RawTransactionDTO
 
@@ -83,3 +85,9 @@ def test_mark_etl_failed_updates_staged_email_status(monkeypatch):
     query, params = executed[0]
     assert "SET parsed_status = 'FAILED'" in query
     assert params == {"msg_id": "message-1", "err": "database unavailable"}
+
+
+@pytest.mark.parametrize("limit", [0, -1])
+def test_email_fetch_rejects_non_positive_limit(limit):
+    with pytest.raises(ValueError, match="Giới hạn email phải là số nguyên dương"):
+        imap_client.IMAPEmailCollector().fetch_recent_emails(limit)

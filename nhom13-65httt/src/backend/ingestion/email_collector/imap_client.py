@@ -64,6 +64,8 @@ class IMAPEmailCollector:
 
     def fetch_recent_emails(self, limit: int = 50) -> List[Tuple[str, str, str, str, str, datetime]]:
         """Kết nối hộp thư và lấy danh sách email gần nhất."""
+        if limit < 1:
+            raise ValueError("Giới hạn email phải là số nguyên dương.")
         if not self.is_configured():
             logger.info("IMAP chưa được cấu hình thông tin thật; bỏ qua bước poll hộp thư trực tiếp.")
             return []
