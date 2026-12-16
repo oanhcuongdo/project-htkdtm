@@ -1,0 +1,55 @@
+from contextlib import contextmanager
+from datetime import datetime, timezone
+
+import ingestion.email_collector.imap_client as imap_client
+from ingestion.models import RawTransactionDTO
+
+
+def test_email_with_failed_parse_can_be_reprocessed(monkeypatch):
+    class Result:
+        def __init__(self, row):
+            self.row = row
+
+        def first(self):
+            return self.row
+
+    class Session:
+        status = None
+
+        def execute(self, query, params):
+            query_text = str(query)
+            if self.status is None:
+                self.status = params["status"]
+                return Result((1,))
+            if self.status == "FAILED" and "WHERE stg_raw_emails.parsed_status = 'FAILED'" in query_text:
+                self.status = params["status"]
+                return Result((1,))
+            return Result(None)
+
+    session = Session()
+
+    @contextmanager
+    def get_session():
+        yield session
+
+    dto = RawTransactionDTO(
+        bank_name="VCB",
+        transaction_time=datetime(2026, 12, 16, 10, 0, tzinfo=timezone.utc),
+        amount=-1000,
+        direction="EXPENSE",
+        raw_description="Coffee",
+        source_type="EMAIL",
+    )
+    monkeypatch.setattr(imap_client, "get_db_session", get_session)
+    monkeypatch.setattr(imap_client, "parse_bank_email", lambda *_: None)
+
+    raw_email = ("message-1", "alerts@vcb.com.vn", "Balance update", "", "text", datetime.now(timezone.utc))
+    collector = imap_client.IMAPEmailCollector()
+
+    assert collector.process_raw_emails([raw_email]) == []
+    assert session.status == "FAILED"
+
+    monkeypatch.setattr(imap_client, "parse_bank_email", lambda *_: dto)
+
+    assert collector.process_raw_emails([raw_email]) == [dto]
+    assert session.status == "PARSED"

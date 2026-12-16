@@ -2,6 +2,7 @@ import email
 import imaplib
 import logging
 import os
+import re
 from datetime import datetime
 from email.header import decode_header
 from typing import List, Tuple
@@ -25,6 +26,24 @@ def _decode_mime_header(header_val: str) -> str:
         else:
             result.append(part)
     return "".join(result)
+
+
+def _parse_received_at(date_header: str, fetch_response: bytes) -> datetime:
+    try:
+        received_at = email.utils.parsedate_to_datetime(date_header)
+    except (TypeError, ValueError):
+        received_at = None
+    if received_at is not None and received_at.tzinfo is not None:
+        return received_at
+
+    match = re.search(rb'INTERNALDATE "([^"]+)"', fetch_response, re.IGNORECASE)
+    if match is None:
+        raise ValueError("Email không có Date hợp lệ hoặc IMAP INTERNALDATE.")
+
+    try:
+        return datetime.strptime(match.group(1).decode("ascii"), "%d-%b-%Y %H:%M:%S %z")
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise ValueError("IMAP INTERNALDATE không hợp lệ.") from exc
 
 
 class IMAPEmailCollector:
@@ -60,7 +79,7 @@ class IMAPEmailCollector:
 
             msg_ids = messages[0].split()[-limit:]
             for msg_id in msg_ids:
-                res, msg_data = mail.fetch(msg_id, "(RFC822)")
+                res, msg_data = mail.fetch(msg_id, "(RFC822 INTERNALDATE)")
                 if res != "OK":
                     continue
                 msg = email.message_from_bytes(msg_data[0][1])
@@ -70,9 +89,14 @@ class IMAPEmailCollector:
                 subject = _decode_mime_header(msg.get("Subject", ""))
                 date_str = msg.get("Date", "")
                 try:
-                    received_at = email.utils.parsedate_to_datetime(date_str)
-                except Exception:
-                    received_at = datetime.now()
+                    received_at = _parse_received_at(date_str, msg_data[0][0])
+                except ValueError as exc:
+                    logger.warning(
+                        "Bỏ qua email %s do không có thời điểm nhận hợp lệ: %s",
+                        message_id,
+                        exc,
+                    )
+                    continue
 
                 body_html = ""
                 body_text = ""
@@ -123,7 +147,10 @@ class IMAPEmailCollector:
                     text("""
                         INSERT INTO stg_raw_emails (message_id, sender, subject, body_html, body_text, received_at, parsed_status, error_message)
                         VALUES (:msg_id, :sender, :subj, :html, :txt, :recv, :status, :err)
-                        ON CONFLICT (message_id) DO NOTHING
+                        ON CONFLICT (message_id) DO UPDATE
+                        SET parsed_status = EXCLUDED.parsed_status,
+                            error_message = EXCLUDED.error_message
+                        WHERE stg_raw_emails.parsed_status = 'FAILED'
                         RETURNING id
                     """),
                     {
