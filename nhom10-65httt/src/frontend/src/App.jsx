@@ -57,7 +57,7 @@ const ESTIMATED_FIELD_LABELS = {
   rating: 'điểm đánh giá',
   room_types: 'loại phòng',
 };
-const showEstimateLabels = import.meta.env.PROD;
+const showEstimateLabels = false;
 const displaySource = (source) =>
   showEstimateLabels || !source?.startsWith('ƯỚC TÍNH') ? source : '—';
 const HOME_NAV = { label: 'Trang tổng quan', path: '/', icon: LayoutDashboard };
@@ -999,7 +999,7 @@ function PriceAnomalyAnalysis() {
               <td>{money(item.benchmark)} ₫</td>
               <td><span className={`anomaly-pill ${item.direction}`}>{item.deviationPercent > 0 ? '+' : ''}{item.deviationPercent}% · {item.direction === 'high' ? 'cao' : 'thấp'}</span></td>
               <td>{item.peerCount} khách sạn</td>
-              <td>{item.sourceUrl ? <a className="anomaly-source" href={item.sourceUrl} target="_blank" rel="noreferrer">Xem nguồn</a> : item.source || '—'}</td>
+              <td>{item.sourceUrl ? <a className="anomaly-source" href={item.sourceUrl} target="_blank" rel="noreferrer">Xem nguồn</a> : displaySource(item.source) || '—'}</td>
             </tr>
           ))}</tbody>
         </table>

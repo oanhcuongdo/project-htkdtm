@@ -25,9 +25,9 @@ export async function analyzeHotelPerformance(metrics = [], question = '') {
   try {
     result = await response.json();
   } catch {
-    throw new Error('Gemini proxy trả về phản hồi không hợp lệ.');
+    throw new Error('Dịch vụ AI trả về phản hồi không hợp lệ.');
   }
-  if (!response.ok) throw new Error(result?.error || `Lỗi AI proxy (HTTP ${response.status}).`);
+  if (!response.ok) throw new Error(result?.error || `Không thể kết nối dịch vụ AI (HTTP ${response.status}).`);
   if (typeof result?.reply !== 'string' || !result.reply.trim()) {
     throw new Error('AI không trả về nội dung phân tích.');
   }

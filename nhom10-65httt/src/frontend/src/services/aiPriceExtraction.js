@@ -61,15 +61,13 @@ export async function requestAiExtraction({ image, mimeType, text, hotel, channe
       body: JSON.stringify(image ? { image, mimeType, hotel, channel, stayDate } : { text, hotel, channel, stayDate }),
     });
   } catch {
-    throw new Error('Không kết nối được backend AI. Hãy chạy "npm run ai:server" trong src/backend.');
+    throw new Error('Dịch vụ AI đọc giá hiện chưa khả dụng. Vui lòng thử lại sau.');
   }
   let result;
   try {
     result = await response.json();
   } catch {
-    throw new Error(response.status === 404 || response.status === 502 || response.status === 504
-      ? 'Không kết nối được backend AI. Hãy chạy "npm run ai:server" trong src/backend.'
-      : 'Backend AI trả về phản hồi không hợp lệ.');
+    throw new Error('Dịch vụ AI đọc giá hiện chưa khả dụng hoặc trả về dữ liệu không hợp lệ.');
   }
   if (!response.ok) throw new Error(result?.error || `Lỗi AI (HTTP ${response.status}).`);
   return { hotel: result.hotel || '', rows: Array.isArray(result.rows) ? result.rows : [], warnings: result.warnings || [] };

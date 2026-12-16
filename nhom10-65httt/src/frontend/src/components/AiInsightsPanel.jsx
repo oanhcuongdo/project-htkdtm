@@ -189,7 +189,7 @@ export default function AiInsightsPanel({ role = 'user' }) {
           const fallback = answerBiQuestionLocally(promptText, copilotContext, role);
           reply = {
             ...fallback,
-            fallbackNote: `Gemini proxy chưa khả dụng (${err.message}). Đã tự động phân tích bằng BI Engine trên dữ liệu trực tiếp.`,
+            fallbackNote: 'Đã tự động chuyển sang phân tích trực tiếp trên dữ liệu bằng BI Engine.',
           };
         }
       } else {
@@ -284,7 +284,7 @@ export default function AiInsightsPanel({ role = 'user' }) {
             className={engineMode === 'gemini' ? 'active' : ''}
             onClick={() => setEngineMode('gemini')}
             disabled={!canUseGemini}
-            title={canUseGemini ? 'Gọi Gemini qua backend (tự động fallback nếu backend tắt)' : 'Đăng nhập để dùng Gemini'}
+            title={canUseGemini ? 'Phân tích nâng cao bằng Gemini AI' : 'Đăng nhập để dùng Gemini AI'}
           >
             Gemini AI
           </button>
