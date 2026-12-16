@@ -227,10 +227,13 @@ def test_sepay_webhook_rejects_invalid_key_and_accepts_valid_key():
         app.dependency_overrides.pop(get_db, None)
 
 
-def test_deduplicator_never_merges_opposite_sign_or_distinct_reference_codes():
+def test_deduplicator_uses_strict_reference_code_first_and_fuzzy_only_when_missing():
     """
-    Hồi quy: Giao dịch +50.000 đ (FT26350989905206) và -50.000 đ (FT26350087908805)
-    cách nhau 4 phút KHÔNG bao giờ được gộp trùng bởi quy tắc fuzzy.
+    Hồi quy:
+    1. Khi có `reference_code` (VD: FT26350989905206): chỉ kiểm tra trùng theo mã giao dịch,
+       nếu chưa có trong DB -> trả False ngay, không chạy fuzzy tránh gộp nhầm giao dịch khác mã.
+    2. Khi trùng `reference_code` (kể cả khác hoa/thường) -> trả True (`EXACT_REF_CODE`).
+    3. Khi KHÔNG có `reference_code` (VD: ảnh hóa đơn giấy OCR) -> mới chạy fuzzy đúng chiều & số tiền.
     """
     from datetime import datetime, timedelta, timezone
     from etl_pipeline.deduplicator import DeduplicationEngine
@@ -250,19 +253,23 @@ def test_deduplicator_never_merges_opposite_sign_or_distinct_reference_codes():
             return self._all
 
     class _FakeSession:
-        def __init__(self, rows):
-            self.rows = rows
+        def __init__(self, first_row=None, rows=None):
+            self.first_row = first_row
+            self.rows = rows or []
             self.queries = []
 
         def execute(self, query, params):
             sql = str(query)
             self.queries.append((sql, params))
-            if "reference_code = :ref_code" in sql:
-                return _FakeResult(first_row=None)
+            if "UPPER(TRIM(reference_code))" in sql:
+                return _FakeResult(first_row=self.first_row)
             return _FakeResult(all_rows=self.rows)
 
-    # Trường hợp 1: Kiểm tra SQL bắt buộc so sánh đúng dấu f.amount = :exact_amt (không dùng ABS)
-    db1 = _FakeSession(rows=[])
+    # Trường hợp 1: Có mã giao dịch mới -> chỉ chạy 1 query EXACT_REF_CODE, không chạy fuzzy
+    db1 = _FakeSession(
+        first_row=None,
+        rows=[(876, "THIEU QUANG GIA BAO chuyen tien", "MBCT THIEU QUANG GIA BAO chuyen tien", "FT26350087908805")],
+    )
     is_dup, _, _, _ = DeduplicationEngine.check_duplicate(
         db=db1,
         account_id=2,
@@ -273,30 +280,30 @@ def test_deduplicator_never_merges_opposite_sign_or_distinct_reference_codes():
         user_id=1,
     )
     assert is_dup is False
-    fuzzy_sql, fuzzy_params = db1.queries[1]
-    assert "f.amount = :exact_amt" in fuzzy_sql
-    assert fuzzy_params["exact_amt"] == 50000.0
+    assert len(db1.queries) == 1
+    assert "UPPER(TRIM(reference_code))" in db1.queries[0][0]
 
-    # Trường hợp 2: Cùng chiều & cùng số tiền nhưng 2 mã tham chiếu FT khác nhau -> KHÔNG gộp trùng
-    db2 = _FakeSession(
-        rows=[(876, "THIEU QUANG GIA BAO chuyen tien", "MBCT THIEU QUANG GIA BAO chuyen tien", "FT26350087908805")]
-    )
-    is_dup2, _, _, _ = DeduplicationEngine.check_duplicate(
+    # Trường hợp 2: Trùng mã giao dịch -> EXACT_REF_CODE
+    db2 = _FakeSession(first_row=(876,))
+    is_dup2, master_id2, rule2, score2 = DeduplicationEngine.check_duplicate(
         db=db2,
         account_id=2,
         amount=-50000.0,
         tx_time=tx_time,
-        reference_code="FT26350989905206",
+        reference_code="  ft26350087908805  ",
         clean_description="THIEU QUANG GIA BAO chuyen tien",
         user_id=1,
     )
-    assert is_dup2 is False
+    assert is_dup2 is True
+    assert master_id2 == 876
+    assert rule2 == "EXACT_REF_CODE"
+    assert score2 == 1.0
 
-    # Trường hợp 3: 1 nguồn không có reference_code (VD: OCR biên lai) + cùng dấu & nội dung khớp -> VẪN gộp trùng bình thường
+    # Trường hợp 3: Thiếu reference_code (hóa đơn giấy OCR) -> chạy fuzzy đúng dấu `f.amount = :exact_amt`
     db3 = _FakeSession(
         rows=[(876, "THIEU QUANG GIA BAO chuyen tien", "MBCT THIEU QUANG GIA BAO chuyen tien", "FT26350087908805")]
     )
-    is_dup3, master_id, rule, _ = DeduplicationEngine.check_duplicate(
+    is_dup3, master_id3, rule3, _ = DeduplicationEngine.check_duplicate(
         db=db3,
         account_id=2,
         amount=-50000.0,
@@ -306,6 +313,8 @@ def test_deduplicator_never_merges_opposite_sign_or_distinct_reference_codes():
         user_id=1,
     )
     assert is_dup3 is True
-    assert master_id == 876
-    assert rule == "FUZZY_TIME_AMOUNT_NAME"
+    assert master_id3 == 876
+    assert rule3 == "FUZZY_TIME_AMOUNT_NAME"
+    assert "f.amount = :exact_amt" in db3.queries[0][0]
+    assert db3.queries[0][1]["exact_amt"] == -50000.0
 

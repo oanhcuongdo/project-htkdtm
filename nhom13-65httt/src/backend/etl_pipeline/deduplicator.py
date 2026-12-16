@@ -7,10 +7,14 @@ from sqlalchemy.orm import Session
 
 class DeduplicationEngine:
     """
-    Động cơ khử trùng lặp đa nguồn theo đúng đặc tả Đề cương:
-    1. Quy tắc 1 (EXACT_REF_CODE): Trùng mã tham chiếu ngân hàng trên cùng tài khoản.
-    2. Quy tắc 2 (FUZZY_TIME_AMOUNT_NAME): Cùng tài khoản, bằng số tiền, chênh lệch thời gian <= 10 phút,
-       và độ tương đồng nội dung / đối tác >= 0.8 theo Jaro-Winkler.
+    Động cơ khử trùng lặp đa nguồn ưu tiên tuyệt đối mã giao dịch ngân hàng:
+    1. Quy tắc 1 (EXACT_REF_CODE — Ưu tiên tuyệt đối): Khi giao dịch có mã tham chiếu (`reference_code`,
+       VD: FT26350989905206), chỉ khử trùng theo chính xác mã giao dịch trên cùng (user_id, account_id),
+       không phân biệt hoa/thường và khoảng trắng thừa. Nếu mã giao dịch mới chưa tồn tại -> chấp nhận
+       luôn (không chạy so mờ để tránh gộp nhầm 2 giao dịch thật khác mã).
+    2. Quy tắc 2 (FUZZY_TIME_AMOUNT_NAME — Dự phòng khi thiếu mã giao dịch): Chỉ áp dụng cho nguồn
+       không có `reference_code` (như ảnh hóa đơn giấy OCR) dựa trên cùng (user, tài khoản, chiều & số tiền),
+       chênh lệch thời gian <= 10 phút và độ tương đồng Jaro-Winkler >= 0.80.
     """
 
     SIMILARITY_THRESHOLD = 0.80
@@ -30,26 +34,27 @@ class DeduplicationEngine:
         """
         Trả về (is_duplicate, master_transaction_id, applied_rule, similarity_score).
         """
-        # 1. Quy tắc 1: Khớp chính xác theo mã tham chiếu ngân hàng (reference_code) trên cùng user
-        if reference_code and reference_code.strip():
+        incoming_ref = (reference_code or "").strip()
+
+        # 1. Quy tắc 1: Khử trùng chính xác theo mã giao dịch ngân hàng (reference_code)
+        if incoming_ref:
             exact_row = db.execute(
                 text("""
                     SELECT transaction_id
                     FROM fact_transactions
-                    WHERE user_id = :uid AND account_id = :acc_id AND reference_code = :ref_code
+                    WHERE user_id = :uid
+                      AND account_id = :acc_id
+                      AND UPPER(TRIM(reference_code)) = UPPER(:ref_code)
                     LIMIT 1
                 """),
-                {"uid": user_id, "acc_id": account_id, "ref_code": reference_code.strip()},
+                {"uid": user_id, "acc_id": account_id, "ref_code": incoming_ref},
             ).first()
             if exact_row:
                 return True, int(exact_row[0]), "EXACT_REF_CODE", 1.0
+            # Đã có mã giao dịch ngân hàng hợp lệ và chưa từng xuất hiện -> chắc chắn là giao dịch mới
+            return False, None, None, 0.0
 
-        # 2. Quy tắc 2: Khớp gần đúng theo (user, tài khoản, CÙNG CHIỀU & SỐ TIỀN, thời gian +-10 phút, Jaro-Winkler >= 0.8)
-        # Lưu ý:
-        # - Không được dùng ABS(f.amount) vì 1 giao dịch +50.000 đ (Thu) và 1 giao dịch -50.000 đ (Chi) cách nhau vài phút là 2 GD khác nhau.
-        # - Nếu cả 2 bản ghi đều có mã tham chiếu ngân hàng (reference_code) khác nhau (VD: FT...8805 vs FT...5206),
-        #   tuyệt đối KHÔNG gộp trùng mờ (chỉ dùng fuzzy khi ít nhất 1 nguồn thiếu mã tham chiếu như OCR biên lai).
-        incoming_ref = (reference_code or "").strip()
+        # 2. Quy tắc 2 (chỉ chạy khi giao dịch KHÔNG có mã reference_code, VD: hóa đơn giấy OCR)
         candidates = db.execute(
             text("""
                 SELECT f.transaction_id, f.clean_description, f.raw_description, f.reference_code
@@ -72,10 +77,6 @@ class DeduplicationEngine:
         for cand in candidates:
             cand_id = int(cand[0])
             cand_desc = (cand[1] or cand[2] or "").lower().strip()
-            cand_ref = (cand[3] or "").strip() if len(cand) > 3 else ""
-
-            if incoming_ref and cand_ref and incoming_ref.upper() != cand_ref.upper():
-                continue
 
             # Tính điểm tương đồng Jaro-Winkler
             score = JaroWinkler.similarity(target_text, cand_desc)
