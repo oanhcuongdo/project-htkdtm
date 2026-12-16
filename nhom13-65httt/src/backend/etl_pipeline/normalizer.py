@@ -1,3 +1,4 @@
+import math
 from datetime import datetime, timezone, timedelta
 from typing import Optional
 from sqlalchemy import text
@@ -101,7 +102,13 @@ class DataNormalizer:
         if direction not in {"INCOME", "EXPENSE", "TRANSFER"}:
             raise ValueError(f"Chiều giao dịch không hợp lệ: {direction!r}")
 
-        abs_val = abs(float(amount))
+        try:
+            abs_val = abs(float(amount))
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Số tiền giao dịch không hợp lệ: {amount!r}") from exc
+        if not math.isfinite(abs_val) or abs_val == 0:
+            raise ValueError("Số tiền giao dịch phải hữu hạn và khác 0.")
+
         if is_internal:
             return -abs_val, "TRANSFER"
         if direction == "TRANSFER":

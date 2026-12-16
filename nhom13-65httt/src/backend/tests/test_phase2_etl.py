@@ -20,6 +20,12 @@ def test_normalizer_rejects_unknown_transaction_direction(direction):
         DataNormalizer.normalize_amount_and_direction(125000, direction, False)
 
 
+@pytest.mark.parametrize("amount", [0, float("nan"), float("inf"), float("-inf")])
+def test_normalizer_rejects_zero_or_non_finite_amounts(amount):
+    with pytest.raises(ValueError, match="Số tiền giao dịch phải hữu hạn và khác 0"):
+        DataNormalizer.normalize_amount_and_direction(amount, "EXPENSE", False)
+
+
 def test_parse_vcb_email():
     dto = parse_bank_email(
         sender="VCBDigibank@vietcombank.com.vn",
