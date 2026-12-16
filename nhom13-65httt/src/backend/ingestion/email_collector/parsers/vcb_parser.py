@@ -36,7 +36,7 @@ class VCBEmailParser(BankEmailParser):
 
         # Số tài khoản
         acc_match = re.search(r"(?:Tài khoản|Tai khoan|TK)\s*[:\-]?\s*([*\d]{4,20})", text, re.IGNORECASE)
-        acc_mask = f"****{acc_match.group(1)[-4:]}" if acc_match else "****1234"
+        acc_mask = f"****{acc_match.group(1)[-4:]}" if acc_match else None
 
         # Mã tham chiếu
         ref_match = re.search(r"(?:Mã GD|Ma GD|Số tham chiếu|Ref)\s*[:\-]?\s*([A-Za-z0-9._-]+)", text, re.IGNORECASE)

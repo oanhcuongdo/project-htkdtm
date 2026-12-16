@@ -33,7 +33,7 @@ class MBBankEmailParser(BankEmailParser):
             return None
 
         acc_match = re.search(r"(?:TK|Tài khoản)\s*[:\-]?\s*([*\d]{4,20})", text, re.IGNORECASE)
-        acc_mask = f"****{acc_match.group(1)[-4:]}" if acc_match else "****5678"
+        acc_mask = f"****{acc_match.group(1)[-4:]}" if acc_match else None
 
         ref_match = re.search(r"(FT\d{10,20}|Ma GD\s*[:\-]?\s*[A-Za-z0-9]+)", text, re.IGNORECASE)
         ref_code = ref_match.group(1).split(":")[-1].strip() if ref_match else None

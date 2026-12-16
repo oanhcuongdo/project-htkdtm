@@ -44,7 +44,7 @@ class TechcombankEmailParser(BankEmailParser):
 
         return RawTransactionDTO(
             bank_name=self.bank_name,
-            account_number_mask="****0000",
+            account_number_mask=None,
             transaction_time=tx_time,
             amount=amount,
             direction=direction,
