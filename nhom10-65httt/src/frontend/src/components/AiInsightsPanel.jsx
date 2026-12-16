@@ -128,7 +128,7 @@ export default function AiInsightsPanel({ role = 'user' }) {
     }
     const timer = window.setInterval(() => {
       setThinkingStep((step) => (step + 1) % THINKING_STEPS.length);
-    }, 650);
+    }, 550);
     return () => window.clearInterval(timer);
   }, [loading]);
 
@@ -215,8 +215,8 @@ export default function AiInsightsPanel({ role = 'user' }) {
       }
 
       const elapsed = Date.now() - startedAt;
-      if (elapsed < 950) {
-        await new Promise((resolve) => window.setTimeout(resolve, 950 - elapsed));
+      if (elapsed < 1650) {
+        await new Promise((resolve) => window.setTimeout(resolve, 1650 - elapsed));
       }
 
       setMessages((prev) => [
