@@ -65,8 +65,8 @@ class DataQualityChecker:
         # Luật 4: Không trùng lặp khóa nghiệp vụ (reference_code trên cùng account_id)
         dup_ref_count = db.execute(
             text("""
-                SELECT COUNT(*) FROM (
-                    SELECT account_id, reference_code
+                SELECT COALESCE(SUM(duplicate_count), 0) FROM (
+                    SELECT account_id, reference_code, COUNT(*) AS duplicate_count
                     FROM fact_transactions
                     WHERE reference_code IS NOT NULL AND TRIM(reference_code) != ''
                     GROUP BY account_id, reference_code
