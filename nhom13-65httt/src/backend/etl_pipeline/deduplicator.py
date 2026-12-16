@@ -44,20 +44,25 @@ class DeduplicationEngine:
             if exact_row:
                 return True, int(exact_row[0]), "EXACT_REF_CODE", 1.0
 
-        # 2. Quy tắc 2: Khớp gần đúng theo (user, tài khoản, số tiền, thời gian +-10 phút, Jaro-Winkler >= 0.8)
+        # 2. Quy tắc 2: Khớp gần đúng theo (user, tài khoản, CÙNG CHIỀU & SỐ TIỀN, thời gian +-10 phút, Jaro-Winkler >= 0.8)
+        # Lưu ý:
+        # - Không được dùng ABS(f.amount) vì 1 giao dịch +50.000 đ (Thu) và 1 giao dịch -50.000 đ (Chi) cách nhau vài phút là 2 GD khác nhau.
+        # - Nếu cả 2 bản ghi đều có mã tham chiếu ngân hàng (reference_code) khác nhau (VD: FT...8805 vs FT...5206),
+        #   tuyệt đối KHÔNG gộp trùng mờ (chỉ dùng fuzzy khi ít nhất 1 nguồn thiếu mã tham chiếu như OCR biên lai).
+        incoming_ref = (reference_code or "").strip()
         candidates = db.execute(
             text("""
-                SELECT f.transaction_id, f.clean_description, f.raw_description
+                SELECT f.transaction_id, f.clean_description, f.raw_description, f.reference_code
                 FROM fact_transactions f
                 WHERE f.user_id = :uid
                   AND f.account_id = :acc_id
-                  AND ABS(f.amount) = :abs_amt
+                  AND f.amount = :exact_amt
                   AND f.created_at BETWEEN :start_time AND :end_time
             """),
             {
                 "uid": user_id,
                 "acc_id": account_id,
-                "abs_amt": abs(amount),
+                "exact_amt": float(amount),
                 "start_time": tx_time - timedelta(minutes=cls.TIME_WINDOW_MINUTES),
                 "end_time": tx_time + timedelta(minutes=cls.TIME_WINDOW_MINUTES),
             },
@@ -67,6 +72,10 @@ class DeduplicationEngine:
         for cand in candidates:
             cand_id = int(cand[0])
             cand_desc = (cand[1] or cand[2] or "").lower().strip()
+            cand_ref = (cand[3] or "").strip() if len(cand) > 3 else ""
+
+            if incoming_ref and cand_ref and incoming_ref.upper() != cand_ref.upper():
+                continue
 
             # Tính điểm tương đồng Jaro-Winkler
             score = JaroWinkler.similarity(target_text, cand_desc)

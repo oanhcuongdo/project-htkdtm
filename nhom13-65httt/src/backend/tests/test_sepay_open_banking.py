@@ -225,3 +225,87 @@ def test_sepay_webhook_rejects_invalid_key_and_accepts_valid_key():
             mock_etl.assert_called_once()
     finally:
         app.dependency_overrides.pop(get_db, None)
+
+
+def test_deduplicator_never_merges_opposite_sign_or_distinct_reference_codes():
+    """
+    Hồi quy: Giao dịch +50.000 đ (FT26350989905206) và -50.000 đ (FT26350087908805)
+    cách nhau 4 phút KHÔNG bao giờ được gộp trùng bởi quy tắc fuzzy.
+    """
+    from datetime import datetime, timedelta, timezone
+    from etl_pipeline.deduplicator import DeduplicationEngine
+
+    vn_tz = timezone(timedelta(hours=7))
+    tx_time = datetime(2026, 12, 16, 4, 54, 0, tzinfo=vn_tz)
+
+    class _FakeResult:
+        def __init__(self, first_row=None, all_rows=None):
+            self._first = first_row
+            self._all = all_rows or []
+
+        def first(self):
+            return self._first
+
+        def fetchall(self):
+            return self._all
+
+    class _FakeSession:
+        def __init__(self, rows):
+            self.rows = rows
+            self.queries = []
+
+        def execute(self, query, params):
+            sql = str(query)
+            self.queries.append((sql, params))
+            if "reference_code = :ref_code" in sql:
+                return _FakeResult(first_row=None)
+            return _FakeResult(all_rows=self.rows)
+
+    # Trường hợp 1: Kiểm tra SQL bắt buộc so sánh đúng dấu f.amount = :exact_amt (không dùng ABS)
+    db1 = _FakeSession(rows=[])
+    is_dup, _, _, _ = DeduplicationEngine.check_duplicate(
+        db=db1,
+        account_id=2,
+        amount=50000.0,
+        tx_time=tx_time,
+        reference_code="FT26350989905206",
+        clean_description="THIEU QUANG GIA BAO chuyen tien",
+        user_id=1,
+    )
+    assert is_dup is False
+    fuzzy_sql, fuzzy_params = db1.queries[1]
+    assert "f.amount = :exact_amt" in fuzzy_sql
+    assert fuzzy_params["exact_amt"] == 50000.0
+
+    # Trường hợp 2: Cùng chiều & cùng số tiền nhưng 2 mã tham chiếu FT khác nhau -> KHÔNG gộp trùng
+    db2 = _FakeSession(
+        rows=[(876, "THIEU QUANG GIA BAO chuyen tien", "MBCT THIEU QUANG GIA BAO chuyen tien", "FT26350087908805")]
+    )
+    is_dup2, _, _, _ = DeduplicationEngine.check_duplicate(
+        db=db2,
+        account_id=2,
+        amount=-50000.0,
+        tx_time=tx_time,
+        reference_code="FT26350989905206",
+        clean_description="THIEU QUANG GIA BAO chuyen tien",
+        user_id=1,
+    )
+    assert is_dup2 is False
+
+    # Trường hợp 3: 1 nguồn không có reference_code (VD: OCR biên lai) + cùng dấu & nội dung khớp -> VẪN gộp trùng bình thường
+    db3 = _FakeSession(
+        rows=[(876, "THIEU QUANG GIA BAO chuyen tien", "MBCT THIEU QUANG GIA BAO chuyen tien", "FT26350087908805")]
+    )
+    is_dup3, master_id, rule, _ = DeduplicationEngine.check_duplicate(
+        db=db3,
+        account_id=2,
+        amount=-50000.0,
+        tx_time=tx_time,
+        reference_code=None,
+        clean_description="THIEU QUANG GIA BAO chuyen tien",
+        user_id=1,
+    )
+    assert is_dup3 is True
+    assert master_id == 876
+    assert rule == "FUZZY_TIME_AMOUNT_NAME"
+
