@@ -18,6 +18,7 @@ import { useHotelData } from './data/HotelDataProvider';
 import { supabase } from './services/supabase';
 import PriceImportDialog from './components/PriceImportDialog';
 import AiInsightsPanel from './components/AiInsightsPanel';
+import SupersetBiPage from './components/SupersetBiPage';
 import {
   buildCompetitorBenchmark,
   buildHotelBenchmarkComparison,
@@ -65,7 +66,7 @@ const NAV_GROUPS = [
     id: 'analysis',
     label: 'Phân tích kinh doanh',
     icon: Activity,
-    paths: ['/prices', '/revenue', '/performance', '/hotels', '/competitors', '/favorites'],
+    paths: ['/prices', '/revenue', '/performance', '/hotels', '/competitors', '/favorites', '/superset'],
     items: [
       { label: 'Phân tích giá phòng', path: '/prices', icon: TrendingUp },
       { label: 'Phân tích doanh thu', path: '/revenue', icon: FileBarChart2 },
@@ -73,6 +74,7 @@ const NAV_GROUPS = [
       { label: 'Danh sách khách sạn', path: '/hotels', icon: Building2 },
       { label: 'Khách sạn yêu thích', path: '/favorites', icon: Heart, userOnly: true },
       { label: 'So sánh khách sạn', path: '/competitors', icon: Activity },
+      { label: 'Superset BI (Nhúng)', path: '/superset', icon: LayoutDashboard },
     ],
   },
   {
@@ -304,6 +306,7 @@ function App() {
                 <Route path="/favorites" element={role === 'admin' ? <AccessDenied /> : <HotelAnalysis notify={notify} favoritesOnly favoriteHotelIds={favoriteHotelIds} onToggleFavorite={toggleFavorite} />} />
                 <Route path="/hotels/:hotelId" element={<HotelDetail />} />
                 <Route path="/competitors" element={<CompetitorAnalysis notify={notify} />} />
+                <Route path="/superset" element={<SupersetBiPage />} />
                 <Route path="/insights" element={<InsightWorkbench role={role} />} />
                 <Route path="/reports" element={role === 'admin' ? <Reports notify={notify} /> : <AccessDenied />} />
                 <Route path="/data" element={role === 'admin' ? <DataManagement notify={notify} /> : <AccessDenied />} />
