@@ -52,7 +52,14 @@ def job_poll_emails():
         if not dtos:
             logger.info("Email batch hoàn thành: không có giao dịch mới.")
             return
-        summary = ETLPipelineRunner().run(dtos, pipeline_name="Scheduled_Email_Collector")
+        try:
+            summary = ETLPipelineRunner().run(dtos, pipeline_name="Scheduled_Email_Collector")
+        except Exception as exc:
+            collector.mark_etl_failed(dtos, f"ETL execution error: {exc}")
+            raise
+
+        if summary.get("status") != "SUCCESS":
+            collector.mark_etl_failed(dtos, f"ETL status: {summary.get('status')}")
         logger.info("Email batch hoàn thành: %s", summary)
     except Exception:
         logger.exception("Email batch thất bại.")

@@ -165,6 +165,23 @@ class IMAPEmailCollector:
                     },
                 ).first()
                 if dto and inserted_email:
+                    dto.raw_metadata["email_message_id"] = message_id
                     parsed_transactions.append(dto)
 
         return parsed_transactions
+
+    def mark_etl_failed(self, dtos: List[RawTransactionDTO], error_message: str) -> None:
+        message_ids = [dto.raw_metadata.get("email_message_id") for dto in dtos]
+        if any(not message_id for message_id in message_ids):
+            raise ValueError("Không thể đánh dấu ETL lỗi: DTO thiếu email_message_id.")
+
+        with get_db_session() as db:
+            for message_id in message_ids:
+                db.execute(
+                    text("""
+                        UPDATE stg_raw_emails
+                        SET parsed_status = 'FAILED', error_message = :err
+                        WHERE message_id = :msg_id AND parsed_status = 'PARSED'
+                    """),
+                    {"msg_id": message_id, "err": error_message},
+                )

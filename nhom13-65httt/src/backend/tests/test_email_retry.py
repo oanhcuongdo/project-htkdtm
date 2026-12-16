@@ -53,3 +53,33 @@ def test_email_with_failed_parse_can_be_reprocessed(monkeypatch):
 
     assert collector.process_raw_emails([raw_email]) == [dto]
     assert session.status == "PARSED"
+    assert dto.raw_metadata["email_message_id"] == "message-1"
+
+
+def test_mark_etl_failed_updates_staged_email_status(monkeypatch):
+    executed = []
+
+    class Session:
+        def execute(self, query, params):
+            executed.append((str(query), params))
+
+    @contextmanager
+    def get_session():
+        yield Session()
+
+    monkeypatch.setattr(imap_client, "get_db_session", get_session)
+    dto = RawTransactionDTO(
+        bank_name="VCB",
+        transaction_time=datetime(2026, 12, 16, 10, 0, tzinfo=timezone.utc),
+        amount=-1000,
+        direction="EXPENSE",
+        raw_description="Coffee",
+        source_type="EMAIL",
+        raw_metadata={"email_message_id": "message-1"},
+    )
+
+    imap_client.IMAPEmailCollector().mark_etl_failed([dto], "database unavailable")
+
+    query, params = executed[0]
+    assert "SET parsed_status = 'FAILED'" in query
+    assert params == {"msg_id": "message-1", "err": "database unavailable"}
