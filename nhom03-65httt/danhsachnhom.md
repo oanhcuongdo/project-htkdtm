@@ -5,7 +5,7 @@
 - **Tên nhóm:** nhom03-65httt
 - **Tên lớp học phần:** Hệ Thống Kinh Doanh Thông Minh - Lớp 65 HTTT
 - **Tên đề tài:** Hệ thống phân tích trải nghiệm người học và cạnh tranh giữa các nền tảng E-learning, ứng dụng AI phân tích cảm xúc và dự báo xu hướng (EduVision BI)
-- **Giảng viên hướng dẫn:** Ths. Đỗ Oanh Cường
+- **Giảng viên hướng dẫn:** TS. Đỗ Oanh Cường
 
 ---
 
