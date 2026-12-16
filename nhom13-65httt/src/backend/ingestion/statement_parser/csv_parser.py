@@ -254,6 +254,25 @@ class StatementTabularParser:
 
             tx_time = self._parse_vn_datetime(date_str)
             if tx_time is None:
+                error_message = f"Ngày giao dịch không hợp lệ: {date_str!r}"
+                logger.warning(
+                    "Bỏ qua dòng %s trong sao kê %s: %s",
+                    int(idx) + 1,
+                    file_name,
+                    error_message,
+                )
+                if save_to_staging:
+                    staging_rows.append(
+                        {
+                            "file_name": file_name,
+                            "file_type": "EXCEL" if ext in (".xlsx", ".xls") else "CSV",
+                            "bank_name": bank_name,
+                            "row_number": int(idx) + 1,
+                            "raw_payload": json.dumps(clean_payload, ensure_ascii=False),
+                            "parsed_status": "FAILED",
+                            "error_message": error_message,
+                        }
+                    )
                 continue
             ref_code = str(row.get(ref_col)).strip() if ref_col and pd.notna(row.get(ref_col)) else None
             raw_desc = str(row.get(desc_col)).strip() if desc_col and pd.notna(row.get(desc_col)) else "Giao dịch sao kê"
