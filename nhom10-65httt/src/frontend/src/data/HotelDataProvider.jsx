@@ -130,7 +130,7 @@ export function HotelDataProvider({ children }) {
           ...current,
           source: 'supabase',
           loading: false,
-          error: error.message || 'Không thể tải dữ liệu từ Supabase.',
+          error: error.message || 'Không thể tải dữ liệu hệ thống.',
         }));
       }
     });
