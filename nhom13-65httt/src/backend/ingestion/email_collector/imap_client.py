@@ -147,7 +147,10 @@ class IMAPEmailCollector:
                     text("""
                         INSERT INTO stg_raw_emails (message_id, sender, subject, body_html, body_text, received_at, parsed_status, error_message)
                         VALUES (:msg_id, :sender, :subj, :html, :txt, :recv, :status, :err)
-                        ON CONFLICT (message_id) DO NOTHING
+                        ON CONFLICT (message_id) DO UPDATE
+                        SET parsed_status = EXCLUDED.parsed_status,
+                            error_message = EXCLUDED.error_message
+                        WHERE stg_raw_emails.parsed_status = 'FAILED'
                         RETURNING id
                     """),
                     {
