@@ -55,7 +55,6 @@ export default function AuthPage({ mode }) {
           <h1>{isRegister ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
           <p>{isRegister ? 'Đăng ký tài khoản người dùng để xem dữ liệu khách sạn.' : 'Đăng nhập để truy cập Hotel BI.'}</p>
         </div>
-        {!isSupabaseConfigured && <div className="auth-error">Chưa cấu hình VITE_SUPABASE_URL và publishable/anon key.</div>}
         {error && <div className="auth-error" role="alert">{error}</div>}
         {message && <div className="auth-message" role="status">{message}</div>}
         <form className="auth-form" onSubmit={handleSubmit}>

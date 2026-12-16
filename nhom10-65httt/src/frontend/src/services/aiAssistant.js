@@ -5,7 +5,7 @@ import { supabase } from './supabase';
 
 export async function analyzeHotelPerformance(metrics = [], question = '') {
   if (!supabase) {
-    throw new Error('Supabase chưa được cấu hình; cần đăng nhập để sử dụng AI.');
+    throw new Error('Cần đăng nhập để sử dụng AI.');
   }
   const { data, error: sessionError } = await supabase.auth.getSession();
   if (sessionError) throw sessionError;

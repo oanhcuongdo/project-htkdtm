@@ -54,7 +54,7 @@ export function AuthProvider({ children }) {
         .eq('user_id', session.user.id)
         .maybeSingle();
       if (roleError) throw roleError;
-      if (!data) throw new Error('Không tìm thấy hồ sơ quyền. Hãy chạy migration Supabase mới nhất.');
+      if (!data) throw new Error('Không tìm thấy hồ sơ quyền tài khoản.');
       setRole(data.role);
       return data.role;
     } catch (roleError) {
@@ -83,15 +83,15 @@ export function AuthProvider({ children }) {
     error,
     refreshRole,
     signIn(email, password) {
-      if (!supabase) throw new Error('Supabase chưa được cấu hình.');
+      if (!supabase) throw new Error('Hệ thống xác thực chưa sẵn sàng.');
       return supabase.auth.signInWithPassword({ email, password });
     },
     signUp(email, password) {
-      if (!supabase) throw new Error('Supabase chưa được cấu hình.');
+      if (!supabase) throw new Error('Hệ thống xác thực chưa sẵn sàng.');
       return supabase.auth.signUp({ email, password });
     },
     async signOut() {
-      if (!supabase) throw new Error('Supabase chưa được cấu hình.');
+      if (!supabase) throw new Error('Hệ thống xác thực chưa sẵn sàng.');
       const { error: signOutError } = await supabase.auth.signOut();
       if (signOutError) throw signOutError;
     },

@@ -47,7 +47,7 @@ export async function prepareImage(file) {
 
 /** @returns {Promise<{hotel: string, rows: Array, warnings: string[]}>} */
 export async function requestAiExtraction({ image, mimeType, text, hotel, channel, stayDate }) {
-  if (!supabase) throw new Error('Supabase chưa được cấu hình; cần đăng nhập để dùng AI.');
+  if (!supabase) throw new Error('Cần đăng nhập để dùng AI.');
   const { data, error } = await supabase.auth.getSession();
   if (error) throw error;
   const accessToken = data.session?.access_token;

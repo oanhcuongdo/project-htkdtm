@@ -289,12 +289,11 @@ function App() {
           </div>
         </header>
         <div className="page-wrap">
-          {source === 'unconfigured' && <div className="demo-banner"><Building2 size={14} /><span><b>Chưa cấu hình Supabase</b> — Chưa có nguồn dữ liệu. Cấu hình biến môi trường để xem dữ liệu đã nhập.</span></div>}
           {favoriteError && <div className="auth-error app-auth-error" role="alert">{favoriteError}</div>}
           {hasEstimates && <div className="estimate-notice">Dữ liệu được gắn nhãn ƯỚC TÍNH chỉ mang tính tham khảo, chưa được xác minh và không phải giá niêm yết.</div>}
           {authError && <div className="auth-error app-auth-error" role="alert">{authError}</div>}
-          {loading ? <div className="panel data-state"><span className="loading-spinner" />Đang tải dữ liệu từ Supabase...</div>
-            : error ? <div className="panel data-state error-state"><b>Không thể tải dữ liệu từ Supabase</b><span>{error}</span><button className="button button-outline" onClick={refresh}>Thử lại</button></div>
+          {loading ? <div className="panel data-state"><span className="loading-spinner" />Đang tải dữ liệu...</div>
+            : error ? <div className="panel data-state error-state"><b>Không thể tải dữ liệu</b><span>{error}</span><button className="button button-outline" onClick={refresh}>Thử lại</button></div>
               : <Routes>
                 <Route path="/" element={<Dashboard period={period} role={role} />} />
                 <Route path="/prices" element={<PriceAnalysis />} />
@@ -315,7 +314,7 @@ function App() {
                 <Route path="/profile" element={user ? <ProfilePage notify={notify} /> : <Navigate to="/login" replace />} />
                 <Route path="*" element={<Dashboard period={period} />} />
               </Routes>}
-          <footer className="footer"><span>Hotel Business Intelligence <b>·</b> Hệ thống hỗ trợ quyết định kinh doanh</span><span>© {DASHBOARD_YEAR} Hotel BI <i />{source === 'unconfigured' ? 'Chưa cấu hình nguồn dữ liệu' : 'Nguồn dữ liệu Supabase'}</span></footer>
+          <footer className="footer"><span>Hotel Business Intelligence <b>·</b> Hệ thống hỗ trợ quyết định kinh doanh</span><span>© {DASHBOARD_YEAR} Hotel BI</span></footer>
         </div>
       </main>
       {toast && <div className={`toast ${toast.type === 'error' ? 'toast-error' : ''}`}><span className="toast-check">{toast.type === 'error' ? '!' : '✓'}</span>{toast.message}</div>}
@@ -702,7 +701,7 @@ function PriceAnalysis() {
         </div>
       ) : <EmptyData>Không đủ dữ liệu giá để tính thống kê phân phối.</EmptyData>}
     </Panel>
-    <Panel title="Dữ liệu giá phòng chi tiết" subtitle="Snapshot lấy từ Supabase; giá trị/đêm cần được xác nhận theo cách thu thập" action={<label className="table-search"><Search size={14} /><input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Tìm khách sạn..." /></label>}>
+    <Panel title="Dữ liệu giá phòng chi tiết" subtitle="Danh sách bản ghi giá phòng đã thu thập" action={<label className="table-search"><Search size={14} /><input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Tìm khách sạn..." /></label>}>
       <div className="table-wrap"><table><thead><tr><th>KHÁCH SẠN</th><th>ĐỊA ĐIỂM</th><th>HẠNG</th><th>LOẠI PHÒNG</th><th>GIÁ SNAPSHOT</th><th>NGÀY LƯU TRÚ</th><th>NGÀY GHI NHẬN</th><th>NGUỒN</th></tr></thead><tbody>{rows.map((row) => <tr key={row.id}><td><b>{row.hotel}</b></td><td>{row.city}</td><td>{row.stars ? <span className="stars">{'★'.repeat(row.stars)}</span> : '—'}</td><td>{row.roomType}</td><td className="money-cell">{money(row.price)} ₫</td><td>{row.stayDate || '—'}</td><td>{row.date}</td><td><span className="source-tag">{displaySource(row.source)}</span></td></tr>)}</tbody></table>{rows.length === 0 && <div className="empty-state">Không tìm thấy dữ liệu phù hợp với bộ lọc.</div>}</div><Pagination page={page} total={filtered.length} onChange={setPage} />
     </Panel>
   </>;
@@ -1605,7 +1604,7 @@ function Reports({ notify }) {
   return <>
     <PageHeading eyebrow="TRUNG TÂM BÁO CÁO" title="Báo cáo thống kê" description="Tùy chỉnh, xem trước và xuất báo cáo theo nhu cầu phân tích." />
     <Panel title="Thiết lập báo cáo" subtitle="Chọn báo cáo từ dữ liệu thực đã có"><div className="report-filters"><SelectFilter label="Loại báo cáo" value={report} options={['Giá phòng', 'Hiệu quả kinh doanh (KPI)', 'Danh mục khách sạn']} onChange={(value) => { setReport(value); setShowAllRows(false); }} /><SelectFilter label="Khách sạn" value={hotel} options={hotels.map((item) => item.name)} onChange={setHotel} /><SelectFilter label="Khoảng thời gian" value={period} options={['12 tháng qua', '6 tháng qua', '3 tháng qua']} onChange={setPeriod} /><button className="button button-primary" onClick={() => notify(data.length ? `Đã tạo báo cáo ${report}` : 'Không có dữ liệu trong phạm vi đã chọn.', data.length ? 'success' : 'error')}><FileBarChart2 size={15} />Tạo báo cáo</button></div></Panel>
-    <div className="report-summary"><div className="report-summary-icon"><FileBarChart2 size={21} /></div><div><b>{report}</b><span>Nguồn Supabase · {data.length} bản ghi · Kỳ: {period}</span></div><div className="report-buttons"><button className="button button-outline" onClick={handleExport} disabled={!data.length}><Download size={15} />Xuất CSV</button><button className="button button-outline" onClick={() => { setShowAllRows(true); window.setTimeout(() => window.print(), 100); }}><Download size={15} />Xuất PDF</button></div></div>
+    <div className="report-summary"><div className="report-summary-icon"><FileBarChart2 size={21} /></div><div><b>{report}</b><span>{data.length} bản ghi · Kỳ: {period}</span></div><div className="report-buttons"><button className="button button-outline" onClick={handleExport} disabled={!data.length}><Download size={15} />Xuất CSV</button><button className="button button-outline" onClick={() => { setShowAllRows(true); window.setTimeout(() => window.print(), 100); }}><Download size={15} />Xuất PDF</button></div></div>
     {executiveSummary.length > 0 && (
       <Panel title="Nhận định điều hành (Executive Summary)" subtitle="Tự động đính kèm trong bản in PDF">
         <div className="executive-grid">
@@ -1674,12 +1673,10 @@ function DataManagement({ notify }) {
     }
   };
   return <>
-    <PageHeading eyebrow="QUẢN TRỊ DỮ LIỆU" title="Quản lý dữ liệu" description="Tra cứu snapshot giá đã ghi nhận trong Supabase." action={<div className="heading-actions">{role === 'admin' && <button className="button button-primary" onClick={() => { setEditingPrice(null); setShowPriceEditor(true); }} disabled={!hotels.length}><Plus size={15} />Thêm giá phòng</button>}{role === 'admin' && <button className="button button-outline" onClick={() => setShowPriceImport(true)} disabled={!hotels.length}><Upload size={15} />Nhập từ file</button>}<button className="button button-outline" onClick={refresh} disabled={source !== 'supabase'}>Làm mới Supabase</button></div>} />
-    <div className="data-stats"><Metric label="Bản ghi giá" value={money(priceRecords.length)} note="Snapshot trong Supabase" /><Metric label="Khách sạn" value={money(hotels.length)} note="Danh mục Supabase" /><Metric label="Bản ghi trùng lặp" value={money(duplicates)} note="Theo khách sạn, loại phòng, ngày" /><Metric label="Thiếu trường bắt buộc" value={money(incomplete)} note="Trong các snapshot hiện có" /></div>
+    <PageHeading eyebrow="QUẢN TRỊ DỮ LIỆU" title="Quản lý dữ liệu" description="Tra cứu và quản lý dữ liệu giá phòng đã ghi nhận." action={<div className="heading-actions">{role === 'admin' && <button className="button button-primary" onClick={() => { setEditingPrice(null); setShowPriceEditor(true); }} disabled={!hotels.length}><Plus size={15} />Thêm giá phòng</button>}{role === 'admin' && <button className="button button-outline" onClick={() => setShowPriceImport(true)} disabled={!hotels.length}><Upload size={15} />Nhập từ file</button>}<button className="button button-outline" onClick={refresh} disabled={source !== 'supabase'}>Làm mới dữ liệu</button></div>} />
+    <div className="data-stats"><Metric label="Bản ghi giá" value={money(priceRecords.length)} note="Bản ghi đã lưu" /><Metric label="Khách sạn" value={money(hotels.length)} note="Danh mục hệ thống" /><Metric label="Bản ghi trùng lặp" value={money(duplicates)} note="Theo khách sạn, loại phòng, ngày" /><Metric label="Thiếu trường bắt buộc" value={money(incomplete)} note="Trong các snapshot hiện có" /></div>
     <Panel title="Kho dữ liệu giá phòng" subtitle={`${filtered.length} bản ghi phù hợp`} action={<div className="data-actions"><label className="table-search"><Search size={14} /><input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder="Tìm kiếm dữ liệu..." /></label><button className="button button-outline" onClick={exportData} disabled={!filtered.length}><Download size={15} />Export CSV</button></div>}>
-      {source === 'unconfigured'
-        ? <div className="read-only-note">Chưa kết nối Supabase. Cấu hình VITE_SUPABASE_URL và publishable/anon key để đọc dữ liệu.</div>
-        : <div className="read-only-note">{role === 'admin' ? 'Bạn đang quản lý dữ liệu với quyền admin.' : 'Tài khoản user chỉ xem; chỉ admin được thêm, sửa hoặc xóa dữ liệu.'}</div>}
+      {source !== 'unconfigured' && <div className="read-only-note">{role === 'admin' ? 'Bạn đang quản lý dữ liệu với quyền admin.' : 'Tài khoản user chỉ xem; chỉ admin được thêm, sửa hoặc xóa dữ liệu.'}</div>}
       <div className="table-wrap"><table><thead><tr><th>KHÁCH SẠN</th><th>THÀNH PHỐ</th><th>HẠNG</th><th>LOẠI PHÒNG</th><th>GIÁ SNAPSHOT</th><th>NGÀY LƯU TRÚ</th><th>NGÀY GHI NHẬN</th><th>NGUỒN</th>{role === 'admin' && <th>THAO TÁC</th>}</tr></thead><tbody>{pageRows.map((row) => <tr key={row.id}><td><b>{row.hotel}</b></td><td>{row.city}</td><td>{row.stars ? `${row.stars} sao` : '—'}</td><td>{row.roomType}</td><td className="money-cell">{money(row.price)} ₫</td><td>{row.stayDate || '—'}</td><td>{row.date}</td><td><span className="source-tag">{displaySource(row.source)}</span></td>{role === 'admin' && <td><div className="row-actions"><button aria-label={`Sửa giá ${row.hotel}`} onClick={() => { setEditingPrice(row); setShowPriceEditor(true); }}><Pencil size={13} /></button><button className="delete-action" aria-label={`Xóa giá ${row.hotel}`} onClick={() => removePrice(row)}><Trash2 size={13} /></button></div></td>}</tr>)}</tbody></table>{pageRows.length === 0 && <EmptyData>Không có snapshot giá phù hợp.</EmptyData>}</div>
       <Pagination page={page} total={filtered.length} onChange={setPage} />
     </Panel>
@@ -1798,7 +1795,7 @@ function UserManagement({ notify }) {
 }
 
 function AccessDenied() {
-  return <div className="panel access-denied"><Shield size={22} /><h2>Chỉ quản trị viên được truy cập</h2><p>Quyền được xác thực lại ở Supabase, không chỉ ẩn giao diện.</p><Link className="button button-outline" to="/">Quay lại dashboard</Link></div>;
+  return <div className="panel access-denied"><Shield size={22} /><h2>Chỉ quản trị viên được truy cập</h2><p>Quyền truy cập được xác thực từ hệ thống.</p><Link className="button button-outline" to="/">Quay lại dashboard</Link></div>;
 }
 
 function ProfilePage({ notify }) {
@@ -1825,7 +1822,7 @@ function ProfilePage({ notify }) {
       return;
     }
     if (!supabase) {
-      setError('Supabase chưa được cấu hình.');
+      setError('Hệ thống xác thực chưa sẵn sàng.');
       return;
     }
 
@@ -1872,7 +1869,7 @@ function SettingsPage({ notify, theme, onToggleTheme }) {
   const [notifications, setNotifications] = useState(true);
   return <>
     <PageHeading eyebrow="TÙY CHỈNH HỆ THỐNG" title="Cài đặt" description="Quản lý tùy chọn giao diện và trải nghiệm Hotel BI." />
-    <Panel title="Tùy chọn giao diện" subtitle="Các thiết lập được áp dụng trong phiên hiện tại"><div className="settings-list"><div><span><b>Chế độ tối (Dark Mode)</b><small>Giảm độ chói khi sử dụng trong môi trường thiếu sáng</small></span><button type="button" className={`toggle ${theme === 'dark' ? 'on' : ''}`} onClick={onToggleTheme} aria-label="Bật chế độ tối"><i /></button></div><div><span><b>Giao diện thu gọn</b><small>Hiển thị thêm nội dung trên màn hình</small></span><button className={`toggle ${compact ? 'on' : ''}`} onClick={() => setCompact(!compact)} aria-label="Bật giao diện thu gọn"><i /></button></div><div><span><b>Thông báo trong ứng dụng</b><small>Nhận thông tin khi thao tác hoàn tất</small></span><button className={`toggle ${notifications ? 'on' : ''}`} onClick={() => setNotifications(!notifications)} aria-label="Bật thông báo"><i /></button></div><div><span><b>Đơn vị tiền tệ</b><small>Đơn vị hiển thị giá phòng và doanh thu</small></span><span className="setting-value">Việt Nam đồng (₫)</span></div><div><span><b>Nguồn dữ liệu</b><small>Nguồn đang được sử dụng</small></span><span className="setting-value">{source === 'supabase' ? 'Supabase' : 'Chưa cấu hình'}</span></div></div><div className="settings-save"><button className="button button-primary" onClick={() => notify('Đã lưu tùy chọn trong phiên hiện tại')}>Lưu tùy chọn</button></div></Panel>
+    <Panel title="Tùy chọn giao diện" subtitle="Các thiết lập được áp dụng trong phiên hiện tại"><div className="settings-list"><div><span><b>Chế độ tối (Dark Mode)</b><small>Giảm độ chói khi sử dụng trong môi trường thiếu sáng</small></span><button type="button" className={`toggle ${theme === 'dark' ? 'on' : ''}`} onClick={onToggleTheme} aria-label="Bật chế độ tối"><i /></button></div><div><span><b>Giao diện thu gọn</b><small>Hiển thị thêm nội dung trên màn hình</small></span><button className={`toggle ${compact ? 'on' : ''}`} onClick={() => setCompact(!compact)} aria-label="Bật giao diện thu gọn"><i /></button></div><div><span><b>Thông báo trong ứng dụng</b><small>Nhận thông tin khi thao tác hoàn tất</small></span><button className={`toggle ${notifications ? 'on' : ''}`} onClick={() => setNotifications(!notifications)} aria-label="Bật thông báo"><i /></button></div><div><span><b>Đơn vị tiền tệ</b><small>Đơn vị hiển thị giá phòng và doanh thu</small></span><span className="setting-value">Việt Nam đồng (₫)</span></div></div><div className="settings-save"><button className="button button-primary" onClick={() => notify('Đã lưu tùy chọn trong phiên hiện tại')}>Lưu tùy chọn</button></div></Panel>
   </>;
 }
 
