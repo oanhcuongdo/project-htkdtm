@@ -210,6 +210,8 @@ class StatementTabularParser:
                 debit = self._parse_money(row.get(debit_col)) if debit_col else 0.0
                 credit = self._parse_money(row.get(credit_col)) if credit_col else 0.0
                 single_amt = self._parse_money(row.get(amount_col)) if amount_col else 0.0
+                if debit != 0 and credit != 0:
+                    raise ValueError("Dòng sao kê có đồng thời số tiền ghi nợ và ghi có.")
             except ValueError as exc:
                 logger.warning(
                     "Bỏ qua dòng %s trong sao kê %s: %s",
