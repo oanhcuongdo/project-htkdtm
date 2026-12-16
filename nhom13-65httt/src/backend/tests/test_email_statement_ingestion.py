@@ -2,8 +2,41 @@ from contextlib import contextmanager
 from datetime import datetime
 
 import ingestion.email_collector.imap_client as imap_client
+import ingestion.statement_parser.csv_parser as csv_parser
 from ingestion.models import RawTransactionDTO
 from ingestion.statement_parser import StatementPDFParser, StatementTabularParser
+
+
+def test_csv_parser_stages_invalid_amount_and_keeps_valid_rows(monkeypatch, tmp_path):
+    statement = tmp_path / "statement.csv"
+    statement.write_text(
+        "Date,Amount,Description\n"
+        "2026-12-01,not-money,Malformed amount\n"
+        "2026-12-02,12000,Valid transaction\n",
+        encoding="utf-8",
+    )
+    staged_rows = []
+
+    class Session:
+        def execute(self, query, params):
+            staged_rows.append((str(query), params))
+
+    @contextmanager
+    def get_session():
+        yield Session()
+
+    monkeypatch.setattr(csv_parser, "get_db_session", get_session)
+
+    transactions = StatementTabularParser().parse_file(str(statement))
+
+    assert len(transactions) == 1
+    assert transactions[0].amount == 12000
+    assert len(staged_rows) == 2
+    failed_sql, failed_row = staged_rows[0]
+    assert "error_message" in failed_sql
+    assert failed_row["parsed_status"] == "FAILED"
+    assert failed_row["row_number"] == 1
+    assert "Số tiền không hợp lệ" in failed_row["error_message"]
 
 
 def test_csv_parser_handles_semicolon_vietnamese_amounts_and_skips_invalid_dates(tmp_path):
