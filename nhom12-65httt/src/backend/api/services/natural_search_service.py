@@ -22,6 +22,7 @@ class NaturalSearchResponse(BaseModel):
     explanation: str
     provider: str
     needs_clarification: bool = False
+    follow_up_questions: List[str] = Field(default_factory=list)
 
 
 FILTER_KEYS = {
@@ -36,6 +37,7 @@ AI_FILTER_SCHEMA = {
         "min_price": {"type": "NUMBER"}, "max_price": {"type": "NUMBER"},
         "min_area": {"type": "NUMBER"}, "max_area": {"type": "NUMBER"},
         "amenities": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "follow_up_questions": {"type": "ARRAY", "items": {"type": "STRING"}},
     },
 }
 AMENITIES = {
@@ -50,7 +52,7 @@ AMENITIES = {
 
 def _fold(text: str) -> str:
     normalized = unicodedata.normalize("NFD", text.lower())
-    folded = "".join(c for c in normalized if unicodedata.category(c) != "Mn").replace("\u0111", "d")
+    folded = "".join(c for c in normalized if unicodedata.category(c) != "Mn").replace("\u0111", "d").replace("²", "2")
     return " ".join(folded.split())
 
 
@@ -60,12 +62,21 @@ def _fallback_parse(query: str) -> Dict[str, Any]:
 
     # Price patterns: 5 triệu, 5tr, 5000000; context terms identify bounds.
     amount = r"(?<![a-z0-9])(\d+(?:[.,]\d+)?)\s*(trieu|tr|nghin|ngan|k)?"
-    price_range = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:-|den|toi)\s*(\d+(?:[.,]\d+)?)\s*(trieu|tr|nghin|ngan|k)", text)
+    price_range = re.search(
+        r"(\d+(?:[.,]\d+)?)\s*(trieu|tr|nghin|ngan|k)?\s*(?:-|den|toi)\s*"
+        r"(\d+(?:[.,]\d+)?)\s*(trieu|tr|nghin|ngan|k)",
+        text,
+    )
     if price_range:
-        multiplier = 1_000_000 if price_range.group(3) in ("trieu", "tr") else 1_000
-        result["min_price"] = int(float(price_range.group(1).replace(",", ".")) * multiplier)
-        result["max_price"] = int(float(price_range.group(2).replace(",", ".")) * multiplier)
+        def to_vnd(amount: str, unit: str) -> int:
+            multiplier = 1_000_000 if unit in ("trieu", "tr") else 1_000
+            return int(float(amount.replace(",", ".")) * multiplier)
+
+        result["min_price"] = to_vnd(price_range.group(1), price_range.group(2) or price_range.group(4))
+        result["max_price"] = to_vnd(price_range.group(3), price_range.group(4))
     for match in re.finditer(amount, text):
+        if price_range and price_range.start() <= match.start() and match.end() <= price_range.end():
+            continue
         if re.match(r"\s*(?:m2|met vuong)", text[match.end():]):
             continue
         value = float(match.group(1).replace(",", "."))
@@ -82,13 +93,24 @@ def _fallback_parse(query: str) -> Dict[str, Any]:
         elif not price_range and unit in ("trieu", "tr", "nghin", "ngan", "k"): 
             result["max_price"] = int(price)
 
+    area_range = re.search(
+        r"(\d+(?:[.,]\d+)?)\s*(?:m2|met vuong)?\s*(?:-|den|toi)\s*"
+        r"(\d+(?:[.,]\d+)?)\s*(?:m2|met vuong)",
+        text,
+    )
+    if area_range:
+        result["min_area"] = float(area_range.group(1).replace(",", "."))
+        result["max_area"] = float(area_range.group(2).replace(",", "."))
+
     area_match = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:m2|met vuong)", text)
     if area_match:
         area = float(area_match.group(1).replace(",", "."))
         left = text[max(0, area_match.start() - 24):area_match.start()]
         if any(term in left for term in ("tren", "tu", "toi thieu", "it nhat")):
             result["min_area"] = area
-        else:
+        elif any(term in left for term in ("duoi", "toi da", "khong qua", "nho hon")):
+            result["max_area"] = area
+        elif not area_range:
             result["min_area"] = area
 
     districts = ["Ba Đình", "Bắc Từ Liêm", "Cầu Giấy", "Đống Đa", "Hai Bà Trưng", "Hoàn Kiếm", "Hoàng Mai", "Long Biên", "Nam Từ Liêm", "Tây Hồ", "Thanh Xuân", "Hà Đông"]
@@ -131,10 +153,26 @@ def _fallback_parse(query: str) -> Dict[str, Any]:
     return result
 
 
+def _clarifying_questions(filters: Dict[str, Any]) -> List[str]:
+    """Ask about high-impact search criteria that are still missing."""
+    questions: List[str] = []
+    has_location = any(filters.get(key) for key in ("district", "ward", "lat", "lon"))
+    has_budget = filters.get("min_price") is not None or filters.get("max_price") is not None
+    has_type = bool(filters.get("property_type"))
+    if not has_location:
+        questions.append("Bạn muốn tìm phòng ở quận hoặc khu vực nào?")
+    if not has_budget:
+        questions.append("Ngân sách thuê mỗi tháng của bạn khoảng bao nhiêu?")
+    if not has_type:
+        questions.append("Bạn ưu tiên phòng trọ, chung cư mini hay loại hình nào?")
+    return questions[:2]
+
+
 def parse_natural_search(query: str) -> NaturalSearchResponse:
     # Gemini interprets criteria only. Actual listings are retrieved by the listing endpoint.
     filters = _fallback_parse(query)
     provider = "local"
+    ai_questions: List[str] = []
     api_key = (settings.GEMINI_API_KEY or "").strip()
     if api_key and api_key != "your_gemini_api_key_here":
         try:
@@ -149,6 +187,7 @@ def parse_natural_search(query: str) -> NaturalSearchResponse:
                     "Allowed keys: q,district,ward,property_type,min_price,max_price,min_area,max_area,amenities. "
                     "Price values are VND per month; areas are square meters. "
                     "amenities codes: air_conditioner,water_heater,washing_machine,private_bathroom,elevator,flexible_hours. "
+                    "If the request is missing important room-search criteria, include up to two short Vietnamese follow_up_questions. "
                     "property_type codes: phong_tro,chung_cu_mini,nha_nguyen_can,ktx_sleepbox,can_ho. Request: " + query
                 ),
                 config={
@@ -160,6 +199,9 @@ def parse_natural_search(query: str) -> NaturalSearchResponse:
             parsed = json.loads(response.text or "{}")
             if not isinstance(parsed, dict):
                 raise ValueError("Gemini response must be a JSON object")
+            candidate_questions = parsed.get("follow_up_questions", [])
+            if isinstance(candidate_questions, list):
+                ai_questions = [str(question).strip()[:180] for question in candidate_questions if str(question).strip()][:2]
             ai_filters = {key: value for key, value in parsed.items() if key in {"q", "district", "ward", "property_type", "min_price", "max_price", "min_area", "max_area", "amenities"} and value not in (None, "", [])}
             if isinstance(ai_filters.get("amenities"), str):
                 ai_filters["amenities"] = [item.strip() for item in ai_filters["amenities"].split(",") if item.strip()]
@@ -234,10 +276,20 @@ def parse_natural_search(query: str) -> NaturalSearchResponse:
             logger.exception("Natural language listing parse with Gemini failed; using local parser")
     if not any(key != "q" for key in filters):
         filters["q"] = query.strip()
-    needs_clarification = not any(key != "q" for key in filters)
+    questions = _clarifying_questions(filters)
+    needs_clarification = bool(questions)
+    if ai_questions and needs_clarification:
+        questions = ai_questions[:2]
     explanation = (
         "Chưa nhận diện được tiêu chí cụ thể. Hãy bổ sung yêu cầu hoặc chỉnh bộ lọc bên dưới."
         if needs_clarification
         else "Đã chuyển yêu cầu thành bộ lọc; kết quả được truy vấn từ dữ liệu tin đăng hiện có."
     )
-    return NaturalSearchResponse(query=query, filters=filters, explanation=explanation, provider=provider, needs_clarification=needs_clarification)
+    return NaturalSearchResponse(
+        query=query,
+        filters=filters,
+        explanation=explanation,
+        provider=provider,
+        needs_clarification=needs_clarification,
+        follow_up_questions=questions,
+    )

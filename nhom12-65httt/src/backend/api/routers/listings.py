@@ -1,5 +1,5 @@
 from typing import List, Optional
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from supabase import Client
 
 from src.backend.api.dependencies import get_db
@@ -38,6 +38,17 @@ def get_listings(
     db: Client = Depends(get_db),
 ):
     """Lấy danh sách phòng trọ hợp lệ có lọc đa tiêu chí, bán kính và phân trang."""
+    if min_price is not None and max_price is not None and min_price > max_price:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Invalid price range.")
+    if min_area is not None and max_area is not None and min_area > max_area:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Invalid area range.")
+    if any(value is not None for value in (lat, lon, radius_km)) and not all(
+        value is not None for value in (lat, lon, radius_km)
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="lat, lon, and radius_km must be provided together.",
+        )
     return listing_service.list_listings(
         db=db,
         q=q,

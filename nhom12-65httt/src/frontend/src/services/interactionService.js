@@ -30,7 +30,10 @@ export async function trackInteraction({ sessionId, userId, factId, actionType, 
     const state = getWishlistState(sessionId);
     state.items = state.items.filter((item) => item.fact_id !== factId);
     state.removed = state.removed.filter((id) => id !== factId);
-    if (actionType === 'wishlist' && listing) state.items.unshift(listing);
+    if (actionType === 'wishlist' && listing) state.items.unshift({
+      ...listing,
+      saved_price: listing.saved_price ?? listing.price,
+    });
     if (actionType === 'unwishlist') state.removed.push(factId);
     saveWishlistState(localKey, state);
     return { status: 'local', fact_id: factId, action_type: actionType };
@@ -40,7 +43,10 @@ export async function trackInteraction({ sessionId, userId, factId, actionType, 
       session_id: sessionId,
       fact_id: factId,
       action_type: actionType,
-      metadata: listing ? { ...metadata, listing_snapshot: listing } : metadata,
+      metadata: listing ? { ...metadata, listing_snapshot: {
+        ...listing,
+        saved_price: listing.saved_price ?? listing.price,
+      } } : metadata,
     });
     if (['wishlist', 'unwishlist'].includes(actionType)) {
       const state = getWishlistState(userId ? accountWishlistKey(userId) : sessionId);

@@ -20,6 +20,8 @@ class ListingCardDTO(BaseModel):
     risk_score: float = 0.0
     completeness_score: float = 0.0
     matching_score: float = 0.0
+    reasons: List[str] = Field(default_factory=list)
+    saved_price: Optional[float] = None
     is_active: bool = True
     is_promoted: bool = False
     room_status: str = "con_trong"
