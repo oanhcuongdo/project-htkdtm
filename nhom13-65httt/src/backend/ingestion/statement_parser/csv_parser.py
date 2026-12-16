@@ -1,5 +1,6 @@
 import csv
 import json
+import logging
 import os
 import re
 from datetime import datetime
@@ -9,6 +10,8 @@ from sqlalchemy import text
 
 from api.dependencies import get_db_session
 from ingestion.models import RawTransactionDTO
+
+logger = logging.getLogger(__name__)
 
 
 class StatementTabularParser:
@@ -28,26 +31,45 @@ class StatementTabularParser:
         negative = s.startswith("(") and s.endswith(")")
         s_clean = re.sub(r"[^\d,.\-]", "", s)
         if s_clean.count("-") > 1 or ("-" in s_clean and not s_clean.startswith("-")):
-            return 0.0
+            raise ValueError(f"Số tiền không hợp lệ: {s!r}")
         negative = negative or s_clean.startswith("-")
         s_clean = s_clean.lstrip("-")
+        if not s_clean:
+            raise ValueError(f"Số tiền không hợp lệ: {s!r}")
 
         if "," in s_clean and "." in s_clean:
             decimal_sep = "," if s_clean.rfind(",") > s_clean.rfind(".") else "."
             grouping_sep = "." if decimal_sep == "," else ","
-            s_clean = s_clean.replace(grouping_sep, "").replace(decimal_sep, ".")
+            integer_part, fraction_part = s_clean.rsplit(decimal_sep, 1)
+            groups = integer_part.split(grouping_sep)
+            if (
+                not fraction_part.isdigit()
+                or not groups[0].isdigit()
+                or len(groups[0]) > 3
+                or any(not group.isdigit() or len(group) != 3 for group in groups[1:])
+            ):
+                raise ValueError(f"Số tiền không hợp lệ: {s!r}")
+            s_clean = "".join(groups) + "." + fraction_part
         elif "," in s_clean or "." in s_clean:
             separator = "," if "," in s_clean else "."
             parts = s_clean.split(separator)
-            if len(parts) > 2 or len(parts[-1]) == 3:
+            if len(parts) > 2:
+                if (
+                    not parts[0].isdigit()
+                    or len(parts[0]) > 3
+                    or any(not part.isdigit() or len(part) != 3 for part in parts[1:])
+                ):
+                    raise ValueError(f"Số tiền không hợp lệ: {s!r}")
+                s_clean = "".join(parts)
+            elif len(parts[-1]) == 3 and 1 <= len(parts[0]) <= 3:
                 s_clean = "".join(parts)
             else:
                 s_clean = ".".join(parts)
         try:
-            amount = float(s_clean) if s_clean else 0.0
+            amount = float(s_clean)
             return -amount if negative else amount
-        except ValueError:
-            return 0.0
+        except ValueError as exc:
+            raise ValueError(f"Số tiền không hợp lệ: {s!r}") from exc
 
     @staticmethod
     def _parse_vn_datetime(val) -> Optional[datetime]:
@@ -232,8 +254,13 @@ class StatementTabularParser:
             "closing balance",
         )
 
+        if date_col is None:
+            raise ValueError("Không tìm thấy cột ngày giao dịch trong file sao kê.")
+        if not any((debit_col, credit_col, amount_col)):
+            raise ValueError("Không tìm thấy cột số tiền giao dịch trong file sao kê.")
+
         for idx, row in df.iterrows():
-            raw_date = row.get(date_col) if date_col else None
+            raw_date = row.get(date_col)
             if pd.isna(raw_date) or not str(raw_date).strip():
                 continue
 
@@ -242,9 +269,33 @@ class StatementTabularParser:
             if any(k in date_str.lower() for k in ["tổng", "total", "số dư cuối", "ending balance", "ghi chú"]):
                 continue
 
-            debit = self._parse_money(row.get(debit_col)) if debit_col else 0.0
-            credit = self._parse_money(row.get(credit_col)) if credit_col else 0.0
-            single_amt = self._parse_money(row.get(amount_col)) if amount_col else 0.0
+            clean_payload = {str(k): (None if pd.isna(v) else str(v)) for k, v in row.to_dict().items()}
+            try:
+                debit = self._parse_money(row.get(debit_col)) if debit_col else 0.0
+                credit = self._parse_money(row.get(credit_col)) if credit_col else 0.0
+                single_amt = self._parse_money(row.get(amount_col)) if amount_col else 0.0
+                if debit != 0 and credit != 0:
+                    raise ValueError("Dòng sao kê có đồng thời số tiền ghi nợ và ghi có.")
+            except ValueError as exc:
+                logger.warning(
+                    "Bỏ qua dòng %s trong sao kê %s: %s",
+                    int(idx) + 1,
+                    file_name,
+                    exc,
+                )
+                if save_to_staging:
+                    staging_rows.append(
+                        {
+                            "file_name": file_name,
+                            "file_type": "EXCEL" if ext in (".xlsx", ".xls") else "CSV",
+                            "bank_name": bank_name,
+                            "row_number": int(idx) + 1,
+                            "raw_payload": json.dumps(clean_payload, ensure_ascii=False),
+                            "parsed_status": "FAILED",
+                            "error_message": str(exc),
+                        }
+                    )
+                continue
 
             if not debit_col and not credit_col and single_amt != 0 and direction_col:
                 transaction_type = str(row.get(direction_col)).strip().lower()
@@ -267,6 +318,25 @@ class StatementTabularParser:
 
             tx_time = self._parse_vn_datetime(date_str)
             if tx_time is None:
+                error_message = f"Ngày giao dịch không hợp lệ: {date_str!r}"
+                logger.warning(
+                    "Bỏ qua dòng %s trong sao kê %s: %s",
+                    int(idx) + 1,
+                    file_name,
+                    error_message,
+                )
+                if save_to_staging:
+                    staging_rows.append(
+                        {
+                            "file_name": file_name,
+                            "file_type": "EXCEL" if ext in (".xlsx", ".xls") else "CSV",
+                            "bank_name": bank_name,
+                            "row_number": int(idx) + 1,
+                            "raw_payload": json.dumps(clean_payload, ensure_ascii=False),
+                            "parsed_status": "FAILED",
+                            "error_message": error_message,
+                        }
+                    )
                 continue
             ref_code = str(row.get(ref_col)).strip() if ref_col and pd.notna(row.get(ref_col)) else None
             raw_desc = str(row.get(desc_col)).strip() if desc_col and pd.notna(row.get(desc_col)) else "Giao dịch sao kê"
@@ -305,7 +375,6 @@ class StatementTabularParser:
             results.append(dto)
 
             if save_to_staging:
-                clean_payload = {str(k): (None if pd.isna(v) else str(v)) for k, v in row.to_dict().items()}
                 staging_rows.append(
                     {
                         "file_name": file_name,
@@ -314,6 +383,7 @@ class StatementTabularParser:
                         "row_number": int(idx) + 1,
                         "raw_payload": json.dumps(clean_payload, ensure_ascii=False),
                         "parsed_status": "PARSED",
+                        "error_message": None,
                     }
                 )
 
@@ -322,8 +392,12 @@ class StatementTabularParser:
                 for stg in staging_rows:
                     db.execute(
                         text("""
-                            INSERT INTO stg_raw_statements (file_name, file_type, bank_name, row_number, raw_payload, parsed_status)
-                            VALUES (:file_name, :file_type, :bank_name, :row_number, CAST(:raw_payload AS JSONB), :parsed_status)
+                            INSERT INTO stg_raw_statements (
+                                file_name, file_type, bank_name, row_number, raw_payload, parsed_status, error_message
+                            ) VALUES (
+                                :file_name, :file_type, :bank_name, :row_number,
+                                CAST(:raw_payload AS JSONB), :parsed_status, :error_message
+                            )
                         """),
                         stg,
                     )

@@ -65,11 +65,11 @@ class DataQualityChecker:
         # Luật 4: Không trùng lặp khóa nghiệp vụ (reference_code trên cùng account_id)
         dup_ref_count = db.execute(
             text("""
-                SELECT COUNT(*) FROM (
-                    SELECT account_id, reference_code
+                SELECT COALESCE(SUM(duplicate_count), 0) FROM (
+                    SELECT account_id, TRIM(reference_code) AS reference_code, COUNT(*) AS duplicate_count
                     FROM fact_transactions
                     WHERE reference_code IS NOT NULL AND TRIM(reference_code) != ''
-                    GROUP BY account_id, reference_code
+                    GROUP BY account_id, TRIM(reference_code)
                     HAVING COUNT(*) > 1
                 ) dup
             """)
@@ -85,7 +85,9 @@ class DataQualityChecker:
         invalid_enum_count = db.execute(
             text("""
                 SELECT COUNT(*) FROM fact_transactions
-                WHERE source_type NOT IN ('EMAIL', 'CSV', 'PDF', 'TELEGRAM', 'MANUAL')
+                WHERE source_type IS NULL
+                   OR source_type NOT IN ('EMAIL', 'CSV', 'PDF', 'TELEGRAM', 'MANUAL', 'OPEN_BANKING')
+                   OR direction IS NULL
                    OR direction NOT IN ('INCOME', 'EXPENSE', 'TRANSFER')
             """)
         ).scalar() or 0

@@ -1,8 +1,29 @@
 from datetime import datetime
+import pytest
 from rapidfuzz.distance import JaroWinkler
 from ingestion.email_collector.parsers import parse_bank_email
 from ingestion.telegram_bot.ocr_engine import ReceiptOCREngine
 from etl_pipeline.cleaner import DataCleaner
+from etl_pipeline.normalizer import DataNormalizer
+
+
+def test_normalizer_preserves_explicit_transfer_direction():
+    amount, direction = DataNormalizer.normalize_amount_and_direction(125000, "TRANSFER", False)
+
+    assert amount == -125000
+    assert direction == "TRANSFER"
+
+
+@pytest.mark.parametrize("direction", ["UNKNOWN", "", "income"])
+def test_normalizer_rejects_unknown_transaction_direction(direction):
+    with pytest.raises(ValueError, match="Chiều giao dịch không hợp lệ"):
+        DataNormalizer.normalize_amount_and_direction(125000, direction, False)
+
+
+@pytest.mark.parametrize("amount", [0, float("nan"), float("inf"), float("-inf")])
+def test_normalizer_rejects_zero_or_non_finite_amounts(amount):
+    with pytest.raises(ValueError, match="Số tiền giao dịch phải hữu hạn và khác 0"):
+        DataNormalizer.normalize_amount_and_direction(amount, "EXPENSE", False)
 
 
 def test_parse_vcb_email():

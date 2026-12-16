@@ -35,11 +35,11 @@ class BankEmailParser(ABC):
         return -val if sign_str.strip() == "-" else val
 
     @staticmethod
-    def parse_datetime_vn(dt_str: str) -> datetime:
+    def parse_datetime_vn(dt_str: str) -> Optional[datetime]:
         """Phân tích ngày giờ định dạng phổ biến tại Việt Nam."""
         for fmt in ("%d/%m/%Y %H:%M:%S", "%d/%m/%Y %H:%M", "%d-%m-%Y %H:%M:%S", "%d-%m-%Y %H:%M"):
             try:
                 return datetime.strptime(dt_str.strip(), fmt)
             except ValueError:
                 continue
-        return datetime.now()
+        return None

@@ -32,6 +32,10 @@ Kho tài liệu này chứa toàn bộ các đặc tả kỹ thuật, kiến tr�
 
 ---
 
+## Báo Cáo Cuối Kỳ
+
+- [Báo cáo cuối kỳ](23_bao_cao_cuoi_ky.md): tổng hợp mục tiêu, kiến trúc, chức năng, kiểm thử, benchmark AI, phân công và giới hạn hiện tại của dự án.
+
 ## Hướng Dẫn Dành Cho Thành Viên Nhóm
 
 ### Tài liệu BI bổ sung

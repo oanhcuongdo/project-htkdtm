@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS stg_raw_emails (
     body_html TEXT,
     body_text TEXT,
     received_at TIMESTAMP WITH TIME ZONE NOT NULL,
-    parsed_status VARCHAR(50) DEFAULT 'PENDING', -- PENDING, PARSED, FAILED
+    parsed_status VARCHAR(50) DEFAULT 'PENDING', -- PENDING, PARSED, FAILED, PROCESSED
     error_message TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
