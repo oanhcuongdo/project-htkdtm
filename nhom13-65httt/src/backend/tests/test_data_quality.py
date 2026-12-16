@@ -6,10 +6,14 @@ from etl_pipeline.data_quality import DataQualityChecker
 
 
 @pytest.mark.parametrize(
-    ("source_type", "direction"),
-    [(None, "INCOME"), ("EMAIL", None)],
+    ("source_type", "direction", "expected_failed_rows"),
+    [
+        (None, "INCOME", 1),
+        ("EMAIL", None, 1),
+        ("OPEN_BANKING", "INCOME", 0),
+    ],
 )
-def test_data_quality_flags_missing_source_or_direction(source_type, direction):
+def test_data_quality_validates_source_and_direction(source_type, direction, expected_failed_rows):
     engine = create_engine("sqlite://")
     with engine.begin() as connection:
         connection.execute(text("CREATE TABLE dim_date (date_id INTEGER PRIMARY KEY)"))
@@ -46,8 +50,8 @@ def test_data_quality_flags_missing_source_or_direction(source_type, direction):
         report = DataQualityChecker.run_all_checks(db)
 
     source_check = report["checks"][4]
-    assert source_check["failed_rows"] == 1
-    assert source_check["passed"] is False
+    assert source_check["failed_rows"] == expected_failed_rows
+    assert source_check["passed"] is (expected_failed_rows == 0)
 
 
 def test_data_quality_counts_all_rows_with_duplicate_reference_codes():
