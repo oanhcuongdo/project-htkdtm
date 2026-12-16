@@ -17,8 +17,8 @@ def _email_dto():
     )
 
 
-def test_email_poll_marks_partial_etl_batch_for_retry(monkeypatch):
-    failures = []
+def test_email_poll_leaves_partial_etl_batch_retryable(monkeypatch):
+    processed = []
 
     class Collector:
         def is_configured(self):
@@ -27,8 +27,8 @@ def test_email_poll_marks_partial_etl_batch_for_retry(monkeypatch):
         def collect_and_stage(self):
             return [_email_dto()]
 
-        def mark_etl_failed(self, dtos, error_message):
-            failures.append((dtos, error_message))
+        def mark_etl_processed(self, dtos):
+            processed.extend(dtos)
 
     class Runner:
         def run(self, dtos, pipeline_name):
@@ -39,13 +39,11 @@ def test_email_poll_marks_partial_etl_batch_for_retry(monkeypatch):
 
     cron_jobs.job_poll_emails()
 
-    assert len(failures) == 1
-    assert failures[0][0][0].raw_metadata["email_message_id"] == "message-1"
-    assert failures[0][1] == "ETL status: PARTIAL"
+    assert processed == []
 
 
-def test_email_poll_marks_exception_batch_for_retry(monkeypatch):
-    failures = []
+def test_email_poll_leaves_exception_batch_retryable(monkeypatch):
+    processed = []
 
     class Collector:
         def is_configured(self):
@@ -54,8 +52,8 @@ def test_email_poll_marks_exception_batch_for_retry(monkeypatch):
         def collect_and_stage(self):
             return [_email_dto()]
 
-        def mark_etl_failed(self, dtos, error_message):
-            failures.append((dtos, error_message))
+        def mark_etl_processed(self, dtos):
+            processed.extend(dtos)
 
     class Runner:
         def run(self, dtos, pipeline_name):
@@ -67,5 +65,29 @@ def test_email_poll_marks_exception_batch_for_retry(monkeypatch):
     with pytest.raises(RuntimeError, match="database unavailable"):
         cron_jobs.job_poll_emails()
 
-    assert len(failures) == 1
-    assert failures[0][1] == "ETL execution error: database unavailable"
+    assert processed == []
+
+
+def test_email_poll_marks_emails_processed_only_after_success(monkeypatch):
+    processed = []
+
+    class Collector:
+        def is_configured(self):
+            return True
+
+        def collect_and_stage(self):
+            return [_email_dto()]
+
+        def mark_etl_processed(self, dtos):
+            processed.extend(dtos)
+
+    class Runner:
+        def run(self, dtos, pipeline_name):
+            return {"status": "SUCCESS"}
+
+    monkeypatch.setattr(cron_jobs, "IMAPEmailCollector", Collector)
+    monkeypatch.setattr(cron_jobs, "ETLPipelineRunner", Runner)
+
+    cron_jobs.job_poll_emails()
+
+    assert [dto.raw_metadata["email_message_id"] for dto in processed] == ["message-1"]

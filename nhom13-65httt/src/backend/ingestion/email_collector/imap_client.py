@@ -138,9 +138,14 @@ class IMAPEmailCollector:
     ) -> List[RawTransactionDTO]:
         """Lưu vết email thô vào Staging và gọi bộ parser theo từng ngân hàng."""
         parsed_transactions: List[RawTransactionDTO] = []
+        seen_message_ids = set()
 
         with get_db_session() as db:
             for message_id, sender, subject, body_html, body_text, received_at in raw_emails:
+                if message_id in seen_message_ids:
+                    continue
+                seen_message_ids.add(message_id)
+
                 content_to_parse = body_text or body_html
                 dto = parse_bank_email(sender, subject, content_to_parse)
                 status = "PARSED" if dto else "FAILED"
@@ -153,7 +158,7 @@ class IMAPEmailCollector:
                         ON CONFLICT (message_id) DO UPDATE
                         SET parsed_status = EXCLUDED.parsed_status,
                             error_message = EXCLUDED.error_message
-                        WHERE stg_raw_emails.parsed_status = 'FAILED'
+                        WHERE stg_raw_emails.parsed_status IN ('FAILED', 'PARSED')
                         RETURNING id
                     """),
                     {
@@ -173,18 +178,18 @@ class IMAPEmailCollector:
 
         return parsed_transactions
 
-    def mark_etl_failed(self, dtos: List[RawTransactionDTO], error_message: str) -> None:
+    def mark_etl_processed(self, dtos: List[RawTransactionDTO]) -> None:
         message_ids = [dto.raw_metadata.get("email_message_id") for dto in dtos]
         if any(not message_id for message_id in message_ids):
-            raise ValueError("Không thể đánh dấu ETL lỗi: DTO thiếu email_message_id.")
+            raise ValueError("Không thể đánh dấu email đã nạp: DTO thiếu email_message_id.")
 
         with get_db_session() as db:
             for message_id in message_ids:
                 db.execute(
                     text("""
                         UPDATE stg_raw_emails
-                        SET parsed_status = 'FAILED', error_message = :err
+                        SET parsed_status = 'PROCESSED', error_message = NULL
                         WHERE message_id = :msg_id AND parsed_status = 'PARSED'
                     """),
-                    {"msg_id": message_id, "err": error_message},
+                    {"msg_id": message_id},
                 )
