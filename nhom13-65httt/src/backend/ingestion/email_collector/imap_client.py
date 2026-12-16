@@ -5,6 +5,7 @@ import os
 import re
 from datetime import datetime
 from email.header import decode_header
+from email.utils import parsedate_to_datetime
 from typing import List, Tuple
 from sqlalchemy import text
 
@@ -30,7 +31,7 @@ def _decode_mime_header(header_val: str) -> str:
 
 def _parse_received_at(date_header: str, fetch_response: bytes) -> datetime:
     try:
-        received_at = email.utils.parsedate_to_datetime(date_header)
+        received_at = parsedate_to_datetime(date_header)
     except (TypeError, ValueError):
         received_at = None
     if received_at is not None and received_at.tzinfo is not None:
@@ -63,6 +64,8 @@ class IMAPEmailCollector:
 
     def fetch_recent_emails(self, limit: int = 50) -> List[Tuple[str, str, str, str, str, datetime]]:
         """Kết nối hộp thư và lấy danh sách email gần nhất."""
+        if limit < 1:
+            raise ValueError("Giới hạn email phải là số nguyên dương.")
         if not self.is_configured():
             logger.info("IMAP chưa được cấu hình thông tin thật; bỏ qua bước poll hộp thư trực tiếp.")
             return []
@@ -135,9 +138,14 @@ class IMAPEmailCollector:
     ) -> List[RawTransactionDTO]:
         """Lưu vết email thô vào Staging và gọi bộ parser theo từng ngân hàng."""
         parsed_transactions: List[RawTransactionDTO] = []
+        seen_message_ids = set()
 
         with get_db_session() as db:
             for message_id, sender, subject, body_html, body_text, received_at in raw_emails:
+                if message_id in seen_message_ids:
+                    continue
+                seen_message_ids.add(message_id)
+
                 content_to_parse = body_text or body_html
                 dto = parse_bank_email(sender, subject, content_to_parse)
                 status = "PARSED" if dto else "FAILED"
@@ -150,7 +158,7 @@ class IMAPEmailCollector:
                         ON CONFLICT (message_id) DO UPDATE
                         SET parsed_status = EXCLUDED.parsed_status,
                             error_message = EXCLUDED.error_message
-                        WHERE stg_raw_emails.parsed_status = 'FAILED'
+                        WHERE stg_raw_emails.parsed_status IN ('FAILED', 'PARSED')
                         RETURNING id
                     """),
                     {
@@ -165,6 +173,23 @@ class IMAPEmailCollector:
                     },
                 ).first()
                 if dto and inserted_email:
+                    dto.raw_metadata["email_message_id"] = message_id
                     parsed_transactions.append(dto)
 
         return parsed_transactions
+
+    def mark_etl_processed(self, dtos: List[RawTransactionDTO]) -> None:
+        message_ids = [dto.raw_metadata.get("email_message_id") for dto in dtos]
+        if any(not message_id for message_id in message_ids):
+            raise ValueError("Không thể đánh dấu email đã nạp: DTO thiếu email_message_id.")
+
+        with get_db_session() as db:
+            for message_id in message_ids:
+                db.execute(
+                    text("""
+                        UPDATE stg_raw_emails
+                        SET parsed_status = 'PROCESSED', error_message = NULL
+                        WHERE message_id = :msg_id AND parsed_status = 'PARSED'
+                    """),
+                    {"msg_id": message_id},
+                )

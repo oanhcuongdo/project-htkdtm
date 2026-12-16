@@ -33,7 +33,9 @@ class MoMoEmailParser(BankEmailParser):
         direction = "INCOME" if amount > 0 else "EXPENSE"
 
         dt_match = re.search(r"(\d{2}[/-]\d{2}[/-]\d{4}\s+\d{2}:\d{2}(?::\d{2})?)", text)
-        tx_time = self.parse_datetime_vn(dt_match.group(1)) if dt_match else self.parse_datetime_vn("")
+        tx_time = self.parse_datetime_vn(dt_match.group(1)) if dt_match else None
+        if tx_time is None:
+            return None
 
         ref_match = re.search(r"(?:Mã giao dịch|Ma giao dich)\s*[:\-]?\s*(\d{8,20})", text, re.IGNORECASE)
         ref_code = ref_match.group(1) if ref_match else None
@@ -50,7 +52,7 @@ class MoMoEmailParser(BankEmailParser):
 
         return RawTransactionDTO(
             bank_name=self.bank_name,
-            account_number_mask="****9999",
+            account_number_mask=None,
             transaction_time=tx_time,
             amount=amount,
             direction=direction,

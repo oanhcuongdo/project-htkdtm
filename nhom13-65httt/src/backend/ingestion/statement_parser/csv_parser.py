@@ -40,11 +40,28 @@ class StatementTabularParser:
         if "," in s_clean and "." in s_clean:
             decimal_sep = "," if s_clean.rfind(",") > s_clean.rfind(".") else "."
             grouping_sep = "." if decimal_sep == "," else ","
-            s_clean = s_clean.replace(grouping_sep, "").replace(decimal_sep, ".")
+            integer_part, fraction_part = s_clean.rsplit(decimal_sep, 1)
+            groups = integer_part.split(grouping_sep)
+            if (
+                not fraction_part.isdigit()
+                or not groups[0].isdigit()
+                or len(groups[0]) > 3
+                or any(not group.isdigit() or len(group) != 3 for group in groups[1:])
+            ):
+                raise ValueError(f"Số tiền không hợp lệ: {s!r}")
+            s_clean = "".join(groups) + "." + fraction_part
         elif "," in s_clean or "." in s_clean:
             separator = "," if "," in s_clean else "."
             parts = s_clean.split(separator)
-            if len(parts) > 2 or len(parts[-1]) == 3:
+            if len(parts) > 2:
+                if (
+                    not parts[0].isdigit()
+                    or len(parts[0]) > 3
+                    or any(not part.isdigit() or len(part) != 3 for part in parts[1:])
+                ):
+                    raise ValueError(f"Số tiền không hợp lệ: {s!r}")
+                s_clean = "".join(parts)
+            elif len(parts[-1]) == 3 and 1 <= len(parts[0]) <= 3:
                 s_clean = "".join(parts)
             else:
                 s_clean = ".".join(parts)
@@ -237,8 +254,13 @@ class StatementTabularParser:
             "closing balance",
         )
 
+        if date_col is None:
+            raise ValueError("Không tìm thấy cột ngày giao dịch trong file sao kê.")
+        if not any((debit_col, credit_col, amount_col)):
+            raise ValueError("Không tìm thấy cột số tiền giao dịch trong file sao kê.")
+
         for idx, row in df.iterrows():
-            raw_date = row.get(date_col) if date_col else None
+            raw_date = row.get(date_col)
             if pd.isna(raw_date) or not str(raw_date).strip():
                 continue
 
