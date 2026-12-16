@@ -2,9 +2,9 @@
 
 ## Hệ thống Quản lý Tài chính Cá nhân Thông minh
 
-**Học phần:** Hệ thống Kinh doanh Thông minh  
-**Nhóm:** 13 - Lớp 65HTTT  
-**Giảng viên hướng dẫn:** ThS. Đỗ Oanh Cường  
+**Học phần:** Hệ thống Kinh doanh Thông minh
+**Nhóm:** 13 - Lớp 65HTTT
+**Giảng viên hướng dẫn:** ThS. Đỗ Oanh Cường
 **Thời điểm tổng hợp:** 16/12/2026
 
 > Bản báo cáo này tổng hợp thiết kế, mã nguồn, tài liệu và kết quả kiểm thử hiện có trong repository. Các benchmark AI hiện dùng dữ liệu giả lập; những chỉ tiêu chưa có bằng chứng đo thực tế được ghi rõ là mục tiêu hoặc việc cần nghiệm thu, không được xem là đã đạt.
