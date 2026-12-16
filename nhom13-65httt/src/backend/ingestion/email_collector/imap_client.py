@@ -5,6 +5,7 @@ import os
 import re
 from datetime import datetime
 from email.header import decode_header
+from email.utils import parsedate_to_datetime
 from typing import List, Tuple
 from sqlalchemy import text
 
@@ -30,7 +31,7 @@ def _decode_mime_header(header_val: str) -> str:
 
 def _parse_received_at(date_header: str, fetch_response: bytes) -> datetime:
     try:
-        received_at = email.utils.parsedate_to_datetime(date_header)
+        received_at = parsedate_to_datetime(date_header)
     except (TypeError, ValueError):
         received_at = None
     if received_at is not None and received_at.tzinfo is not None:
