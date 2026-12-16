@@ -1,3 +1,4 @@
+from datetime import datetime
 import hashlib
 import logging
 import os
@@ -7,8 +8,10 @@ from sqlalchemy import text
 from ai_service.anomaly_detection import AnomalyDetectionService
 from ai_service.forecasting import CashflowForecaster
 from api.dependencies import get_db_session
+from api.security import decrypt_config
 from etl_pipeline.pipeline_runner import ETLPipelineRunner
 from ingestion.email_collector.imap_client import IMAPEmailCollector
+from ingestion.open_banking import SePayAPIError, SePayOpenBankingClient
 from ingestion.statement_parser import StatementPDFParser, StatementTabularParser
 from notification import WeeklyReportAgent
 
@@ -32,6 +35,7 @@ def _positive_interval_minutes(env_name: str, default: int) -> int:
 
 EMAIL_POLL_INTERVAL_MINUTES = _positive_interval_minutes("EMAIL_POLL_INTERVAL_MINUTES", 15)
 WATCH_FOLDER_SCAN_INTERVAL_MINUTES = _positive_interval_minutes("WATCH_FOLDER_SCAN_INTERVAL_MINUTES", 5)
+SEPAY_POLL_INTERVAL_MINUTES = _positive_interval_minutes("SEPAY_POLL_INTERVAL_MINUTES", 1)
 scheduler = BackgroundScheduler(timezone="Asia/Ho_Chi_Minh")
 
 
@@ -197,8 +201,95 @@ def job_weekly_report():
     return summary
 
 
+def job_poll_sepay_open_banking() -> dict:
+    """
+    Tác vụ định kỳ (mặc định mỗi 1 phút): tự động đồng bộ giao dịch mới từ SePay Open Banking API
+    cho mọi người dùng đã bật kênh `OPEN_BANKING_SEPAY` và đã lưu API Token (mã hóa Fernet).
+    Giúp chạy tự động 100% ngay trên localhost mà không cần nhập lại token hay mở port Webhook.
+    """
+    summary = {"status": "ok", "users_checked": 0, "inserted": 0, "deduplicated": 0, "failed_users": 0}
+    try:
+        with get_db_session() as db:
+            rows = db.execute(
+                text("""
+                    SELECT u.user_id, s.config_encrypted
+                    FROM user_data_sources s
+                    JOIN users u ON u.user_id = s.user_id
+                    WHERE s.source_type = 'OPEN_BANKING_SEPAY'
+                      AND s.is_enabled = TRUE
+                      AND u.is_active = TRUE
+                      AND s.config_encrypted IS NOT NULL
+                    ORDER BY u.user_id
+                """)
+            ).mappings().all()
+
+        for row in rows:
+            uid = int(row["user_id"])
+            cfg = decrypt_config(row["config_encrypted"])
+            api_token = (cfg.get("sepay_api_token") or "").strip()
+            if not api_token:
+                continue
+
+            summary["users_checked"] += 1
+            account_filter = (cfg.get("sepay_account_number") or "").strip() or None
+            try:
+                client = SePayOpenBankingClient(api_token=api_token)
+                fetch_res = client.fetch_transactions(
+                    user_id=uid,
+                    limit=50,
+                    account_number=account_filter,
+                )
+                dtos = fetch_res["dtos"]
+                if dtos:
+                    etl = ETLPipelineRunner().run(
+                        dtos=dtos,
+                        pipeline_name=f"Scheduled_SePay_U{uid}",
+                        user_id=uid,
+                    )
+                    summary["inserted"] += int(etl.get("inserted", 0))
+                    summary["deduplicated"] += int(etl.get("deduplicated", 0))
+
+                with get_db_session() as db_upd:
+                    db_upd.execute(
+                        text("""
+                            UPDATE user_data_sources
+                            SET last_sync_at = :now
+                            WHERE user_id = :uid AND source_type = 'OPEN_BANKING_SEPAY'
+                        """),
+                        {"now": datetime.now(), "uid": uid},
+                    )
+            except SePayAPIError as exc:
+                summary["failed_users"] += 1
+                logger.warning("SePay auto-sync lỗi API cho user_id=%s: %s", uid, exc.message)
+            except Exception as exc:
+                summary["failed_users"] += 1
+                logger.error("SePay auto-sync lỗi hệ thống cho user_id=%s: %s", uid, exc)
+
+        if summary["inserted"] > 0:
+            logger.info(
+                "SePay auto-sync hoàn thành: kiểm tra %s user, nạp mới %s GD, khử trùng %s GD.",
+                summary["users_checked"],
+                summary["inserted"],
+                summary["deduplicated"],
+            )
+    except Exception as exc:
+        summary["status"] = "error"
+        logger.error("Lỗi trong job_poll_sepay_open_banking: %s", exc)
+    return summary
+
+
 def start_scheduler():
     if not scheduler.running:
+        scheduler.add_job(
+            job_poll_sepay_open_banking,
+            "interval",
+            minutes=SEPAY_POLL_INTERVAL_MINUTES,
+            id="sepay_open_banking_poll_job",
+            replace_existing=True,
+            coalesce=True,
+            max_instances=1,
+            misfire_grace_time=60,
+        )
         scheduler.add_job(
             job_poll_emails,
             "interval",
@@ -244,8 +335,9 @@ def start_scheduler():
         )
         scheduler.start()
         logger.info(
-            "APScheduler đã khởi động: Email (%sp), Watch Folder (%sp), "
+            "APScheduler đã khởi động: SePay Open Banking (%sp), Email (%sp), Watch Folder (%sp), "
             "AI Refresh (02:00), Weekly Report (CN 20:00), timezone Asia/Ho_Chi_Minh.",
+            SEPAY_POLL_INTERVAL_MINUTES,
             EMAIL_POLL_INTERVAL_MINUTES,
             WATCH_FOLDER_SCAN_INTERVAL_MINUTES,
         )

@@ -30,6 +30,7 @@ export default function DataSourcesPage() {
   const [sepayToken, setSepayToken] = useState('')
   const [sepayTokenMasked, setSepayTokenMasked] = useState('')
   const [sepayHasToken, setSepayHasToken] = useState(false)
+  const [sepayLastSync, setSepayLastSync] = useState(null)
   const [sepayAccountFilter, setSepayAccountFilter] = useState('')
   const [sepayWebhookSecret, setSepayWebhookSecret] = useState('')
   const [sepayWebhookEndpoint, setSepayWebhookEndpoint] = useState('')
@@ -57,6 +58,7 @@ export default function DataSourcesPage() {
         setSepayEnabled(sepay.is_configured ? sepay.is_enabled : true)
         setSepayHasToken(Boolean(sepay.config_masked?.has_api_token))
         setSepayTokenMasked(sepay.config_masked?.sepay_api_token || '')
+        setSepayLastSync(sepay.last_sync_at || null)
         setSepayAccountFilter(sepay.config_masked?.sepay_account_number || '')
         setSepayWebhookEndpoint(sepay.config_masked?.webhook_endpoint || '')
       }
@@ -330,12 +332,18 @@ export default function DataSourcesPage() {
                   1. Kết nối API Ngân hàng trực tiếp (SePay Open Banking)
                 </h3>
                 <span className="px-2.5 py-0.5 rounded-full bg-estonia-parnu text-estonia-blue text-[11px] font-semibold">
-                  Khuyên dùng • Tự động
+                  Tự động đồng bộ mỗi 1 phút
                 </span>
               </div>
               <p className="text-xs text-boulder-kabelikivi mt-0.5">
-                Lấy giao dịch thật trực tiếp từ MB Bank, Techcombank, Vietcombank, ACB, VPBank... qua API Token (chỉ đọc, mã hóa Fernet).
+                Lấy giao dịch thật trực tiếp từ MB Bank, Vietcombank, BIDV, VietinBank, ACB, VPBank... Lưu API Token 1 lần duy nhất (mã hóa Fernet), hệ thống tự kéo giao dịch mới ngầm mỗi 1 phút — không cần nhập lại token.
               </p>
+              {sepayHasToken && (
+                <p className="text-[11px] text-emerald-700 font-medium mt-1">
+                  ✓ Đã lưu API Token an toàn ({sepayTokenMasked || '••••••••'}) • Để trống ô Token và bấm “Đồng bộ ngay” nếu muốn kéo tức thì
+                  {sepayLastSync ? ` • Đồng bộ gần nhất: ${new Date(sepayLastSync).toLocaleString('vi-VN')}` : ''}
+                </p>
+              )}
             </div>
           </div>
 
