@@ -2,7 +2,7 @@
 
 **Hệ thống phân tích trải nghiệm người học và cạnh tranh giữa các nền tảng E-learning**
 
-Nhóm 03, lớp 65HTTT · Học phần Hệ thống kinh doanh thông minh · GVHD ThS. Đỗ Oanh Cường
+Nhóm 03, lớp 65HTTT · Học phần Hệ thống kinh doanh thông minh · GVHD TS. Đỗ Oanh Cường
 
 EduVision BI tự động thu thập đánh giá công khai về **9 nền tảng học trực tuyến**, chấm cảm xúc và khía cạnh bằng mô hình học sâu tiếng Việt, tổng hợp vào kho dữ liệu, dự báo xu hướng, sinh cảnh báo kèm khuyến nghị, và trình bày qua website, dashboard Apache Superset cùng trợ lý AI.
 

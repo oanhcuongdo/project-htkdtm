@@ -120,6 +120,8 @@ def test_bhi_in_sql_equals_python_function(loaded):
 
 
 def test_is_idempotent_and_adds_month_start_dates(loaded):
+    with loaded.cursor() as cur:                               # kho thật có thể đã có ngày này: xóa trong giao dịch (cuối bài hoàn tác)
+        cur.execute("DELETE FROM dw.dim_time WHERE time_key = %s", (MONTH_KEY,))
     first = build_platform_period(loaded)
     assert first["month_dates_added"] >= 1                     # 2010-05-01 chưa có trong dim_time
     snapshot = _snapshot(loaded)
