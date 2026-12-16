@@ -77,30 +77,18 @@ def test_data_quality_counts_all_rows_with_duplicate_reference_codes():
                 )
             """)
         )
-        connection.execute(
-            text("""
-                INSERT INTO fact_transactions (
-                    date_id, category_id, account_id, amount, direction,
-                    source_type, raw_description, reference_code
-                ) VALUES (20261216, 1, 1, 100, 'INCOME', 'EMAIL', 'income', 'ref-1')
-            """)
-        )
-        connection.execute(
-            text("""
-                INSERT INTO fact_transactions (
-                    date_id, category_id, account_id, amount, direction,
-                    source_type, raw_description, reference_code
-                ) VALUES (20261216, 1, 1, 100, 'INCOME', 'EMAIL', 'income', 'ref-1')
-            """)
-        )
-        connection.execute(
-            text("""
-                INSERT INTO fact_transactions (
-                    date_id, category_id, account_id, amount, direction,
-                    source_type, raw_description, reference_code
-                ) VALUES (20261216, 1, 1, 100, 'INCOME', 'EMAIL', 'income', 'ref-1')
-            """)
-        )
+        for reference_code in ("ref-1", " ref-1 ", "ref-1 "):
+            connection.execute(
+                text("""
+                    INSERT INTO fact_transactions (
+                        date_id, category_id, account_id, amount, direction,
+                        source_type, raw_description, reference_code
+                    ) VALUES (
+                        20261216, 1, 1, 100, 'INCOME', 'EMAIL', 'income', :reference_code
+                    )
+                """),
+                {"reference_code": reference_code},
+            )
 
     with Session(engine) as db:
         report = DataQualityChecker.run_all_checks(db)

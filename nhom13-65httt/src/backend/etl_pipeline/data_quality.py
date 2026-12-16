@@ -66,10 +66,10 @@ class DataQualityChecker:
         dup_ref_count = db.execute(
             text("""
                 SELECT COALESCE(SUM(duplicate_count), 0) FROM (
-                    SELECT account_id, reference_code, COUNT(*) AS duplicate_count
+                    SELECT account_id, TRIM(reference_code) AS reference_code, COUNT(*) AS duplicate_count
                     FROM fact_transactions
                     WHERE reference_code IS NOT NULL AND TRIM(reference_code) != ''
-                    GROUP BY account_id, reference_code
+                    GROUP BY account_id, TRIM(reference_code)
                     HAVING COUNT(*) > 1
                 ) dup
             """)
