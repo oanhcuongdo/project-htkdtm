@@ -86,7 +86,7 @@ class DataQualityChecker:
             text("""
                 SELECT COUNT(*) FROM fact_transactions
                 WHERE source_type IS NULL
-                   OR source_type NOT IN ('EMAIL', 'CSV', 'PDF', 'TELEGRAM', 'MANUAL')
+                   OR source_type NOT IN ('EMAIL', 'CSV', 'PDF', 'TELEGRAM', 'MANUAL', 'OPEN_BANKING')
                    OR direction IS NULL
                    OR direction NOT IN ('INCOME', 'EXPENSE', 'TRANSFER')
             """)
