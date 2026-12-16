@@ -1,83 +1,42 @@
-import React, { useState } from 'react';
-import { Sparkles, CheckCircle2, AlertTriangle, TrendingUp, Info, Copy, Check } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Sparkles, Send, RotateCcw, Copy, Check, Bot, User,
+  CheckCircle2, AlertTriangle, TrendingUp, Info, Database,
+} from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
 import { useHotelData } from '../data/HotelDataProvider';
 import { analyzeHotelPerformance } from '../services/aiAssistant';
 import { buildAiBenchmarkSummary } from '../services/kpiInsights';
+import { answerBiQuestionLocally, buildCopilotContext } from '../services/biCopilot';
 
-/**
- * Chuyển đổi văn bản inline có **in đậm** hoặc `code` thành React elements
- */
 function renderInlineMarkdown(text) {
   const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
   return tokens.map((token, index) => {
     if (token.startsWith('**') && token.endsWith('**')) {
-      return (
-        <strong key={index} style={{ color: '#0f172a', fontWeight: 600 }}>
-          {token.slice(2, -2)}
-        </strong>
-      );
+      return <strong key={index}>{token.slice(2, -2)}</strong>;
     }
     if (token.startsWith('`') && token.endsWith('`')) {
-      return (
-        <code
-          key={index}
-          style={{
-            background: '#e2e8f0',
-            padding: '1px 6px',
-            borderRadius: '4px',
-            fontSize: '12.5px',
-            color: '#1e293b',
-          }}
-        >
-          {token.slice(1, -1)}
-        </code>
-      );
+      return <code key={index} className="copilot-code">{token.slice(1, -1)}</code>;
     }
     return token;
   });
 }
 
-/**
- * Xác định màu sắc & icon cho từng tiêu đề mục của AI
- */
-function getSectionTheme(title) {
+function getSectionTone(title) {
   const lower = title.toLowerCase();
-  if (lower.includes('cơ hội') || lower.includes('đề xuất') || lower.includes('khuyến nghị')) {
-    return {
-      icon: TrendingUp,
-      accent: '#16a34a',
-      bg: '#f0fdf4',
-      border: '#bbf7d0',
-    };
+  if (lower.includes('cơ hội') || lower.includes('đề xuất') || lower.includes('khuyến nghị') || lower.includes('hành động')) {
+    return { icon: TrendingUp, tone: 'positive' };
   }
-  if (lower.includes('rủi ro') || lower.includes('cảnh báo') || lower.includes('lưu ý')) {
-    return {
-      icon: AlertTriangle,
-      accent: '#d97706',
-      bg: '#fffbeb',
-      border: '#fde68a',
-    };
+  if (lower.includes('rủi ro') || lower.includes('cảnh báo') || lower.includes('bất thường')) {
+    return { icon: AlertTriangle, tone: 'warning' };
   }
-  if (lower.includes('điểm đáng chú ý') || lower.includes('tổng quan') || lower.includes('phân tích')) {
-    return {
-      icon: CheckCircle2,
-      accent: '#2563eb',
-      bg: '#eff6ff',
-      border: '#bfdbfe',
-    };
+  if (lower.includes('tổng quan') || lower.includes('phân tích') || lower.includes('báo cáo') || lower.includes('dự báo') || lower.includes('hồ sơ')) {
+    return { icon: CheckCircle2, tone: 'info' };
   }
-  return {
-    icon: Info,
-    accent: '#475569',
-    bg: '#f8fafc',
-    border: '#e2e8f0',
-  };
+  return { icon: Info, tone: 'neutral' };
 }
 
-/**
- * Component hiển thị báo cáo phản hồi từ Gemini dưới dạng thẻ phân tích trực quan
- */
 function FormattedAiReport({ content }) {
   const lines = content.split('\n');
   const blocks = [];
@@ -87,161 +46,54 @@ function FormattedAiReport({ content }) {
     const line = rawLine.trim();
     if (!line) return;
 
-    // Nhận diện tiêu đề dạng ### Tiêu đề hoặc **Tiêu đề:** đứng riêng một dòng
     const headingMatch = line.match(/^#{1,4}\s+(.+)$/);
     if (headingMatch) {
       if (currentSection) blocks.push(currentSection);
-      currentSection = {
-        title: headingMatch[1].replace(/\*\*/g, '').trim(),
-        items: [],
-      };
+      currentSection = { title: headingMatch[1].replace(/\*\*/g, '').trim(), items: [] };
       return;
     }
 
-    // Nhận diện gạch đầu dòng (* hoặc - hoặc số thứ tự 1.)
     const bulletMatch = line.match(/^([*\-•]|\d+\.)\s+(.+)$/);
     if (bulletMatch) {
-      if (!currentSection) {
-        currentSection = { title: null, items: [] };
-      }
+      if (!currentSection) currentSection = { title: null, items: [] };
       currentSection.items.push({ type: 'bullet', text: bulletMatch[2] });
       return;
     }
 
-    // Đoạn văn thông thường
-    if (!currentSection) {
-      currentSection = { title: null, items: [] };
-    }
+    if (!currentSection) currentSection = { title: null, items: [] };
     currentSection.items.push({ type: 'paragraph', text: line });
   });
 
   if (currentSection) blocks.push(currentSection);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '6px' }}>
+    <div className="copilot-report">
       {blocks.map((block, blockIdx) => {
         if (!block.title) {
           return (
-            <div
-              key={blockIdx}
-              style={{
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                borderRadius: '10px',
-                padding: '12px 16px',
-                fontSize: '14px',
-                lineHeight: 1.65,
-                color: '#334155',
-              }}
-            >
-              {block.items.map((item, idx) =>
-                item.type === 'bullet' ? (
-                  <div key={idx} style={{ display: 'flex', gap: '8px', marginBottom: '6px' }}>
-                    <span style={{ color: '#3268e9', fontWeight: 700 }}>•</span>
-                    <span>{renderInlineMarkdown(item.text)}</span>
-                  </div>
-                ) : (
-                  <p key={idx} style={{ margin: idx === block.items.length - 1 ? 0 : '0 0 8px 0' }}>
-                    {renderInlineMarkdown(item.text)}
-                  </p>
-                )
-              )}
+            <div key={blockIdx} className="copilot-section tone-neutral">
+              {block.items.map((item, idx) => (
+                <p key={idx} className={item.type === 'bullet' ? 'copilot-bullet' : ''}>
+                  {renderInlineMarkdown(item.text)}
+                </p>
+              ))}
             </div>
           );
         }
 
-        const theme = getSectionTheme(block.title);
-        const SectionIcon = theme.icon;
-
+        const { icon: SectionIcon, tone } = getSectionTone(block.title);
         return (
-          <div
-            key={blockIdx}
-            style={{
-              background: '#ffffff',
-              border: `1px solid ${theme.border}`,
-              borderLeft: `4px solid ${theme.accent}`,
-              borderRadius: '10px',
-              padding: '14px 16px',
-              boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                marginBottom: '10px',
-                paddingBottom: '8px',
-                borderBottom: `1px solid ${theme.bg}`,
-              }}
-            >
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '26px',
-                  height: '26px',
-                  borderRadius: '7px',
-                  background: theme.bg,
-                  color: theme.accent,
-                }}
-              >
-                <SectionIcon size={15} />
-              </span>
-              <h4
-                style={{
-                  margin: 0,
-                  fontSize: '14.5px',
-                  fontWeight: 700,
-                  color: '#0f172a',
-                  letterSpacing: '-0.01em',
-                }}
-              >
-                {block.title}
-              </h4>
+          <div key={blockIdx} className={`copilot-section tone-${tone}`}>
+            <div className="copilot-section-head">
+              <span className="copilot-section-icon"><SectionIcon size={14} /></span>
+              <h4>{block.title}</h4>
             </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {block.items.map((item, idx) =>
-                item.type === 'bullet' ? (
-                  <div
-                    key={idx}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '10px',
-                      fontSize: '13.8px',
-                      lineHeight: 1.65,
-                      color: '#334155',
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: '6px',
-                        height: '6px',
-                        borderRadius: '50%',
-                        background: theme.accent,
-                        marginTop: '8px',
-                        flexShrink: 0,
-                      }}
-                    />
-                    <div style={{ flex: 1 }}>{renderInlineMarkdown(item.text)}</div>
-                  </div>
-                ) : (
-                  <p
-                    key={idx}
-                    style={{
-                      margin: 0,
-                      fontSize: '13.8px',
-                      lineHeight: 1.65,
-                      color: '#334155',
-                    }}
-                  >
-                    {renderInlineMarkdown(item.text)}
-                  </p>
-                )
-              )}
+            <div className="copilot-section-body">
+              {block.items.map((item, idx) => (
+                <p key={idx} className={item.type === 'bullet' ? 'copilot-bullet' : ''}>
+                  {renderInlineMarkdown(item.text)}
+                </p>
+              ))}
             </div>
           </div>
         );
@@ -252,128 +104,332 @@ function FormattedAiReport({ content }) {
 
 export default function AiInsightsPanel({ role = 'user' }) {
   const { session } = useAuth();
-  const { hotels, priceRecords, performanceRecords } = useHotelData();
+  const { hotels, cities, priceRecords, performanceRecords } = useHotelData();
+  const [scopeCity, setScopeCity] = useState('Tất cả');
+  const [scopeStars, setScopeStars] = useState('Tất cả');
+  const [engineMode, setEngineMode] = useState('auto'); // 'auto' | 'gemini'
   const [question, setQuestion] = useState('');
-  const [insight, setInsight] = useState('');
+  const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [copiedId, setCopiedId] = useState(null);
+  const threadEndRef = useRef(null);
 
-  const ready = Boolean(session?.access_token);
-  const hasSourceData = hotels.length > 0 || priceRecords.length > 0 || performanceRecords.length > 0;
+  const canUseGemini = Boolean(session?.access_token);
+
+  const scopedData = useMemo(() => {
+    const scopedHotels = hotels.filter((hotel) =>
+      (scopeCity === 'Tất cả' || hotel.city === scopeCity) &&
+      (scopeStars === 'Tất cả' || `${hotel.stars} sao` === scopeStars));
+    const allowedIds = new Set(scopedHotels.map((hotel) => hotel.id));
+
+    return {
+      hotels: scopedHotels,
+      priceRecords: priceRecords.filter((record) => allowedIds.has(record.hotelId)),
+      performanceRecords: performanceRecords.filter((record) => allowedIds.has(record.hotelId)),
+    };
+  }, [hotels, priceRecords, performanceRecords, scopeCity, scopeStars]);
+
+  const copilotContext = useMemo(
+    () => buildCopilotContext(scopedData),
+    [scopedData],
+  );
+
+  const hasSourceData = copilotContext.totals.hotelCount > 0
+    || copilotContext.totals.priceCount > 0
+    || copilotContext.totals.performanceCount > 0;
+
   const quickPrompts = role === 'admin'
     ? [
+        'Tổng quan toàn danh mục & chỉ số KPI hiện tại',
         'Snapshot nào có dấu hiệu bất thường cần kiểm tra?',
-        'Khách sạn nào nên ưu tiên can thiệp công suất hôm nay?',
-        'Lập danh sách 3 công việc vận hành dựa trên dữ liệu.',
+        'Dự báo doanh thu 3 tháng tới & tháng cao điểm mùa vụ',
+        'Khách sạn nào có rủi ro công suất cần can thiệp?',
+        'Phân tích Pareto 80/20 và khu vực dẫn đầu doanh thu',
       ]
     : [
-        'Khách sạn nào có vị thế giá đáng theo dõi?',
-        'Cơ hội tăng giá đang ở phân khúc nào?',
-        'Rủi ro công suất nào cần lưu ý trong kỳ tới?',
+        'Tổng quan thị trường & top khách sạn RevPAR cao nhất',
+        'Cơ hội tăng giá phòng đang nằm ở khách sạn nào?',
+        'Dự báo doanh thu 3 tháng tới & tính mùa vụ',
+        'Rủi ro công suất thấp cần lưu ý',
+        'So sánh doanh thu theo khu vực & Pareto 80/20',
       ];
 
-  async function handleAnalyze(event) {
-    if (event) event.preventDefault();
+  async function submitQuestion(rawPrompt) {
+    const promptText = String(rawPrompt ?? question).trim() || quickPrompts[0];
+    if (!hasSourceData || loading) return;
+
+    const userMsg = {
+      id: `u-${Date.now()}`,
+      sender: 'user',
+      text: promptText,
+    };
+    setMessages((prev) => [...prev, userMsg]);
+    setQuestion('');
     setLoading(true);
-    setError('');
-    setCopied(false);
+
     try {
-      const payload = buildAiBenchmarkSummary(hotels, priceRecords, performanceRecords);
-      const result = await analyzeHotelPerformance(payload, question);
-      setInsight(result);
-    } catch (err) {
-      setError(err.message || 'Không thể phân tích dữ liệu bằng AI.');
+      let reply = null;
+
+      if (engineMode === 'gemini' && canUseGemini) {
+        try {
+          const payload = buildAiBenchmarkSummary(
+            scopedData.hotels,
+            scopedData.priceRecords,
+            scopedData.performanceRecords,
+          );
+          const geminiText = await analyzeHotelPerformance(payload, promptText);
+          reply = {
+            text: geminiText,
+            highlights: [],
+            table: null,
+            source: 'gemini',
+          };
+        } catch (err) {
+          // Tự động fallback sang BI Copilot Engine để không gián đoạn trải nghiệm
+          const fallback = answerBiQuestionLocally(promptText, copilotContext, role);
+          reply = {
+            ...fallback,
+            fallbackNote: `Gemini proxy chưa khả dụng (${err.message}). Đã tự động phân tích bằng BI Engine trên dữ liệu trực tiếp.`,
+          };
+        }
+      } else {
+        reply = answerBiQuestionLocally(promptText, copilotContext, role);
+      }
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now() + 1}`,
+          sender: 'assistant',
+          ...reply,
+        },
+      ]);
     } finally {
       setLoading(false);
+      window.setTimeout(() => {
+        threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 40);
     }
   }
 
-  function handleCopy() {
-    if (!insight) return;
-    navigator.clipboard?.writeText(insight);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  function handleFormSubmit(event) {
+    event.preventDefault();
+    submitQuestion(question);
+  }
+
+  function handleCopy(msg) {
+    navigator.clipboard?.writeText(msg.text);
+    setCopiedId(msg.id);
+    window.setTimeout(() => setCopiedId(null), 1800);
   }
 
   return (
-    <section className="panel panel-full">
-      <div className="panel-heading">
-        <div>
-          <h2>{role === 'admin' ? 'AI giám sát vận hành & dữ liệu' : 'AI tư vấn cơ hội khách sạn'}</h2>
-          <p>{role === 'admin'
-            ? 'Kiểm soát ngoại lệ, ưu tiên công việc vận hành và phát hiện rủi ro trong snapshot'
-            : 'Tóm tắt cơ hội thị trường, rủi ro công suất và bước xem xét tiếp theo'}</p>
+    <section className="panel panel-full copilot-panel">
+      <div className="panel-heading copilot-header">
+        <div className="copilot-title-wrap">
+          <span className="copilot-avatar"><Sparkles size={16} /></span>
+          <div>
+            <h2>{role === 'admin' ? 'Trợ lý BI Giám sát & Vận hành' : 'Trợ lý BI Phân tích Thị trường'}</h2>
+            <p>
+              Phân tích trực tiếp trên toàn bộ dữ liệu thực tế: KPI, Pareto 80/20, dự báo OLS, mùa vụ và bất thường giá.
+            </p>
+          </div>
         </div>
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          {insight && (
+        <div className="copilot-header-actions">
+          <span className="copilot-scope-pill" title="Phạm vi dữ liệu đang được nạp vào Trợ lý BI">
+            <Database size={12} />
+            {copilotContext.totals.hotelCount} KS · {copilotContext.totals.priceCount} giá · {copilotContext.totals.performanceCount} kỳ KPI
+          </span>
+          {messages.length > 0 && (
             <button
               type="button"
               className="button button-outline"
-              onClick={handleCopy}
-              title="Sao chép nội dung báo cáo"
+              onClick={() => setMessages([])}
+              title="Bắt đầu hội thoại mới"
             >
-              {copied ? <Check size={14} /> : <Copy size={14} />}
-              {copied ? 'Đã chép' : 'Sao chép'}
+              <RotateCcw size={13} />
+              Làm mới
             </button>
           )}
+        </div>
+      </div>
+
+      <div className="copilot-toolbar">
+        <div className="copilot-scope-filters">
+          <label>
+            <span>Khu vực</span>
+            <select value={scopeCity} onChange={(e) => setScopeCity(e.target.value)}>
+              <option value="Tất cả">Toàn bộ khu vực</option>
+              {cities.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Hạng sao</span>
+            <select value={scopeStars} onChange={(e) => setScopeStars(e.target.value)}>
+              <option value="Tất cả">Tất cả hạng sao</option>
+              {['5 sao', '4 sao', '3 sao', '2 sao'].map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="segmented-toggle" title="Chọn bộ máy phân tích">
           <button
             type="button"
-            className="button button-primary"
-            disabled={!ready || !hasSourceData || loading}
-            onClick={handleAnalyze}
+            className={engineMode === 'auto' ? 'active' : ''}
+            onClick={() => setEngineMode('auto')}
           >
-            <Sparkles size={15} />
-            {loading ? 'Đang phân tích...' : 'Phân tích ngay'}
+            BI Engine (Tức thì)
+          </button>
+          <button
+            type="button"
+            className={engineMode === 'gemini' ? 'active' : ''}
+            onClick={() => setEngineMode('gemini')}
+            disabled={!canUseGemini}
+            title={canUseGemini ? 'Gọi Gemini qua backend (tự động fallback nếu backend tắt)' : 'Đăng nhập để dùng Gemini'}
+          >
+            Gemini AI
           </button>
         </div>
       </div>
 
-      {!ready && (
-        <div className="read-only-note">
-          Đăng nhập để dùng AI. Khóa Gemini được cấu hình ở backend trong <code>src/backend/.env</code>, không đặt trong frontend.
-        </div>
-      )}
-      {ready && (
-        <div className="read-only-note">
-          AI kết nối qua backend. Hãy đảm bảo backend đã chạy và có <code>GEMINI_API_KEY</code>.
+      <div className="copilot-thread">
+        {messages.length === 0 ? (
+          <div className="copilot-welcome">
+            <div className="copilot-welcome-icon"><Bot size={22} /></div>
+            <h3>Bạn muốn phân tích điều gì từ dữ liệu khách sạn?</h3>
+            <p>
+              Chọn một câu hỏi gợi ý bên dưới hoặc gõ tên khách sạn / khu vực / chỉ số cần phân tích (ví dụ: <em>&ldquo;Dự báo 3 tháng tới&rdquo;</em>, <em>&ldquo;Snapshot bất thường&rdquo;</em>, <em>&ldquo;Pareto 80/20&rdquo;</em>).
+            </p>
+            <div className="ai-quick-prompts copilot-prompts-grid">
+              {quickPrompts.map((prompt) => (
+                <button
+                  type="button"
+                  key={prompt}
+                  disabled={!hasSourceData || loading}
+                  onClick={() => submitQuestion(prompt)}
+                >
+                  <Sparkles size={12} />
+                  <span>{prompt}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <>
+            {messages.map((msg) => (
+              <div key={msg.id} className={`copilot-msg copilot-msg-${msg.sender}`}>
+                <div className="copilot-msg-avatar">
+                  {msg.sender === 'user' ? <User size={14} /> : <Bot size={14} />}
+                </div>
+                <div className="copilot-msg-content">
+                  {msg.sender === 'user' ? (
+                    <div className="copilot-user-bubble">{msg.text}</div>
+                  ) : (
+                    <div className="copilot-ai-bubble">
+                      <div className="copilot-ai-meta">
+                        <span className={`copilot-source-badge ${msg.source === 'gemini' ? 'gemini' : 'local'}`}>
+                          {msg.source === 'gemini' ? 'Gemini AI' : 'BI Analytics Engine'}
+                        </span>
+                        <button
+                          type="button"
+                          className="copilot-copy-btn"
+                          onClick={() => handleCopy(msg)}
+                          title="Sao chép báo cáo"
+                        >
+                          {copiedId === msg.id ? <Check size={12} /> : <Copy size={12} />}
+                          {copiedId === msg.id ? 'Đã chép' : 'Sao chép'}
+                        </button>
+                      </div>
+
+                      {msg.fallbackNote && (
+                        <div className="copilot-fallback-note">{msg.fallbackNote}</div>
+                      )}
+
+                      {msg.highlights?.length > 0 && (
+                        <div className="copilot-highlights">
+                          {msg.highlights.map((item) => (
+                            <div key={item.label} className="copilot-highlight-chip">
+                              <span>{item.label}</span>
+                              <b>{item.value}</b>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <FormattedAiReport content={msg.text} />
+
+                      {msg.table && (
+                        <div className="table-wrap copilot-inline-table">
+                          <table>
+                            <thead>
+                              <tr>
+                                {msg.table.columns.map((col) => <th key={col}>{col}</th>)}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {msg.table.rows.map((row, idx) => (
+                                <tr key={idx}>
+                                  {row.cells.map((cell, cIdx) => (
+                                    <td key={cIdx}>
+                                      {cIdx === 0 && row.hotelId ? (
+                                        <Link to={`/hotels/${row.hotelId}`} className="copilot-hotel-link">
+                                          <b>{cell}</b>
+                                        </Link>
+                                      ) : cIdx === 0 ? <b>{cell}</b> : cell}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+            {loading && (
+              <div className="copilot-msg copilot-msg-assistant">
+                <div className="copilot-msg-avatar"><Bot size={14} /></div>
+                <div className="copilot-ai-bubble copilot-typing">Đang tổng hợp dữ liệu và phân tích...</div>
+              </div>
+            )}
+            <div ref={threadEndRef} />
+          </>
+        )}
+      </div>
+
+      {messages.length > 0 && (
+        <div className="ai-quick-prompts copilot-followup-prompts">
+          {quickPrompts.slice(0, 4).map((prompt) => (
+            <button
+              type="button"
+              key={prompt}
+              disabled={!hasSourceData || loading}
+              onClick={() => submitQuestion(prompt)}
+            >
+              {prompt}
+            </button>
+          ))}
         </div>
       )}
 
-      <form onSubmit={handleAnalyze} style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
+      <form className="copilot-input-bar" onSubmit={handleFormSubmit}>
         <input
-          className="filter-input"
-          style={{ flex: 1 }}
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
-          placeholder={role === 'admin'
-            ? 'Ví dụ: Snapshot nào bất thường? Công việc vận hành ưu tiên hôm nay?'
-            : 'Ví dụ: Khách sạn nào phù hợp để theo dõi hoặc có rủi ro công suất?'}
-          disabled={!ready || loading}
+          placeholder="Đặt câu hỏi BI (VD: Dự báo 3 tháng tới? Bất thường giá? Tên một khách sạn cụ thể...)"
+          disabled={!hasSourceData || loading}
         />
+        <button
+          type="submit"
+          className="button button-primary"
+          disabled={!hasSourceData || loading}
+        >
+          <Send size={14} />
+          Phân tích
+        </button>
       </form>
-      <div className="ai-quick-prompts" aria-label="Câu hỏi gợi ý">
-        {quickPrompts.map((prompt) => (
-          <button
-            type="button"
-            key={prompt}
-            onClick={() => setQuestion(prompt)}
-            disabled={!ready || loading}
-          >
-            {prompt}
-          </button>
-        ))}
-      </div>
-
-      {error && <div className="auth-error" role="alert">{error}</div>}
-
-      {insight ? (
-        <FormattedAiReport content={insight} />
-      ) : (
-        <div className="empty-state">
-          Nhấn &ldquo;Phân tích ngay&rdquo; để nhận báo cáo tóm tắt và khuyến nghị giá phòng từ AI.
-        </div>
-      )}
     </section>
   );
 }

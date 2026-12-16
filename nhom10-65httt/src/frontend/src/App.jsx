@@ -1210,6 +1210,8 @@ function InsightWorkbench({ role = 'user' }) {
       </div>
     )}
 
+    <AiInsightsPanel role={role} />
+
     {insights.length > 0 ? (
       <div className="insight-grid">
         {insights.slice(0, 6).map((insight) => (
@@ -1303,8 +1305,6 @@ function InsightWorkbench({ role = 'user' }) {
         ) : <EmptyData>Chưa theo dõi khách sạn nào.</EmptyData>}
       </Panel>
     </div>
-
-    <AiInsightsPanel role={role} />
   </>;
 }
 

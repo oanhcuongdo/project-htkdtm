@@ -18,7 +18,7 @@ export async function analyzeHotelPerformance(metrics = [], question = '') {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${accessToken}`,
     },
-    body: JSON.stringify({ metrics: metrics.slice(0, 15), question }),
+    body: JSON.stringify({ metrics: metrics.slice(0, 50), question }),
   });
 
   let result;

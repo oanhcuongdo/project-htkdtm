@@ -426,3 +426,25 @@
 [data-theme="dark"] .heat-mid{background:#382a16;color:#f3be72}
 [data-theme="dark"] .heat-mid-high{background:#192a47;color:#8bb4ff}
 [data-theme="dark"] .heat-high{background:#15332a;color:#6ee2b8}
+
+[data-theme="dark"] .copilot-scope-pill,
+[data-theme="dark"] .copilot-toolbar{background:#121b2b;border-color:#253349;color:#b2c1d9}
+[data-theme="dark"] .copilot-scope-filters select,
+[data-theme="dark"] .copilot-input-bar input{background:#0f1726;border-color:#2a3a54;color:#e2ebfa}
+[data-theme="dark"] .copilot-thread{background:#0e1624;border-color:#243248}
+[data-theme="dark"] .copilot-welcome h3,
+[data-theme="dark"] .copilot-highlight-chip b,
+[data-theme="dark"] .copilot-section-head h4{color:#eaf1ff}
+[data-theme="dark"] .copilot-welcome p,
+[data-theme="dark"] .copilot-highlight-chip span{color:#94a6c2}
+[data-theme="dark"] .copilot-ai-bubble{background:#152033;border-color:#26354d}
+[data-theme="dark"] .copilot-highlight-chip{background:#111a2a;border-color:#25344b}
+[data-theme="dark"] .copilot-section{background:#111a2a;border-color:#25344b}
+[data-theme="dark"] .copilot-section.tone-info{background:#122038}
+[data-theme="dark"] .copilot-section.tone-positive{background:#112621}
+[data-theme="dark"] .copilot-section.tone-warning{background:#271f14}
+[data-theme="dark"] .copilot-section p{color:#d0dcf0}
+[data-theme="dark"] .copilot-code{background:#24334b;color:#e2ebfa}
+[data-theme="dark"] .copilot-inline-table{border-color:#26354d}
+[data-theme="dark"] .copilot-hotel-link{color:#7ca8ff}
+[data-theme="dark"] .copilot-fallback-note{background:#2b2113;border-color:#573f1c;color:#f3c681}
