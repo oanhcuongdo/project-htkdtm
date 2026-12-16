@@ -413,3 +413,16 @@
     border-color: #edf0f5 !important;
   }
 }
+
+[data-theme="dark"] .executive-card{background:#152033;border-color:#26344a}
+[data-theme="dark"] .executive-card p{color:#d0dcf0}
+[data-theme="dark"] .executive-card.tone-positive{background:#132722}
+[data-theme="dark"] .executive-card.tone-warning{background:#292116}
+[data-theme="dark"] .segmented-toggle{background:#121b2b;border-color:#26344a}
+[data-theme="dark"] .segmented-toggle button{color:#94a6c2}
+[data-theme="dark"] .segmented-toggle button.active{background:#1f2e47;color:#7ca8ff}
+[data-theme="dark"] .heat-none{background:#141e2e;color:#62738c}
+[data-theme="dark"] .heat-low{background:#3a1d1f;color:#f5988e}
+[data-theme="dark"] .heat-mid{background:#382a16;color:#f3be72}
+[data-theme="dark"] .heat-mid-high{background:#192a47;color:#8bb4ff}
+[data-theme="dark"] .heat-high{background:#15332a;color:#6ee2b8}

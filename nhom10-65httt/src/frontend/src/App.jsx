@@ -7,7 +7,7 @@ import {
   TrendingUp, Upload, Users, Sparkles,
 } from 'lucide-react';
 import {
-  Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer,
+  Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer,
   PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ReferenceArea,
   ReferenceLine, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis,
 } from 'recharts';
@@ -18,7 +18,21 @@ import { useHotelData } from './data/HotelDataProvider';
 import { supabase } from './services/supabase';
 import PriceImportDialog from './components/PriceImportDialog';
 import AiInsightsPanel from './components/AiInsightsPanel';
-import { buildSmartInsights, calculateRevenueScenario } from './services/kpiInsights';
+import {
+  buildCompetitorBenchmark,
+  buildHotelBenchmarkComparison,
+  buildSmartInsights,
+  calculateHotelKpis,
+  calculateRevenueScenario,
+  filterPerformanceRecords,
+} from './services/kpiInsights';
+import {
+  buildExecutiveSummary,
+  buildParetoAnalysis,
+  buildPerformanceForecast,
+  buildPriceDistributionStats,
+  buildSeasonalityAnalysis,
+} from './services/advancedAnalytics';
 import { buildPricePositionData, detectPriceAnomalies } from './services/priceAnomalies';
 import { buildHotelPerformanceMatrix, buildHotelPerformanceRadar } from './services/dashboardCharts';
 import { applyTheme, getInitialTheme, toggleTheme } from './services/theme';
@@ -63,10 +77,11 @@ const NAV_GROUPS = [
   },
   {
     id: 'intelligence',
-    label: 'Cảnh báo & đề xuất',
+    label: 'Cảnh báo & dự báo',
     icon: Sparkles,
-    paths: ['/anomalies', '/insights'],
+    paths: ['/forecast', '/anomalies', '/insights'],
     items: [
+      { label: 'Dự báo & Tính mùa vụ', path: '/forecast', icon: CalendarDays },
       { label: 'Cảnh báo giá bất thường', path: '/anomalies', icon: Activity },
       { label: 'Trợ lý AI & mô phỏng doanh thu', path: '/insights', icon: Target },
     ],
@@ -281,6 +296,7 @@ function App() {
               : <Routes>
                 <Route path="/" element={<Dashboard period={period} role={role} />} />
                 <Route path="/prices" element={<PriceAnalysis />} />
+                <Route path="/forecast" element={<ForecastAndSeasonality />} />
                 <Route path="/anomalies" element={<PriceAnomalyAnalysis />} />
                 <Route path="/revenue" element={<RevenueAnalysis />} />
                 <Route path="/performance" element={<Performance />} />
@@ -402,6 +418,7 @@ function summarizePerformance(records) {
 
 function Dashboard({ period, role }) {
   const { hotels, priceRecords, performanceRecords } = useHotelData();
+  const navigate = useNavigate();
   const monthsToShow = period === '3 tháng qua' ? 3 : period === '6 tháng qua' ? 6 : 12;
   const { current: currentRange, previous: previousRange } = getDashboardPeriodRanges(
     period,
@@ -463,6 +480,11 @@ function Dashboard({ period, role }) {
   const performanceMatrix = buildHotelPerformanceMatrix(performanceSummary.hotels);
   const performanceRadar = buildHotelPerformanceRadar(performanceSummary.hotels);
   const systemOverview = buildSystemOverview(hotels, priceRecords, performanceRecords);
+  const anomalies = useMemo(() => detectPriceAnomalies(priceRecords), [priceRecords]);
+  const executiveSummary = useMemo(
+    () => buildExecutiveSummary({ hotels, priceRecords, performanceRecords: performanceForPeriod, anomalies }),
+    [hotels, priceRecords, performanceForPeriod, anomalies],
+  );
   const priceChange = pricesForPeriod.length && previousPricesForPeriod.length
     ? calculatePercentChange(avgPrice, averagePrice(previousPricesForPeriod))
     : null;
@@ -493,6 +515,18 @@ function Dashboard({ period, role }) {
       <span><TableProperties size={14} />{priceRecords.length} snapshot giá</span>
     </div>
     <div className="kpi-grid">{kpis.map(({ label, value, unit, change, note, icon: Icon, color }) => <div className="kpi-card" key={label}><div className="kpi-top"><span>{label}</span><span className={`kpi-icon ${color}`}><Icon size={17} /></span></div><div className="kpi-value">{value}</div><div className="kpi-bottom"><span>{unit}</span><span className={`kpi-comparison ${change === null || change === undefined ? 'neutral' : change > 0 ? 'increase' : change < 0 ? 'decrease' : 'neutral'}`}>{change === null || change === undefined ? note : `${change > 0 ? '+' : ''}${change.toFixed(1)}% kỳ trước`}</span></div></div>)}</div>
+    {executiveSummary.length > 0 && (
+      <Panel title="Tóm tắt điều hành tự động" subtitle="Nhận định trọng yếu tổng hợp từ dữ liệu thực tế" className="executive-panel">
+        <div className="executive-grid">
+          {executiveSummary.map((item) => (
+            <Link key={item.id} to={item.to} className={`executive-card tone-${item.tone}`}>
+              <span>{item.label}</span>
+              <p>{item.text}</p>
+            </Link>
+          ))}
+        </div>
+      </Panel>
+    )}
     {isAdmin && <Panel
       title="Tổng quan hệ thống"
       subtitle="Quy mô dữ liệu hiện có trong danh mục"
@@ -506,7 +540,7 @@ function Dashboard({ period, role }) {
         <div><span>Cập nhật giá gần nhất</span><b className="overview-date">{systemOverview.latestSnapshotAt ? new Date(systemOverview.latestSnapshotAt).toLocaleDateString('vi-VN') : '—'}</b><small>{systemOverview.latestSnapshotAt ? new Date(systemOverview.latestSnapshotAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : 'Chưa có snapshot'}</small></div>
       </div>
     </Panel>}
-    <details className="dashboard-details">
+    <details className="dashboard-details" open>
       <summary><span><b>Phân tích chi tiết</b><small>7 biểu đồ về xu hướng giá, doanh thu và hiệu suất</small></span><ChevronDown size={16} /></summary>
       <div className="dashboard-grid">
       <Panel title="Xu hướng giá phòng ghi nhận" subtitle="Giá trung bình theo tháng ghi nhận · VNĐ"><ChartLegend entries={[['#3268e9', 'Giá snapshot']]} />{chartData.length ? <div className="chart-area"><ResponsiveContainer width="100%" height="100%"><LineChart data={chartData} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#929bac', fontSize: 11 }} /><YAxis axisLine={false} tickLine={false} tick={{ fill: '#929bac', fontSize: 11 }} tickFormatter={(value) => `${(value / 1000000).toFixed(0)}tr`} width={38} /><Tooltip content={<ChartTooltip />} /><Line type="monotone" dataKey="avgPrice" name="Giá snapshot" stroke="#3268e9" strokeWidth={2.5} dot={{ r: 3, fill: '#fff', strokeWidth: 2 }} activeDot={{ r: 5 }} /></LineChart></ResponsiveContainer></div> : <EmptyData />}</Panel>
@@ -534,7 +568,18 @@ function Dashboard({ period, role }) {
                 <ReferenceLine x={performanceMatrix.medianOccupancy} stroke="#688078" strokeDasharray="4 4" />
                 <ReferenceLine y={performanceMatrix.medianRevpar} stroke="#688078" strokeDasharray="4 4" />
                 <Tooltip cursor={{ strokeDasharray: '3 3' }} content={<PortfolioMatrixTooltip />} />
-                <Scatter data={performanceMatrix.hotels} fill="#3268e9" fillOpacity={0.82} stroke="#fff" strokeWidth={1.5}>
+                <Scatter
+                  data={performanceMatrix.hotels}
+                  fill="#3268e9"
+                  fillOpacity={0.82}
+                  stroke="#fff"
+                  strokeWidth={1.5}
+                  style={{ cursor: 'pointer' }}
+                  onClick={(point) => {
+                    const hotelId = point?.hotelId ?? point?.payload?.hotelId;
+                    if (hotelId) navigate(`/hotels/${hotelId}`);
+                  }}
+                >
                   {performanceMatrix.hotels.map((hotel) => (
                     <Cell
                       key={hotel.hotelId}
@@ -590,6 +635,7 @@ function PriceAnalysis() {
   const [maxPrice, setMaxPrice] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
+  const [statsGroupBy, setStatsGroupBy] = useState('stars');
   const filtered = useMemo(() => priceRecords.filter((row) =>
     (city === 'Tất cả' || row.city === city) &&
     (stars === 'Tất cả' || `${row.stars} sao` === stars) &&
@@ -597,7 +643,11 @@ function PriceAnalysis() {
     (month === 'Tất cả' || row.month === month) &&
     (minPrice === '' || row.price >= Number(minPrice)) &&
     (maxPrice === '' || row.price <= Number(maxPrice)) &&
-    row.hotel.toLowerCase().includes(search.toLowerCase())), [city, stars, room, month, minPrice, maxPrice, search]);
+    row.hotel.toLowerCase().includes(search.toLowerCase())), [priceRecords, city, stars, room, month, minPrice, maxPrice, search]);
+  const priceStats = useMemo(
+    () => buildPriceDistributionStats(filtered, statsGroupBy),
+    [filtered, statsGroupBy],
+  );
   const byMonth = [...new Set(filtered.map((row) => row.date.slice(0, 7)))].sort().map((month) => ({
     month,
     price: averagePrice(filtered.filter((row) => row.date.startsWith(month))),
@@ -614,14 +664,189 @@ function PriceAnalysis() {
       <Panel title="Giá phòng trung bình theo tháng" subtitle="VNĐ / snapshot">{byMonth.length ? <div className="chart-area medium-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={byMonth} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} /><YAxis tickFormatter={(v) => `${(v / 1000000).toFixed(0)}tr`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={34} /><Tooltip content={<ChartTooltip />} /><Line dataKey="price" name="Giá snapshot" stroke="#3268e9" strokeWidth={2.5} dot={false} /></LineChart></ResponsiveContainer></div> : <EmptyData />}</Panel>
       <Panel title="Giá phòng theo khu vực" subtitle="VNĐ / snapshot">{byCity.length ? <div className="chart-area medium-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={byCity} margin={{ top: 10, right: 5, left: 0, bottom: 0 }}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="city" tick={{ fontSize: 9, fill: '#929bac' }} axisLine={false} tickLine={false} /><YAxis tickFormatter={(v) => `${(v / 1000000).toFixed(0)}tr`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={34} /><Tooltip content={<ChartTooltip />} /><Bar dataKey="price" name="Giá snapshot" fill="#7298f5" radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer></div> : <EmptyData />}</Panel>
     </div>
+    <Panel
+      title="Thống kê phân phối giá theo phân khúc"
+      subtitle="Phân tích mô tả: Min, Tứ phân vị (Q1–Trung vị–Q3), Max, Độ lệch chuẩn và Hệ số biến thiên (CV%)"
+      action={
+        <div className="segmented-toggle">
+          <button type="button" className={statsGroupBy === 'stars' ? 'active' : ''} onClick={() => setStatsGroupBy('stars')}>Theo hạng sao</button>
+          <button type="button" className={statsGroupBy === 'city' ? 'active' : ''} onClick={() => setStatsGroupBy('city')}>Theo khu vực</button>
+        </div>
+      }
+    >
+      {priceStats.length ? (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>PHÂN KHÚC</th><th>SỐ MẪU</th><th>THẤP NHẤT</th><th>Q1 (25%)</th><th>TRUNG VỊ</th><th>Q3 (75%)</th><th>CAO NHẤT</th><th>ĐỘ LỆCH CHUẨN</th><th>CV (%)</th></tr>
+            </thead>
+            <tbody>
+              {priceStats.map((item) => (
+                <tr key={item.label}>
+                  <td><b>{item.label}</b></td>
+                  <td>{item.count}</td>
+                  <td>{money(item.min)} ₫</td>
+                  <td>{money(item.q1)} ₫</td>
+                  <td className="money-cell">{money(item.median)} ₫</td>
+                  <td>{money(item.q3)} ₫</td>
+                  <td>{money(item.max)} ₫</td>
+                  <td>{money(item.stdDev)} ₫</td>
+                  <td><span className={`cv-badge ${item.cvPercent >= 35 ? 'high' : item.cvPercent >= 20 ? 'mid' : 'low'}`}>{item.cvPercent}%</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : <EmptyData>Không đủ dữ liệu giá để tính thống kê phân phối.</EmptyData>}
+    </Panel>
     <Panel title="Dữ liệu giá phòng chi tiết" subtitle="Snapshot lấy từ Supabase; giá trị/đêm cần được xác nhận theo cách thu thập" action={<label className="table-search"><Search size={14} /><input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Tìm khách sạn..." /></label>}>
       <div className="table-wrap"><table><thead><tr><th>KHÁCH SẠN</th><th>ĐỊA ĐIỂM</th><th>HẠNG</th><th>LOẠI PHÒNG</th><th>GIÁ SNAPSHOT</th><th>NGÀY LƯU TRÚ</th><th>NGÀY GHI NHẬN</th><th>NGUỒN</th></tr></thead><tbody>{rows.map((row) => <tr key={row.id}><td><b>{row.hotel}</b></td><td>{row.city}</td><td>{row.stars ? <span className="stars">{'★'.repeat(row.stars)}</span> : '—'}</td><td>{row.roomType}</td><td className="money-cell">{money(row.price)} ₫</td><td>{row.stayDate || '—'}</td><td>{row.date}</td><td><span className="source-tag">{displaySource(row.source)}</span></td></tr>)}</tbody></table>{rows.length === 0 && <div className="empty-state">Không tìm thấy dữ liệu phù hợp với bộ lọc.</div>}</div><Pagination page={page} total={filtered.length} onChange={setPage} />
     </Panel>
   </>;
 }
 
+function ForecastAndSeasonality() {
+  const { hotels, cities, performanceRecords } = useHotelData();
+  const [city, setCity] = useState('Tất cả');
+  const [stars, setStars] = useState('Tất cả');
+  const [horizon, setHorizon] = useState('3 tháng');
+
+  const scopedRecords = useMemo(
+    () => filterPerformanceRecords(performanceRecords, hotels, { city, stars, period: 'Tất cả', reportYear: DASHBOARD_YEAR }),
+    [performanceRecords, hotels, city, stars],
+  );
+  const { monthly } = useMemo(() => summarizePerformance(scopedRecords), [scopedRecords]);
+  const horizonCount = horizon === '6 tháng' ? 6 : 3;
+  const forecast = useMemo(() => buildPerformanceForecast(monthly, horizonCount), [monthly, horizonCount]);
+  const seasonality = useMemo(() => buildSeasonalityAnalysis(scopedRecords), [scopedRecords]);
+
+  const exportForecastCsv = () => {
+    const rows = forecast.series.map((item) => ({
+      month: item.month,
+      type: item.isForecast ? 'Dự báo' : 'Thực tế',
+      revenue: item.isForecast ? item.forecastRevenue : item.actualRevenue,
+      occupancy: item.isForecast ? item.forecastOccupancy : item.actualOccupancy,
+      revpar: item.isForecast ? item.forecastRevpar : item.actualRevpar,
+    }));
+    exportCsv(rows, 'hotel-bi-du-bao-mua-vu.csv');
+  };
+
+  return <>
+    <PageHeading
+      eyebrow="PHÂN TÍCH DỰ BÁO & MÙA VỤ (PREDICTIVE BI)"
+      title="Dự báo doanh thu & Tính mùa vụ"
+      description="Dự báo chuỗi thời gian bằng hồi quy tuyến tính OLS và phân tích chỉ số mùa vụ (Seasonality Index) theo khu vực – tháng."
+      action={<button className="button button-outline" disabled={!forecast.ready} onClick={exportForecastCsv}><Download size={15} />Xuất dự báo CSV</button>}
+    />
+    <div className="filter-bar">
+      <div className="filter-title"><Filter size={15} />Bộ lọc</div>
+      <SelectFilter label="Khu vực" value={city} options={cities} onChange={setCity} />
+      <SelectFilter label="Hạng sao" value={stars} options={['2 sao', '3 sao', '4 sao', '5 sao']} onChange={setStars} />
+      <label className="filter-field">
+        <span>Chân trời dự báo</span>
+        <div className="filter-select">
+          <select value={horizon} onChange={(event) => setHorizon(event.target.value)}>
+            <option value="3 tháng">3 tháng tới</option>
+            <option value="6 tháng">6 tháng tới</option>
+          </select>
+          <ChevronDown size={14} />
+        </div>
+      </label>
+      <div className="filter-count">{scopedRecords.length} bản ghi vận hành</div>
+    </div>
+    <div className="metric-strip">
+      <Metric
+        label={`Doanh thu dự báo (${horizon})`}
+        value={forecast.ready ? compactRevenue(forecast.projectedTotalRevenue) : '—'}
+        note={forecast.ready ? (forecast.trend === 'up' ? 'Xu hướng tăng trưởng' : forecast.trend === 'down' ? 'Xu hướng giảm nhẹ' : 'Xu hướng ổn định') : 'Cần tối thiểu 3 tháng dữ liệu'}
+      />
+      <Metric
+        label="Công suất dự báo TB"
+        value={forecast.ready ? `${forecast.projectedAvgOccupancy}%` : '—'}
+        note="Trung bình giai đoạn dự báo"
+      />
+      <Metric
+        label="RevPAR dự báo TB"
+        value={forecast.ready ? `${money(forecast.projectedAvgRevpar)} ₫` : '—'}
+        note={`Độ khớp mô hình R² = ${forecast.rSquared}`}
+      />
+      <Metric
+        label="Tháng cao điểm / thấp điểm"
+        value={seasonality.peakMonth ? `${seasonality.peakMonth.month}` : '—'}
+        note={seasonality.peakMonth && seasonality.lowMonth ? `Cao điểm ${seasonality.peakMonth.seasonalityIndex}% · Thấp nhất ${seasonality.lowMonth.month} (${seasonality.lowMonth.seasonalityIndex}%)` : 'Chưa đủ dữ liệu mùa vụ'}
+      />
+    </div>
+    <div className="dashboard-grid">
+      <Panel title="Dự báo doanh thu theo tháng" subtitle="Đường liền: thực tế · Đường nét đứt: dự báo hồi quy tuyến tính (OLS)" className="panel-large">
+        {forecast.ready ? (
+          <div className="chart-area tall-chart">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={forecast.series} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
+                <CartesianGrid stroke="#edf0f5" vertical={false} />
+                <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} />
+                <YAxis tickFormatter={compactRevenue} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={44} />
+                <Tooltip content={<ChartTooltip />} />
+                <Legend />
+                <Line type="monotone" dataKey="actualRevenue" name="Doanh thu thực tế" stroke="#3268e9" strokeWidth={2.5} dot={{ r: 3 }} connectNulls={false} />
+                <Line type="monotone" dataKey="forecastRevenue" name="Doanh thu dự báo" stroke="#df9a43" strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} connectNulls={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        ) : <EmptyData>Cần ít nhất 3 tháng dữ liệu vận hành để xây dựng mô hình dự báo.</EmptyData>}
+      </Panel>
+      <Panel title="Chỉ số mùa vụ theo tháng (Seasonality Index)" subtitle="100% = trung bình năm · ≥110%: Cao điểm · <90%: Thấp điểm">
+        {seasonality.monthly.length ? (
+          <div className="chart-area tall-chart">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={seasonality.monthly} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
+                <CartesianGrid stroke="#edf0f5" vertical={false} />
+                <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} />
+                <YAxis tickFormatter={(value) => `${value}%`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={38} />
+                <ReferenceLine y={100} stroke="#64748b" strokeDasharray="4 4" />
+                <Tooltip formatter={(value, name, props) => [`${value}% (${props.payload.season})`, 'Chỉ số mùa vụ']} />
+                <Bar dataKey="seasonalityIndex" name="Chỉ số mùa vụ" radius={[4, 4, 0, 0]}>
+                  {seasonality.monthly.map((entry) => (
+                    <Cell key={entry.month} fill={entry.seasonalityIndex >= 110 ? '#27a77a' : entry.seasonalityIndex < 90 ? '#e8795f' : '#5282e8'} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        ) : <EmptyData>Chưa có dữ liệu để tính chỉ số mùa vụ.</EmptyData>}
+      </Panel>
+      <Panel title="Ma trận nhiệt công suất phòng (Khu vực × Tháng)" subtitle="Tỷ lệ lấp đầy (%) của top 10 khu vực theo doanh thu" className="panel-full">
+        {seasonality.heatmap.rows.length ? (
+          <div className="table-wrap">
+            <table className="heatmap-table">
+              <thead>
+                <tr>
+                  <th>KHU VỰC</th>
+                  {seasonality.heatmap.months.map((m) => <th key={m}>{m.slice(5)}/{m.slice(2, 4)}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {seasonality.heatmap.rows.map((row) => (
+                  <tr key={row.city}>
+                    <td><b>{row.city}</b></td>
+                    {row.cells.map((cell) => (
+                      <td key={cell.month} className={`heat-cell heat-${cell.level}`} title={cell.occupancy !== null ? `${row.city} (${cell.month}): Công suất ${cell.occupancy}% · RevPAR ${money(cell.revpar)} ₫` : 'Chưa có dữ liệu'}>
+                        {cell.occupancy !== null ? `${cell.occupancy}%` : '—'}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : <EmptyData>Chưa có dữ liệu vận hành theo khu vực để dựng ma trận nhiệt.</EmptyData>}
+      </Panel>
+    </div>
+  </>;
+}
+
 function PriceAnomalyAnalysis() {
   const { priceRecords, performanceRecords } = useHotelData();
+  const navigate = useNavigate();
   const [city, setCity] = useState('Tất cả');
   const [direction, setDirection] = useState('Tất cả');
   const [query, setQuery] = useState('');
@@ -726,7 +951,18 @@ function PriceAnomalyAnalysis() {
                 <ReferenceLine x={-30} stroke="#e6ae4b" strokeDasharray="4 4" />
                 <ReferenceLine y={70} stroke="#28a17b" strokeDasharray="4 4" />
                 <Tooltip cursor={{ strokeDasharray: '3 3' }} content={<PricePositionTooltip />} />
-                <Scatter data={chartData} fill="#5282e8" fillOpacity={0.78} stroke="#fff" strokeWidth={1.5}>
+                <Scatter
+                  data={chartData}
+                  fill="#5282e8"
+                  fillOpacity={0.78}
+                  stroke="#fff"
+                  strokeWidth={1.5}
+                  style={{ cursor: 'pointer' }}
+                  onClick={(point) => {
+                    const hotelId = point?.hotelId ?? point?.payload?.hotelId;
+                    if (hotelId) navigate(`/hotels/${hotelId}`);
+                  }}
+                >
                   {chartData.map((item) => (
                     <Cell
                       key={`${item.id}-${item.hotelId}-${item.roomType}-${item.stayDate || 'none'}`}
@@ -775,17 +1011,41 @@ function PriceAnomalyAnalysis() {
 }
 
 function RevenueAnalysis() {
-  const { performanceRecords } = useHotelData();
-  const { total, monthly, hotels } = summarizePerformance(performanceRecords);
+  const { hotels: catalogHotels, cities, performanceRecords } = useHotelData();
+  const [city, setCity] = useState('Tất cả');
+  const [stars, setStars] = useState('Tất cả');
+  const [period, setPeriod] = useState('Tất cả');
+  const filteredRecords = useMemo(
+    () => filterPerformanceRecords(performanceRecords, catalogHotels, { city, stars, period, reportYear: DASHBOARD_YEAR }),
+    [performanceRecords, catalogHotels, city, stars, period],
+  );
+  const { total, monthly, hotels } = summarizePerformance(filteredRecords);
   const topHotels = [...hotels].sort((first, second) => second.revenue - first.revenue).slice(0, 10);
+  const pareto = useMemo(() => buildParetoAnalysis(hotels), [hotels]);
+  const paretoChartData = pareto.items.slice(0, 15).map((item) => ({
+    ...item,
+    shortName: item.hotel.length > 16 ? `${item.hotel.slice(0, 15)}…` : item.hotel,
+  }));
   const averageMonthlyRevenue = monthly.length ? total.revenue / monthly.length : 0;
 
   return <>
-    <PageHeading eyebrow="PHÂN TÍCH DOANH THU" title="Tổng quan doanh thu" description={showEstimateLabels ? 'Dữ liệu doanh thu ước tính để minh họa, không phải số liệu vận hành thực.' : 'Tổng hợp doanh thu phòng theo tháng và khách sạn.'} />
+    <PageHeading
+      eyebrow="PHÂN TÍCH DOANH THU"
+      title="Tổng quan doanh thu"
+      description={showEstimateLabels ? 'Dữ liệu doanh thu ước tính để minh họa, không phải số liệu vận hành thực.' : 'Tổng hợp doanh thu phòng theo tháng, khu vực và phân khúc khách sạn.'}
+      action={<button className="button button-outline" disabled={!hotels.length} onClick={() => exportCsv(hotels.map((item) => ({ hotel: item.hotel, city: item.city, revenue: item.revenue, roomsSold: item.roomsSold, roomsAvailable: item.roomsAvailable, adr: Math.round(item.adr), occupancy: Number(item.occupancy.toFixed(1)), revpar: Math.round(item.revpar) })), 'hotel-bi-doanh-thu.csv')}><Download size={15} />Xuất dữ liệu</button>}
+    />
+    <div className="filter-bar">
+      <div className="filter-title"><Filter size={15} />Bộ lọc</div>
+      <SelectFilter label="Khu vực" value={city} options={cities} onChange={setCity} />
+      <SelectFilter label="Hạng sao" value={stars} options={['2 sao', '3 sao', '4 sao', '5 sao']} onChange={setStars} />
+      <SelectFilter label="Khoảng thời gian" value={period} options={['3 tháng qua', '6 tháng qua', '12 tháng qua', `Năm ${DASHBOARD_YEAR}`]} onChange={setPeriod} />
+      <div className="filter-count">{filteredRecords.length} bản ghi</div>
+    </div>
     <div className="metric-strip">
-      <Metric label="Tổng doanh thu" value={performanceRecords.length ? compactRevenue(total.revenue) : '—'} note="12 tháng gần nhất" />
+      <Metric label="Tổng doanh thu" value={filteredRecords.length ? compactRevenue(total.revenue) : '—'} note={period === 'Tất cả' ? 'Toàn bộ dữ liệu lọc' : period} />
       <Metric label="Doanh thu trung bình / tháng" value={monthly.length ? compactRevenue(averageMonthlyRevenue) : '—'} note="Theo tháng có dữ liệu" />
-      <Metric label="Đêm phòng đã bán" value={performanceRecords.length ? money(total.roomsSold) : '—'} note="Room-night" />
+      <Metric label="Đêm phòng đã bán" value={filteredRecords.length ? money(total.roomsSold) : '—'} note="Room-night" />
       <Metric label="Khách sạn có dữ liệu" value={String(hotels.length)} note="Cơ sở trong báo cáo" />
     </div>
     <div className="dashboard-grid">
@@ -795,23 +1055,69 @@ function RevenueAnalysis() {
       <Panel title="Top khách sạn theo doanh thu" subtitle="Tổng doanh thu trong kỳ">
         {topHotels.length ? <div className="top-hotel-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={topHotels} layout="vertical" margin={{ left: 5, right: 12, top: 0, bottom: 0 }}><CartesianGrid stroke="#edf0f5" horizontal={false} /><XAxis type="number" axisLine={false} tickLine={false} tick={{ fill: '#929bac', fontSize: 10 }} tickFormatter={compactRevenue} /><YAxis type="category" dataKey="hotel" axisLine={false} tickLine={false} tick={{ fill: '#626d80', fontSize: 10 }} width={108} /><Tooltip formatter={(value) => [`${money(value)} ₫`, 'Doanh thu phòng']} /><Bar dataKey="revenue" fill="#4d7cf3" radius={[0, 4, 4, 0]} barSize={12} /></BarChart></ResponsiveContainer></div> : <EmptyData>Chưa có dữ liệu khách sạn.</EmptyData>}
       </Panel>
+      <Panel
+        title="Phân tích Pareto 80/20 (Phân loại ABC doanh thu)"
+        subtitle={pareto.items.length ? `Nhóm A: ${pareto.summary.groupACount} khách sạn (${pareto.summary.groupAPercent}% danh mục) đóng góp ${pareto.summary.groupARevenueShare}% doanh thu · Nhóm B: ${pareto.summary.groupBCount} · Nhóm C: ${pareto.summary.groupCCount}` : 'Xác định nhóm khách sạn tạo ra 80% doanh thu'}
+        className="panel-full"
+      >
+        {paretoChartData.length ? (
+          <div className="chart-area tall-chart">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={paretoChartData} margin={{ top: 10, right: 16, left: 0, bottom: 18 }}>
+                <CartesianGrid stroke="#edf0f5" vertical={false} />
+                <XAxis dataKey="shortName" tick={{ fontSize: 9, fill: '#626d80' }} angle={-20} textAnchor="end" height={46} axisLine={false} tickLine={false} />
+                <YAxis yAxisId="left" tickFormatter={compactRevenue} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={44} />
+                <YAxis yAxisId="right" orientation="right" domain={[0, 100]} tickFormatter={(value) => `${value}%`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={38} />
+                <ReferenceLine yAxisId="right" y={80} stroke="#e8795f" strokeDasharray="4 4" />
+                <Tooltip formatter={(value, name) => name === 'Tích lũy (%)' ? [`${value}%`, name] : [`${money(value)} ₫`, name]} />
+                <Legend />
+                <Bar yAxisId="left" dataKey="revenue" name="Doanh thu" radius={[4, 4, 0, 0]} barSize={24}>
+                  {paretoChartData.map((entry) => (
+                    <Cell key={entry.hotelId} fill={entry.abcClass === 'A' ? '#3268e9' : entry.abcClass === 'B' ? '#27a77a' : '#9ba6b5'} />
+                  ))}
+                </Bar>
+                <Line yAxisId="right" type="monotone" dataKey="cumulativePercent" name="Tích lũy (%)" stroke="#df9a43" strokeWidth={2.5} dot={{ r: 3 }} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        ) : <EmptyData>Chưa có dữ liệu doanh thu để phân tích Pareto.</EmptyData>}
+      </Panel>
     </div>
   </>;
 }
 function Metric({ label, value, note }) { return <div className="metric-card"><span>{label}</span><b>{value}</b><small>{note}</small></div>; }
 
 function Performance() {
-  const { performanceRecords } = useHotelData();
-  const { total, monthly, hotels } = summarizePerformance(performanceRecords);
+  const { hotels: catalogHotels, cities, performanceRecords } = useHotelData();
+  const [city, setCity] = useState('Tất cả');
+  const [stars, setStars] = useState('Tất cả');
+  const [period, setPeriod] = useState('Tất cả');
+  const filteredRecords = useMemo(
+    () => filterPerformanceRecords(performanceRecords, catalogHotels, { city, stars, period, reportYear: DASHBOARD_YEAR }),
+    [performanceRecords, catalogHotels, city, stars, period],
+  );
+  const { total, monthly, hotels } = summarizePerformance(filteredRecords);
   const topHotels = [...hotels].sort((first, second) => second.revpar - first.revpar).slice(0, 10);
 
   return <>
-    <PageHeading eyebrow="HIỆU QUẢ KINH DOANH" title="Hiệu quả vận hành" description={showEstimateLabels ? 'Các chỉ số ước tính để minh họa; cần dữ liệu vận hành thực để xác minh.' : 'Theo dõi ADR, công suất phòng và RevPAR theo tháng.'} />
+    <PageHeading
+      eyebrow="HIỆU QUẢ KINH DOANH"
+      title="Hiệu quả vận hành"
+      description={showEstimateLabels ? 'Các chỉ số ước tính để minh họa; cần dữ liệu vận hành thực để xác minh.' : 'Theo dõi ADR, công suất phòng và RevPAR theo tháng, khu vực và hạng sao.'}
+      action={<button className="button button-outline" disabled={!hotels.length} onClick={() => exportCsv(hotels.map((item) => ({ hotel: item.hotel, city: item.city, adr: Math.round(item.adr), occupancy: Number(item.occupancy.toFixed(1)), revpar: Math.round(item.revpar), revenue: item.revenue })), 'hotel-bi-hieu-qua-van-hanh.csv')}><Download size={15} />Xuất dữ liệu</button>}
+    />
+    <div className="filter-bar">
+      <div className="filter-title"><Filter size={15} />Bộ lọc</div>
+      <SelectFilter label="Khu vực" value={city} options={cities} onChange={setCity} />
+      <SelectFilter label="Hạng sao" value={stars} options={['2 sao', '3 sao', '4 sao', '5 sao']} onChange={setStars} />
+      <SelectFilter label="Khoảng thời gian" value={period} options={['3 tháng qua', '6 tháng qua', '12 tháng qua', `Năm ${DASHBOARD_YEAR}`]} onChange={setPeriod} />
+      <div className="filter-count">{filteredRecords.length} bản ghi</div>
+    </div>
     <div className="metric-strip">
-      <Metric label="ADR bình quân" value={performanceRecords.length ? `${money(Math.round(total.adr))} ₫` : '—'} note="Doanh thu / đêm phòng đã bán" />
-      <Metric label="Công suất phòng" value={performanceRecords.length ? `${total.occupancy.toFixed(1)}%` : '—'} note="Đêm phòng đã bán / khả dụng" />
-      <Metric label="RevPAR bình quân" value={performanceRecords.length ? `${money(Math.round(total.revpar))} ₫` : '—'} note="Doanh thu / đêm phòng khả dụng" />
-      <Metric label="Tổng doanh thu" value={performanceRecords.length ? compactRevenue(total.revenue) : '—'} note="12 tháng gần nhất" />
+      <Metric label="ADR bình quân" value={filteredRecords.length ? `${money(Math.round(total.adr))} ₫` : '—'} note="Doanh thu / đêm phòng đã bán" />
+      <Metric label="Công suất phòng" value={filteredRecords.length ? `${total.occupancy.toFixed(1)}%` : '—'} note="Đêm phòng đã bán / khả dụng" />
+      <Metric label="RevPAR bình quân" value={filteredRecords.length ? `${money(Math.round(total.revpar))} ₫` : '—'} note="Doanh thu / đêm phòng khả dụng" />
+      <Metric label="Tổng doanh thu" value={filteredRecords.length ? compactRevenue(total.revenue) : '—'} note={period === 'Tất cả' ? 'Toàn bộ dữ liệu lọc' : period} />
     </div>
     <div className="formula-note"><span className="formula-icon"><Target size={17} /></span><div><b>Cách tính các chỉ số</b><span>ADR = Doanh thu phòng / Số phòng đã bán · Occupancy = Phòng đã bán / Phòng sẵn có × 100% · RevPAR = Doanh thu phòng / Phòng sẵn có</span></div></div>
     <div className="dashboard-grid">
@@ -866,11 +1172,17 @@ function InsightWorkbench({ role = 'user' }) {
   const roomsAvailable = hotelPerformance.length
     ? Math.round(hotelPerformance.reduce((sum, record) => sum + record.roomsAvailable, 0) / hotelPerformance.length)
     : 0;
+  const totalHotelRevenue = hotelPerformance.reduce((sum, record) => sum + record.roomRevenue, 0);
+  const totalHotelAvailable = hotelPerformance.reduce((sum, record) => sum + record.roomsAvailable, 0);
+  const baselineRevenue = hotelPerformance.length ? Math.round(totalHotelRevenue / hotelPerformance.length) : 0;
+  const baselineRevpar = totalHotelAvailable > 0 ? Math.round(totalHotelRevenue / totalHotelAvailable) : 0;
   const scenario = calculateRevenueScenario({
     price: targetPrice,
     roomsAvailable,
     occupancy: targetOccupancy,
     nights: 30,
+    baselineRevenue,
+    baselineRevpar,
   });
 
   const toggleWatchlist = (hotelId) => {
@@ -952,7 +1264,20 @@ function InsightWorkbench({ role = 'user' }) {
               </label>
             </div>
             <div className="scenario-result">
-              <div><span>Doanh thu dự kiến / 30 ngày</span><b>{money(scenario.revenue)} ₫</b></div>
+              <div>
+                <span>Doanh thu dự kiến / 30 ngày</span>
+                <b>{money(scenario.revenue)} ₫</b>
+                {scenario.revenueDeltaPercent !== null && (
+                  <small>{scenario.revenueDeltaPercent > 0 ? '+' : ''}{scenario.revenueDeltaPercent}% so với hiện tại</small>
+                )}
+              </div>
+              <div>
+                <span>RevPAR dự kiến</span>
+                <b>{money(scenario.revpar)} ₫</b>
+                {scenario.revparDelta !== null && (
+                  <small>{scenario.revparDelta > 0 ? '+' : ''}{money(scenario.revparDelta)} ₫ vs hiện tại</small>
+                )}
+              </div>
               <div><span>Đêm phòng bán dự kiến</span><b>{money(scenario.soldRooms)}</b></div>
             </div>
             {!roomsAvailable && <div className="inline-warning">Chưa có dữ liệu phòng khả dụng; kết quả mô phỏng đang dùng 0 phòng.</div>}
@@ -1131,7 +1456,7 @@ function HotelEditor({ hotel, onClose, onSaved, notify }) {
 }
 
 function HotelDetail() {
-  const { hotels, priceRecords } = useHotelData();
+  const { hotels, priceRecords, performanceRecords } = useHotelData();
   const { hotelId } = useParams();
   const hotel = hotels.find((item) => item.id === Number(hotelId));
   const navigate = useNavigate();
@@ -1141,6 +1466,8 @@ function HotelDetail() {
     month,
     price: averagePrice(hotelPrices.filter((record) => record.date.startsWith(month))),
   }));
+  const benchmark = buildHotelBenchmarkComparison(hotel, hotels, performanceRecords);
+  const kpi = benchmark?.kpi;
   const cover = hotel.imageUrl
     ? `linear-gradient(90deg,rgba(13,25,45,.76),rgba(13,25,45,.06)),url("${hotel.imageUrl}")`
     : 'linear-gradient(135deg,#15243c,#36679c)';
@@ -1150,13 +1477,31 @@ function HotelDetail() {
     <PageHeading eyebrow={`${hotel.city.toUpperCase()} · ${hotel.stars ? `${hotel.stars} SAO` : 'CHƯA XẾP HẠNG'}`} title={hotel.name} description={`${location}${hotel.rating === null ? '' : ` · Đánh giá ${hotel.rating}/5`}`} />
     {showEstimateLabels && hotel.estimatedFields?.length > 0 && <div className="estimate-notice">Các trường sau là ước tính tham khảo, chưa được xác minh: {hotel.estimatedFields.map((field) => ESTIMATED_FIELD_LABELS[field] || field).join(', ')}.</div>}
     <div className="detail-hero" style={{ backgroundImage: cover }}><div><span>{hotel.stars ? `KHÁCH SẠN ${hotel.stars} SAO` : 'THÔNG TIN CƠ SỞ'}</span><h2>{hotel.name}</h2><p>{location}</p></div></div>
-    <div className="metric-strip detail-metrics"><Metric label="Giá trung bình từ snapshot" value={hotel.base ? `${compactMoney(hotel.base)} ₫` : '—'} note={hotelPrices.length ? `${hotelPrices.length} bản ghi giá` : 'Chưa có snapshot giá'} /></div>
-    <div className="dashboard-grid"><Panel title="Giá phòng đã ghi nhận" subtitle="Trung bình theo tháng ghi nhận · VNĐ" className="panel-large">{prices.length ? <div className="chart-area tall-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={prices}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 11, fill: '#929bac' }} axisLine={false} tickLine={false} /><YAxis tickFormatter={(value) => `${(value / 1000000).toFixed(0)}tr`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} /><Tooltip content={<ChartTooltip />} /><Line dataKey="price" name="Giá snapshot" stroke="#3268e9" strokeWidth={2.5} dot={false} /></LineChart></ResponsiveContainer></div> : <EmptyData />}</Panel><Panel title="Loại phòng" subtitle="Chỉ hiển thị loại phòng có trong nguồn dữ liệu">{hotel.roomTypes.length ? <div className="room-list">{hotel.roomTypes.map((type, index) => <div key={type}><span className="room-number">{String(index + 1).padStart(2, '0')}</span><b>{type}</b></div>)}</div> : <EmptyData />}</Panel></div>
+    <div className="metric-strip">
+      <Metric label="Giá trung bình từ snapshot" value={hotel.base ? `${compactMoney(hotel.base)} ₫` : '—'} note={hotelPrices.length ? `${hotelPrices.length} bản ghi giá` : 'Chưa có snapshot giá'} />
+      <Metric label="ADR vận hành" value={kpi ? `${money(kpi.adr)} ₫` : '—'} note={benchmark?.ari ? `ARI ${benchmark.ari} vs phân khúc` : 'Chưa có dữ liệu vận hành'} />
+      <Metric label="Công suất phòng" value={kpi ? `${kpi.occupancy.toFixed(1)}%` : '—'} note={benchmark?.mpi ? `MPI ${benchmark.mpi} vs phân khúc` : 'Chưa có dữ liệu vận hành'} />
+      <Metric label="RevPAR bình quân" value={kpi ? `${money(kpi.revpar)} ₫` : '—'} note={benchmark?.rgi ? `RGI ${benchmark.rgi} · ${benchmark.peerCount} đối chứng` : 'Chưa có dữ liệu vận hành'} />
+    </div>
+    <div className="dashboard-grid">
+      <Panel title="Giá phòng đã ghi nhận" subtitle="Trung bình theo tháng ghi nhận · VNĐ" className="panel-large">
+        {prices.length ? <div className="chart-area tall-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={prices}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 11, fill: '#929bac' }} axisLine={false} tickLine={false} /><YAxis tickFormatter={(value) => `${(value / 1000000).toFixed(0)}tr`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} /><Tooltip content={<ChartTooltip />} /><Line dataKey="price" name="Giá snapshot" stroke="#3268e9" strokeWidth={2.5} dot={false} /></LineChart></ResponsiveContainer></div> : <EmptyData />}
+      </Panel>
+      <Panel title="Loại phòng" subtitle="Chỉ hiển thị loại phòng có trong nguồn dữ liệu">
+        {hotel.roomTypes.length ? <div className="room-list">{hotel.roomTypes.map((type, index) => <div key={type}><span className="room-number">{String(index + 1).padStart(2, '0')}</span><b>{type}</b></div>)}</div> : <EmptyData />}
+      </Panel>
+      <Panel title="Xu hướng ADR & RevPAR" subtitle={benchmark?.segmentAvg ? `Trung bình phân khúc: ADR ${money(benchmark.segmentAvg.adr)} ₫ · RevPAR ${money(benchmark.segmentAvg.revpar)} ₫` : 'Hiệu quả vận hành theo tháng'}>
+        {benchmark?.monthly.length ? <div className="chart-area medium-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={benchmark.monthly}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} /><YAxis tickFormatter={(value) => `${(value / 1000000).toFixed(0)}tr`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={38} /><Tooltip content={<ChartTooltip />} /><Legend /><Line dataKey="adr" name="ADR" stroke="#3268e9" strokeWidth={2.5} dot={false} /><Line dataKey="revpar" name="RevPAR" stroke="#27a77a" strokeWidth={2.5} dot={false} /></LineChart></ResponsiveContainer></div> : <EmptyData>Chưa có dữ liệu vận hành cho khách sạn này.</EmptyData>}
+      </Panel>
+      <Panel title="Công suất phòng theo tháng" subtitle={benchmark?.segmentAvg ? `Trung bình phân khúc: ${benchmark.segmentAvg.occupancy}%` : 'Tỷ lệ lấp đầy (%)'}>
+        {benchmark?.monthly.length ? <div className="chart-area medium-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={benchmark.monthly}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} /><YAxis domain={[0, 100]} tickFormatter={(value) => `${value}%`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={38} /><Tooltip formatter={(value) => [`${Number(value).toFixed(1)}%`, 'Công suất']} /><Bar dataKey="occupancy" name="Công suất phòng" fill="#7298f5" radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer></div> : <EmptyData>Chưa có dữ liệu công suất phòng.</EmptyData>}
+      </Panel>
+    </div>
   </>;
 }
 
 function CompetitorAnalysis({ notify }) {
-  const { hotels, priceRecords } = useHotelData();
+  const { hotels, priceRecords, performanceRecords } = useHotelData();
   const [selectedIds, setSelectedIds] = useState(null);
   const selected = selectedIds || hotels.slice(0, 3).map((hotel) => hotel.id);
   const candidates = selected.map((id) => hotels.find((hotel) => hotel.id === id)).filter(Boolean);
@@ -1177,53 +1522,75 @@ function CompetitorAnalysis({ notify }) {
     });
     return row;
   });
-  const getPriceSummary = (hotel) => {
-    const observations = priceRecords.filter((record) => record.hotelId === hotel.id);
-    if (!observations.length) return null;
-    return {
-      average: Math.round(observations.reduce((sum, record) => sum + record.price, 0) / observations.length),
-      min: Math.min(...observations.map((record) => record.price)),
-      max: Math.max(...observations.map((record) => record.price)),
-    };
-  };
+  const benchmark = useMemo(
+    () => buildCompetitorBenchmark(candidates, priceRecords, performanceRecords),
+    [candidates, priceRecords, performanceRecords],
+  );
   const exportComparison = () => {
-    const rows = candidates.flatMap((hotel) => {
-      const summary = getPriceSummary(hotel);
-      return summary ? [{
-        hotel: hotel.name,
-        city: hotel.city,
-        stars: hotel.stars || '',
-        ...summary,
-      }] : [];
-    });
+    const rows = benchmark.rows
+      .filter((row) => row.avgPrice !== null || row.revpar !== null)
+      .map((row) => ({
+        hotel: row.hotel,
+        city: row.city,
+        stars: row.stars || '',
+        avgPrice: row.avgPrice ?? '',
+        minPrice: row.minPrice ?? '',
+        maxPrice: row.maxPrice ?? '',
+        adr: row.adr ?? '',
+        occupancy: row.occupancy ?? '',
+        revpar: row.revpar ?? '',
+        mpi: row.mpi ?? '',
+        ari: row.ari ?? '',
+        rgi: row.rgi ?? '',
+      }));
     if (!rows.length) {
-      notify('Chưa có snapshot giá để xuất.', 'error');
+      notify('Chưa có dữ liệu giá hoặc vận hành để xuất.', 'error');
       return;
     }
     exportCsv(rows, 'hotel-bi-so-sanh.csv');
     notify('Đã xuất dữ liệu so sánh');
   };
   return <>
-    <PageHeading eyebrow="BENCHMARK THỊ TRƯỜNG" title="So sánh cạnh tranh" description="So sánh giá từ snapshot đã ghi nhận; không tính KPI vận hành nếu thiếu dữ liệu." />
+    <PageHeading eyebrow="BENCHMARK THỊ TRƯỜNG" title="So sánh cạnh tranh" description="So sánh giá snapshot, KPI vận hành và chỉ số cạnh tranh (MPI, ARI, RGI) giữa tối đa 5 khách sạn." />
     <Panel title="Chọn khách sạn để so sánh" subtitle={`Đã chọn ${selected.length}/5 khách sạn`}><div className="competitor-select">{hotels.map((hotel) => <button key={hotel.id} className={`competitor-chip ${selected.includes(hotel.id) ? 'selected' : ''}`} onClick={() => toggle(hotel.id)}><span className="competitor-check">{selected.includes(hotel.id) ? '✓' : '+'}</span>{hotel.name}</button>)}{hotels.length === 0 && <EmptyData />}</div>{hotels.length > 0 && selected.length < 2 && <div className="inline-warning">Chọn ít nhất 2 khách sạn để bắt đầu so sánh.</div>}</Panel>
     {selected.length >= 2 && <>
       <div className="dashboard-grid comparison-grid"><Panel title="So sánh giá phòng" subtitle="Triệu VNĐ / snapshot theo tháng ghi nhận" className="panel-large">{comparisonData.length ? <div className="chart-area tall-chart"><ResponsiveContainer width="100%" height="100%"><LineChart data={comparisonData}><CartesianGrid stroke="#edf0f5" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} /><YAxis tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} /><Tooltip formatter={(value) => [`${Number(value).toFixed(2)} triệu ₫`, '']} /><Legend />{candidates.map((hotel, index) => <Line key={hotel.id} dataKey={hotel.name} connectNulls={false} stroke={['#3268e9', '#44b899', '#efaa54', '#956be4', '#ec7187'][index]} strokeWidth={2} dot={false} />)}</LineChart></ResponsiveContainer></div> : <EmptyData />}</Panel></div>
-      <Panel title="Bảng so sánh giá" subtitle="Giá được tổng hợp từ snapshot đã ghi nhận"><div className="table-wrap"><table><thead><tr><th>KHÁCH SẠN</th><th>KHU VỰC</th><th>HẠNG SAO</th><th>GIÁ TB</th><th>GIÁ THẤP NHẤT</th><th>GIÁ CAO NHẤT</th></tr></thead><tbody>{candidates.map((hotel) => { const summary = getPriceSummary(hotel); return <tr key={hotel.id}><td><b>{hotel.name}</b></td><td>{hotel.city}</td><td>{hotel.stars ? <span className="stars">{'★'.repeat(hotel.stars)}</span> : '—'}</td><td>{summary ? `${money(summary.average)} ₫` : '—'}</td><td>{summary ? `${money(summary.min)} ₫` : '—'}</td><td>{summary ? `${money(summary.max)} ₫` : '—'}</td></tr>; })}</tbody></table></div></Panel>
+      <Panel title="Bảng so sánh giá snapshot" subtitle="Tổng hợp từ snapshot giá đã ghi nhận"><div className="table-wrap"><table><thead><tr><th>KHÁCH SẠN</th><th>KHU VỰC</th><th>HẠNG SAO</th><th>GIÁ TB</th><th>GIÁ THẤP NHẤT</th><th>GIÁ CAO NHẤT</th></tr></thead><tbody>{benchmark.rows.map((row) => <tr key={row.hotelId}><td><b>{row.hotel}</b></td><td>{row.city}</td><td>{row.stars ? <span className="stars">{'★'.repeat(row.stars)}</span> : '—'}</td><td>{row.avgPrice !== null ? `${money(row.avgPrice)} ₫` : '—'}</td><td>{row.minPrice !== null ? `${money(row.minPrice)} ₫` : '—'}</td><td>{row.maxPrice !== null ? `${money(row.maxPrice)} ₫` : '—'}</td></tr>)}</tbody></table></div></Panel>
+      <Panel title="So sánh KPI & Chỉ số cạnh tranh (CompSet)" subtitle={benchmark.compset.hotelCount ? `Trung bình nhóm đối thủ: ADR ${money(benchmark.compset.adr)} ₫ · Công suất ${benchmark.compset.occupancy}% · RevPAR ${money(benchmark.compset.revpar)} ₫` : 'Cần dữ liệu vận hành để tính chỉ số cạnh tranh'}>
+        {benchmark.compset.hotelCount > 0 ? <>
+          <div className="table-wrap"><table><thead><tr><th>KHÁCH SẠN</th><th>ADR</th><th>CÔNG SUẤT</th><th>REVPAR</th><th>MPI</th><th>ARI</th><th>RGI</th></tr></thead><tbody>{benchmark.rows.map((row) => <tr key={row.hotelId}><td><b>{row.hotel}</b></td><td>{row.adr !== null ? `${money(row.adr)} ₫` : '—'}</td><td>{row.occupancy !== null ? `${row.occupancy.toFixed(1)}%` : '—'}</td><td>{row.revpar !== null ? `${money(row.revpar)} ₫` : '—'}</td><td>{row.mpi !== null ? row.mpi : '—'}</td><td>{row.ari !== null ? row.ari : '—'}</td><td><b>{row.rgi !== null ? row.rgi : '—'}</b></td></tr>)}</tbody></table></div>
+          <div className="radar-note">MPI = Công suất / Công suất nhóm · ARI = ADR / ADR nhóm · RGI = RevPAR / RevPAR nhóm (Trên 100 là vượt trung bình nhóm đối thủ).</div>
+        </> : <EmptyData>Chưa có dữ liệu vận hành cho các khách sạn đang chọn.</EmptyData>}
+      </Panel>
     </>}
-    <div className="page-actions"><button className="button button-primary" onClick={exportComparison} disabled={!candidates.some((hotel) => getPriceSummary(hotel))}><Download size={15} />Xuất bảng so sánh</button></div>
+    <div className="page-actions"><button className="button button-primary" onClick={exportComparison} disabled={!benchmark.rows.some((row) => row.avgPrice !== null || row.revpar !== null)}><Download size={15} />Xuất bảng so sánh</button></div>
   </>;
 }
 
 function Reports({ notify }) {
-  const { hotels, priceRecords } = useHotelData();
+  const { hotels, priceRecords, performanceRecords } = useHotelData();
   const [report, setReport] = useState('Giá phòng');
   const [hotel, setHotel] = useState('Tất cả');
   const [period, setPeriod] = useState('12 tháng qua');
+  const [showAllRows, setShowAllRows] = useState(false);
   const cutoff = new Date();
   cutoff.setMonth(cutoff.getMonth() - (period === '3 tháng qua' ? 3 : period === '6 tháng qua' ? 6 : 12));
-  const data = report === 'Giá phòng'
-    ? priceRecords.filter((item) => (hotel === 'Tất cả' || item.hotel === hotel) && new Date(item.date) >= cutoff)
-    : hotels.filter((item) => hotel === 'Tất cả' || item.name === hotel);
+  const data = useMemo(() => {
+    if (report === 'Giá phòng') {
+      return priceRecords.filter((item) => (hotel === 'Tất cả' || item.hotel === hotel) && new Date(item.date) >= cutoff);
+    }
+    if (report === 'Hiệu quả kinh doanh (KPI)') {
+      const scoped = filterPerformanceRecords(performanceRecords, hotels, { period, reportYear: DASHBOARD_YEAR })
+        .filter((item) => hotel === 'Tất cả' || item.hotel === hotel);
+      return calculateHotelKpis(scoped);
+    }
+    return hotels.filter((item) => hotel === 'Tất cả' || item.name === hotel);
+  }, [report, hotel, period, priceRecords, performanceRecords, hotels]);
+  const anomalies = useMemo(() => detectPriceAnomalies(priceRecords), [priceRecords]);
+  const executiveSummary = useMemo(
+    () => buildExecutiveSummary({ hotels, priceRecords, performanceRecords, anomalies }),
+    [hotels, priceRecords, performanceRecords, anomalies],
+  );
   const handleExport = () => {
     if (!data.length) {
       notify('Không có dữ liệu để xuất.', 'error');
@@ -1234,15 +1601,39 @@ function Reports({ notify }) {
   };
   return <>
     <PageHeading eyebrow="TRUNG TÂM BÁO CÁO" title="Báo cáo thống kê" description="Tùy chỉnh, xem trước và xuất báo cáo theo nhu cầu phân tích." />
-    <Panel title="Thiết lập báo cáo" subtitle="Chọn báo cáo từ dữ liệu thực đã có"><div className="report-filters"><SelectFilter label="Loại báo cáo" value={report} options={['Giá phòng', 'Danh mục khách sạn']} onChange={setReport} /><SelectFilter label="Khách sạn" value={hotel} options={hotels.map((item) => item.name)} onChange={setHotel} /><SelectFilter label="Khoảng thời gian" value={period} options={['12 tháng qua', '6 tháng qua', '3 tháng qua']} onChange={setPeriod} /><button className="button button-primary" onClick={() => notify(data.length ? `Đã tạo báo cáo ${report}` : 'Không có dữ liệu trong phạm vi đã chọn.', data.length ? 'success' : 'error')}><FileBarChart2 size={15} />Tạo báo cáo</button></div></Panel>
-    <div className="report-summary"><div className="report-summary-icon"><FileBarChart2 size={21} /></div><div><b>{report}</b><span>Nguồn Supabase · {data.length} bản ghi</span></div><div className="report-buttons"><button className="button button-outline" onClick={handleExport} disabled={!data.length}><Download size={15} />Xuất CSV</button><button className="button button-outline" onClick={() => window.print()}><Download size={15} />Xuất PDF</button></div></div>
-    <Panel title="Xem trước báo cáo" subtitle={`Tổng hợp ${data.length} bản ghi`}><ReportPreview report={report} data={data} /></Panel>
-    <div className="report-note">Lưu ý: Xuất PDF sử dụng hộp thoại in của trình duyệt. Chọn “Save as PDF” để lưu báo cáo.</div>
+    <Panel title="Thiết lập báo cáo" subtitle="Chọn báo cáo từ dữ liệu thực đã có"><div className="report-filters"><SelectFilter label="Loại báo cáo" value={report} options={['Giá phòng', 'Hiệu quả kinh doanh (KPI)', 'Danh mục khách sạn']} onChange={(value) => { setReport(value); setShowAllRows(false); }} /><SelectFilter label="Khách sạn" value={hotel} options={hotels.map((item) => item.name)} onChange={setHotel} /><SelectFilter label="Khoảng thời gian" value={period} options={['12 tháng qua', '6 tháng qua', '3 tháng qua']} onChange={setPeriod} /><button className="button button-primary" onClick={() => notify(data.length ? `Đã tạo báo cáo ${report}` : 'Không có dữ liệu trong phạm vi đã chọn.', data.length ? 'success' : 'error')}><FileBarChart2 size={15} />Tạo báo cáo</button></div></Panel>
+    <div className="report-summary"><div className="report-summary-icon"><FileBarChart2 size={21} /></div><div><b>{report}</b><span>Nguồn Supabase · {data.length} bản ghi · Kỳ: {period}</span></div><div className="report-buttons"><button className="button button-outline" onClick={handleExport} disabled={!data.length}><Download size={15} />Xuất CSV</button><button className="button button-outline" onClick={() => { setShowAllRows(true); window.setTimeout(() => window.print(), 100); }}><Download size={15} />Xuất PDF</button></div></div>
+    {executiveSummary.length > 0 && (
+      <Panel title="Nhận định điều hành (Executive Summary)" subtitle="Tự động đính kèm trong bản in PDF">
+        <div className="executive-grid">
+          {executiveSummary.map((item) => (
+            <div key={item.id} className={`executive-card tone-${item.tone}`}>
+              <span>{item.label}</span>
+              <p>{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </Panel>
+    )}
+    <Panel
+      title="Xem trước báo cáo"
+      subtitle={`Tổng hợp ${data.length} bản ghi`}
+      action={report === 'Giá phòng' && data.length > 12 ? (
+        <button type="button" className="button button-outline" onClick={() => setShowAllRows((prev) => !prev)}>
+          {showAllRows ? 'Thu gọn (12 dòng)' : `Xem toàn bộ (${data.length} dòng)`}
+        </button>
+      ) : null}
+    >
+      <ReportPreview report={report} data={data} showAll={showAllRows} />
+    </Panel>
+    <div className="report-note">Lưu ý: Xuất PDF sử dụng hộp thoại in của trình duyệt (đã tự động mở toàn bộ dữ liệu và đính kèm nhận định điều hành). Chọn “Save as PDF” để lưu báo cáo.</div>
   </>;
 }
-function ReportPreview({ report, data }) {
+function ReportPreview({ report, data, showAll = false }) {
   if (!data.length) return <EmptyData />;
-  if (report === 'Giá phòng') return <div className="table-wrap"><table><thead><tr><th>KHÁCH SẠN</th><th>THÀNH PHỐ</th><th>HẠNG</th><th>LOẠI PHÒNG</th><th>GIÁ SNAPSHOT</th><th>NGÀY LƯU TRÚ</th><th>NGÀY GHI NHẬN</th><th>NGUỒN</th></tr></thead><tbody>{data.slice(0, 12).map((row) => <tr key={row.id}><td><b>{row.hotel}</b></td><td>{row.city}</td><td>{row.stars ? `${row.stars} sao` : '—'}</td><td>{row.roomType}</td><td>{money(row.price)} ₫</td><td>{row.stayDate || '—'}</td><td>{row.date}</td><td>{displaySource(row.source)}</td></tr>)}</tbody></table></div>;
+  const visibleRows = showAll ? data : data.slice(0, 12);
+  if (report === 'Giá phòng') return <div className="table-wrap"><table><thead><tr><th>KHÁCH SẠN</th><th>THÀNH PHỐ</th><th>HẠNG</th><th>LOẠI PHÒNG</th><th>GIÁ SNAPSHOT</th><th>NGÀY LƯU TRÚ</th><th>NGÀY GHI NHẬN</th><th>NGUỒN</th></tr></thead><tbody>{visibleRows.map((row) => <tr key={row.id}><td><b>{row.hotel}</b></td><td>{row.city}</td><td>{row.stars ? `${row.stars} sao` : '—'}</td><td>{row.roomType}</td><td>{money(row.price)} ₫</td><td>{row.stayDate || '—'}</td><td>{row.date}</td><td>{displaySource(row.source)}</td></tr>)}</tbody></table></div>;
+  if (report === 'Hiệu quả kinh doanh (KPI)') return <div className="table-wrap"><table><thead><tr><th>KHÁCH SẠN</th><th>THÀNH PHỐ</th><th>SỐ THÁNG</th><th>PHÒNG ĐÃ BÁN</th><th>ADR</th><th>CÔNG SUẤT</th><th>REVPAR</th><th>DOANH THU</th><th>XẾP LOẠI</th></tr></thead><tbody>{data.map((row) => <tr key={row.hotelId}><td><b>{row.hotel}</b></td><td>{row.city}</td><td>{row.monthsTracked}</td><td>{money(row.roomsSold)}</td><td>{money(row.adr)} ₫</td><td>{row.occupancy.toFixed(1)}%</td><td>{money(row.revpar)} ₫</td><td>{compactRevenue(row.revenue)}</td><td>{row.tier}</td></tr>)}</tbody></table></div>;
   return <div className="table-wrap"><table><thead><tr><th>KHÁCH SẠN</th><th>THÀNH PHỐ</th><th>KHU VỰC</th><th>HẠNG SAO</th><th>LOẠI PHÒNG ĐÃ GHI NHẬN</th></tr></thead><tbody>{data.map((row) => <tr key={row.id}><td><b>{row.name}</b></td><td>{row.city}</td><td>{row.area || '—'}</td><td>{row.stars ? `${row.stars} sao` : '—'}</td><td>{row.roomTypes.join(', ') || '—'}</td></tr>)}</tbody></table></div>;
 }
 
