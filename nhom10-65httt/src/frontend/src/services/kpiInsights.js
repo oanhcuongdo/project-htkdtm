@@ -48,7 +48,7 @@ export function calculateHotelKpis(performanceRecords = []) {
 export function buildAiBenchmarkSummary(hotels = [], priceRecords = [], performanceRecords = []) {
   const kpiList = calculateHotelKpis(performanceRecords);
   if (kpiList.length > 0) {
-    return kpiList;
+    return kpiList.slice(0, 15);
   }
 
   return hotels.slice(0, 15).map((hotel) => {

@@ -7,7 +7,10 @@ import {
 } from './modules/price-extraction.js';
 
 export const GEMINI_MODEL = 'gemini-4-hydrogen';
-const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+export const GEMINI_FALLBACK_MODELS = ['gemini-3.5-flash-lite'];
+const GEMINI_RETRYABLE_STATUSES = new Set([404, 429, 500, 502, 503, 504]);
+const buildGeminiEndpoint = (model) =>
+  `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 const MAX_BODY_BYTES = 64 * 1024;
 const MAX_EXTRACT_BODY_BYTES = 6 * 1024 * 1024; // ảnh chụp màn hình dạng base64
 const ANALYZE_PATH = '/api/ai/analyze';
@@ -103,13 +106,82 @@ function validateMetrics(metrics) {
   }
 }
 
+async function callGeminiWithFallback({ fetchImpl, apiKey, geminiBody, models }) {
+  let lastError = null;
+
+  for (let index = 0; index < models.length; index += 1) {
+    const modelName = models[index];
+    const hasFallback = index < models.length - 1;
+    const timeoutMs = hasFallback ? 30_000 : 90_000;
+
+    let geminiResponse;
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        geminiResponse = await fetchImpl(buildGeminiEndpoint(modelName), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          body: JSON.stringify(geminiBody),
+          signal: controller.signal,
+        });
+      } finally {
+        clearTimeout(timeout);
+      }
+    } catch (error) {
+      console.error(
+        `Gemini request failed (${modelName}):`,
+        error?.name || 'Error',
+        error?.message || error,
+        error?.cause?.code || '',
+      );
+      lastError = new HttpError(
+        502,
+        error?.name === 'AbortError'
+          ? 'Gemini phản hồi quá thời gian cho phép. Vui lòng thử lại sau.'
+          : 'Không thể kết nối Gemini. Vui lòng thử lại sau.',
+      );
+      if (hasFallback) continue;
+      throw lastError;
+    }
+
+    const responseText = await geminiResponse.text();
+    let result;
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      result = null;
+    }
+
+    if (!geminiResponse.ok) {
+      const errorMessage = result?.error?.message || `Gemini từ chối yêu cầu (HTTP ${geminiResponse.status}).`;
+      console.error(`Gemini HTTP ${geminiResponse.status} (${modelName}):`, errorMessage);
+      lastError = new HttpError(geminiResponse.status === 429 ? 429 : 502, errorMessage);
+      if (hasFallback && GEMINI_RETRYABLE_STATUSES.has(geminiResponse.status)) {
+        continue;
+      }
+      throw lastError;
+    }
+
+    return result;
+  }
+
+  throw lastError || new HttpError(502, 'Không thể kết nối Gemini. Vui lòng thử lại sau.');
+}
+
 export function createAiServer({
   apiKey,
   supabase,
   createSupabaseForToken,
   fetchImpl = fetch,
   now = Date.now,
+  model = GEMINI_MODEL,
+  fallbackModels = GEMINI_FALLBACK_MODELS,
 }) {
+  const modelCandidates = [...new Set([model, ...fallbackModels].filter(Boolean))];
   const userRequests = new Map();
 
   return createServer(async (request, response) => {
@@ -197,40 +269,12 @@ export function createAiServer({
           // Mô hình có suy nghĩ (thinking): token suy nghĩ tính chung vào maxOutputTokens, nên cần dư địa lớn
           generationConfig: { temperature: 0.4, maxOutputTokens: 8192 },
         };
-      let geminiResponse;
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 90_000);
-        try {
-          geminiResponse = await fetchImpl(GEMINI_ENDPOINT, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-goog-api-key': apiKey,
-            },
-            body: JSON.stringify(geminiBody),
-            signal: controller.signal,
-          });
-        } finally {
-          clearTimeout(timeout);
-        }
-      } catch {
-        throw new HttpError(502, 'Không thể kết nối Gemini. Vui lòng thử lại sau.');
-      }
-
-      const responseText = await geminiResponse.text();
-      let result;
-      try {
-        result = JSON.parse(responseText);
-      } catch {
-        result = null;
-      }
-      if (!geminiResponse.ok) {
-        throw new HttpError(
-          geminiResponse.status === 429 ? 429 : 502,
-          result?.error?.message || `Gemini từ chối yêu cầu (HTTP ${geminiResponse.status}).`,
-        );
-      }
+      const result = await callGeminiWithFallback({
+        fetchImpl,
+        apiKey,
+        geminiBody,
+        models: modelCandidates,
+      });
 
       if (isExtract) {
         let extraction;

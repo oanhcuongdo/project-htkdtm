@@ -124,3 +124,38 @@ test('rejects oversized metric arrays without calling Gemini', async () => {
   assert.equal(response.status, 400);
   assert.equal(geminiCalls, 0);
 });
+
+test('falls back to backup Gemini model when primary model returns 503', async () => {
+  const calledModels = [];
+  const baseUrl = await startServer({
+    apiKey: 'server-only-key',
+    supabase: mockSupabase('user'),
+    fetchImpl: async (url) => {
+      calledModels.push(url);
+      if (url.includes('gemini-4-hydrogen')) {
+        return new Response(JSON.stringify({
+          error: { code: 503, message: 'High demand' },
+        }), { status: 503 });
+      }
+      return new Response(JSON.stringify({
+        candidates: [{ content: { parts: [{ text: 'Phân tích dự phòng.' }] } }],
+      }));
+    },
+  });
+
+  const response = await fetch(`${baseUrl}/api/ai/analyze`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer valid-token',
+    },
+    body: JSON.stringify({ metrics: [{ hotel: 'Hotel A', adr: 100 }] }),
+  });
+  const result = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(result.reply, 'Phân tích dự phòng.');
+  assert.equal(calledModels.length, 2);
+  assert.match(calledModels[0], /models\/gemini-4-hydrogen:generateContent$/);
+  assert.match(calledModels[1], /models\/gemini-3\.5-flash-lite:generateContent$/);
+});
