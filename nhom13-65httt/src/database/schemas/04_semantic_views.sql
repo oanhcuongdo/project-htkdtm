@@ -247,9 +247,15 @@ mtd AS (
     GROUP BY lm.user_id, lm.year, lm.month, lm.days_elapsed
 ),
 budget AS (
-    SELECT COALESCE(SUM(monthly_budget), 0) AS total_monthly_budget
-    FROM dim_category
-    WHERE category_type = 'EXPENSE'
+    SELECT
+        u.user_id,
+        COALESCE(SUM(c.monthly_budget), 0) AS total_monthly_budget
+    FROM users u
+    LEFT JOIN dim_category c
+      ON c.category_type = 'EXPENSE'
+     AND c.is_active = TRUE
+     AND (c.user_id IS NULL OR c.user_id = u.user_id)
+    GROUP BY u.user_id
 ),
 fc AS (
     SELECT
@@ -288,6 +294,6 @@ SELECT
     ROUND(COALESCE(f.total_30d_forecast, 0), 0) AS total_30d_forecast,
     COALESCE(a.total_anomalies, 0) AS total_anomalies
 FROM mtd m
-CROSS JOIN budget b
+JOIN budget b ON b.user_id = m.user_id
 LEFT JOIN fc f ON f.user_id = m.user_id
 LEFT JOIN anom a ON a.user_id = m.user_id;
