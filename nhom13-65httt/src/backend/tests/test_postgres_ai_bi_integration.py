@@ -290,3 +290,40 @@ def test_pg_api_bi_semantic_views_contract_and_rls_user_id(seeded_pg_users):
             ).fetchall()
         }
         assert series_types == {"Thực tế", "Dự báo AI (30 ngày)"}
+
+
+def test_pg_burn_rate_budget_uses_system_and_current_user_categories(seeded_pg_users):
+    with get_db_session() as db:
+        system_budget = db.execute(
+            text("""
+                SELECT COALESCE(SUM(monthly_budget), 0)
+                FROM dim_category
+                WHERE user_id IS NULL
+                  AND category_type = 'EXPENSE'
+                  AND is_active = TRUE
+            """)
+        ).scalar()
+
+        db.execute(
+            text("""
+                INSERT INTO dim_category (
+                    category_name, parent_category, category_type, monthly_budget, user_id, is_active
+                ) VALUES
+                    ('PG Test Budget 9001', 'Test', 'EXPENSE', 123000, 9001, TRUE),
+                    ('PG Test Budget 9002', 'Test', 'EXPENSE', 456000, 9002, TRUE),
+                    ('PG Test Inactive Budget 9001', 'Test', 'EXPENSE', 789000, 9001, FALSE)
+            """)
+        )
+
+        budgets = dict(
+            db.execute(
+                text("""
+                    SELECT user_id, total_monthly_budget
+                    FROM vw_burn_rate_gauge
+                    WHERE user_id IN (9001, 9002)
+                """)
+            ).all()
+        )
+
+    assert float(budgets[9001]) == float(system_budget) + 123000
+    assert float(budgets[9002]) == float(system_budget) + 456000
