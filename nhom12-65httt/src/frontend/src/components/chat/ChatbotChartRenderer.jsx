@@ -75,8 +75,56 @@ const PREFERRED_LABEL_KEYS = [
   'source',
 ];
 
-function detectKeys(columns, rows) {
-  if (!rows || rows.length === 0) return { labelKey: '', valueKeys: [] };
+function stripAccents(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
+}
+
+const METRIC_INTENT_RULES = [
+  { keywords: ['rui ro', 'risk', 'tin ao', 'bat thuong', 'lua dao'], colMatchers: ['risk_score', 'avg_risk', 'risk'] },
+  { keywords: ['bao cao', 'vi pham', 'report'], colMatchers: ['report_count', 'pending_report', 'report'] },
+  { keywords: ['day du', 'completeness', 'chat luong'], colMatchers: ['completeness_score', 'completeness'] },
+  { keywords: ['thanh khoan', 'luu tin', 'days_on_market', 'so ngay'], colMatchers: ['days_on_market', 'days'] },
+  { keywords: ['khoang cach', 'distance', 'gan nhat'], colMatchers: ['distance_to_university_km', 'distance'] },
+  { keywords: ['dien tich', 'rong nhat', 'area'], colMatchers: ['avg_area', 'area'] },
+  { keywords: ['don gia', 'm2', 'met vuong'], colMatchers: ['price_per_m2', 'per_m2', 'm2'] },
+  { keywords: ['so luong', 'nguon cung', 'bao nhieu', 'nhieu nhat', 'co cau', 'ty le', 'phan bo'], colMatchers: ['total_listings', 'total', 'count', 'so_luong'] },
+  { keywords: ['gia', 're nhat', 'dat nhat', 'chi phi', 'trieu'], colMatchers: ['avg_price', 'price', 'estimated_total_cost', 'cost'] },
+];
+
+function extractOrderByColumn(sql, numericCols) {
+  if (!sql) return null;
+  const match = String(sql).match(/ORDER\s+BY\s+([a-zA-Z_][a-zA-Z0-9_]*)/i);
+  if (!match) return null;
+  const target = match[1].toLowerCase();
+  return numericCols.find((c) => c.toLowerCase() === target) || null;
+}
+
+function pickDefaultMetric(query, sql, numericCols) {
+  if (!numericCols || numericCols.length === 0) return '';
+  if (numericCols.length === 1) return numericCols[0];
+
+  const qAscii = stripAccents(query);
+  for (const rule of METRIC_INTENT_RULES) {
+    if (rule.keywords.some((kw) => qAscii.includes(kw))) {
+      for (const matcher of rule.colMatchers) {
+        const found = numericCols.find((c) => c.toLowerCase().includes(matcher));
+        if (found) return found;
+      }
+    }
+  }
+
+  const orderByCol = extractOrderByColumn(sql, numericCols);
+  if (orderByCol) return orderByCol;
+
+  return numericCols[0];
+}
+
+function detectKeys(columns, rows, query = '', sql = '') {
+  if (!rows || rows.length === 0) return { labelKey: '', numericCols: [], defaultMetric: '' };
 
   const timeKey = columns.find((c) => TIME_KEYS.includes(c.toLowerCase()));
   let labelKey = timeKey;
@@ -105,11 +153,8 @@ function detectKeys(columns, rows) {
       rows.some((r) => typeof r[c] === 'number' && !Number.isNaN(r[c]))
   );
 
-  // Nếu có cột giá tiền (hàng trăm nghìn - triệu), ưu tiên vẽ các cột tiền để không bị lệch trục Y với diện tích/số lượng nhỏ
-  const priceCols = numericCols.filter((c) => c.toLowerCase().includes('price') || c.toLowerCase().includes('cost'));
-  const valueKeys = priceCols.length > 0 ? priceCols : numericCols;
-
-  return { labelKey, valueKeys: valueKeys.length > 0 ? valueKeys : columns.filter((c) => c !== labelKey) };
+  const defaultMetric = pickDefaultMetric(query, sql, numericCols);
+  return { labelKey, numericCols, defaultMetric };
 }
 
 function buildUniqueChartData(rows, labelKey) {
@@ -277,9 +322,18 @@ function ListingDetailCards({ rows }) {
   );
 }
 
-export function ChatbotChartRenderer({ chartType = 'table', columns = [], rows = [] }) {
+export function ChatbotChartRenderer({
+  chartType = 'table',
+  columns = [],
+  rows = [],
+  query = '',
+  sql = '',
+}) {
   const validInitial = ['bar', 'line', 'pie', 'table'].includes(chartType) ? chartType : 'table';
   const [activeChart, setActiveChart] = useState(validInitial);
+
+  const { labelKey, numericCols, defaultMetric } = detectKeys(columns, rows, query, sql);
+  const [selectedMetric, setSelectedMetric] = useState(defaultMetric);
 
   if (!rows || rows.length === 0) {
     return (
@@ -293,7 +347,8 @@ export function ChatbotChartRenderer({ chartType = 'table', columns = [], rows =
     return <ListingDetailCards rows={rows} />;
   }
 
-  const { labelKey, valueKeys } = detectKeys(columns, rows);
+  const activeMetric = numericCols.includes(selectedMetric) ? selectedMetric : defaultMetric;
+  const valueKeys = activeMetric ? [activeMetric] : [];
   const chartData = buildUniqueChartData(rows, labelKey);
   const canVisualize = valueKeys.length > 0 && rows.length > 1;
   const effectiveMode = canVisualize ? activeChart : 'table';
@@ -312,7 +367,21 @@ export function ChatbotChartRenderer({ chartType = 'table', columns = [], rows =
         <span className="font-medium">
           Dữ liệu ({rows.length} kết quả)
         </span>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {canVisualize && effectiveMode !== 'table' && numericCols.length > 1 && (
+            <select
+              value={activeMetric}
+              onChange={(e) => setSelectedMetric(e.target.value)}
+              title="Chọn chỉ số hiển thị trên biểu đồ"
+              className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-[#134E4A] outline-none focus:border-[#0F766E]"
+            >
+              {numericCols.map((col) => (
+                <option key={col} value={col}>
+                  {col}
+                </option>
+              ))}
+            </select>
+          )}
           {canVisualize && (
             <div className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5">
               {chartOptions.map((opt) => {

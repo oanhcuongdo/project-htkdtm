@@ -122,6 +122,7 @@ export function ChatbotWorkspace({
         {
           id: botMsgId,
           role: 'assistant',
+          query: res.query || text,
           content: res.insight || 'Đã phân tích xong dữ liệu truy vấn.',
           sql: res.sql,
           chartType: res.chart_type,
@@ -339,6 +340,8 @@ export function ChatbotWorkspace({
                       chartType={msg.chartType}
                       columns={msg.columns}
                       rows={msg.rows}
+                      query={msg.query}
+                      sql={msg.sql}
                     />
                   )}
                 </div>
