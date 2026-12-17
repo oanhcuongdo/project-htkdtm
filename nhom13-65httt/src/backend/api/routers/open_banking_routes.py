@@ -22,6 +22,7 @@ from ingestion.open_banking import (
     SePayOpenBankingClient,
     parse_sepay_webhook,
 )
+from notification import RealtimeAlertService
 
 router = APIRouter(tags=["Open Banking API (SePay)"])
 
@@ -118,6 +119,17 @@ def sync_sepay_transactions(
     )
     db.commit()
 
+    telegram_alert = {"sent": False, "mode": "no_new_transactions", "notified_count": 0}
+    if etl_summary.get("inserted_ids"):
+        try:
+            telegram_alert = RealtimeAlertService.notify_new_transactions(
+                user_id=uid,
+                transaction_ids=etl_summary["inserted_ids"],
+                channel_label="SePay Open Banking (Đồng bộ ngay)",
+            )
+        except Exception as exc:
+            telegram_alert = {"sent": False, "mode": "error", "error": str(exc)}
+
     return {
         "status": "completed",
         "provider": "sepay",
@@ -126,6 +138,12 @@ def sync_sepay_transactions(
         "parsed_count": fetch_res["parsed_count"],
         "bank_accounts": bank_accounts,
         "etl_summary": etl_summary,
+        "telegram_alert": {
+            "sent": bool(telegram_alert.get("sent")),
+            "mode": telegram_alert.get("mode"),
+            "notified_count": int(telegram_alert.get("notified_count", 0)),
+            "budget_warnings": int(telegram_alert.get("budget_warnings", 0)),
+        },
         "message": (
             f"Đã đồng bộ {fetch_res['fetched_count']} giao dịch từ SePay API ({fetch_res['api_version']}): "
             f"nạp mới {etl_summary['inserted']}, khử trùng {etl_summary['deduplicated']}."
@@ -201,8 +219,20 @@ async def receive_sepay_webhook(
     )
     db.commit()
 
+    telegram_alert = {"sent": False, "mode": "no_new_transactions"}
+    if etl_summary.get("inserted_ids"):
+        try:
+            telegram_alert = RealtimeAlertService.notify_new_transactions(
+                user_id=int(user_id),
+                transaction_ids=etl_summary["inserted_ids"],
+                channel_label="SePay Webhook",
+            )
+        except Exception as exc:
+            telegram_alert = {"sent": False, "mode": "error", "error": str(exc)}
+
     return {
         "success": True,
         "user_id": int(user_id),
         "etl_summary": etl_summary,
+        "telegram_alert_sent": bool(telegram_alert.get("sent")),
     }
