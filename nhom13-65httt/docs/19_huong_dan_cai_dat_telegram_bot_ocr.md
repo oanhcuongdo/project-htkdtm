@@ -89,7 +89,8 @@ Kiểm tra `TELEGRAM_USER_ID` trỏ tới user tồn tại trong database. Bot d
 | Bot không phản hồi ảnh | Xác nhận đúng chat ID và, với group, đúng `TELEGRAM_ALLOWED_USER_ID`; xem `docker compose logs telegram_bot`. |
 | OCR không nhận diện được | Gửi ảnh rõ, đủ sáng, không bị cắt; kiểm tra log container và gói ngôn ngữ Tesseract. |
 | Database connection lỗi | Kiểm tra PostgreSQL healthy bằng `docker compose ps` và cấu hình database trong `.env`. |
-| Ảnh bị báo đã tiếp nhận | Bot dùng Telegram `file_id` để ngăn xử lý đồng thời hoặc lặp lại. Nếu lần ETL trước thất bại, gửi lại cùng ảnh sẽ thử ETL lại sau khi staging cho phép claim. |
+| ETL không nạp được giao dịch | Bot tự thử lại tối đa 3 lần, chờ 1 rồi 2 giây. Nếu vẫn lỗi, staging giữ trạng thái `FAILED`; gửi lại ảnh để kích hoạt lần xử lý khác. |
+| Ảnh bị báo đã tiếp nhận | Bot dùng Telegram `file_id` để ngăn xử lý đồng thời hoặc lặp lại; file đang xử lý hoặc đã xử lý sẽ không chạy ETL lại. |
 
 Để thử riêng parser bằng văn bản OCR mẫu mà không gửi ảnh qua Telegram, khởi chạy backend và dùng `POST /api/v1/ingestion/ingest-receipt-text` tại Swagger `http://localhost:8000/docs`. Luồng này được mô tả trong [phương pháp xây dựng](20_phuong_phap_xay_dung_luong_telegram_bot_ocr.md).
 

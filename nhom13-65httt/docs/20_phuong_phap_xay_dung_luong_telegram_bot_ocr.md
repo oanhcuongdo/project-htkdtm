@@ -40,7 +40,7 @@ Bot dùng long polling, được đăng ký trong Compose dưới profile `teleg
 | [`receipt_field_extractor.py`](../src/backend/ingestion/telegram_bot/receipt_field_extractor.py) | Nhận diện các trường có nhãn như mã tham chiếu, tài khoản, ngân hàng, loại giao dịch và lời nhắn. |
 | [`receipt_description_extractor.py`](../src/backend/ingestion/telegram_bot/receipt_description_extractor.py) | Làm sạch mô tả và tìm mô tả thay thế khi OCR không có nội dung gắn nhãn. |
 | [`receipt_repository.py`](../src/backend/ingestion/telegram_bot/receipt_repository.py) | Ghi văn bản OCR và trường đã nhận diện vào `stg_raw_receipts`; atomically claim ETL theo `telegram_file_id` và lưu trạng thái xử lý. |
-| [`receipt_processor.py`](../src/backend/ingestion/telegram_bot/receipt_processor.py) | Gắn `user_id`, lưu staging, claim xử lý, chặn giao dịch thất bại và chuyển giao dịch còn lại cho ETL; cho phép retry khi ETL lỗi. |
+| [`receipt_processor.py`](../src/backend/ingestion/telegram_bot/receipt_processor.py) | Gắn `user_id`, lưu staging, claim xử lý, chặn giao dịch thất bại và chuyển giao dịch còn lại cho ETL; retry ETL lỗi tối đa 3 lần. |
 | [`receipt_result_builder.py`](../src/backend/ingestion/telegram_bot/receipt_result_builder.py) | Chuyển kết quả ETL và transaction DTO thành payload phản hồi thống nhất, giữ riêng phần định dạng dữ liệu khỏi điều phối processor. |
 | [`pipeline_runner.py`](../src/backend/etl_pipeline/pipeline_runner.py) | Chuẩn hóa, phân loại, khử trùng, nạp fact table và ghi log thực thi. |
 
@@ -70,7 +70,7 @@ Các từ khóa thất bại như “thất bại”, “bị từ chối”, `f
 
 ## 5. Staging, khử trùng và nạp dữ liệu
 
-Processor lưu kết quả OCR vào `stg_raw_receipts` trước khi chạy ETL. `telegram_file_id` là khóa chống trùng ảnh; trạng thái ETL gồm `PENDING`, `PROCESSING`, `PROCESSED`, `FAILED`, `RECEIPT_FAILED` và `NOT_APPLICABLE`. Một câu lệnh cập nhật nguyên tử chỉ cho phép một tiến trình claim file; claim `PROCESSING` cũ hơn 15 phút có thể được nhận lại nếu worker trước bị dừng đột ngột. Lỗi ETL chuyển staging sang `FAILED`, cho phép người dùng gửi lại cùng ảnh để retry. Khi retry, processor dùng lại `extracted_date` đã lưu để thời điểm giao dịch không thay đổi do suy luận lại.
+Processor lưu kết quả OCR vào `stg_raw_receipts` trước khi chạy ETL. `telegram_file_id` là khóa chống trùng ảnh; trạng thái ETL gồm `PENDING`, `PROCESSING`, `PROCESSED`, `FAILED`, `RECEIPT_FAILED` và `NOT_APPLICABLE`. Một câu lệnh cập nhật nguyên tử chỉ cho phép một tiến trình claim file; claim `PROCESSING` cũ hơn 15 phút có thể được nhận lại nếu worker trước bị dừng đột ngột. Nếu ETL ném exception hoặc trả kết quả thất bại, processor tự thử lại tối đa 3 lần trong cùng request, chờ 1 rồi 2 giây giữa các lần. Hết lượt vẫn lỗi thì staging chuyển sang `FAILED`, có thể kích hoạt lần xử lý mới bằng cách gửi lại ảnh. Trong mọi lần thử, processor dùng lại `extracted_date` đã lưu để thời điểm giao dịch không thay đổi do suy luận lại.
 
 Ảnh đang được xử lý hoặc đã hoàn tất trả duplicate và không chạy ETL lần nữa. Nếu parser không tạo được giao dịch, staging vẫn ghi nhận ảnh/văn bản với `parsed_status=FAILED` và `etl_status=NOT_APPLICABLE`.
 

@@ -1,10 +1,9 @@
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 
-import pytest
-
 from ingestion.models import RawTransactionDTO
 from ingestion.telegram_bot.bot import FinanceTelegramBot
+from ingestion.telegram_bot import receipt_processor
 from ingestion.telegram_bot.receipt_processor import TelegramReceiptProcessor
 from ingestion.telegram_bot.receipt_repository import ReceiptStagingRepository
 from ingestion.telegram_bot.receipt_result_builder import build_receipt_result
@@ -54,8 +53,9 @@ def test_failed_receipt_is_not_sent_to_etl(monkeypatch):
     assert updated_statuses == ["RECEIPT_FAILED"]
 
 
-def test_failed_etl_can_be_retried_without_changing_staged_transaction_time(monkeypatch):
+def test_etl_retries_failures_automatically_without_changing_staged_time(monkeypatch):
     staged_time = datetime(2026, 11, 22, 18, 30, tzinfo=timezone.utc)
+    retry_delays = []
 
     class OCREngine:
         def process_image(self, image_path, chat_id):
@@ -83,18 +83,17 @@ def test_failed_etl_can_be_retried_without_changing_staged_transaction_time(monk
                 "deduplicated": 0,
             }
 
-    save_results = iter((True, False, False))
-    claim_results = iter(((True, staged_time), (True, staged_time), (True, staged_time)))
+    monkeypatch.setattr(receipt_processor.time, "sleep", retry_delays.append)
     updated_statuses = []
     monkeypatch.setattr(
         ReceiptStagingRepository,
         "save_ocr_result",
-        lambda **kwargs: next(save_results),
+        lambda **kwargs: True,
     )
     monkeypatch.setattr(
         ReceiptStagingRepository,
         "claim_for_etl",
-        lambda _file_id: next(claim_results),
+        lambda _file_id: (True, staged_time),
     )
     monkeypatch.setattr(
         ReceiptStagingRepository,
@@ -104,15 +103,53 @@ def test_failed_etl_can_be_retried_without_changing_staged_transaction_time(monk
     runner = ETLRunner()
     processor = TelegramReceiptProcessor(1, OCREngine(), runner)
 
-    first_result = processor.handle_image("file-id", 123, "receipt.jpg")
-    with pytest.raises(RuntimeError, match="temporary ETL failure"):
-        processor.handle_image("file-id", 123, "receipt.jpg")
-    second_result = processor.handle_image("file-id", 123, "receipt.jpg")
+    result = processor.handle_image("file-id", 123, "receipt.jpg")
 
-    assert first_result["status"] == "failed"
-    assert second_result["status"] == "success"
+    assert result["status"] == "success"
     assert runner.transaction_times == [staged_time, staged_time, staged_time]
-    assert updated_statuses == ["FAILED", "FAILED", "PROCESSED"]
+    assert retry_delays == [1, 2]
+    assert updated_statuses == ["PROCESSED"]
+
+
+def test_etl_stays_failed_after_automatic_retry_limit(monkeypatch):
+    retry_delays = []
+    runner_calls = []
+    updated_statuses = []
+
+    class OCREngine:
+        def process_image(self, image_path, chat_id):
+            return "recognized receipt", _transaction("SUCCESS")
+
+    class ETLRunner:
+        def run(self, *args, **kwargs):
+            runner_calls.append(True)
+            return {
+                "status": "failed",
+                "failed": 1,
+                "inserted": 0,
+                "deduplicated": 0,
+            }
+
+    monkeypatch.setattr(receipt_processor.time, "sleep", retry_delays.append)
+    monkeypatch.setattr(ReceiptStagingRepository, "save_ocr_result", lambda **kwargs: True)
+    monkeypatch.setattr(
+        ReceiptStagingRepository,
+        "claim_for_etl",
+        lambda _file_id: (True, _transaction("SUCCESS").transaction_time),
+    )
+    monkeypatch.setattr(
+        ReceiptStagingRepository,
+        "update_etl_status",
+        lambda _file_id, status: updated_statuses.append(status),
+    )
+    processor = TelegramReceiptProcessor(1, OCREngine(), ETLRunner())
+
+    result = processor.handle_image("file-id", 123, "receipt.jpg")
+
+    assert result["status"] == "failed"
+    assert len(runner_calls) == 3
+    assert retry_delays == [1, 2]
+    assert updated_statuses == ["FAILED"]
 
 
 def test_processed_receipt_cannot_be_claimed_again(monkeypatch):
