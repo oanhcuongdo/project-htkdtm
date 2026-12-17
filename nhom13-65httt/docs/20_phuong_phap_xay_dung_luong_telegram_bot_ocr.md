@@ -41,6 +41,7 @@ Bot dùng long polling, được đăng ký trong Compose dưới profile `teleg
 | [`receipt_description_extractor.py`](../src/backend/ingestion/telegram_bot/receipt_description_extractor.py) | Làm sạch mô tả và tìm mô tả thay thế khi OCR không có nội dung gắn nhãn. |
 | [`receipt_repository.py`](../src/backend/ingestion/telegram_bot/receipt_repository.py) | Ghi văn bản OCR và trường đã nhận diện vào `stg_raw_receipts`; atomically claim ETL theo `telegram_file_id` và lưu trạng thái xử lý. |
 | [`receipt_processor.py`](../src/backend/ingestion/telegram_bot/receipt_processor.py) | Gắn `user_id`, lưu staging, claim xử lý, chặn giao dịch thất bại và chuyển giao dịch còn lại cho ETL; cho phép retry khi ETL lỗi. |
+| [`receipt_result_builder.py`](../src/backend/ingestion/telegram_bot/receipt_result_builder.py) | Chuyển kết quả ETL và transaction DTO thành payload phản hồi thống nhất, giữ riêng phần định dạng dữ liệu khỏi điều phối processor. |
 | [`pipeline_runner.py`](../src/backend/etl_pipeline/pipeline_runner.py) | Chuẩn hóa, phân loại, khử trùng, nạp fact table và ghi log thực thi. |
 
 `ReceiptOCREngine` và `TelegramReceiptProcessor` được inject vào nhau qua constructor, giúp thay engine hoặc runner giả trong kiểm thử mà không cần Telegram thực.

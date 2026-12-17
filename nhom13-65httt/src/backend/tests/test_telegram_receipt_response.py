@@ -7,6 +7,7 @@ from ingestion.models import RawTransactionDTO
 from ingestion.telegram_bot.bot import FinanceTelegramBot
 from ingestion.telegram_bot.receipt_processor import TelegramReceiptProcessor
 from ingestion.telegram_bot.receipt_repository import ReceiptStagingRepository
+from ingestion.telegram_bot.receipt_result_builder import build_receipt_result
 from ingestion.telegram_bot import receipt_repository
 
 
@@ -343,7 +344,7 @@ def test_processor_passes_extraction_statuses_to_response():
         "reference_code": "LABEL_NOT_FOUND",
         "transaction_message": "UNCLEAR",
     }
-    result = TelegramReceiptProcessor._build_result(
+    result = build_receipt_result(
         transaction,
         {"status": "success", "failed": False, "inserted": 1, "deduplicated": 0},
     )
@@ -394,7 +395,7 @@ def test_failed_image_response_says_it_was_not_recorded():
 def test_receipt_response_does_not_show_inferred_clock_as_transaction_time():
     transaction = _transaction("SUCCESS")
     transaction.raw_metadata["transaction_clock_inferred"] = True
-    result = TelegramReceiptProcessor._build_result(
+    result = build_receipt_result(
         transaction,
         {"status": "success", "failed": False, "inserted": 1, "deduplicated": 0},
     )
