@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from api.dependencies import get_db
 from api.security import get_current_user
+from etl_pipeline.balance_engine import BalanceEngine
 
 router = APIRouter(prefix="/api/v1/transactions", tags=["Cashflow Detail Ledger"])
 
@@ -32,6 +33,10 @@ SORT_CLAUSES = {
 
 class UpdateCategoryRequest(BaseModel):
     category_id: int = Field(..., ge=1, description="Mã danh mục mới trong dim_category")
+
+
+class CalibrateBalanceRequest(BaseModel):
+    current_balance: float = Field(..., ge=0, description="Số dư hiện tại chính xác theo app ngân hàng (VND)")
 
 
 def _parse_iso_date(raw: Optional[str], field_name: str) -> Optional[date]:
@@ -147,6 +152,7 @@ SELECT
     f.amount::FLOAT AS amount,
     ABS(f.amount)::FLOAT AS abs_amount,
     f.balance_after::FLOAT AS balance_after,
+    COALESCE(f.balance_is_estimated, FALSE) AS balance_is_estimated,
     f.direction,
     c.category_id,
     c.category_name,
@@ -250,6 +256,7 @@ def list_transactions(
                 a.bank_name,
                 COALESCE(NULLIF(TRIM(a.account_number_mask), ''), 'N/A') AS account_number_mask,
                 f.balance_after::FLOAT AS balance,
+                COALESCE(f.balance_is_estimated, FALSE) AS is_estimated,
                 d.full_date::TEXT AS balance_as_of
             FROM fact_transactions f
             JOIN dim_date d ON f.date_id = d.date_id
@@ -267,12 +274,14 @@ def list_transactions(
             "bank_name": r["bank_name"],
             "account_number_mask": r["account_number_mask"],
             "balance": round(float(r["balance"]), 2),
+            "is_estimated": bool(r.get("is_estimated", False)),
             "balance_as_of": r["balance_as_of"],
         }
         for r in account_balance_rows
     ]
     if account_balances:
         current_balance = round(sum(b["balance"] for b in account_balances), 2)
+        current_balance_is_estimated = any(b["is_estimated"] for b in account_balances)
         latest_entry = max(account_balances, key=lambda b: b["balance_as_of"] or "")
         current_balance_as_of = latest_entry["balance_as_of"]
         current_balance_account = (
@@ -287,6 +296,7 @@ def list_transactions(
         )
     else:
         current_balance = None
+        current_balance_is_estimated = False
         current_balance_as_of = None
         current_balance_account = None
         current_balance_bank = None
@@ -314,6 +324,7 @@ def list_transactions(
         },
         "summary": {
             "current_balance": current_balance,
+            "current_balance_is_estimated": current_balance_is_estimated,
             "current_balance_as_of": current_balance_as_of,
             "current_balance_account": current_balance_account,
             "current_balance_bank": current_balance_bank,
@@ -422,6 +433,59 @@ def update_transaction_category(
         "category_id": int(cat["category_id"]),
         "category_name": cat["category_name"],
         "parent_category": cat["parent_category"],
+    }
+
+
+@router.post("/accounts/{account_id}/calibrate-balance")
+def calibrate_account_balance(
+    account_id: int,
+    payload: CalibrateBalanceRequest,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """
+    Chốt mốc số dư hiện tại cho 1 tài khoản ngân hàng của chính user đang đăng nhập.
+    Hữu ích cho tài khoản chỉ liên kết qua SePay API (chưa có sao kê CSV) để từ đó trở đi
+    mọi giao dịch SePay mới sẽ tự cộng/trừ cập nhật số dư theo thời gian thực.
+    """
+    uid = int(current_user["user_id"])
+    acc = db.execute(
+        text("""
+            SELECT account_id, account_name, bank_name, account_number_mask
+            FROM dim_account
+            WHERE account_id = :aid AND user_id = :uid
+            LIMIT 1
+        """),
+        {"aid": int(account_id), "uid": uid},
+    ).mappings().first()
+
+    if not acc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Không tìm thấy tài khoản ngân hàng thuộc quyền sở hữu của bạn.",
+        )
+
+    try:
+        res = BalanceEngine.calibrate_account_balance(
+            db=db,
+            user_id=uid,
+            account_id=int(account_id),
+            current_balance=payload.current_balance,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+    db.commit()
+    return {
+        "status": "calibrated",
+        "account_name": acc["account_name"],
+        "bank_name": acc["bank_name"],
+        "account_number_mask": acc["account_number_mask"],
+        **res,
+        "message": (
+            f"Đã chốt mốc số dư {int(round(res['calibrated_balance'])):,} đ cho {acc['bank_name']} "
+            f"({acc['account_number_mask']}). Các giao dịch SePay mới sẽ tự cộng/trừ từ mốc này."
+        ),
     }
 
 

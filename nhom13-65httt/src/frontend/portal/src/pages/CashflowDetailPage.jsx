@@ -100,6 +100,12 @@ export default function CashflowDetailPage() {
   const [savingCategory, setSavingCategory] = useState(false)
   const [saveNotice, setSaveNotice] = useState('')
 
+  // Chốt mốc số dư thật cho tài khoản (hữu ích với TK chỉ kết nối SePay chưa upload CSV)
+  const [calibratingAcc, setCalibratingAcc] = useState(null)
+  const [calibrateInput, setCalibrateInput] = useState('')
+  const [savingCalibration, setSavingCalibration] = useState(false)
+  const [calibrateMsg, setCalibrateMsg] = useState('')
+
   useEffect(() => {
     const srcFromUrl = searchParams.get('source') || ''
     if (srcFromUrl && srcFromUrl !== sourceType) {
@@ -263,6 +269,37 @@ export default function CashflowDetailPage() {
     }
   }
 
+  const openCalibrateAccount = (acc, balInfo, e) => {
+    e.stopPropagation()
+    setCalibratingAcc(acc)
+    setCalibrateInput(balInfo?.balance !== undefined && balInfo?.balance !== null ? String(Math.round(balInfo.balance)) : '')
+    setCalibrateMsg('')
+  }
+
+  const handleSaveCalibration = async (e) => {
+    e.preventDefault()
+    if (!calibratingAcc) return
+    const cleaned = calibrateInput.replace(/[^\d]/g, '')
+    if (!cleaned) {
+      setCalibrateMsg('Vui lòng nhập số dư hiện tại hợp lệ (VND).')
+      return
+    }
+    setSavingCalibration(true)
+    setCalibrateMsg('')
+    try {
+      const res = await api.post(`/transactions/accounts/${calibratingAcc.account_id}/calibrate-balance`, {
+        current_balance: Number(cleaned),
+      })
+      setCalibrateMsg(res.data.message || 'Đã chốt mốc số dư thành công!')
+      setCalibratingAcc(null)
+      fetchTransactions()
+    } catch (err) {
+      setCalibrateMsg(err.response?.data?.detail || 'Không thể chốt mốc số dư.')
+    } finally {
+      setSavingCalibration(false)
+    }
+  }
+
   const hasActiveFilters = Boolean(
     sourceType ||
       direction ||
@@ -331,8 +368,10 @@ export default function CashflowDetailPage() {
           </div>
           <p className="text-xs text-estonia-parnu mt-1.5 font-mono truncate">
             {summary.current_balance_as_of
-              ? `${formatDateVN(summary.current_balance_as_of)} • ${summary.current_balance_bank || 'Ngân hàng'}`
-              : 'Từ cột Số dư sao kê CSV/Excel'}
+              ? `${formatDateVN(summary.current_balance_as_of)} • ${summary.current_balance_bank || 'Ngân hàng'}${
+                  summary.current_balance_is_estimated ? ' • Realtime' : ''
+                }`
+              : 'Từ sao kê hoặc chốt mốc SePay'}
           </p>
         </div>
 
@@ -433,46 +472,106 @@ export default function CashflowDetailPage() {
               const balInfo = accountBalances.find((b) => b.account_id === acc.account_id)
               const selected = String(acc.account_id) === String(accountId)
               return (
-                <button
+                <div
                   key={acc.account_id}
-                  type="button"
                   onClick={() => {
                     setAccountId(selected ? '' : String(acc.account_id))
                     setPage(1)
                   }}
-                  className={`px-4 py-2.5 rounded-xl border text-left transition-colors ${
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      setAccountId(selected ? '' : String(acc.account_id))
+                      setPage(1)
+                    }
+                  }}
+                  className={`px-4 py-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
                     selected
                       ? 'bg-estonia-blue border-estonia-blue text-white'
                       : 'bg-boulder-ehakivi border-boulder-hellamaa text-boulder-mustkivi hover:border-estonia-blue'
                   }`}
                 >
-                  <div className="flex items-center gap-2 text-xs font-semibold">
-                    <span>{acc.bank_name}</span>
-                    {acc.account_number_mask && acc.account_number_mask !== 'N/A' && (
-                      <span
-                        className={`font-mono text-[11px] ${
-                          selected ? 'text-estonia-parnu' : 'text-boulder-kabelikivi'
-                        }`}
-                      >
-                        {acc.account_number_mask}
-                      </span>
-                    )}
+                  <div className="flex items-center justify-between gap-3 text-xs font-semibold">
+                    <div className="flex items-center gap-2">
+                      <span>{acc.bank_name}</span>
+                      {acc.account_number_mask && acc.account_number_mask !== 'N/A' && (
+                        <span
+                          className={`font-mono text-[11px] ${
+                            selected ? 'text-estonia-parnu' : 'text-boulder-kabelikivi'
+                          }`}
+                        >
+                          {acc.account_number_mask}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={(e) => openCalibrateAccount(acc, balInfo, e)}
+                      className={`text-[10px] font-semibold underline-offset-2 hover:underline ${
+                        selected ? 'text-estonia-narva' : 'text-estonia-blue'
+                      }`}
+                    >
+                      Chốt số dư
+                    </button>
                   </div>
                   <div
                     className={`font-display font-bold text-sm tabular-nums-vnd mt-0.5 ${
                       selected ? 'text-white' : 'text-estonia-blue'
                     }`}
                   >
-                    {balInfo ? formatVnd(balInfo.balance) : `${acc.tx_count} GD`}
+                    {balInfo ? formatVnd(balInfo.balance) : 'Chưa chốt mốc'}
                   </div>
                   <div className={`text-[10px] font-mono ${selected ? 'text-estonia-parnu' : 'text-boulder-kabelikivi'}`}>
                     {balInfo?.balance_as_of ? `Đến ${formatDateVN(balInfo.balance_as_of)} • ` : ''}
+                    {balInfo?.is_estimated ? 'Realtime • ' : ''}
                     {acc.tx_count} GD
                   </div>
-                </button>
+                </div>
               )
             })}
           </div>
+
+          {calibratingAcc && (
+            <form
+              onSubmit={handleSaveCalibration}
+              className="mt-3 pt-3 border-t border-boulder-pahkla flex flex-wrap items-center gap-2.5 text-xs"
+            >
+              <span className="font-semibold text-boulder-mustkivi">
+                Chốt số dư hiện tại cho {calibratingAcc.bank_name} ({calibratingAcc.account_number_mask}):
+              </span>
+              <input
+                type="text"
+                inputMode="numeric"
+                value={calibrateInput}
+                onChange={(e) => setCalibrateInput(e.target.value)}
+                placeholder="VD: 500000"
+                className="w-44 px-3 py-1.5 font-mono text-xs border border-boulder-hellamaa rounded-lg bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue"
+              />
+              <button
+                type="submit"
+                disabled={savingCalibration}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-estonia-blue hover:bg-estonia-paldiski disabled:opacity-60 text-white font-semibold transition-colors"
+              >
+                <Save className="w-3.5 h-3.5" />
+                {savingCalibration ? 'Đang lưu...' : 'Lưu mốc số dư'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setCalibratingAcc(null)}
+                className="px-3 py-1.5 rounded-full bg-boulder-pahkla text-boulder-majakivi hover:text-boulder-mustkivi font-semibold"
+              >
+                Hủy
+              </button>
+            </form>
+          )}
+
+          {calibrateMsg && (
+            <p className="mt-2 text-xs font-medium text-emerald-700 flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+              {calibrateMsg}
+            </p>
+          )}
         </div>
       )}
 
@@ -795,6 +894,9 @@ export default function CashflowDetailPage() {
                               ? formatVnd(tx.balance_after)
                               : '—'}
                           </div>
+                          {tx.balance_is_estimated && tx.balance_after !== null && (
+                            <div className="text-[10px] font-sans font-semibold text-estonia-blue">Realtime</div>
+                          )}
                           {isMultiAccountView && (
                             <div className="text-[10px] font-normal text-boulder-kabelikivi">
                               {tx.bank_name}

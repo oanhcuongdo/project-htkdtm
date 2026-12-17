@@ -57,7 +57,8 @@ CREATE TABLE IF NOT EXISTS fact_transactions (
     account_id INT NOT NULL REFERENCES dim_account(account_id),
     merchant_id INT REFERENCES dim_merchant(merchant_id),
     amount NUMERIC(15, 2) NOT NULL,          -- Dương (>0) là Thu, Âm (<0) là Chi
-    balance_after NUMERIC(15, 2),            -- Số dư lũy kế sau giao dịch (từ sao kê CSV/Excel/PDF)
+    balance_after NUMERIC(15, 2),            -- Số dư lũy kế sau giao dịch (từ sao kê hoặc tính realtime từ mốc neo)
+    balance_is_estimated BOOLEAN NOT NULL DEFAULT FALSE, -- TRUE nếu số dư được tự động tính tiếp từ mốc sao kê gần nhất
     direction VARCHAR(10) NOT NULL CHECK (direction IN ('INCOME', 'EXPENSE', 'TRANSFER')),
     raw_description TEXT NOT NULL,           -- Nội dung giao dịch gốc từ ngân hàng
     clean_description TEXT,                  -- Chuỗi tiếng Việt chuẩn sau khi lọc mã rác

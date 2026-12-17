@@ -9,6 +9,7 @@ from .cleaner import DataCleaner
 from .normalizer import DataNormalizer
 from .deduplicator import DeduplicationEngine
 from .data_quality import DataQualityChecker
+from .balance_engine import BalanceEngine
 
 
 class ETLPipelineRunner:
@@ -21,6 +22,7 @@ class ETLPipelineRunner:
         inserted_count = 0
         deduplicated_count = 0
         failed_count = 0
+        touched_accounts = set()
 
         with get_db_session() as db:
             for dto in dtos:
@@ -67,6 +69,24 @@ class ETLPipelineRunner:
                     )
 
                     if is_dup and master_id:
+                        # Nếu bản ghi trùng đến từ sao kê chính thức mang số dư thật (balance_after),
+                        # nâng cấp bản ghi gốc đang ước tính / thiếu số dư thành mốc neo chính xác.
+                        if dto.balance_after is not None:
+                            upgraded = db.execute(
+                                text("""
+                                    UPDATE fact_transactions
+                                    SET balance_after = :bal,
+                                        balance_is_estimated = FALSE
+                                    WHERE transaction_id = :mid
+                                      AND user_id = :uid
+                                      AND (balance_after IS NULL OR balance_is_estimated = TRUE)
+                                    RETURNING transaction_id
+                                """),
+                                {"bal": dto.balance_after, "mid": master_id, "uid": effective_uid},
+                            ).first()
+                            if upgraded:
+                                touched_accounts.add((effective_uid, account_id))
+
                         DeduplicationEngine.log_duplicate(
                             db=db,
                             master_tx_id=master_id,
@@ -81,7 +101,8 @@ class ETLPipelineRunner:
                     db.execute(
                         text("""
                             INSERT INTO fact_transactions (
-                                user_id, date_id, category_id, account_id, merchant_id, amount, balance_after, direction,
+                                user_id, date_id, category_id, account_id, merchant_id, amount,
+                                balance_after, balance_is_estimated, direction,
                                 raw_description, clean_description, counterparty_name,
                                 counterparty_account_mask, counterparty_bank, is_internal_transfer,
                                 is_anomaly, anomaly_score, reference_code, sender_account_number,
@@ -89,7 +110,8 @@ class ETLPipelineRunner:
                                 receiver_bank_name, unassigned_bank_name, transaction_type,
                                 transaction_message, transaction_status, source_type, created_at
                             ) VALUES (
-                                :uid, :date_id, :cat_id, :acc_id, :merch_id, :amount, :balance_after, :direction,
+                                :uid, :date_id, :cat_id, :acc_id, :merch_id, :amount,
+                                :balance_after, FALSE, :direction,
                                 :raw_desc, :clean_desc, :cp_name,
                                 :cp_acc, :cp_bank, :is_internal,
                                 FALSE, 0.0, :ref_code, :sender_account, :receiver_account,
@@ -128,9 +150,19 @@ class ETLPipelineRunner:
                         },
                     )
                     inserted_count += 1
+                    touched_accounts.add((effective_uid, account_id))
                 except Exception as exc:
                     failed_count += 1
                     print(f"[ETL ERROR] Lỗi xử lý bản ghi '{dto.raw_description}': {exc}")
+
+            # Tự động tính lại số dư lũy kế theo thời gian thực cho mọi tài khoản vừa có giao dịch mới / nâng cấp mốc neo
+            balance_updates = []
+            for t_uid, t_aid in sorted(touched_accounts):
+                try:
+                    bal_res = BalanceEngine.recalculate_account_balances(db, user_id=t_uid, account_id=t_aid)
+                    balance_updates.append(bal_res)
+                except Exception as exc:
+                    print(f"[ETL BALANCE WARNING] Không thể tính lại số dư cho (u={t_uid}, a={t_aid}): {exc}")
 
             duration = round(time.time() - t0, 2)
             status = "SUCCESS" if failed_count == 0 else ("PARTIAL" if inserted_count > 0 else "FAILED")
@@ -166,4 +198,5 @@ class ETLPipelineRunner:
             "failed": failed_count,
             "duration_seconds": duration,
             "data_quality_passed": dq_report["all_passed"],
+            "balance_updates": balance_updates,
         }
