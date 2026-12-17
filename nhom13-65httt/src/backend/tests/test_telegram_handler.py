@@ -20,6 +20,7 @@ def _update(chat_id, telegram_file):
     return (
         SimpleNamespace(
             effective_chat=SimpleNamespace(id=chat_id),
+            effective_user=SimpleNamespace(id=123),
             effective_message=message,
         ),
         replies,
@@ -39,6 +40,7 @@ def test_photo_handler_checks_downloaded_size_when_metadata_is_missing(monkeypat
     telegram_file = SimpleNamespace(file_id="file-id", file_size=None)
     update, replies = _update(123, telegram_file)
     handler = telegram_handlers.create_photo_handler(
+        123,
         123,
         lambda *args: processed.append(args),
         lambda *_args: "processed",
@@ -64,6 +66,7 @@ def test_photo_handler_rejects_oversized_file_from_telegram_metadata(monkeypatch
     update, replies = _update(123, telegram_file)
     handler = telegram_handlers.create_photo_handler(
         123,
+        123,
         lambda *_args: None,
         lambda *_args: "processed",
     )
@@ -72,3 +75,36 @@ def test_photo_handler_rejects_oversized_file_from_telegram_metadata(monkeypatch
 
     assert downloads == []
     assert replies == ["Ảnh quá lớn; vui lòng gửi ảnh nhỏ hơn 10 MB."]
+
+
+def test_photo_handler_ignores_other_users_in_allowed_group(monkeypatch):
+    downloaded = []
+    telegram_file = SimpleNamespace(file_id="file-id", file_size=3)
+    update, replies = _update(-123, telegram_file)
+    update.effective_user = SimpleNamespace(id=456)
+
+    async def download_file(*_args):
+        downloaded.append(True)
+
+    monkeypatch.setattr(telegram_handlers, "_download_telegram_file", download_file)
+    handler = telegram_handlers.create_photo_handler(
+        -123,
+        123,
+        lambda *_args: None,
+        lambda *_args: "processed",
+    )
+
+    asyncio.run(handler(update, None))
+
+    assert downloaded == []
+    assert replies == []
+
+
+def test_start_handler_ignores_other_users_in_allowed_group():
+    update, replies = _update(-123, None)
+    update.effective_user = SimpleNamespace(id=456)
+    handler = telegram_handlers.create_start_handler(-123, 123)
+
+    asyncio.run(handler(update, None))
+
+    assert replies == []

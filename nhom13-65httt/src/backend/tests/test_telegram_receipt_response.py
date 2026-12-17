@@ -1,6 +1,8 @@
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 
+import pytest
+
 from ingestion.models import RawTransactionDTO
 from ingestion.telegram_bot.bot import FinanceTelegramBot
 from ingestion.telegram_bot.receipt_processor import TelegramReceiptProcessor
@@ -30,6 +32,17 @@ def test_failed_receipt_is_not_sent_to_etl(monkeypatch):
             raise AssertionError("Failed receipt must not be loaded into ETL.")
 
     monkeypatch.setattr(ReceiptStagingRepository, "save_ocr_result", lambda **kwargs: True)
+    monkeypatch.setattr(
+        ReceiptStagingRepository,
+        "claim_for_etl",
+        lambda _file_id: (True, _transaction("FAILED").transaction_time),
+    )
+    updated_statuses = []
+    monkeypatch.setattr(
+        ReceiptStagingRepository,
+        "update_etl_status",
+        lambda _file_id, status: updated_statuses.append(status),
+    )
     result = TelegramReceiptProcessor(1, OCREngine(), ETLRunner()).handle_image(
         "file-id", 123, "receipt.jpg"
     )
@@ -37,6 +50,112 @@ def test_failed_receipt_is_not_sent_to_etl(monkeypatch):
     assert result["status"] == "receipt_failed"
     assert result["extracted"]["date"] == "2026-11-23"
     assert result["extracted"]["time"] == "09:15:00"
+    assert updated_statuses == ["RECEIPT_FAILED"]
+
+
+def test_failed_etl_can_be_retried_without_changing_staged_transaction_time(monkeypatch):
+    staged_time = datetime(2026, 11, 22, 18, 30, tzinfo=timezone.utc)
+
+    class OCREngine:
+        def process_image(self, image_path, chat_id):
+            return "recognized receipt", _transaction("SUCCESS")
+
+    class ETLRunner:
+        def __init__(self):
+            self.transaction_times = []
+
+        def run(self, transactions, **kwargs):
+            self.transaction_times.append(transactions[0].transaction_time)
+            if len(self.transaction_times) == 1:
+                return {
+                    "status": "failed",
+                    "failed": 1,
+                    "inserted": 0,
+                    "deduplicated": 0,
+                }
+            if len(self.transaction_times) == 2:
+                raise RuntimeError("temporary ETL failure")
+            return {
+                "status": "success",
+                "failed": 0,
+                "inserted": 1,
+                "deduplicated": 0,
+            }
+
+    save_results = iter((True, False, False))
+    claim_results = iter(((True, staged_time), (True, staged_time), (True, staged_time)))
+    updated_statuses = []
+    monkeypatch.setattr(
+        ReceiptStagingRepository,
+        "save_ocr_result",
+        lambda **kwargs: next(save_results),
+    )
+    monkeypatch.setattr(
+        ReceiptStagingRepository,
+        "claim_for_etl",
+        lambda _file_id: next(claim_results),
+    )
+    monkeypatch.setattr(
+        ReceiptStagingRepository,
+        "update_etl_status",
+        lambda _file_id, status: updated_statuses.append(status),
+    )
+    runner = ETLRunner()
+    processor = TelegramReceiptProcessor(1, OCREngine(), runner)
+
+    first_result = processor.handle_image("file-id", 123, "receipt.jpg")
+    with pytest.raises(RuntimeError, match="temporary ETL failure"):
+        processor.handle_image("file-id", 123, "receipt.jpg")
+    second_result = processor.handle_image("file-id", 123, "receipt.jpg")
+
+    assert first_result["status"] == "failed"
+    assert second_result["status"] == "success"
+    assert runner.transaction_times == [staged_time, staged_time, staged_time]
+    assert updated_statuses == ["FAILED", "FAILED", "PROCESSED"]
+
+
+def test_processed_receipt_cannot_be_claimed_again(monkeypatch):
+    staged_time = _transaction("SUCCESS").transaction_time
+    runner_calls = []
+
+    class OCREngine:
+        def process_image(self, image_path, chat_id):
+            return "recognized receipt", _transaction("SUCCESS")
+
+    class ETLRunner:
+        def run(self, *args, **kwargs):
+            runner_calls.append(True)
+            return {
+                "status": "success",
+                "failed": 0,
+                "inserted": 1,
+                "deduplicated": 0,
+            }
+
+    save_results = iter((True, False))
+    claim_results = iter(((True, staged_time), (False, None)))
+    monkeypatch.setattr(
+        ReceiptStagingRepository,
+        "save_ocr_result",
+        lambda **kwargs: next(save_results),
+    )
+    monkeypatch.setattr(
+        ReceiptStagingRepository,
+        "claim_for_etl",
+        lambda _file_id: next(claim_results),
+    )
+    monkeypatch.setattr(
+        ReceiptStagingRepository,
+        "update_etl_status",
+        lambda *_args: None,
+    )
+    processor = TelegramReceiptProcessor(1, OCREngine(), ETLRunner())
+
+    processor.handle_image("file-id", 123, "receipt.jpg")
+    duplicate_result = processor.handle_image("file-id", 123, "receipt.jpg")
+
+    assert duplicate_result["status"] == "duplicate"
+    assert runner_calls == [True]
 
 
 def test_success_response_shows_image_date_time_and_payment_status():
@@ -146,6 +265,8 @@ def test_staging_repository_saves_structured_receipt_fields(monkeypatch):
 
     assert ReceiptStagingRepository.save_ocr_result("file-id", 123, "ocr", transaction)
     assert "extracted_sender_account_number" in session.query
+    assert "etl_status" in session.query
+    assert session.params["etl_status"] == "PENDING"
     assert session.params["reference_code"] == "TX-123"
     assert session.params["sender_account"] == "0123456789"
     assert session.params["receiver_account"] == "9876543210"
@@ -153,6 +274,67 @@ def test_staging_repository_saves_structured_receipt_fields(monkeypatch):
     assert session.params["receiver_bank"] == "Techcombank"
     assert session.params["transaction_type"] == "Chuyển tiền"
     assert session.params["transaction_message"] == "Thanh toán tiền nhà"
+
+
+def test_staging_repository_claims_pending_receipt_and_returns_persisted_time(monkeypatch):
+    staged_time = datetime(2026, 11, 22, 18, 30, tzinfo=timezone.utc)
+
+    class Result:
+        def first(self):
+            return (staged_time,)
+
+    class Session:
+        def execute(self, query, params):
+            self.query = str(query)
+            self.params = params
+            return Result()
+
+    session = Session()
+
+    @contextmanager
+    def fake_session():
+        yield session
+
+    monkeypatch.setattr(receipt_repository, "get_db_session", fake_session)
+
+    claimed, extracted_time = ReceiptStagingRepository.claim_for_etl("file-id")
+
+    assert claimed
+    assert extracted_time == staged_time
+    assert "etl_status = 'PROCESSING'" in session.query
+    assert "INTERVAL '15 minutes'" in session.query
+    assert session.params == {"file_id": "file-id"}
+
+
+def test_staging_repository_only_accepts_terminal_etl_statuses(monkeypatch):
+    calls = []
+
+    @contextmanager
+    def fake_session():
+        class Session:
+            def execute(self, query, params):
+                calls.append((str(query), params))
+
+                class Result:
+                    rowcount = 1
+
+                return Result()
+
+        yield Session()
+
+    monkeypatch.setattr(receipt_repository, "get_db_session", fake_session)
+
+    ReceiptStagingRepository.update_etl_status("file-id", "PROCESSED")
+    assert calls[0][1] == {"file_id": "file-id", "etl_status": "PROCESSED"}
+
+    try:
+        ReceiptStagingRepository.update_etl_status("file-id", "PENDING")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Non-terminal status must not be written through update_etl_status.")
+
+    assert len(calls) == 1
 
 
 def test_processor_passes_extraction_statuses_to_response():
