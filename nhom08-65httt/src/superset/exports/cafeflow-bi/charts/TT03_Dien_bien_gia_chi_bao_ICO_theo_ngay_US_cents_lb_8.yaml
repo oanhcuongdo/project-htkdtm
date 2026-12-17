@@ -1,0 +1,56 @@
+slice_name: "TT03 \u2014 Di\u1EC5n bi\u1EBFn gi\xE1 ch\u1EC9 b\xE1o ICO theo ng\xE0\
+  y (US cents/lb)"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_line
+params:
+  x_axis: effective_date
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      column_name: value
+    aggregate: MAX
+    label: "Gi\xE1 (US cents/lb)"
+  groupby:
+  - series_name
+  adhoc_filters:
+  - clause: WHERE
+    expressionType: SIMPLE
+    operator: ==
+    subject: source_code
+    comparator: ico
+  row_limit: 1000
+  show_legend: true
+  x_axis_title: "Ng\xE0y hi\u1EC7u l\u1EF1c"
+  x_axis_title_margin: 35
+  x_axis_time_format: '%d/%m'
+  truncateXAxis: true
+  y_axis_title: US cents/lb
+  y_axis_title_margin: 45
+  y_axis_title_position: Left
+  y_axis_format: ',.2f'
+  rich_tooltip: true
+  color_scheme: supersetColors
+  datasource: 1__table
+  viz_type: echarts_timeseries_line
+query_context: '{"datasource": {"id": 1, "type": "table"}, "force": false, "queries":
+  [{"columns": ["effective_date", "series_name"], "metrics": [{"expressionType": "SIMPLE",
+  "column": {"column_name": "value"}, "aggregate": "MAX", "label": "Gi\u00e1 (US cents/lb)"}],
+  "filters": [{"col": "source_code", "op": "==", "val": "ico"}], "orderby": [["effective_date",
+  true]], "row_limit": 1000, "time_grain_sqla": "P1D"}], "form_data": {"x_axis": "effective_date",
+  "time_grain_sqla": "P1D", "metrics": [{"expressionType": "SIMPLE", "column": {"column_name":
+  "value"}, "aggregate": "MAX", "label": "Gi\u00e1 (US cents/lb)"}], "groupby": ["series_name"],
+  "adhoc_filters": [{"clause": "WHERE", "expressionType": "SIMPLE", "operator": "==",
+  "subject": "source_code", "comparator": "ico"}], "row_limit": 1000, "show_legend":
+  true, "x_axis_title": "Ng\u00e0y hi\u1ec7u l\u1ef1c", "x_axis_title_margin": 35,
+  "x_axis_time_format": "%d/%m", "truncateXAxis": true, "y_axis_title": "US cents/lb",
+  "y_axis_title_margin": 45, "y_axis_title_position": "Left", "y_axis_format": ",.2f",
+  "rich_tooltip": true, "color_scheme": "supersetColors", "datasource": "1__table",
+  "viz_type": "echarts_timeseries_line"}, "result_format": "json", "result_type":
+  "full"}'
+cache_timeout: null
+uuid: 6fac1f5b-3464-4730-a42e-a5ced0eaf617
+version: 1.0.0
+dataset_uuid: 4357357b-1466-40b6-935f-c1eff69b5c24

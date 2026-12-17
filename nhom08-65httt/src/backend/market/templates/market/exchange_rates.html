@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load static tz %}
+
+{% block title %}Tỷ giá ngoại tệ | CafeFlow Market BI{% endblock %}
+{% block section_title %}Tỷ giá{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'cafeflow/exchange-rates.css' %}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Tỷ giá ngoại tệ | CafeFlow Market BI",
+    "description": "Bảng tỷ giá tham chiếu USD/VND và tỷ giá ngân hàng thương mại.",
+    "inLanguage": "vi",
+    "mainEntity": {
+      "@type": "Dataset",
+      "name": "Tỷ giá ngoại tệ",
+      "description": "Các mức tỷ giá VND cho một đơn vị ngoại tệ, tách biệt nguồn tham chiếu và nguồn ngân hàng.",
+      "variableMeasured": ["Tham chiếu", "Mua tiền mặt", "Mua chuyển khoản", "Bán"]
+    }
+  }
+  </script>
+{% endblock %}
+
+{% block content %}
+  <header class="page-heading">
+    <div>
+      <h1>Tỷ giá ngoại tệ</h1>
+      <p>Hiển thị tách biệt tỷ giá tham chiếu USD/VND từ nguồn mở (Frankfurter) và tỷ giá ngân hàng thương mại (Vietcombank).</p>
+    </div>
+    <a class="button button--outline button--sm" href="{% url 'exchange-rate-list' %}?source=frankfurter&format=json">Xem JSON tham chiếu</a>
+  </header>
+
+  <section class="price-section" aria-labelledby="ref-fx-title">
+    <header class="section-heading">
+      <div>
+        <h2 id="ref-fx-title">Tỷ giá tham chiếu USD/VND (Frankfurter · USD-pivot blend)</h2>
+        <p>Tỷ giá tham chiếu tổng hợp hằng ngày (MIT / nguồn công khai ngân hàng trung ương), không phải tỷ giá mua/bán của ngân hàng thương mại.</p>
+      </div>
+    </header>
+    {% if reference_rates %}
+      {% timezone "Asia/Ho_Chi_Minh" %}
+      <div class="card table-scroll" tabindex="0" role="region" aria-label="Tỷ giá tham chiếu USD/VND mới nhất">
+        <table class="data-table fx-table">
+          <thead>
+            <tr>
+              <th scope="col">Cặp tiền tệ</th>
+              <th scope="col">Loại tỷ giá</th>
+              <th scope="col" class="numeric">Giá trị (VND)</th>
+              <th scope="col">Ngày hiệu lực</th>
+              <th scope="col">Nguồn</th>
+              <th scope="col">Thu thập</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for rate in reference_rates %}
+            <tr>
+              <td><span class="fx-code">{{ rate.currency_code }}/VND</span></td>
+              <td>{{ rate.get_rate_type_display }} (Tham chiếu tổng hợp)</td>
+              <td class="numeric"><strong>{{ rate.value|floatformat:"-4" }}</strong></td>
+              <td>{{ rate.effective_at|date:"d/m/Y" }}</td>
+              <td><a href="{{ rate.run.source_url }}" target="_blank" rel="noopener noreferrer">{{ rate.source.name }}</a></td>
+              <td>{{ rate.run.collected_at|date:"d/m/Y H:i:s" }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if reference_history %}
+        <details class="overview-details" open>
+          <summary>Lịch sử tỷ giá tham chiếu USD/VND ({{ reference_history|length }} phiên gần nhất)</summary>
+          <div class="card table-scroll" tabindex="0" role="region" aria-label="Lịch sử tỷ giá tham chiếu USD/VND">
+            <table class="data-table fx-table">
+              <thead>
+                <tr>
+                  <th scope="col">Ngày hiệu lực</th>
+                  <th scope="col">Cặp tiền tệ</th>
+                  <th scope="col" class="numeric">Tỷ giá tham chiếu (VND)</th>
+                  <th scope="col">Mã phiên thu thập</th>
+                </tr>
+              </thead>
+              <tbody>
+              {% for item in reference_history %}
+                <tr>
+                  <td>{{ item.effective_at|date:"d/m/Y" }}</td>
+                  <td><span class="fx-code">{{ item.currency_code }}/VND</span></td>
+                  <td class="numeric">{{ item.value|floatformat:"-4" }}</td>
+                  <td>Run #{{ item.run_id }}</td>
+                </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      {% endif %}
+      {% endtimezone %}
+    {% else %}
+      <div class="card empty-state empty-state--compact">
+        <p>Chưa có tỷ giá tham chiếu Frankfurter trong cơ sở dữ liệu.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="price-section" aria-labelledby="vcb-fx-title">
+    <header class="section-heading">
+      <div>
+        <h2 id="vcb-fx-title">Tỷ giá ngân hàng thương mại (Vietcombank)</h2>
+        <p>Giá mua tiền mặt, mua chuyển khoản và bán theo XML Vietcombank.</p>
+      </div>
+    </header>
+    {% if rates %}
+      <p class="table-hint">Cuộn ngang để xem đầy đủ bảng.</p>
+      <div class="card table-scroll" tabindex="0" role="region" aria-label="Bảng tỷ giá Vietcombank">
+        <table class="data-table fx-table">
+          <thead>
+            <tr>
+              <th scope="col">Mã</th>
+              <th scope="col">Ngoại tệ</th>
+              <th scope="col" class="numeric">Mua tiền mặt</th>
+              <th scope="col" class="numeric">Mua chuyển khoản</th>
+              <th scope="col" class="numeric">Bán</th>
+              <th scope="col">Cập nhật lúc</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for rate in rates %}
+            <tr>
+              <td><span class="fx-code">{{ rate.currency_code }}</span></td>
+              <td>{{ rate.currency_name }}</td>
+              <td class="numeric">{% if rate.cash_buy %}{{ rate.cash_buy.value|floatformat:"-4" }}{% else %}<span class="muted-value">—</span>{% endif %}</td>
+              <td class="numeric">{% if rate.transfer_buy %}{{ rate.transfer_buy.value|floatformat:"-4" }}{% else %}<span class="muted-value">—</span>{% endif %}</td>
+              <td class="numeric">{% if rate.sell %}{{ rate.sell.value|floatformat:"-4" }}{% else %}<span class="muted-value">—</span>{% endif %}</td>
+              <td>{{ rate.effective_at|date:"d/m/Y H:i:s" }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="fx-note">Nguồn: <a href="https://www.vietcombank.com.vn/To-chuc/Doanh-Nghiep/KHTC---Ty-gia">Vietcombank</a>. Tỷ giá chỉ mang tính tham khảo; dữ liệu hiển thị từ lần thu thập gần nhất.</p>
+    {% else %}
+      <div class="card empty-state empty-state--compact">
+        <p><strong>Vietcombank: Chờ quyền nguồn.</strong> Nguồn Vietcombank hiện tạm dừng thu thập tự động do chưa đủ quyền công bố; tỷ giá tham chiếu bên trên được lấy từ Frankfurter và không thay thế cho tỷ giá mua/bán Vietcombank.</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

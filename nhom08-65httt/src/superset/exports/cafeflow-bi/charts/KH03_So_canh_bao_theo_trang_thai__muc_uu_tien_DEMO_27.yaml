@@ -1,0 +1,47 @@
+slice_name: "KH03 \u2014 S\u1ED1 c\u1EA3nh b\xE1o theo tr\u1EA1ng th\xE1i & m\u1EE9\
+  c \u01B0u ti\xEAn (DEMO)"
+description: "Th\u1ED1ng k\xEA c\u1EA3nh b\xE1o duy nh\u1EA5t theo tr\u1EA1ng th\xE1\
+  i v\xE0 m\u1EE9c \u01B0u ti\xEAn (D\u1EEF li\u1EC7u DEMO)."
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: aggregate
+  groupby:
+  - expressionType: SQL
+    sqlExpression: alert_type
+    label: "Lo\u1EA1i c\u1EA3nh b\xE1o"
+  - expressionType: SQL
+    sqlExpression: priority
+    label: "M\u1EE9c \u01B0u ti\xEAn"
+  - expressionType: SQL
+    sqlExpression: status
+    label: "Tr\u1EA1ng th\xE1i"
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      column_name: alert_id
+    aggregate: COUNT_DISTINCT
+    label: "S\u1ED1 c\u1EA3nh b\xE1o duy nh\u1EA5t"
+  row_limit: 50
+  page_length: 8
+  datasource: 10__table
+  viz_type: table
+query_context: '{"datasource": {"id": 10, "type": "table"}, "force": false, "queries":
+  [{"columns": [{"expressionType": "SQL", "sqlExpression": "alert_type", "label":
+  "Lo\u1ea1i c\u1ea3nh b\u00e1o"}, {"expressionType": "SQL", "sqlExpression": "priority",
+  "label": "M\u1ee9c \u01b0u ti\u00ean"}, {"expressionType": "SQL", "sqlExpression":
+  "status", "label": "Tr\u1ea1ng th\u00e1i"}], "metrics": [{"expressionType": "SIMPLE",
+  "column": {"column_name": "alert_id"}, "aggregate": "COUNT_DISTINCT", "label": "S\u1ed1
+  c\u1ea3nh b\u00e1o duy nh\u1ea5t"}], "row_limit": 50}], "form_data": {"query_mode":
+  "aggregate", "groupby": [{"expressionType": "SQL", "sqlExpression": "alert_type",
+  "label": "Lo\u1ea1i c\u1ea3nh b\u00e1o"}, {"expressionType": "SQL", "sqlExpression":
+  "priority", "label": "M\u1ee9c \u01b0u ti\u00ean"}, {"expressionType": "SQL", "sqlExpression":
+  "status", "label": "Tr\u1ea1ng th\u00e1i"}], "metrics": [{"expressionType": "SIMPLE",
+  "column": {"column_name": "alert_id"}, "aggregate": "COUNT_DISTINCT", "label": "S\u1ed1
+  c\u1ea3nh b\u00e1o duy nh\u1ea5t"}], "row_limit": 50, "page_length": 8, "datasource":
+  "10__table", "viz_type": "table"}, "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: b15547dc-1fc2-49de-989a-7c47bf368f05
+version: 1.0.0
+dataset_uuid: 3e33076a-857e-40ed-86d2-53cfb5dba2b0

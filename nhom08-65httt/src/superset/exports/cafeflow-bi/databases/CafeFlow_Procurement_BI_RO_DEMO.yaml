@@ -1,0 +1,18 @@
+database_name: "CafeFlow Procurement BI (RO) \u2014 DEMO"
+sqlalchemy_uri: postgresql+psycopg2://cafeflow_procurement_reader:XXXXXXXXXX@db:5432/cafeflow_procurement_demo
+cache_timeout: null
+expose_in_sqllab: false
+allow_run_async: false
+allow_ctas: false
+allow_cvas: false
+allow_dml: false
+allow_file_upload: false
+extra:
+  metadata_params: {}
+  engine_params: {}
+  metadata_cache_timeout: {}
+  schemas_allowed_for_file_upload: []
+impersonate_user: false
+configuration_method: sqlalchemy_form
+uuid: 27cc2870-77e1-4d69-a4da-15e01519e202
+version: 1.0.0

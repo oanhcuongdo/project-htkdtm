@@ -1,0 +1,30 @@
+slice_name: "CL04 \u2014 Ch\u1EA5t l\u01B0\u1EE3ng tin th\u1ECB tr\u01B0\u1EDDng (Ch\u01B0\
+  a c\xF3 d\u1EEF li\u1EC7u tin)"
+description: "Ch\u01B0a c\xF3 d\u1EEF li\u1EC7u tin th\u1ECB tr\u01B0\u1EDDng tr\xEA\
+  n DB BI hi\u1EC7n t\u1EA1i; b\u1EA3ng s\u1EBD t\u1EF1 hi\u1EC3n th\u1ECB khi n\u1EA1\
+  p ngu\u1ED3n tin."
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: raw
+  all_columns:
+  - source_code
+  - valid_count
+  - partial_count
+  - missing_published_at_count
+  - latest_collected_at
+  row_limit: 30
+  page_length: 6
+  datasource: 6__table
+  viz_type: table
+query_context: '{"datasource": {"id": 6, "type": "table"}, "force": false, "queries":
+  [{"columns": ["source_code", "valid_count", "partial_count", "missing_published_at_count",
+  "latest_collected_at"], "row_limit": 30, "orderby": []}], "form_data": {"query_mode":
+  "raw", "all_columns": ["source_code", "valid_count", "partial_count", "missing_published_at_count",
+  "latest_collected_at"], "row_limit": 30, "page_length": 6, "datasource": "6__table",
+  "viz_type": "table"}, "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: dfd4cf87-6141-4fd9-bf71-54846782cfe0
+version: 1.0.0
+dataset_uuid: 24b2dd0f-0193-410c-8255-0675cd6dab02

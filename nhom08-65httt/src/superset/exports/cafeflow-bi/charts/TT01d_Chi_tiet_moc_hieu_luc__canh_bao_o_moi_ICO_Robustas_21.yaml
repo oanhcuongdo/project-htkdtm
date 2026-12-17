@@ -1,0 +1,90 @@
+slice_name: "TT01d \u2014 Chi ti\u1EBFt m\u1ED1c hi\u1EC7u l\u1EF1c & c\u1EA3nh b\xE1\
+  o \u0111\u1ED9 m\u1EDBi ICO Robustas"
+description: "Hi\u1EC3n th\u1ECB \u0111\u1ED9ng ng\xE0y hi\u1EC7u l\u1EF1c, gi\xE1\
+  \ k\u1EF3 tr\u01B0\u1EDBc v\xE0 c\u1EA3nh b\xE1o d\u1EEF li\u1EC7u c\u0169 t\u1EEB\
+  \ reporting.v_ico_robustas_kpi."
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: aggregate
+  groupby:
+  - expressionType: SQL
+    sqlExpression: TO_CHAR(latest_effective_date, 'DD/MM/YYYY')
+    label: "Ng\xE0y hi\u1EC7u l\u1EF1c m\u1EDBi"
+  - expressionType: SQL
+    sqlExpression: TO_CHAR(previous_effective_date, 'DD/MM/YYYY')
+    label: "Ng\xE0y k\u1EF3 tr\u01B0\u1EDBc"
+  - expressionType: SQL
+    sqlExpression: TO_CHAR(reference_date_vn, 'DD/MM/YYYY')
+    label: "Ng\xE0y tham chi\u1EBFu (VN)"
+  - expressionType: SQL
+    sqlExpression: "CASE WHEN data_age_days IS NULL THEN 'Ch\u01B0a c\xF3 d\u1EEF\
+      \ li\u1EC7u' WHEN data_age_days > 7 THEN 'C\u1EA3nh b\xE1o: d\u1EEF li\u1EC7\
+      u c\u0169 (> 7 ng\xE0y)' ELSE '\u0110\u1EA1t ng\u01B0\u1EE1ng m\u1EDBi (<= 7\
+      \ ng\xE0y)' END"
+    label: "C\u1EA3nh b\xE1o \u0111\u1ED9 m\u1EDBi"
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      column_name: latest_value
+    aggregate: MAX
+    label: "Gi\xE1 m\u1EDBi nh\u1EA5t (US cents/lb)"
+  - expressionType: SIMPLE
+    column:
+      column_name: previous_value
+    aggregate: MAX
+    label: "Gi\xE1 k\u1EF3 tr\u01B0\u1EDBc (US cents/lb)"
+  - expressionType: SIMPLE
+    column:
+      column_name: change_value
+    aggregate: MAX
+    label: "Ch\xEAnh l\u1EC7ch"
+  - expressionType: SIMPLE
+    column:
+      column_name: data_age_days
+    aggregate: MAX
+    label: "Tu\u1ED5i d\u1EEF li\u1EC7u (ng\xE0y)"
+  row_limit: 10
+  page_length: 5
+  datasource: 4__table
+  viz_type: table
+query_context: '{"datasource": {"id": 4, "type": "table"}, "force": false, "queries":
+  [{"columns": [{"expressionType": "SQL", "sqlExpression": "TO_CHAR(latest_effective_date,
+  ''DD/MM/YYYY'')", "label": "Ng\u00e0y hi\u1ec7u l\u1ef1c m\u1edbi"}, {"expressionType":
+  "SQL", "sqlExpression": "TO_CHAR(previous_effective_date, ''DD/MM/YYYY'')", "label":
+  "Ng\u00e0y k\u1ef3 tr\u01b0\u1edbc"}, {"expressionType": "SQL", "sqlExpression":
+  "TO_CHAR(reference_date_vn, ''DD/MM/YYYY'')", "label": "Ng\u00e0y tham chi\u1ebfu
+  (VN)"}, {"expressionType": "SQL", "sqlExpression": "CASE WHEN data_age_days IS NULL
+  THEN ''Ch\u01b0a c\u00f3 d\u1eef li\u1ec7u'' WHEN data_age_days > 7 THEN ''C\u1ea3nh
+  b\u00e1o: d\u1eef li\u1ec7u c\u0169 (> 7 ng\u00e0y)'' ELSE ''\u0110\u1ea1t ng\u01b0\u1ee1ng
+  m\u1edbi (<= 7 ng\u00e0y)'' END", "label": "C\u1ea3nh b\u00e1o \u0111\u1ed9 m\u1edbi"}],
+  "metrics": [{"expressionType": "SIMPLE", "column": {"column_name": "latest_value"},
+  "aggregate": "MAX", "label": "Gi\u00e1 m\u1edbi nh\u1ea5t (US cents/lb)"}, {"expressionType":
+  "SIMPLE", "column": {"column_name": "previous_value"}, "aggregate": "MAX", "label":
+  "Gi\u00e1 k\u1ef3 tr\u01b0\u1edbc (US cents/lb)"}, {"expressionType": "SIMPLE",
+  "column": {"column_name": "change_value"}, "aggregate": "MAX", "label": "Ch\u00eanh
+  l\u1ec7ch"}, {"expressionType": "SIMPLE", "column": {"column_name": "data_age_days"},
+  "aggregate": "MAX", "label": "Tu\u1ed5i d\u1eef li\u1ec7u (ng\u00e0y)"}], "row_limit":
+  10}], "form_data": {"query_mode": "aggregate", "groupby": [{"expressionType": "SQL",
+  "sqlExpression": "TO_CHAR(latest_effective_date, ''DD/MM/YYYY'')", "label": "Ng\u00e0y
+  hi\u1ec7u l\u1ef1c m\u1edbi"}, {"expressionType": "SQL", "sqlExpression": "TO_CHAR(previous_effective_date,
+  ''DD/MM/YYYY'')", "label": "Ng\u00e0y k\u1ef3 tr\u01b0\u1edbc"}, {"expressionType":
+  "SQL", "sqlExpression": "TO_CHAR(reference_date_vn, ''DD/MM/YYYY'')", "label": "Ng\u00e0y
+  tham chi\u1ebfu (VN)"}, {"expressionType": "SQL", "sqlExpression": "CASE WHEN data_age_days
+  IS NULL THEN ''Ch\u01b0a c\u00f3 d\u1eef li\u1ec7u'' WHEN data_age_days > 7 THEN
+  ''C\u1ea3nh b\u00e1o: d\u1eef li\u1ec7u c\u0169 (> 7 ng\u00e0y)'' ELSE ''\u0110\u1ea1t
+  ng\u01b0\u1ee1ng m\u1edbi (<= 7 ng\u00e0y)'' END", "label": "C\u1ea3nh b\u00e1o
+  \u0111\u1ed9 m\u1edbi"}], "metrics": [{"expressionType": "SIMPLE", "column": {"column_name":
+  "latest_value"}, "aggregate": "MAX", "label": "Gi\u00e1 m\u1edbi nh\u1ea5t (US cents/lb)"},
+  {"expressionType": "SIMPLE", "column": {"column_name": "previous_value"}, "aggregate":
+  "MAX", "label": "Gi\u00e1 k\u1ef3 tr\u01b0\u1edbc (US cents/lb)"}, {"expressionType":
+  "SIMPLE", "column": {"column_name": "change_value"}, "aggregate": "MAX", "label":
+  "Ch\u00eanh l\u1ec7ch"}, {"expressionType": "SIMPLE", "column": {"column_name":
+  "data_age_days"}, "aggregate": "MAX", "label": "Tu\u1ed5i d\u1eef li\u1ec7u (ng\u00e0y)"}],
+  "row_limit": 10, "page_length": 5, "datasource": "4__table", "viz_type": "table"},
+  "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: e80d034b-3686-4e26-88c8-d8108b7aa226
+version: 1.0.0
+dataset_uuid: 64744e04-2847-42e9-b1c4-a309a8f425dd

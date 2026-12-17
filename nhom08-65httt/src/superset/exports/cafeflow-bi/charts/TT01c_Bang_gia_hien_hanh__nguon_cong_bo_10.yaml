@@ -1,0 +1,37 @@
+slice_name: "TT01c \u2014 B\u1EA3ng gi\xE1 hi\u1EC7n h\xE0nh & ngu\u1ED3n c\xF4ng\
+  \ b\u1ED1"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: raw
+  all_columns:
+  - source_code
+  - series_name
+  - price_type
+  - currency
+  - unit
+  - effective_date
+  - value
+  row_limit: 200
+  order_by_cols:
+  - - effective_date
+    - false
+  table_timestamp_format: '%d/%m/%Y'
+  include_search: true
+  page_length: 8
+  datasource: 1__table
+  viz_type: table
+query_context: '{"datasource": {"id": 1, "type": "table"}, "force": false, "queries":
+  [{"columns": ["source_code", "series_name", "price_type", "currency", "unit", "effective_date",
+  "value"], "row_limit": 200, "orderby": [["effective_date", false]]}], "form_data":
+  {"query_mode": "raw", "all_columns": ["source_code", "series_name", "price_type",
+  "currency", "unit", "effective_date", "value"], "row_limit": 200, "order_by_cols":
+  [["effective_date", false]], "table_timestamp_format": "%d/%m/%Y", "include_search":
+  true, "page_length": 8, "datasource": "1__table", "viz_type": "table"}, "result_format":
+  "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 662cd93b-c04a-46de-b77e-8a36cf7239d0
+version: 1.0.0
+dataset_uuid: 4357357b-1466-40b6-935f-c1eff69b5c24

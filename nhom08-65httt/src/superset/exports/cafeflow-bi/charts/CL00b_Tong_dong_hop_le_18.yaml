@@ -1,0 +1,31 @@
+slice_name: "CL00b \u2014 T\u1ED5ng d\xF2ng h\u1EE3p l\u1EC7"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  metric:
+    expressionType: SIMPLE
+    column:
+      column_name: accepted_count
+    aggregate: SUM
+    label: "D\xF2ng h\u1EE3p l\u1EC7"
+  subheader: "S\u1ED1 d\xF2ng \u0111\u1EA1t ki\u1EC3m tra ch\u1EA5t l\u01B0\u1EE3\
+    ng"
+  y_axis_format: ',d'
+  header_font_size: 0.42
+  subheader_font_size: 0.16
+  datasource: 8__table
+  viz_type: big_number_total
+query_context: '{"datasource": {"id": 8, "type": "table"}, "force": false, "queries":
+  [{"metrics": [{"expressionType": "SIMPLE", "column": {"column_name": "accepted_count"},
+  "aggregate": "SUM", "label": "D\u00f2ng h\u1ee3p l\u1ec7"}], "row_limit": 10}],
+  "form_data": {"metric": {"expressionType": "SIMPLE", "column": {"column_name": "accepted_count"},
+  "aggregate": "SUM", "label": "D\u00f2ng h\u1ee3p l\u1ec7"}, "subheader": "S\u1ed1
+  d\u00f2ng \u0111\u1ea1t ki\u1ec3m tra ch\u1ea5t l\u01b0\u1ee3ng", "y_axis_format":
+  ",d", "header_font_size": 0.42, "subheader_font_size": 0.16, "datasource": "8__table",
+  "viz_type": "big_number_total"}, "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: c0b2382e-2e0c-4e05-a7f3-786d2ee58c5d
+version: 1.0.0
+dataset_uuid: 3fba3c3e-9857-4020-adbc-2cf58334ae20

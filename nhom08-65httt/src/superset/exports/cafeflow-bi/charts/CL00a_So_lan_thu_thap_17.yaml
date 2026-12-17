@@ -1,0 +1,30 @@
+slice_name: "CL00a \u2014 S\u1ED1 l\u1EA7n thu th\u1EADp"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  metric:
+    expressionType: SIMPLE
+    column:
+      column_name: run_id
+    aggregate: COUNT_DISTINCT
+    label: "S\u1ED1 l\u1EA7n thu th\u1EADp"
+  subheader: "T\u1ED5ng s\u1ED1 phi\xEAn ch\u1EA1y collector"
+  y_axis_format: ',d'
+  header_font_size: 0.42
+  subheader_font_size: 0.16
+  datasource: 8__table
+  viz_type: big_number_total
+query_context: '{"datasource": {"id": 8, "type": "table"}, "force": false, "queries":
+  [{"metrics": [{"expressionType": "SIMPLE", "column": {"column_name": "run_id"},
+  "aggregate": "COUNT_DISTINCT", "label": "S\u1ed1 l\u1ea7n thu th\u1eadp"}], "row_limit":
+  10}], "form_data": {"metric": {"expressionType": "SIMPLE", "column": {"column_name":
+  "run_id"}, "aggregate": "COUNT_DISTINCT", "label": "S\u1ed1 l\u1ea7n thu th\u1eadp"},
+  "subheader": "T\u1ed5ng s\u1ed1 phi\u00ean ch\u1ea1y collector", "y_axis_format":
+  ",d", "header_font_size": 0.42, "subheader_font_size": 0.16, "datasource": "8__table",
+  "viz_type": "big_number_total"}, "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: a1a534d8-f724-48ee-9265-7c1bc509cd9e
+version: 1.0.0
+dataset_uuid: 3fba3c3e-9857-4020-adbc-2cf58334ae20

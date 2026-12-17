@@ -1,0 +1,31 @@
+slice_name: "KH00a \u2014 S\u1ED1 k\u1EBF ho\u1EA1ch thu mua (DEMO)"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  metric:
+    expressionType: SIMPLE
+    column:
+      column_name: plan_id
+    aggregate: COUNT_DISTINCT
+    label: "S\u1ED1 k\u1EBF ho\u1EA1ch"
+  subheader: "D\u1EEF li\u1EC7u DEMO \u2022 Phi\xEAn b\u1EA3n hi\u1EC7n h\xE0nh"
+  y_axis_format: ',d'
+  header_font_size: 0.42
+  subheader_font_size: 0.16
+  datasource: 9__table
+  viz_type: big_number_total
+query_context: '{"datasource": {"id": 9, "type": "table"}, "force": false, "queries":
+  [{"metrics": [{"expressionType": "SIMPLE", "column": {"column_name": "plan_id"},
+  "aggregate": "COUNT_DISTINCT", "label": "S\u1ed1 k\u1ebf ho\u1ea1ch"}], "row_limit":
+  10}], "form_data": {"metric": {"expressionType": "SIMPLE", "column": {"column_name":
+  "plan_id"}, "aggregate": "COUNT_DISTINCT", "label": "S\u1ed1 k\u1ebf ho\u1ea1ch"},
+  "subheader": "D\u1eef li\u1ec7u DEMO \u2022 Phi\u00ean b\u1ea3n hi\u1ec7n h\u00e0nh",
+  "y_axis_format": ",d", "header_font_size": 0.42, "subheader_font_size": 0.16, "datasource":
+  "9__table", "viz_type": "big_number_total"}, "result_format": "json", "result_type":
+  "full"}'
+cache_timeout: null
+uuid: c4d9f2da-d369-4b18-8ddd-f2665bdf64af
+version: 1.0.0
+dataset_uuid: 15099a69-4e80-4ec7-9caf-2af753e475e0

@@ -1,0 +1,97 @@
+slice_name: "KH02 \u2014 K\u1EBF ho\u1EA1ch c\u1EA7n r\xE0 so\xE1t & truy v\u1EBF\
+  t \u0111\u1EA7u v\xE0o (DEMO)"
+description: "Chi ti\u1EBFt k\u1EBF ho\u1EA1ch c\xF3 ch\xEAnh l\u1EC7ch ng\xE2n s\xE1\
+  ch v\xE0 truy v\u1EBFt observation \u0111\u1EA7u v\xE0o (D\u1EEF li\u1EC7u DEMO)."
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: aggregate
+  groupby:
+  - expressionType: SQL
+    sqlExpression: plan_name
+    label: "K\u1EBF ho\u1EA1ch"
+  - expressionType: SQL
+    sqlExpression: "CASE WHEN over_budget THEN 'V\u01B0\u1EE3t ng\xE2n s\xE1ch' ELSE\
+      \ 'Trong ng\xE2n s\xE1ch' END"
+    label: "\u0110\xE1nh gi\xE1 ng\xE2n s\xE1ch"
+  - expressionType: SQL
+    sqlExpression: "COALESCE(CAST(snapshot_revision AS TEXT), 'Thi\u1EBFu snapshot')"
+    label: "Phi\xEAn b\u1EA3n snapshot"
+  - expressionType: SQL
+    sqlExpression: price_source_code
+    label: "Ngu\u1ED3n gi\xE1"
+  - expressionType: SQL
+    sqlExpression: fx_source_code
+    label: "Ngu\u1ED3n t\u1EF7 gi\xE1"
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      column_name: reference_cost_vnd
+    aggregate: SUM
+    label: "Chi ph\xED tham chi\u1EBFu (VND)"
+  - expressionType: SIMPLE
+    column:
+      column_name: budget_vnd
+    aggregate: SUM
+    label: "Ng\xE2n s\xE1ch (VND)"
+  - expressionType: SIMPLE
+    column:
+      column_name: budget_delta_vnd
+    aggregate: SUM
+    label: "Ch\xEAnh l\u1EC7ch (VND)"
+  - expressionType: SIMPLE
+    column:
+      column_name: price_observation_id
+    aggregate: MAX
+    label: "ID quan s\xE1t gi\xE1"
+  - expressionType: SIMPLE
+    column:
+      column_name: fx_observation_id
+    aggregate: MAX
+    label: "ID quan s\xE1t FX"
+  row_limit: 50
+  page_length: 8
+  include_search: true
+  datasource: 9__table
+  viz_type: table
+query_context: '{"datasource": {"id": 9, "type": "table"}, "force": false, "queries":
+  [{"columns": [{"expressionType": "SQL", "sqlExpression": "plan_name", "label": "K\u1ebf
+  ho\u1ea1ch"}, {"expressionType": "SQL", "sqlExpression": "CASE WHEN over_budget
+  THEN ''V\u01b0\u1ee3t ng\u00e2n s\u00e1ch'' ELSE ''Trong ng\u00e2n s\u00e1ch'' END",
+  "label": "\u0110\u00e1nh gi\u00e1 ng\u00e2n s\u00e1ch"}, {"expressionType": "SQL",
+  "sqlExpression": "COALESCE(CAST(snapshot_revision AS TEXT), ''Thi\u1ebfu snapshot'')",
+  "label": "Phi\u00ean b\u1ea3n snapshot"}, {"expressionType": "SQL", "sqlExpression":
+  "price_source_code", "label": "Ngu\u1ed3n gi\u00e1"}, {"expressionType": "SQL",
+  "sqlExpression": "fx_source_code", "label": "Ngu\u1ed3n t\u1ef7 gi\u00e1"}], "metrics":
+  [{"expressionType": "SIMPLE", "column": {"column_name": "reference_cost_vnd"}, "aggregate":
+  "SUM", "label": "Chi ph\u00ed tham chi\u1ebfu (VND)"}, {"expressionType": "SIMPLE",
+  "column": {"column_name": "budget_vnd"}, "aggregate": "SUM", "label": "Ng\u00e2n
+  s\u00e1ch (VND)"}, {"expressionType": "SIMPLE", "column": {"column_name": "budget_delta_vnd"},
+  "aggregate": "SUM", "label": "Ch\u00eanh l\u1ec7ch (VND)"}, {"expressionType": "SIMPLE",
+  "column": {"column_name": "price_observation_id"}, "aggregate": "MAX", "label":
+  "ID quan s\u00e1t gi\u00e1"}, {"expressionType": "SIMPLE", "column": {"column_name":
+  "fx_observation_id"}, "aggregate": "MAX", "label": "ID quan s\u00e1t FX"}], "row_limit":
+  50}], "form_data": {"query_mode": "aggregate", "groupby": [{"expressionType": "SQL",
+  "sqlExpression": "plan_name", "label": "K\u1ebf ho\u1ea1ch"}, {"expressionType":
+  "SQL", "sqlExpression": "CASE WHEN over_budget THEN ''V\u01b0\u1ee3t ng\u00e2n s\u00e1ch''
+  ELSE ''Trong ng\u00e2n s\u00e1ch'' END", "label": "\u0110\u00e1nh gi\u00e1 ng\u00e2n
+  s\u00e1ch"}, {"expressionType": "SQL", "sqlExpression": "COALESCE(CAST(snapshot_revision
+  AS TEXT), ''Thi\u1ebfu snapshot'')", "label": "Phi\u00ean b\u1ea3n snapshot"}, {"expressionType":
+  "SQL", "sqlExpression": "price_source_code", "label": "Ngu\u1ed3n gi\u00e1"}, {"expressionType":
+  "SQL", "sqlExpression": "fx_source_code", "label": "Ngu\u1ed3n t\u1ef7 gi\u00e1"}],
+  "metrics": [{"expressionType": "SIMPLE", "column": {"column_name": "reference_cost_vnd"},
+  "aggregate": "SUM", "label": "Chi ph\u00ed tham chi\u1ebfu (VND)"}, {"expressionType":
+  "SIMPLE", "column": {"column_name": "budget_vnd"}, "aggregate": "SUM", "label":
+  "Ng\u00e2n s\u00e1ch (VND)"}, {"expressionType": "SIMPLE", "column": {"column_name":
+  "budget_delta_vnd"}, "aggregate": "SUM", "label": "Ch\u00eanh l\u1ec7ch (VND)"},
+  {"expressionType": "SIMPLE", "column": {"column_name": "price_observation_id"},
+  "aggregate": "MAX", "label": "ID quan s\u00e1t gi\u00e1"}, {"expressionType": "SIMPLE",
+  "column": {"column_name": "fx_observation_id"}, "aggregate": "MAX", "label": "ID
+  quan s\u00e1t FX"}], "row_limit": 50, "page_length": 8, "include_search": true,
+  "datasource": "9__table", "viz_type": "table"}, "result_format": "json", "result_type":
+  "full"}'
+cache_timeout: null
+uuid: ae12f004-2218-49cb-a9ed-079bd68fcfb3
+version: 1.0.0
+dataset_uuid: 15099a69-4e80-4ec7-9caf-2af753e475e0

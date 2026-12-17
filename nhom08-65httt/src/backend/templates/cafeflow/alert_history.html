@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Lịch sử cảnh báo | CafeFlow Market BI{% endblock %}
+{% block section_title %}Cảnh báo{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'cafeflow/alerts.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="alert-page alert-history" data-alert-history data-history-endpoint="/api/v1/alerts/history/">
+  <header class="page-heading">
+    <div>
+      <h1>Lịch sử cảnh báo</h1>
+      <p>Xem các thao tác xử lý và giao việc trên những cảnh báo bạn có quyền truy cập.</p>
+    </div>
+  </header>
+
+  <section class="alert-section" aria-labelledby="alert-history-heading">
+    <div class="alert-section-heading">
+      <div>
+        <h2 id="alert-history-heading">Các thao tác gần đây</h2>
+        <p class="overview-state">Lịch sử được tải trực tiếp từ hệ thống và phân trang 25 thao tác mỗi trang.</p>
+      </div>
+      <p class="alert-history-count" data-history-count aria-live="polite" hidden></p>
+    </div>
+
+    <p class="table-hint">Cuộn ngang để xem đầy đủ bảng trên màn hình nhỏ.</p>
+
+    <p class="alert-loading alert-history-state" data-history-loading role="status" aria-live="polite">
+      Đang tải lịch sử cảnh báo…
+    </p>
+
+    <section class="alert-empty alert-history-empty alert-history-state" data-history-empty role="status" aria-live="polite" hidden>
+      <h3>Chưa có lịch sử cảnh báo</h3>
+      <p>Hiện chưa có thao tác nào trong phạm vi bạn được xem.</p>
+    </section>
+
+    <section class="alert-error alert-history-error alert-history-state" data-history-error role="alert" aria-live="assertive" hidden>
+      <h3>Không thể tải lịch sử cảnh báo</h3>
+      <p data-history-error-message>Đã xảy ra lỗi khi tải dữ liệu.</p>
+      <button class="button" type="button" data-history-retry>Thử lại</button>
+    </section>
+
+    <div class="alert-results-content" data-history-content hidden>
+      <div class="card table-scroll alert-table-scroll" tabindex="0" role="region" aria-label="Bảng lịch sử cảnh báo">
+        <table class="data-table">
+          <caption class="alert-visually-hidden">Các thao tác xử lý và giao việc cảnh báo</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mã cảnh báo</th>
+              <th scope="col">Người thực hiện</th>
+              <th scope="col">Loại thao tác</th>
+              <th scope="col">Trạng thái trước</th>
+              <th scope="col">Trạng thái sau</th>
+              <th scope="col">Người phụ trách trước</th>
+              <th scope="col">Người phụ trách sau</th>
+              <th scope="col">Ghi chú</th>
+              <th scope="col">Thời điểm</th>
+            </tr>
+          </thead>
+          <tbody data-history-rows></tbody>
+        </table>
+      </div>
+
+      <nav class="alert-pagination" data-history-pagination aria-label="Phân trang lịch sử cảnh báo" hidden>
+        <button class="button" type="button" data-history-previous disabled aria-label="Xem trang lịch sử trước">Trang trước</button>
+        <span data-history-page aria-current="page">Trang 1</span>
+        <button class="button" type="button" data-history-next disabled aria-label="Xem trang lịch sử tiếp theo">Trang tiếp</button>
+      </nav>
+    </div>
+  </section>
+</div>
+<script src="{% static 'cafeflow/alert_history.js' %}" defer></script>
+{% endblock %}

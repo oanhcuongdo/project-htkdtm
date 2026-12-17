@@ -1,0 +1,30 @@
+slice_name: "KH00c \u2014 T\u1ED5ng ng\xE2n s\xE1ch (VND)"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  metric:
+    expressionType: SIMPLE
+    column:
+      column_name: budget_vnd
+    aggregate: SUM
+    label: "Ng\xE2n s\xE1ch (VND)"
+  subheader: "\u0110\u01A1n v\u1ECB: VND \u2022 D\u1EEF li\u1EC7u DEMO"
+  y_axis_format: ',d'
+  header_font_size: 0.42
+  subheader_font_size: 0.16
+  datasource: 9__table
+  viz_type: big_number_total
+query_context: '{"datasource": {"id": 9, "type": "table"}, "force": false, "queries":
+  [{"metrics": [{"expressionType": "SIMPLE", "column": {"column_name": "budget_vnd"},
+  "aggregate": "SUM", "label": "Ng\u00e2n s\u00e1ch (VND)"}], "row_limit": 10}], "form_data":
+  {"metric": {"expressionType": "SIMPLE", "column": {"column_name": "budget_vnd"},
+  "aggregate": "SUM", "label": "Ng\u00e2n s\u00e1ch (VND)"}, "subheader": "\u0110\u01a1n
+  v\u1ecb: VND \u2022 D\u1eef li\u1ec7u DEMO", "y_axis_format": ",d", "header_font_size":
+  0.42, "subheader_font_size": 0.16, "datasource": "9__table", "viz_type": "big_number_total"},
+  "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: c8f8a45d-5296-43dd-a0ae-d44c22ddb733
+version: 1.0.0
+dataset_uuid: 15099a69-4e80-4ec7-9caf-2af753e475e0

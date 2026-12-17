@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Chi tiết cảnh báo | CafeFlow Market BI{% endblock %}
+{% block section_title %}Cảnh báo{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'cafeflow/alerts.css' %}">
+  <script src="{% static 'cafeflow/alert_detail.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="alert-page alert-detail-page"
+     data-alert-detail
+     data-alert-id="{{ alert_id }}"
+     data-detail-endpoint="{% url 'alert-api-detail' alert_id %}"
+     data-actions-endpoint="{% url 'alert-api-actions' alert_id %}"
+     data-assignees-endpoint="{% url 'alert-api-assignees' %}"
+     data-assignment-endpoint="{% url 'alert-api-assignment' alert_id %}">
+  <header class="page-heading alert-detail-heading">
+    <div>
+      <h1>Chi tiết cảnh báo <span data-detail-heading-id>#{{ alert_id }}</span></h1>
+      <p>Thông tin, bằng chứng và lịch sử xử lý cảnh báo.</p>
+    </div>
+    <a class="button alert-back-link" href="{% url 'alerts-page' %}" data-alert-back>Quay lại danh sách</a>
+  </header>
+
+  <section class="alert-section" data-detail-section aria-busy="true" aria-labelledby="detail-summary-heading">
+    <p class="alert-loading" data-detail-loading role="status" aria-live="polite">Đang tải chi tiết cảnh báo…</p>
+    <section class="card alert-error" data-detail-error role="alert" aria-live="assertive" hidden>
+      <h2>Không thể tải chi tiết cảnh báo</h2>
+      <p data-detail-error-message></p>
+      <button class="button" type="button" data-detail-retry>Thử tải lại</button>
+    </section>
+
+    <div class="alert-detail-content" data-detail-content hidden>
+      <section class="card alert-detail-card" aria-labelledby="detail-summary-heading">
+        <div class="alert-section-heading">
+          <h2 id="detail-summary-heading">Thông tin chung</h2>
+          <span class="status" data-detail-status></span>
+        </div>
+        <div data-detail-fields></div>
+      </section>
+
+      {% if can_manage_alerts %}
+      <section class="card alert-action alert-assignment" data-assignment-panel aria-labelledby="assignment-heading" hidden>
+        <h2 id="assignment-heading">Phân công cảnh báo</h2>
+        <p class="alert-assignee-current" data-current-assignee>Đang tải người phụ trách…</p>
+        <p class="alert-inline-note" data-assignment-unavailable hidden>Cảnh báo hiện không ở trạng thái có thể phân công.</p>
+        <form class="alert-assignment-form" data-assignment-form hidden>
+          <div class="field">
+            <label for="alert-assignee">Người được phân công</label>
+            <select id="alert-assignee" name="assignee_id" data-assignment-assignee required disabled>
+              <option value="">Đang tải danh sách…</option>
+            </select>
+          </div>
+          <p class="alert-field-help" data-assignee-options-error role="status" aria-live="polite" hidden></p>
+          <button class="button" type="button" data-assignee-options-retry hidden>Tải lại danh sách</button>
+          <p class="alert-inline-note" data-assignment-feedback role="status" aria-live="polite" hidden></p>
+          <div class="alert-filter-actions">
+            <button class="button" type="submit" data-assignment-submit disabled>Phân công</button>
+            <button class="button" type="button" data-assignment-unassign hidden>Bỏ giao</button>
+          </div>
+        </form>
+      </section>
+      {% endif %}
+
+      <section class="card alert-action" data-transition-panel aria-labelledby="transition-heading" hidden>
+        <h2 id="transition-heading">Xử lý cảnh báo</h2>
+        <p class="alert-inline-note" data-transition-unavailable hidden>Hiện không có trạng thái nào được phép chuyển.</p>
+        <form class="alert-action-form" data-transition-form hidden>
+          <div class="field">
+            <label for="alert-next-status">Trạng thái tiếp theo</label>
+            <select id="alert-next-status" name="status" data-transition-status required></select>
+          </div>
+          <div class="field">
+            <label for="alert-transition-note">Ghi chú</label>
+            <textarea id="alert-transition-note" name="note" data-transition-note maxlength="1000" rows="3"></textarea>
+            <p class="alert-field-help">Bắt buộc khi hoàn thành hoặc bỏ qua cảnh báo.</p>
+          </div>
+          <p class="alert-required-label" data-transition-note-error hidden>Vui lòng nhập ghi chú cho trạng thái đã chọn.</p>
+          <p class="alert-inline-note" data-transition-feedback role="status" aria-live="polite" hidden></p>
+          <button class="button" type="submit" data-transition-submit>Chuyển trạng thái</button>
+        </form>
+      </section>
+
+      <section class="card alert-evidence-card" aria-labelledby="detail-evidence-heading">
+        <div class="alert-section-heading">
+          <div>
+            <h2 id="detail-evidence-heading">Bằng chứng</h2>
+            <p class="overview-state">Dữ liệu theo schema evidence của API cảnh báo.</p>
+          </div>
+        </div>
+        <div data-evidence-content></div>
+        <p class="alert-detail-empty" data-evidence-empty hidden>Evidence chưa có bản ghi nguồn.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="alert-section alert-detail-history" data-actions-section aria-busy="true" aria-labelledby="detail-history-heading">
+    <div class="alert-section-heading">
+      <div>
+        <h2 id="detail-history-heading">Lịch sử xử lý</h2>
+        <p class="overview-state">Các lần chuyển trạng thái và thay đổi người phụ trách.</p>
+      </div>
+    </div>
+    <p class="alert-loading" data-actions-loading role="status" aria-live="polite">Đang tải lịch sử xử lý…</p>
+    <section class="alert-empty alert-detail-empty" data-actions-empty role="status" aria-live="polite" hidden>
+      <h3>Chưa có lịch sử xử lý</h3>
+      <p>Chưa có thao tác nào được ghi nhận cho cảnh báo này.</p>
+    </section>
+    <section class="card alert-error" data-actions-error role="alert" aria-live="assertive" hidden>
+      <h3>Không thể tải lịch sử xử lý</h3>
+      <p data-actions-error-message></p>
+      <button class="button" type="button" data-actions-retry>Thử tải lại</button>
+    </section>
+    <div class="card table-scroll alert-table-scroll" data-actions-content tabindex="0" role="region" aria-label="Bảng lịch sử xử lý cảnh báo" hidden>
+      <table class="data-table">
+        <caption class="alert-visually-hidden">Lịch sử chuyển trạng thái và thay đổi người phụ trách</caption>
+        <thead>
+          <tr>
+            <th scope="col">Thao tác</th>
+            <th scope="col">Trạng thái trước</th>
+            <th scope="col">Trạng thái sau</th>
+            <th scope="col">Người thực hiện</th>
+            <th scope="col">Người phụ trách trước</th>
+            <th scope="col">Người phụ trách sau</th>
+            <th scope="col">Ghi chú</th>
+            <th scope="col">Thời điểm</th>
+          </tr>
+        </thead>
+        <tbody data-actions-rows></tbody>
+      </table>
+    </div>
+    <nav class="alert-pagination" data-actions-pagination aria-label="Phân trang lịch sử xử lý" hidden>
+      <button class="button" type="button" data-actions-previous disabled>Trang trước</button>
+      <span data-actions-page aria-live="polite">Trang 1</span>
+      <button class="button" type="button" data-actions-next disabled>Trang tiếp</button>
+    </nav>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+<section class="card overview-panel overview-section" aria-labelledby="price-trend-title">
+  <div class="history-heading">
+    <div>
+      <h2 id="price-trend-title">Diễn biến giá ICO Robustas</h2>
+      <p class="overview-state">Giá chỉ báo lịch sử của ICO · US cents/lb</p>
+    </div>
+    <nav class="history-ranges" aria-label="Khoảng lịch sử giá">
+      {% for key, label in history_ranges %}
+        <a href="{% url 'overview' %}?range={{ key }}#price-trend-title"{% if key == history_range %} aria-current="true"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  <p class="overview-state">Khoảng ngày kết thúc ở ngày hiệu lực mới nhất của chuỗi.</p>
+  {% with chart=history_chart %}
+    {% if chart.points %}
+      <p class="history-period">
+        <time datetime="{{ chart.period_start|date:'Y-m-d' }}">{{ chart.period_start|date:"d/m/Y" }}</time>
+        {% if chart.period_start != chart.end %}
+          đến <time datetime="{{ chart.end|date:'Y-m-d' }}">{{ chart.end|date:"d/m/Y" }}</time>
+        {% endif %}
+        · {{ chart.total }} quan sát
+      </p>
+      {% if chart.total > chart.points|length %}
+        <p class="overview-state">Biểu đồ và bảng chỉ hiển thị {{ chart.points|length }} quan sát mới nhất trong {{ chart.total }} quan sát.</p>
+      {% endif %}
+      {% if chart.points|length == 1 %}
+        <p class="overview-state">Chỉ có một quan sát trong khoảng đã chọn.</p>
+      {% endif %}
+      <figure class="history-figure" aria-hidden="true">
+        <div class="history-plot">
+          <div class="history-scale">
+            {% for tick in chart.ticks %}<span>{{ tick.value|floatformat:"-4" }}</span>{% endfor %}
+          </div>
+          <svg class="history-svg" viewBox="84 20 568 164" preserveAspectRatio="none">
+            {% for tick in chart.ticks %}<line class="history-gridline" x1="84" y1="{{ tick.y }}" x2="652" y2="{{ tick.y }}" />{% endfor %}
+            {% if chart.points|length > 1 %}<polyline class="history-line" points="{{ chart.line }}" />{% endif %}
+            <circle class="history-point" cx="{{ chart.last.x }}" cy="{{ chart.last.y }}" r="4" />
+          </svg>
+          <div class="history-dates">
+            {% if chart.start != chart.end %}
+              <span>{{ chart.start|date:"d/m/Y" }}</span>
+              {% if chart.middle_date %}
+                <span class="history-middle-date" style="--history-middle-position: {{ chart.middle_position }}%">{{ chart.middle_date|date:"d/m/Y" }}</span>
+              {% endif %}
+              <span>{{ chart.end|date:"d/m/Y" }}</span>
+            {% else %}
+              <span class="history-single-date">{{ chart.end|date:"d/m/Y" }}</span>
+            {% endif %}
+          </div>
+        </div>
+        <figcaption class="overview-state">Ngày hiệu lực của giá</figcaption>
+      </figure>
+      <details class="overview-details">
+        <summary>Xem bảng giá theo ngày hiệu lực</summary>
+        <table class="data-table history-table">
+          <thead><tr><th scope="col">Ngày hiệu lực</th><th scope="col">Giá (US cents/lb)</th></tr></thead>
+          <tbody>
+            {% for point in chart.points %}
+              <tr><td><time datetime="{{ point.date|date:'Y-m-d' }}">{{ point.date|date:"d/m/Y" }}</time></td><td>{{ point.value|floatformat:"-4" }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </details>
+    {% else %}
+      <p class="overview-state">Chưa có dữ liệu lịch sử hợp lệ.</p>
+    {% endif %}
+  {% endwith %}
+  <a class="source-link" href="{% url 'price-page' %}">Xem dữ liệu ICO</a>
+</section>

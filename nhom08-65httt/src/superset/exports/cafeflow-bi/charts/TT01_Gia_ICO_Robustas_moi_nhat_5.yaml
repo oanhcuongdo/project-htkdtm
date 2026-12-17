@@ -1,0 +1,30 @@
+slice_name: "TT01 \u2014 Gi\xE1 ICO Robustas m\u1EDBi nh\u1EA5t"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  metric:
+    expressionType: SIMPLE
+    column:
+      column_name: latest_value
+    aggregate: MAX
+    label: "Gi\xE1 m\u1EDBi nh\u1EA5t"
+  subheader: "\u0110\u01A1n v\u1ECB: US cents/lb (usd_cent_per_lb)"
+  y_axis_format: ',.2f'
+  header_font_size: 0.42
+  subheader_font_size: 0.16
+  datasource: 4__table
+  viz_type: big_number_total
+query_context: '{"datasource": {"id": 4, "type": "table"}, "force": false, "queries":
+  [{"metrics": [{"expressionType": "SIMPLE", "column": {"column_name": "latest_value"},
+  "aggregate": "MAX", "label": "Gi\u00e1 m\u1edbi nh\u1ea5t"}], "row_limit": 10}],
+  "form_data": {"metric": {"expressionType": "SIMPLE", "column": {"column_name": "latest_value"},
+  "aggregate": "MAX", "label": "Gi\u00e1 m\u1edbi nh\u1ea5t"}, "subheader": "\u0110\u01a1n
+  v\u1ecb: US cents/lb (usd_cent_per_lb)", "y_axis_format": ",.2f", "header_font_size":
+  0.42, "subheader_font_size": 0.16, "datasource": "4__table", "viz_type": "big_number_total"},
+  "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 3c07f29c-d22d-4a7d-b056-d8cef8757e90
+version: 1.0.0
+dataset_uuid: 64744e04-2847-42e9-b1c4-a309a8f425dd

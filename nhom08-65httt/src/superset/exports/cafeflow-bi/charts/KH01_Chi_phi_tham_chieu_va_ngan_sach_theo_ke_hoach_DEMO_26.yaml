@@ -1,0 +1,81 @@
+slice_name: "KH01 \u2014 Chi ph\xED tham chi\u1EBFu v\xE0 ng\xE2n s\xE1ch theo k\u1EBF\
+  \ ho\u1EA1ch (DEMO)"
+description: "So s\xE1nh chi ph\xED tham chi\u1EBFu v\xE0 ng\xE2n s\xE1ch theo k\u1EBF\
+  \ ho\u1EA1ch (D\u1EEF li\u1EC7u DEMO)."
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: aggregate
+  groupby:
+  - expressionType: SQL
+    sqlExpression: plan_name
+    label: "K\u1EBF ho\u1EA1ch"
+  - expressionType: SQL
+    sqlExpression: commodity
+    label: "H\xE0ng h\xF3a"
+  - expressionType: SQL
+    sqlExpression: "COALESCE(snapshot_status, 'Ch\u01B0a c\xF3 snapshot')"
+    label: "Tr\u1EA1ng th\xE1i snapshot"
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      column_name: quantity_kg
+    aggregate: SUM
+    label: "Kh\u1ED1i l\u01B0\u1EE3ng (kg)"
+  - expressionType: SIMPLE
+    column:
+      column_name: reference_cost_vnd
+    aggregate: SUM
+    label: "Chi ph\xED tham chi\u1EBFu (VND)"
+  - expressionType: SIMPLE
+    column:
+      column_name: budget_vnd
+    aggregate: SUM
+    label: "Ng\xE2n s\xE1ch (VND)"
+  - expressionType: SIMPLE
+    column:
+      column_name: budget_delta_vnd
+    aggregate: SUM
+    label: "Ch\xEAnh l\u1EC7ch (VND)"
+  - expressionType: SIMPLE
+    column:
+      column_name: budget_delta_pct
+    aggregate: MAX
+    label: "Ch\xEAnh l\u1EC7ch (%)"
+  row_limit: 50
+  page_length: 8
+  datasource: 9__table
+  viz_type: table
+query_context: '{"datasource": {"id": 9, "type": "table"}, "force": false, "queries":
+  [{"columns": [{"expressionType": "SQL", "sqlExpression": "plan_name", "label": "K\u1ebf
+  ho\u1ea1ch"}, {"expressionType": "SQL", "sqlExpression": "commodity", "label": "H\u00e0ng
+  h\u00f3a"}, {"expressionType": "SQL", "sqlExpression": "COALESCE(snapshot_status,
+  ''Ch\u01b0a c\u00f3 snapshot'')", "label": "Tr\u1ea1ng th\u00e1i snapshot"}], "metrics":
+  [{"expressionType": "SIMPLE", "column": {"column_name": "quantity_kg"}, "aggregate":
+  "SUM", "label": "Kh\u1ed1i l\u01b0\u1ee3ng (kg)"}, {"expressionType": "SIMPLE",
+  "column": {"column_name": "reference_cost_vnd"}, "aggregate": "SUM", "label": "Chi
+  ph\u00ed tham chi\u1ebfu (VND)"}, {"expressionType": "SIMPLE", "column": {"column_name":
+  "budget_vnd"}, "aggregate": "SUM", "label": "Ng\u00e2n s\u00e1ch (VND)"}, {"expressionType":
+  "SIMPLE", "column": {"column_name": "budget_delta_vnd"}, "aggregate": "SUM", "label":
+  "Ch\u00eanh l\u1ec7ch (VND)"}, {"expressionType": "SIMPLE", "column": {"column_name":
+  "budget_delta_pct"}, "aggregate": "MAX", "label": "Ch\u00eanh l\u1ec7ch (%)"}],
+  "row_limit": 50}], "form_data": {"query_mode": "aggregate", "groupby": [{"expressionType":
+  "SQL", "sqlExpression": "plan_name", "label": "K\u1ebf ho\u1ea1ch"}, {"expressionType":
+  "SQL", "sqlExpression": "commodity", "label": "H\u00e0ng h\u00f3a"}, {"expressionType":
+  "SQL", "sqlExpression": "COALESCE(snapshot_status, ''Ch\u01b0a c\u00f3 snapshot'')",
+  "label": "Tr\u1ea1ng th\u00e1i snapshot"}], "metrics": [{"expressionType": "SIMPLE",
+  "column": {"column_name": "quantity_kg"}, "aggregate": "SUM", "label": "Kh\u1ed1i
+  l\u01b0\u1ee3ng (kg)"}, {"expressionType": "SIMPLE", "column": {"column_name": "reference_cost_vnd"},
+  "aggregate": "SUM", "label": "Chi ph\u00ed tham chi\u1ebfu (VND)"}, {"expressionType":
+  "SIMPLE", "column": {"column_name": "budget_vnd"}, "aggregate": "SUM", "label":
+  "Ng\u00e2n s\u00e1ch (VND)"}, {"expressionType": "SIMPLE", "column": {"column_name":
+  "budget_delta_vnd"}, "aggregate": "SUM", "label": "Ch\u00eanh l\u1ec7ch (VND)"},
+  {"expressionType": "SIMPLE", "column": {"column_name": "budget_delta_pct"}, "aggregate":
+  "MAX", "label": "Ch\u00eanh l\u1ec7ch (%)"}], "row_limit": 50, "page_length": 8,
+  "datasource": "9__table", "viz_type": "table"}, "result_format": "json", "result_type":
+  "full"}'
+cache_timeout: null
+uuid: 868de16f-f6c9-4c51-badd-3be71ded6a46
+version: 1.0.0
+dataset_uuid: 15099a69-4e80-4ec7-9caf-2af753e475e0

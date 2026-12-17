@@ -1,0 +1,34 @@
+slice_name: "TT04 \u2014 Ph\xE2n b\u1ED1 ch\u1EE7 \u0111\u1EC1 tin th\u1ECB tr\u01B0\
+  \u1EDDng (Ch\u01B0a c\xF3 d\u1EEF li\u1EC7u tin)"
+description: "Ch\u01B0a c\xF3 d\u1EEF li\u1EC7u tin th\u1ECB tr\u01B0\u1EDDng tr\xEA\
+  n DB BI hi\u1EC7n t\u1EA1i; bi\u1EC3u \u0111\u1ED3 s\u1EBD t\u1EF1 hi\u1EC3n th\u1ECB\
+  \ khi n\u1EA1p ngu\u1ED3n tin."
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: raw
+  all_columns:
+  - source_code
+  - topic_label
+  - quality_status
+  - published_at
+  - article_count
+  row_limit: 50
+  order_by_cols:
+  - - published_at
+    - false
+  page_length: 6
+  datasource: 7__table
+  viz_type: table
+query_context: '{"datasource": {"id": 7, "type": "table"}, "force": false, "queries":
+  [{"columns": ["source_code", "topic_label", "quality_status", "published_at", "article_count"],
+  "row_limit": 50, "orderby": [["published_at", false]]}], "form_data": {"query_mode":
+  "raw", "all_columns": ["source_code", "topic_label", "quality_status", "published_at",
+  "article_count"], "row_limit": 50, "order_by_cols": [["published_at", false]], "page_length":
+  6, "datasource": "7__table", "viz_type": "table"}, "result_format": "json", "result_type":
+  "full"}'
+cache_timeout: null
+uuid: b40ed154-b0d3-4f19-8061-4e66a116359e
+version: 1.0.0
+dataset_uuid: 16c1ae89-42da-45da-b38b-221601af5f01

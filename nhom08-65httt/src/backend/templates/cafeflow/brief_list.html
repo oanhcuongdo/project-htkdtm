@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Bản tin thị trường | CafeFlow Market BI{% endblock %}
+{% block section_title %}Bản tin thị trường{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <h1>Bản tin thị trường</h1>
+    <p>Tổng hợp bản tin theo ngày và tuần kèm chỉ số, nhận định có dẫn chứng và trạng thái nguồn dữ liệu.</p>
+  </div>
+</header>
+
+<form method="get" class="filter-bar" aria-label="Lọc bản tin theo kỳ">
+  <div class="field" style="min-width: 12rem;">
+    <label for="brief-period">Kỳ bản tin</label>
+    <select id="brief-period" name="period">
+      <option value="">Tất cả</option>
+      <option value="daily"{% if period == "daily" %} selected{% endif %}>Theo ngày</option>
+      <option value="weekly"{% if period == "weekly" %} selected{% endif %}>Theo tuần</option>
+    </select>
+  </div>
+  <button type="submit" class="button">Lọc</button>
+  {% if period %}
+    <a class="button button--ghost" href="{% url 'brief-list' %}">Xóa lọc</a>
+  {% endif %}
+</form>
+
+{% if page.object_list %}
+  <div class="brief-list-grid">
+    {% for brief in page %}
+      <article class="card card-padded brief-card">
+        <div class="brief-card-top">
+          <div class="brief-badges">
+            <span class="badge badge--info">{{ brief.get_period_display }}</span>
+            <span class="badge badge--neutral">Bản nháp</span>
+            {% if brief.snapshot.generation.mode == "ai_assisted" %}
+              <span class="badge badge--gold">Trợ giúp AI</span>
+            {% else %}
+              <span class="badge badge--success">Tổng hợp backend</span>
+            {% endif %}
+          </div>
+          <span class="brief-date-meta">Mốc {{ brief.as_of|date:"d/m/Y H:i" }}</span>
+        </div>
+        <h2 class="brief-card-title">
+          Bản tin {{ brief.get_period_display|lower }} {{ brief.period_start|date:"d/m/Y" }}{% if brief.period == "weekly" %} – {{ brief.period_end|date:"d/m/Y" }}{% endif %}
+        </h2>
+        <div class="brief-card-actions">
+          <a class="button button--outline button--sm" href="{% url 'brief-detail' brief.pk %}">Xem chi tiết</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% if page.has_other_pages %}
+    <nav class="card pagination-bar" aria-label="Phân trang bản tin" style="margin-top: 1rem;">
+      <span>Trang {{ page.number }} / {{ page.paginator.num_pages }}</span>
+      <div style="display: flex; gap: .5rem;">
+        {% if page.has_previous %}
+          <a class="button button--outline button--sm" href="?period={{ period }}&amp;page={{ page.previous_page_number }}">Trang trước</a>
+        {% endif %}
+        {% if page.has_next %}
+          <a class="button button--outline button--sm" href="?period={{ period }}&amp;page={{ page.next_page_number }}">Trang sau</a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+{% else %}
+  <section class="card empty-state">
+    <h2>Chưa có bản tin phù hợp</h2>
+    <p>Chưa có bản tin được lưu cho bộ lọc hiện tại.</p>
+  </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+slice_name: "CL03 \u2014 L\u1ECBch s\u1EED ch\u1EA1y collector chi ti\u1EBFt"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: raw
+  all_columns:
+  - run_id
+  - source_code
+  - status
+  - http_status
+  - collected_at
+  - rows_received
+  - accepted_count
+  - rejected_count
+  - valid_rate_pct
+  row_limit: 50
+  order_by_cols:
+  - - run_id
+    - false
+  table_timestamp_format: '%d/%m/%Y %H:%M'
+  include_search: true
+  page_length: 8
+  datasource: 8__table
+  viz_type: table
+query_context: '{"datasource": {"id": 8, "type": "table"}, "force": false, "queries":
+  [{"columns": ["run_id", "source_code", "status", "http_status", "collected_at",
+  "rows_received", "accepted_count", "rejected_count", "valid_rate_pct"], "row_limit":
+  50, "orderby": [["run_id", false]]}], "form_data": {"query_mode": "raw", "all_columns":
+  ["run_id", "source_code", "status", "http_status", "collected_at", "rows_received",
+  "accepted_count", "rejected_count", "valid_rate_pct"], "row_limit": 50, "order_by_cols":
+  [["run_id", false]], "table_timestamp_format": "%d/%m/%Y %H:%M", "include_search":
+  true, "page_length": 8, "datasource": "8__table", "viz_type": "table"}, "result_format":
+  "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 9a4607f2-fc24-459f-9c15-2c7564eb0801
+version: 1.0.0
+dataset_uuid: 3fba3c3e-9857-4020-adbc-2cf58334ae20

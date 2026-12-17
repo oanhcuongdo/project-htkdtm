@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CafeFlow Market BI">
+  <rect width="64" height="64" rx="14" fill="#165C46"/>
+  <path d="M18 40c0-11 8-20 19-20 4 0 7 1 9 2-1 12-9 20-20 20-3 0-6-1-8-2z" fill="#B68A50"/>
+  <path d="M22 44c4-7 11-13 21-17" stroke="#102B22" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

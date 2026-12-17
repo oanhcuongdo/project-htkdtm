@@ -1,0 +1,59 @@
+slice_name: "CL02 \u2014 T\u1ED5ng h\u1EE3p h\u1EE3p l\u1EC7 & b\u1ECB lo\u1EA1i theo\
+  \ l\u1EA7n ch\u1EA1y"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: aggregate
+  groupby:
+  - run_id
+  - source_code
+  - status
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      column_name: rows_received
+    aggregate: SUM
+    label: "T\u1ED5ng d\xF2ng nh\u1EADn"
+  - expressionType: SIMPLE
+    column:
+      column_name: accepted_count
+    aggregate: SUM
+    label: "D\xF2ng h\u1EE3p l\u1EC7"
+  - expressionType: SIMPLE
+    column:
+      column_name: rejected_count
+    aggregate: SUM
+    label: "D\xF2ng b\u1ECB lo\u1EA1i"
+  - expressionType: SIMPLE
+    column:
+      column_name: valid_rate_pct
+    aggregate: AVG
+    label: "T\u1EF7 l\u1EC7 h\u1EE3p l\u1EC7 (%)"
+  row_limit: 50
+  page_length: 6
+  datasource: 8__table
+  viz_type: table
+query_context: '{"datasource": {"id": 8, "type": "table"}, "force": false, "queries":
+  [{"columns": ["run_id", "source_code", "status"], "metrics": [{"expressionType":
+  "SIMPLE", "column": {"column_name": "rows_received"}, "aggregate": "SUM", "label":
+  "T\u1ed5ng d\u00f2ng nh\u1eadn"}, {"expressionType": "SIMPLE", "column": {"column_name":
+  "accepted_count"}, "aggregate": "SUM", "label": "D\u00f2ng h\u1ee3p l\u1ec7"}, {"expressionType":
+  "SIMPLE", "column": {"column_name": "rejected_count"}, "aggregate": "SUM", "label":
+  "D\u00f2ng b\u1ecb lo\u1ea1i"}, {"expressionType": "SIMPLE", "column": {"column_name":
+  "valid_rate_pct"}, "aggregate": "AVG", "label": "T\u1ef7 l\u1ec7 h\u1ee3p l\u1ec7
+  (%)"}], "row_limit": 50}], "form_data": {"query_mode": "aggregate", "groupby": ["run_id",
+  "source_code", "status"], "metrics": [{"expressionType": "SIMPLE", "column": {"column_name":
+  "rows_received"}, "aggregate": "SUM", "label": "T\u1ed5ng d\u00f2ng nh\u1eadn"},
+  {"expressionType": "SIMPLE", "column": {"column_name": "accepted_count"}, "aggregate":
+  "SUM", "label": "D\u00f2ng h\u1ee3p l\u1ec7"}, {"expressionType": "SIMPLE", "column":
+  {"column_name": "rejected_count"}, "aggregate": "SUM", "label": "D\u00f2ng b\u1ecb
+  lo\u1ea1i"}, {"expressionType": "SIMPLE", "column": {"column_name": "valid_rate_pct"},
+  "aggregate": "AVG", "label": "T\u1ef7 l\u1ec7 h\u1ee3p l\u1ec7 (%)"}], "row_limit":
+  50, "page_length": 6, "datasource": "8__table", "viz_type": "table"}, "result_format":
+  "json", "result_type": "full"}'
+cache_timeout: null
+uuid: adaa1979-68d9-4c07-be15-99a27f0d0b32
+version: 1.0.0
+dataset_uuid: 3fba3c3e-9857-4020-adbc-2cf58334ae20

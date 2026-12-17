@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Tổng quan | CafeFlow Market BI{% endblock %}
+{% block section_title %}Tổng quan{% endblock %}
+
+{% block content %}
+  <header class="page-heading overview-hero">
+    <div>
+      <h1>Tổng quan thị trường</h1>
+      <p>Theo dõi giá cà phê, phân tích biến động thị trường và cung cấp dữ liệu hỗ trợ quyết định thu mua.</p>
+    </div>
+    <a class="button" href="{% url 'price-page' %}">Mở các bảng giá</a>
+  </header>
+
+  <section class="overview-section" aria-labelledby="market-kpis-title">
+    <h2 id="market-kpis-title">KPI thị trường</h2>
+    <div class="overview-grid">
+      <article class="card overview-panel" aria-labelledby="ico-kpi-title">
+        <h3 id="ico-kpi-title">Giá ICO gần nhất</h3>
+        {% if ico_price %}
+          <p class="overview-kpi">
+            <strong>{{ ico_price.value|floatformat:"-4" }}</strong>
+            <span>{% if ico_price.unit == "usd_cent_per_lb" %}US cents/lb{% else %}{{ ico_price.unit }}{% endif %}</span>
+          </p>
+          <dl class="overview-kpi-meta">
+            <dt>Ngày hiệu lực</dt>
+            <dd><time datetime="{{ ico_price.effective_date|date:'Y-m-d' }}">{{ ico_price.effective_date|date:"d/m/Y" }}</time></dd>
+            <dt>Nguồn</dt>
+            <dd><a href="{{ ico_price.source_url }}">{{ ico_price.source_name }}</a></dd>
+            {% if ico_freshness_label %}
+              <dt>Độ mới ({{ ico_age_days }} ngày)</dt>
+              <dd>
+                <span class="badge {% if ico_freshness_status == 'stale' %}badge--warning{% elif ico_freshness_status == 'within_threshold' %}badge--success{% else %}badge--neutral{% endif %}">
+                  {{ ico_freshness_label }}
+                </span>
+              </dd>
+            {% endif %}
+          </dl>
+        {% else %}
+          <p class="overview-state">Chưa có dữ liệu</p>
+        {% endif %}
+        <p class="overview-state">Giá chỉ báo Robustas của ICO. Giá kỳ hạn ICE là một loại giá riêng.</p>
+      </article>
+      <article class="card overview-panel" aria-labelledby="ico-change-title">
+        <h3 id="ico-change-title">Biến động giá</h3>
+        {% if ico_change %}
+          <p class="overview-kpi overview-change--{{ ico_change.direction }}">
+            <strong>{{ ico_change.percentage|floatformat:"4" }}%</strong>
+            <span>
+              {% if ico_change.direction == "increase" %}
+                <span aria-hidden="true">↑</span> Tăng
+              {% elif ico_change.direction == "decrease" %}
+                <span aria-hidden="true">↓</span> Giảm
+              {% else %}
+                <span aria-hidden="true">=</span> Không đổi
+              {% endif %}
+            </span>
+          </p>
+          <dl class="overview-kpi-meta overview-change-meta">
+            <dt>Chênh lệch</dt>
+            <dd>{% if ico_change.direction == "increase" %}+{% endif %}{{ ico_change.difference|floatformat:"4" }}
+              {% if ico_price.unit == "usd_cent_per_lb" %}US cents/lb{% else %}{{ ico_price.unit }}{% endif %}
+            </dd>
+            <dt>Giá mới</dt>
+            <dd>
+              <span>{{ ico_price.value|floatformat:"-4" }}</span>
+              <time datetime="{{ ico_price.effective_date|date:'Y-m-d' }}">{{ ico_price.effective_date|date:"d/m/Y" }}</time>
+            </dd>
+            <dt>Giá trước</dt>
+            <dd>
+              <span>{{ ico_previous_price.value|floatformat:"-4" }}</span>
+              <time datetime="{{ ico_previous_price.effective_date|date:'Y-m-d' }}">{{ ico_previous_price.effective_date|date:"d/m/Y" }}</time>
+            </dd>
+          </dl>
+        {% else %}
+          <p class="overview-state">Chưa đủ dữ liệu</p>
+        {% endif %}
+      </article>
+    </div>
+  </section>
+
+  {% include "cafeflow/price_history.html" %}
+  {% include "cafeflow/source_status.html" %}
+
+  <section class="card overview-panel overview-section" aria-labelledby="workflows-title">
+    <h2 id="workflows-title">Phân hệ nghiệp vụ</h2>
+    <p class="overview-state">Các phân hệ đã triển khai theo phân quyền (dữ liệu môi trường gồm dữ liệu kiểm thử/DEMO và đang tiếp tục hoàn thiện điều kiện nghiệm thu).</p>
+    <ul class="shortcut-grid">
+      <li>
+        <a class="shortcut-card" href="{% url 'procurement-plan-list' %}">
+          <span class="shortcut-card-top"><span class="shortcut-card-title">Kế hoạch thu mua</span><span class="badge {{ module_statuses.procurement.1|default:'badge--info' }}">{{ module_statuses.procurement.0|default:'Chưa có kế hoạch' }}</span></span>
+          <span class="shortcut-card-desc">Lập kế hoạch, lưu snapshot bất biến và tính chênh lệch ngân sách.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shortcut-card" href="{% url 'news-list' %}">
+          <span class="shortcut-card-top"><span class="shortcut-card-title">Tin thị trường</span><span class="badge {{ module_statuses.news.1|default:'badge--warning' }}">{{ module_statuses.news.0|default:'Chưa có dữ liệu' }}</span></span>
+          <span class="shortcut-card-desc">Theo dõi danh sách tin, bộ lọc và phân tích AI theo quyền nguồn.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shortcut-card" href="{% url 'alerts-page' %}">
+          <span class="shortcut-card-top"><span class="shortcut-card-title">Cảnh báo</span><span class="badge {{ module_statuses.alerts.1|default:'badge--success' }}">{{ module_statuses.alerts.0|default:'Sẵn sàng' }}</span></span>
+          <span class="shortcut-card-desc">6 loại cảnh báo, chống trùng khóa và nhật ký phân công/xử lý.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shortcut-card" href="{% url 'brief-list' %}">
+          <span class="shortcut-card-top"><span class="shortcut-card-title">Bản tin thị trường</span><span class="badge {{ module_statuses.briefs.1|default:'badge--warning' }}">{{ module_statuses.briefs.0|default:'Chưa có bản tin' }}</span></span>
+          <span class="shortcut-card-desc">Tổng hợp bản tin ngày/tuần kèm dẫn chứng và fallback backend.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shortcut-card" href="{% url 'bi-home' %}">
+          <span class="shortcut-card-top"><span class="shortcut-card-title">Dashboard BI</span><span class="badge {{ module_statuses.bi.1|default:'badge--gold' }}">{{ module_statuses.bi.0|default:'3 Dashboard' }}</span></span>
+          <span class="shortcut-card-desc">Mở Superset theo slug: Thị trường, Chất lượng và Thu mua (RLS).</span>
+        </a>
+      </li>
+      {% if assistant_enabled %}
+      <li>
+        <a class="shortcut-card" href="{% url 'assistant-page' %}">
+          <span class="shortcut-card-top"><span class="shortcut-card-title">Assistant</span><span class="badge {{ module_statuses.assistant.1|default:'badge--success' }}">{{ module_statuses.assistant.0|default:'Chỉ đọc' }}</span></span>
+          <span class="shortcut-card-desc">Hỏi đáp số liệu giá, tỷ giá và độ mới theo phân quyền.</span>
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </section>
+{% endblock %}

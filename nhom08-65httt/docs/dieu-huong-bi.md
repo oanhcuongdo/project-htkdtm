@@ -1,0 +1,7 @@
+# Điểm vào Dashboard BI và Nguồn dữ liệu
+
+- **Nguồn dữ liệu** trên menu mở mục tình trạng nguồn của Tổng quan. Dùng cùng truy vấn và giao diện cho thời điểm hiệu lực, tuổi dữ liệu và kết quả lượt thu ICO/Vietcombank. Màn hình ghi rõ các nguồn chưa có trạng thái tại đây. Không hiển thị log thô, dữ liệu thô hoặc quyền vận hành collector.
+- **Dashboard BI** mở trang /bi/. Phiên Django phải thuộc Admin, Analyst hoặc superuser đang hoạt động. Superset xác thực và áp quyền riêng.
+- Ưu tiên cấu hình `CAFEFLOW_BI_BASE_URL` (ví dụ `https://bi.example.org`, không kèm path dashboard, query hay fragment) trong môi trường Django hoặc tệp `.env` cục bộ để `/bi/` tự liên kết hai dashboard theo slug ổn định `cafeflow-thi-truong` và `cafeflow-chat-luong-du-lieu`, đồng thời hiển thị trạng thái **Đang chờ dataset** cho dashboard Thu mua. Vẫn hỗ trợ tương thích ngược với `CAFEFLOW_BI_DASHBOARD_URL`. Chấp nhận HTTPS hoặc HTTP loopback (`localhost`, `127.0.0.1`, `::1`). Không đặt credential, query, fragment hoặc `native_filters_key` trong cấu hình repository. Khi chưa có đích hợp lệ, trang chỉ thông báo chưa có liên kết.
+
+Trước khi chốt CF-002C.3, kiểm tra URL đã bàn giao bằng tài khoản Analyst bên Superset, xác nhận dashboard mở được và phạm vi dữ liệu phù hợp. Kiểm tra lại menu và liên kết nguồn trên trình duyệt của môi trường tích hợp. Việc này không thay thế nghiệm thu R11 hoặc R17. Danh sách dashboard và dataset xem [đặc tả dashboard](dac-ta-dashboard.md).

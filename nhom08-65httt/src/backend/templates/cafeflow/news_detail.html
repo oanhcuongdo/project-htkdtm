@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ news.title|default:"Tin thị trường" }} | CafeFlow{% endblock %}
+
+{% block section_title %}Tin thị trường{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'cafeflow/news.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="news-detail-page">
+
+    <div class="news-detail-back">
+        <a href="{% url 'news-list' %}">← Quay lại danh sách tin tức</a>
+    </div>
+
+    {% if load_error %}
+    <div class="card empty-state" role="alert">
+        <h1>Không thể tải tin tức</h1>
+        <p>{{ load_error }}</p>
+    </div>
+    {% else %}
+    <article class="news-detail-card">
+
+        <div class="news-detail-meta">
+            <span class="news-source">
+                {{ news.source.name }}
+            </span>
+
+            {% if news.topic %}
+                <span class="news-topic">
+                    {{ news.topic }}
+                </span>
+            {% endif %}
+
+            <span class="news-quality">
+                {{ news.get_quality_status_display }}
+            </span>
+            <span>{{ ai_status_label|default:"Chưa phân tích AI" }}</span>
+            {% if ai_analysis %}
+            <div class="news-ai-summary" style="margin-top: 0.6rem; font-size: 0.94em;">
+                <div><strong>Mô hình:</strong> {{ ai_analysis.provider }} / {{ ai_analysis.model }} (attempt #{{ ai_analysis.attempt_number }})</div>
+                {% if ai_analysis.event_type %}
+                <div><strong>Loại sự kiện:</strong> {{ ai_analysis.event_type }}</div>
+                {% endif %}
+                {% if ai_analysis.topics %}
+                <div><strong>Chủ đề AI:</strong> {{ ai_analysis.topics|join:", " }}</div>
+                {% endif %}
+                {% if ai_analysis.commodity or ai_analysis.geography %}
+                <div><strong>Hàng hóa / Khu vực:</strong> {{ ai_analysis.commodity|default:"—" }} / {{ ai_analysis.geography|default:"—" }}</div>
+                {% endif %}
+                {% if ai_analysis.event_date %}
+                <div><strong>Ngày sự kiện:</strong> {{ ai_analysis.event_date }}</div>
+                {% endif %}
+                {% if ai_analysis.reported_value %}
+                <div><strong>Giá trị ghi nhận:</strong> {{ ai_analysis.reported_value }}</div>
+                {% endif %}
+                {% if ai_analysis.uncertainty %}
+                <div><strong>Điểm chưa chắc chắn:</strong> {{ ai_analysis.uncertainty|join:"; " }}</div>
+                {% endif %}
+                {% if ai_analysis.evidence %}
+                <div>
+                    <strong>Bằng chứng trích dẫn (được cấp quyền):</strong>
+                    <ul style="margin: 0.25rem 0 0 1.2rem;">
+                        {% for quote in ai_analysis.evidence %}
+                        <li>"{{ quote }}"</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% elif ai_analysis.evidence_restricted %}
+                <div><em>Bằng chứng trích đoạn bị hạn chế theo quyền nguồn.</em></div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <h1 class="news-detail-title">
+            {{ news.title }}
+        </h1>
+
+        {% if article_highlights %}
+        <section aria-labelledby="news-summary-heading">
+            <h2 id="news-summary-heading">Ý chính từ bài gốc</h2>
+            {{ article_highlights|linebreaks }}
+        </section>
+        {% elif rss_description %}
+        <section aria-labelledby="news-summary-heading">
+            <h2 id="news-summary-heading">Tóm tắt từ RSS</h2>
+            {{ rss_description|linebreaks }}
+        </section>
+        {% elif content_excerpt %}
+        <section aria-labelledby="news-summary-heading">
+            <h2 id="news-summary-heading">Trích đoạn nguồn đủ quyền</h2>
+            {{ content_excerpt|linebreaks }}
+        </section>
+        {% endif %}
+
+        <div class="news-detail-dates">
+            <span>
+                Ngày đăng:
+                {% if news.published_at %}
+                    {{ news.published_at|date:"d/m/Y H:i" }}
+                {% else %}
+                    Chưa có thông tin
+                {% endif %}
+            </span>
+
+            <span>
+                Ngày thu thập:
+                {{ news.collected_at|date:"d/m/Y H:i" }}
+            </span>
+        </div>
+
+        <div class="news-detail-source">
+            <strong>Nguồn bài viết:</strong>
+            {% if source_url %}
+                <a href="{{ source_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Đọc bài viết gốc
+                </a>
+            {% else %}
+                <span>Không có liên kết nguồn an toàn.</span>
+            {% endif %}
+        </div>
+
+    </article>
+    {% endif %}
+</div>
+{% endblock %}

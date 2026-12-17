@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Bản tin thị trường | CafeFlow{% endblock %}
+{% block section_title %}Bản tin thị trường{% endblock %}
+{% block content %}
+<section class="card">
+  {% if form %}
+    <h1>Đăng nhập để xem bản tin</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="button">Đăng nhập</button>
+    </form>
+  {% else %}
+    <h1>Bạn chưa có quyền xem bản tin</h1>
+    <p>Bản tin dành cho tài khoản Admin hoặc Analyst.</p>
+    <a href="{% url 'overview' %}">Về Tổng quan</a>
+  {% endif %}
+</section>
+{% endblock %}

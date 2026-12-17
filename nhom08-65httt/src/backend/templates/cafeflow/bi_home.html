@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Dashboard BI | CafeFlow{% endblock %}
+{% block section_title %}Dashboard BI{% endblock %}
+{% block content %}
+{% if form %}
+  <section class="card">
+    <h1>Đăng nhập để mở Dashboard BI</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="button">Đăng nhập</button>
+    </form>
+  </section>
+{% elif access_denied %}
+  <section class="card">
+    <h1>Bạn chưa có quyền xem Dashboard BI</h1>
+    <p>Trang này dành cho Admin hoặc Analyst.</p>
+  </section>
+{% else %}
+  <header class="page-heading">
+    <div>
+      <h1>Dashboard BI (Superset)</h1>
+      <p>Superset xác thực và áp dụng phân quyền đọc riêng theo tài khoản BI của từng thành viên.</p>
+    </div>
+    <a class="button button--outline button--sm" href="{% url 'sources-page' %}">Xem tình trạng nguồn dữ liệu</a>
+  </header>
+
+  {% if dashboards %}
+    <div class="bi-grid">
+      {% for item in dashboards %}
+        <article class="card bi-card">
+          <div class="bi-card-top">
+            <span class="bi-card-icon" aria-hidden="true">
+              {% if item.icon == "market" %}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              {% elif item.icon == "quality" %}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              {% else %}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+              {% endif %}
+            </span>
+            {% if item.ready and item.url %}
+              <span class="badge {% if item.status_label %}badge--warning{% else %}badge--success{% endif %}">
+                {{ item.status_label|default:"Sẵn sàng" }}
+              </span>
+            {% else %}
+              <span class="badge badge--neutral" aria-label="Trạng thái">{{ item.status_label|default:"Chưa sẵn sàng" }}</span>
+            {% endif %}
+          </div>
+          <div class="bi-card-body">
+            <h2 class="bi-card-title">{{ item.title }}</h2>
+            <p class="bi-card-desc">{{ item.description }}</p>
+            {% if item.chart_count %}
+              <div class="bi-card-meta">
+                <span class="badge badge--neutral">{{ item.chart_count }} biểu đồ</span>
+              </div>
+            {% endif %}
+          </div>
+          <div class="bi-card-actions">
+            {% if item.ready and item.url %}
+              <a class="button" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Mở dashboard trên Superset</a>
+            {% else %}
+              <span class="badge badge--neutral" aria-label="Trạng thái">{{ item.status_label|default:"Chưa sẵn sàng" }}</span>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <section class="card empty-state">
+      <h2>Chưa có liên kết dashboard</h2>
+      <p>Chưa có liên kết dashboard cho môi trường này.</p>
+    </section>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+slice_name: "CL01b \u2014 T\xF3m t\u1EAFt chu\u1ED7i gi\xE1 hi\u1EC7n h\xE0nh theo\
+  \ \u0111\u01A1n v\u1ECB"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: raw
+  all_columns:
+  - source_code
+  - commodity
+  - unit
+  - observation_count
+  - latest_effective_date
+  - min_value
+  - max_value
+  row_limit: 30
+  table_timestamp_format: '%d/%m/%Y'
+  page_length: 6
+  datasource: 5__table
+  viz_type: table
+query_context: '{"datasource": {"id": 5, "type": "table"}, "force": false, "queries":
+  [{"columns": ["source_code", "commodity", "unit", "observation_count", "latest_effective_date",
+  "min_value", "max_value"], "row_limit": 30, "orderby": []}], "form_data": {"query_mode":
+  "raw", "all_columns": ["source_code", "commodity", "unit", "observation_count",
+  "latest_effective_date", "min_value", "max_value"], "row_limit": 30, "table_timestamp_format":
+  "%d/%m/%Y", "page_length": 6, "datasource": "5__table", "viz_type": "table"}, "result_format":
+  "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 5145556a-bf59-4140-8fec-be91cc41bd87
+version: 1.0.0
+dataset_uuid: 2db0ddce-18e1-4937-b2b7-57525e685b37

@@ -1,0 +1,472 @@
+dashboard_title: "CafeFlow \u2014 Th\u1ECB tr\u01B0\u1EDDng c\xE0 ph\xEA"
+description: null
+css: "\n.dashboard-content {\n  background-color: #f4f5f0;\n}\n.dashboard-component-chart-holder\
+  \ {\n  background-color: #fffdf8;\n  border: 1px solid #dae0d7;\n  border-radius:\
+  \ 12px;\n  box-shadow: 0 1px 3px rgba(20, 40, 32, 0.06);\n  padding: 6px;\n}\n.dashboard-component-chart-holder\
+  \ .header-title {\n  color: #142820;\n  font-weight: 600;\n}\n.superset-legacy-chart-big-number\
+  \ .header-line,\n.big_number_total .header-line {\n  color: #285c43;\n  font-weight:\
+  \ 700;\n}\n.dashboard-markdown {\n  background-color: #e9f0e7 !important;\n  border:\
+  \ 1px solid #c5d4c0;\n  border-left: 5px solid #285c43;\n  border-radius: 12px;\n\
+  \  padding: 12px 18px;\n  overflow: visible !important;\n}\n.dashboard-markdown,\n\
+  .dashboard-markdown h1,\n.dashboard-markdown h2,\n.dashboard-markdown h3,\n.dashboard-markdown\
+  \ p,\n.dashboard-markdown span {\n  color: #142820 !important;\n  background-color:\
+  \ transparent !important;\n  margin: 0;\n  line-height: 1.45;\n}\n.dashboard-markdown\
+  \ h2 {\n  font-weight: 700;\n  font-size: 18px;\n  margin-bottom: 4px;\n}\n"
+slug: cafeflow-thi-truong
+certified_by: null
+certification_details: null
+published: true
+uuid: 6b0d5a79-7e18-4045-a330-6c40e1cf6d8b
+position:
+  DASHBOARD_VERSION_KEY: v2
+  ROOT_ID:
+    type: ROOT
+    id: ROOT_ID
+    children:
+    - GRID_ID
+  GRID_ID:
+    type: GRID
+    id: GRID_ID
+    children:
+    - ROW-BANNER
+    - ROW-M1
+    - ROW-M1b
+    - ROW-M2
+    - ROW-M3
+    - ROW-N-3Y62H8RF
+    parents:
+    - ROOT_ID
+  HEADER_ID:
+    type: HEADER
+    id: HEADER_ID
+    meta:
+      text: "CafeFlow \u2014 Th\u1ECB tr\u01B0\u1EDDng c\xE0 ph\xEA"
+  ROW-BANNER:
+    type: ROW
+    id: ROW-BANNER
+    children:
+    - MD-BANNER
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  MD-BANNER:
+    type: MARKDOWN
+    id: MD-BANNER
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-BANNER
+    meta:
+      width: 12
+      height: 11
+      code: "## CafeFlow Market BI \u2014 Th\u1ECB tr\u01B0\u1EDDng c\xE0 ph\xEA\n\
+        Theo d\xF5i gi\xE1 ch\u1EC9 b\xE1o ICO, bi\u1EBFn \u0111\u1ED9ng k\u1EF3 tr\u01B0\
+        \u1EDBc, t\u1EF7 gi\xE1 v\xE0 tin t\u1EE9c \u2022 C\xE1c \xF4 Tin & T\u1EF7\
+        \ gi\xE1 VCB t\u1EF1 hi\u1EC3n th\u1ECB khi n\u1EA1p ngu\u1ED3n."
+  CHART-5-0:
+    type: CHART
+    id: CHART-5-0
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-M1
+    meta:
+      width: 4
+      height: 17
+      chartId: 5
+      sliceName: "TT01 \u2014 Gi\xE1 ICO Robustas m\u1EDBi nh\u1EA5t"
+  CHART-6-1:
+    type: CHART
+    id: CHART-6-1
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-M1
+    meta:
+      width: 4
+      height: 17
+      chartId: 6
+      sliceName: "TT02 \u2014 Bi\u1EBFn \u0111\u1ED9ng gi\xE1 Robustas"
+  CHART-7-2:
+    type: CHART
+    id: CHART-7-2
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-M1
+    meta:
+      width: 4
+      height: 17
+      chartId: 7
+      sliceName: "TT01b \u2014 Tu\u1ED5i d\u1EEF li\u1EC7u ICO (ng\xE0y)"
+  ROW-M1:
+    type: ROW
+    id: ROW-M1
+    children:
+    - CHART-5-0
+    - CHART-6-1
+    - CHART-7-2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-21-0:
+    type: CHART
+    id: CHART-21-0
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-M1b
+    meta:
+      width: 12
+      height: 18
+      chartId: 21
+      sliceName: "TT01d \u2014 Chi ti\u1EBFt m\u1ED1c hi\u1EC7u l\u1EF1c & c\u1EA3\
+        nh b\xE1o \u0111\u1ED9 m\u1EDBi ICO Robustas"
+  ROW-M1b:
+    type: ROW
+    id: ROW-M1b
+    children:
+    - CHART-21-0
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-8-0:
+    type: CHART
+    id: CHART-8-0
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-M2
+    meta:
+      width: 8
+      height: 42
+      chartId: 8
+      sliceName: "TT03 \u2014 Di\u1EC5n bi\u1EBFn gi\xE1 ch\u1EC9 b\xE1o ICO theo\
+        \ ng\xE0y (US cents/lb)"
+  CHART-9-1:
+    type: CHART
+    id: CHART-9-1
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-M2
+    meta:
+      width: 4
+      height: 42
+      chartId: 9
+      sliceName: "TT04 \u2014 Ph\xE2n b\u1ED1 ch\u1EE7 \u0111\u1EC1 tin th\u1ECB tr\u01B0\
+        \u1EDDng (Ch\u01B0a c\xF3 d\u1EEF li\u1EC7u tin)"
+  ROW-M2:
+    type: ROW
+    id: ROW-M2
+    children:
+    - CHART-8-0
+    - CHART-9-1
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-10-0:
+    type: CHART
+    id: CHART-10-0
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-M3
+    meta:
+      width: 8
+      height: 36
+      chartId: 10
+      sliceName: "TT01c \u2014 B\u1EA3ng gi\xE1 hi\u1EC7n h\xE0nh & ngu\u1ED3n c\xF4\
+        ng b\u1ED1"
+  CHART-11-1:
+    type: CHART
+    id: CHART-11-1
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-M3
+    meta:
+      width: 4
+      height: 36
+      chartId: 11
+      sliceName: "TT05 \u2014 T\u1EF7 gi\xE1 USD/VND Vietcombank (Ch\u01B0a c\xF3\
+        \ d\u1EEF li\u1EC7u FX)"
+  ROW-M3:
+    type: ROW
+    id: ROW-M3
+    children:
+    - CHART-10-0
+    - CHART-11-1
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  ROW-N-3Y62H8RF:
+    children:
+    - CHART-8EVH4ZSU
+    - CHART-LFEQ2IBR
+    - CHART-1OO1GYVM
+    - CHART-XUY329FY
+    - CHART-H4MD5080
+    - CHART-G06BYQNC
+    - CHART-251207C8
+    - CHART-NR8NLU46
+    id: ROW-N-3Y62H8RF
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    type: ROW
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  CHART-8EVH4ZSU:
+    children: []
+    id: CHART-8EVH4ZSU
+    meta:
+      chartId: 8
+      height: 50
+      sliceName: "TT03 \u2014 Di\u1EC5n bi\u1EBFn gi\xE1 ch\u1EC9 b\xE1o ICO theo\
+        \ ng\xE0y (US cents/lb)"
+      uuid: 6fac1f5b-3464-4730-a42e-a5ced0eaf617
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-3Y62H8RF
+  CHART-LFEQ2IBR:
+    children: []
+    id: CHART-LFEQ2IBR
+    meta:
+      chartId: 11
+      height: 50
+      sliceName: "TT05 \u2014 T\u1EF7 gi\xE1 USD/VND Vietcombank (Ch\u01B0a c\xF3\
+        \ d\u1EEF li\u1EC7u FX)"
+      uuid: 98c3d7b7-b89d-4e7d-85e4-3eea84b1f8fa
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-3Y62H8RF
+  CHART-1OO1GYVM:
+    children: []
+    id: CHART-1OO1GYVM
+    meta:
+      chartId: 7
+      height: 50
+      sliceName: "TT01b \u2014 Tu\u1ED5i d\u1EEF li\u1EC7u ICO (ng\xE0y)"
+      uuid: 1c7b0e00-b4d6-4147-af12-709389423502
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-3Y62H8RF
+  CHART-XUY329FY:
+    children: []
+    id: CHART-XUY329FY
+    meta:
+      chartId: 5
+      height: 50
+      sliceName: "TT01 \u2014 Gi\xE1 ICO Robustas m\u1EDBi nh\u1EA5t"
+      uuid: 3c07f29c-d22d-4a7d-b056-d8cef8757e90
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-3Y62H8RF
+  CHART-H4MD5080:
+    children: []
+    id: CHART-H4MD5080
+    meta:
+      chartId: 21
+      height: 50
+      sliceName: "TT01d \u2014 Chi ti\u1EBFt m\u1ED1c hi\u1EC7u l\u1EF1c & c\u1EA3\
+        nh b\xE1o \u0111\u1ED9 m\u1EDBi ICO Robustas"
+      uuid: e80d034b-3686-4e26-88c8-d8108b7aa226
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-3Y62H8RF
+  CHART-G06BYQNC:
+    children: []
+    id: CHART-G06BYQNC
+    meta:
+      chartId: 10
+      height: 50
+      sliceName: "TT01c \u2014 B\u1EA3ng gi\xE1 hi\u1EC7n h\xE0nh & ngu\u1ED3n c\xF4\
+        ng b\u1ED1"
+      uuid: 662cd93b-c04a-46de-b77e-8a36cf7239d0
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-3Y62H8RF
+  CHART-251207C8:
+    children: []
+    id: CHART-251207C8
+    meta:
+      chartId: 9
+      height: 50
+      sliceName: "TT04 \u2014 Ph\xE2n b\u1ED1 ch\u1EE7 \u0111\u1EC1 tin th\u1ECB tr\u01B0\
+        \u1EDDng (Ch\u01B0a c\xF3 d\u1EEF li\u1EC7u tin)"
+      uuid: b40ed154-b0d3-4f19-8061-4e66a116359e
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-3Y62H8RF
+  CHART-NR8NLU46:
+    children: []
+    id: CHART-NR8NLU46
+    meta:
+      chartId: 6
+      height: 50
+      sliceName: "TT02 \u2014 Bi\u1EBFn \u0111\u1ED9ng gi\xE1 Robustas"
+      uuid: 6adc18a7-b768-487e-8d52-200716bbdc66
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-3Y62H8RF
+metadata:
+  native_filter_configuration:
+  - id: NATIVE_FILTER-source_code
+    name: "Ngu\u1ED3n d\u1EEF li\u1EC7u"
+    filterType: filter_select
+    targets:
+    - column:
+        name: source_code
+      datasetUuid: 4357357b-1466-40b6-935f-c1eff69b5c24
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    controlValues:
+      enableEmptyFilter: false
+      multiSelect: true
+      defaultToFirstItem: false
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 5
+      - 6
+      - 7
+      - 21
+      - 9
+      - 11
+    type: NATIVE_FILTER
+  - id: NATIVE_FILTER-series_name
+    name: "Chu\u1ED7i gi\xE1"
+    filterType: filter_select
+    targets:
+    - column:
+        name: series_name
+      datasetUuid: 4357357b-1466-40b6-935f-c1eff69b5c24
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    controlValues:
+      enableEmptyFilter: false
+      multiSelect: true
+      defaultToFirstItem: false
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 5
+      - 6
+      - 7
+      - 21
+      - 9
+      - 11
+    type: NATIVE_FILTER
+  - id: NATIVE_FILTER-price_type
+    name: "Lo\u1EA1i gi\xE1"
+    filterType: filter_select
+    targets:
+    - column:
+        name: price_type
+      datasetUuid: 4357357b-1466-40b6-935f-c1eff69b5c24
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    controlValues:
+      enableEmptyFilter: false
+      multiSelect: true
+      defaultToFirstItem: false
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 5
+      - 6
+      - 7
+      - 21
+      - 9
+      - 11
+    type: NATIVE_FILTER
+  - id: NATIVE_FILTER-effective_date
+    name: "Kho\u1EA3ng ng\xE0y hi\u1EC7u l\u1EF1c"
+    filterType: filter_time
+    targets:
+    - datasetUuid: 4357357b-1466-40b6-935f-c1eff69b5c24
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    controlValues: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 5
+      - 6
+      - 7
+      - 21
+      - 9
+      - 11
+    type: NATIVE_FILTER
+  color_scheme: supersetColors
+  refresh_frequency: 0
+  shared_label_colors: {}
+  cross_filters_enabled: true
+  timed_refresh_immune_slices: []
+  expanded_slices: {}
+  label_colors: {}
+  map_label_colors: {}
+  color_scheme_domain: []
+theme_uuid: null
+version: 1.0.0

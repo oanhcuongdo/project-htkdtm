@@ -1,0 +1,32 @@
+slice_name: "TT05 \u2014 T\u1EF7 gi\xE1 USD/VND Vietcombank (Ch\u01B0a c\xF3 d\u1EEF\
+  \ li\u1EC7u FX)"
+description: "Ch\u01B0a c\xF3 d\u1EEF li\u1EC7u t\u1EF7 gi\xE1 Vietcombank tr\xEA\
+  n DB BI hi\u1EC7n t\u1EA1i; b\u1EA3ng s\u1EBD t\u1EF1 hi\u1EC3n th\u1ECB khi n\u1EA1\
+  p ngu\u1ED3n FX."
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: raw
+  all_columns:
+  - currency_code
+  - rate_type
+  - rate_vnd
+  - effective_at
+  row_limit: 30
+  order_by_cols:
+  - - effective_at
+    - false
+  page_length: 6
+  datasource: 2__table
+  viz_type: table
+query_context: '{"datasource": {"id": 2, "type": "table"}, "force": false, "queries":
+  [{"columns": ["currency_code", "rate_type", "rate_vnd", "effective_at"], "row_limit":
+  30, "orderby": [["effective_at", false]]}], "form_data": {"query_mode": "raw", "all_columns":
+  ["currency_code", "rate_type", "rate_vnd", "effective_at"], "row_limit": 30, "order_by_cols":
+  [["effective_at", false]], "page_length": 6, "datasource": "2__table", "viz_type":
+  "table"}, "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 98c3d7b7-b89d-4e7d-85e4-3eea84b1f8fa
+version: 1.0.0
+dataset_uuid: 47797ed4-bdb0-4fb5-846d-31a205ade793

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Nguồn dữ liệu | CafeFlow Market BI{% endblock %}
+{% block section_title %}Tình trạng nguồn dữ liệu{% endblock %}
+
+{% block content %}
+  <header class="page-heading">
+    <div>
+      <h1>Tình trạng nguồn dữ liệu</h1>
+      <p>Theo dõi lần thu thập gần nhất, ngày hiệu lực, thời điểm thu thập và tuổi dữ liệu của các nguồn ICO, Vietcombank, Giacaphe và Tin thị trường.</p>
+    </div>
+    <a class="button button--outline button--sm" href="{% url 'overview' %}">Về Tổng quan</a>
+  </header>
+
+  {% include "cafeflow/source_status.html" %}
+
+  {% if open_source_cards %}
+    <section class="overview-section" aria-labelledby="open-sources-title">
+      <h2 id="open-sources-title">Nguồn dữ liệu mở & tham chiếu bổ sung</h2>
+      <div class="overview-grid source-grid">
+        {% for card in open_source_cards %}
+          <article class="card overview-panel source-card">
+            <h3>{{ card.name }}</h3>
+            <p class="overview-state">{{ card.description }}</p>
+            <dl class="overview-kpi-meta source-meta">
+              <dt>Tần suất</dt>
+              <dd>{{ card.frequency }}</dd>
+              <dt>Trạng thái</dt>
+              <dd><span class="badge {% if card.count %}badge--success{% else %}badge--warning{% endif %}">{{ card.status_text }}</span></dd>
+              <dt>Số quan sát hiện hành</dt>
+              <dd>{{ card.count }}</dd>
+              {% if card.effective %}
+                <dt>Hiệu lực mới nhất</dt>
+                <dd>{{ card.effective|date:"d/m/Y" }}</dd>
+              {% endif %}
+            </dl>
+            <p class="overview-card-action"><a class="button button--outline button--sm" href="{% url card.route %}">Xem dữ liệu</a></p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+slice_name: "CL00d \u2014 T\u1EF7 l\u1EC7 h\u1EE3p l\u1EC7"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  metric:
+    expressionType: SQL
+    sqlExpression: SUM(accepted_count) * 1.0 / NULLIF(SUM(rows_received), 0)
+    label: "T\u1EF7 l\u1EC7 h\u1EE3p l\u1EC7"
+  subheader: SUM(accepted_count) / NULLIF(SUM(rows_received), 0)
+  y_axis_format: ',.2%'
+  header_font_size: 0.42
+  subheader_font_size: 0.16
+  datasource: 8__table
+  viz_type: big_number_total
+query_context: '{"datasource": {"id": 8, "type": "table"}, "force": false, "queries":
+  [{"metrics": [{"expressionType": "SQL", "sqlExpression": "SUM(accepted_count) *
+  1.0 / NULLIF(SUM(rows_received), 0)", "label": "T\u1ef7 l\u1ec7 h\u1ee3p l\u1ec7"}],
+  "row_limit": 10}], "form_data": {"metric": {"expressionType": "SQL", "sqlExpression":
+  "SUM(accepted_count) * 1.0 / NULLIF(SUM(rows_received), 0)", "label": "T\u1ef7 l\u1ec7
+  h\u1ee3p l\u1ec7"}, "subheader": "SUM(accepted_count) / NULLIF(SUM(rows_received),
+  0)", "y_axis_format": ",.2%", "header_font_size": 0.42, "subheader_font_size": 0.16,
+  "datasource": "8__table", "viz_type": "big_number_total"}, "result_format": "json",
+  "result_type": "full"}'
+cache_timeout: null
+uuid: ccc83818-1a79-4c93-9d47-55f769b2f808
+version: 1.0.0
+dataset_uuid: 3fba3c3e-9857-4020-adbc-2cf58334ae20

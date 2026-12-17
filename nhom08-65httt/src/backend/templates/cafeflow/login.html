@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng nhập | CafeFlow Market BI{% endblock %}
+{% block section_title %}Đăng nhập hệ thống{% endblock %}
+
+{% block content %}
+<section class="auth-shell" aria-labelledby="login-heading">
+  <div class="card auth-card">
+    <div class="auth-header">
+      <span class="brand-mark auth-mark" aria-hidden="true"></span>
+      <div>
+        <h1 id="login-heading">Đăng nhập CafeFlow Market BI</h1>
+        <p class="auth-subtitle">Sử dụng tài khoản nội bộ được cấp quyền để truy cập các phân hệ theo vai trò.</p>
+      </div>
+    </div>
+
+    {% if form.errors %}
+    <div class="auth-alert" role="alert">
+      Tên đăng nhập hoặc mật khẩu không đúng, hoặc tài khoản không hoạt động.
+    </div>
+    {% endif %}
+
+    {% if next and user.is_authenticated %}
+    <div class="auth-alert" role="status">
+      Tài khoản hiện tại không đủ quyền truy cập trang được yêu cầu. Bạn có thể đăng nhập bằng tài khoản khác.
+    </div>
+    {% endif %}
+
+    <form method="post" class="auth-form" novalidate>
+      {% csrf_token %}
+      {% if next %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% endif %}
+
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">Tên đăng nhập</label>
+        <input
+          type="text"
+          name="{{ form.username.html_name }}"
+          id="{{ form.username.id_for_label }}"
+          value="{{ form.username.value|default:'' }}"
+          autocomplete="username"
+          required
+          autofocus
+        >
+      </div>
+
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">Mật khẩu</label>
+        <input
+          type="password"
+          name="{{ form.password.html_name }}"
+          id="{{ form.password.id_for_label }}"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <div class="auth-actions">
+        <button type="submit" class="button auth-submit">Đăng nhập</button>
+        <a class="button button--ghost" href="{% url 'overview' %}">Về Tổng quan</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,255 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CafeFlow Market BI{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'cafeflow/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'cafeflow/layout.css' %}?v=20261217-7">
+  <script src="{% static 'cafeflow/layout.js' %}?v=20261217-7" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "CafeFlow Market BI",
+        "description": "Tra cứu giá cà phê và tỷ giá phục vụ theo dõi thị trường.",
+        "inLanguage": "vi"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "CafeFlow Market BI",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Ứng dụng tra cứu giá cà phê và tỷ giá thị trường.",
+        "inLanguage": "vi"
+      }
+    ]
+  }
+  </script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="{% url 'overview' %}">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>CafeFlow <span class="brand-caption">Market BI</span></span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="sidebar-nav"
+          aria-label="Mở hoặc thu gọn menu điều hướng"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="Điều hướng chính">
+        <div class="nav-group-label">Thị trường &amp; Dữ liệu</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-item" href="{% url 'overview' %}"{% if request.resolver_match.url_name == 'overview' %} aria-current="page"{% endif %}>
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                <span>Tổng quan</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="{% url 'price-page' %}"{% if request.resolver_match.url_name == 'price-page' %} aria-current="page"{% endif %}>
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>
+                <span>Thị trường</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="{% url 'exchange-rate-page' %}"{% if request.resolver_match.url_name == 'exchange-rate-page' %} aria-current="page"{% endif %}>
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span>Tỷ giá</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="{% url 'sources-page' %}"{% if request.resolver_match.url_name == 'sources-page' %} aria-current="page"{% endif %}>
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+                <span>Nguồn dữ liệu</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-group-label">Nghiệp vụ &amp; AI</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-item" href="{% url 'procurement-plan-list' %}"{% if request.resolver_match.url_name|slice:":12" == "procurement-" %} aria-current="page"{% endif %}>
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+                <span>Kế hoạch thu mua</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="{% url 'news-list' %}"{% if request.resolver_match.url_name|slice:":5" == "news-" %} aria-current="page"{% endif %}>
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1z"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+                <span>Tin thị trường</span>
+              </span>
+            </a>
+          </li>
+          {% if assistant_enabled %}
+          <li>
+            <a class="nav-item" href="{% url 'assistant-page' %}"{% if request.resolver_match.url_name == 'assistant-page' %} aria-current="page"{% endif %}>
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Assistant</span>
+              </span>
+            </a>
+          </li>
+          {% endif %}
+          <li>
+            <a class="nav-item" href="{% url 'brief-list' %}"{% if request.resolver_match.url_name|slice:":6" == "brief-" %} aria-current="page"{% endif %}>
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                <span>Bản tin thị trường</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="{% url 'alerts-page' %}"{% if request.resolver_match.url_name|slice:":7" == "alert-" or request.resolver_match.url_name == "alerts-page" %} aria-current="page"{% endif %}>
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span>Cảnh báo</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-group-label">BI &amp; Hệ thống</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-item" href="{% url 'bi-home' %}"{% if request.resolver_match.url_name|slice:":3" == "bi-" %} aria-current="page"{% endif %}>
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Dashboard BI</span>
+              </span>
+            </a>
+          </li>
+          {% if can_manage_users %}
+          <li>
+            <a class="nav-item" href="{% url 'wagtailadmin_home' %}">
+              <span class="nav-link-inner">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.72 0-1.25.4-1.51 1z"/></svg>
+                <span>Quản trị</span>
+              </span>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="content-width topbar-inner">
+          <div class="topbar-title-group">
+            <span class="topbar-icon" aria-hidden="true">
+              {% with url_name=request.resolver_match.url_name|default:"" %}
+                {% if url_name == "price-page" %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>
+                {% elif url_name == "exchange-rate-page" %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                {% elif url_name == "sources-page" %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+                {% elif url_name|slice:":12" == "procurement-" %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+                {% elif url_name|slice:":5" == "news-" %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1z"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+                {% elif url_name == "assistant-page" %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                {% elif url_name|slice:":6" == "brief-" %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+                {% elif url_name|slice:":6" == "alerts" %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                {% elif url_name == "bi-home" %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                {% else %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                {% endif %}
+              {% endwith %}
+            </span>
+            <div class="topbar-title">{% block section_title %}CafeFlow Market BI{% endblock %}</div>
+          </div>
+          <div class="topbar-user">
+            {% if request.user.is_authenticated %}
+              <div class="account-dropdown" data-account-dropdown>
+                <button
+                  type="button"
+                  class="account-trigger"
+                  data-account-toggle
+                  aria-expanded="false"
+                  aria-haspopup="menu"
+                  aria-controls="account-menu"
+                >
+                  <span class="avatar-circle" aria-hidden="true">{{ request.user.username|slice:":1"|upper }}</span>
+                  <span class="account-meta">
+                    <span class="user-name">{{ request.user.username }}</span>
+                    {% if user_role_label %}
+                    <span class="role-badge{% if user_is_admin %} role-badge--admin{% elif user_is_analyst %} role-badge--analyst{% else %} role-badge--none{% endif %}">{{ user_role_label }}</span>
+                    {% endif %}
+                  </span>
+                  <svg class="account-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div id="account-menu" class="account-menu" role="menu" hidden>
+                  <div class="account-menu-header">
+                    <div class="account-menu-name">{{ request.user.username }}</div>
+                    <div class="account-menu-role">Vai trò: {{ user_role_label|default:"Người dùng" }}</div>
+                  </div>
+                  {% if can_manage_users %}
+                  <a class="account-menu-item" role="menuitem" href="{% url 'wagtailadmin_home' %}users/">Quản lý người dùng</a>
+                  {% endif %}
+                  <form method="post" action="{% url 'logout' %}" class="topbar-logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="account-menu-item account-menu-item--danger" role="menuitem">Đăng xuất</button>
+                  </form>
+                </div>
+              </div>
+            {% else %}
+              <a class="button button--sm" href="{% url 'login' %}?next={% if request.resolver_match.url_name == 'overview' %}{{ request.path|urlencode }}{% else %}{{ request.get_full_path|urlencode }}{% endif %}">Đăng nhập</a>
+            {% endif %}
+          </div>
+        </div>
+      </header>
+      <main id="main-content" class="main-content content-width" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+      <footer class="site-footer content-width" aria-label="Thông tin hệ thống">
+        <div class="site-footer-row">
+          <div>
+            <strong>CafeFlow Market BI</strong> · Hệ thống phân tích thị trường và hỗ trợ quyết định thu mua cà phê
+          </div>
+          <div>
+            Nhóm 8 – 65HTTT · Hệ thống Kinh doanh thông minh – Đại học Thủy Lợi
+          </div>
+        </div>
+        <div class="site-footer-row site-footer-meta">
+          <span>© 2026 CafeFlow Market BI · Dữ liệu phục vụ nghiên cứu, học tập và hỗ trợ phân tích tham chiếu.</span>
+          <a href="https://github.com/DangHuy1302/project-htkdtm/tree/nhom08-65httt" target="_blank" rel="noopener noreferrer">GitHub (nhom08-65httt)</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

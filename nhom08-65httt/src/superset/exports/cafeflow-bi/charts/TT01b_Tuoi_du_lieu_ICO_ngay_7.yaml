@@ -1,0 +1,32 @@
+slice_name: "TT01b \u2014 Tu\u1ED5i d\u1EEF li\u1EC7u ICO (ng\xE0y)"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  metric:
+    expressionType: SIMPLE
+    column:
+      column_name: data_age_days
+    aggregate: MAX
+    label: "Tu\u1ED5i d\u1EEF li\u1EC7u (ng\xE0y)"
+  subheader: "S\u1ED1 ng\xE0y t\u1EEB ng\xE0y hi\u1EC7u l\u1EF1c t\u1EDBi hi\u1EC7\
+    n t\u1EA1i (ng\u01B0\u1EE1ng c\u0169 > 7 ng\xE0y)"
+  y_axis_format: ',d'
+  header_font_size: 0.42
+  subheader_font_size: 0.16
+  datasource: 4__table
+  viz_type: big_number_total
+query_context: '{"datasource": {"id": 4, "type": "table"}, "force": false, "queries":
+  [{"metrics": [{"expressionType": "SIMPLE", "column": {"column_name": "data_age_days"},
+  "aggregate": "MAX", "label": "Tu\u1ed5i d\u1eef li\u1ec7u (ng\u00e0y)"}], "row_limit":
+  10}], "form_data": {"metric": {"expressionType": "SIMPLE", "column": {"column_name":
+  "data_age_days"}, "aggregate": "MAX", "label": "Tu\u1ed5i d\u1eef li\u1ec7u (ng\u00e0y)"},
+  "subheader": "S\u1ed1 ng\u00e0y t\u1eeb ng\u00e0y hi\u1ec7u l\u1ef1c t\u1edbi hi\u1ec7n
+  t\u1ea1i (ng\u01b0\u1ee1ng c\u0169 > 7 ng\u00e0y)", "y_axis_format": ",d", "header_font_size":
+  0.42, "subheader_font_size": 0.16, "datasource": "4__table", "viz_type": "big_number_total"},
+  "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 1c7b0e00-b4d6-4147-af12-709389423502
+version: 1.0.0
+dataset_uuid: 64744e04-2847-42e9-b1c4-a309a8f425dd

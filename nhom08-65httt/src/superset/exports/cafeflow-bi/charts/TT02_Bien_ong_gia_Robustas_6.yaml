@@ -1,0 +1,28 @@
+slice_name: "TT02 \u2014 Bi\u1EBFn \u0111\u1ED9ng gi\xE1 Robustas"
+description: ''
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  metric:
+    expressionType: SQL
+    sqlExpression: MAX(change_pct) / 100.0
+    label: "Bi\u1EBFn \u0111\u1ED9ng (%)"
+  subheader: "So v\u1EDBi quan s\xE1t h\u1EE3p l\u1EC7 li\u1EC1n tr\u01B0\u1EDBc (%)"
+  y_axis_format: +,.2%
+  header_font_size: 0.42
+  subheader_font_size: 0.16
+  datasource: 4__table
+  viz_type: big_number_total
+query_context: '{"datasource": {"id": 4, "type": "table"}, "force": false, "queries":
+  [{"metrics": [{"expressionType": "SQL", "sqlExpression": "MAX(change_pct) / 100.0",
+  "label": "Bi\u1ebfn \u0111\u1ed9ng (%)"}], "row_limit": 10}], "form_data": {"metric":
+  {"expressionType": "SQL", "sqlExpression": "MAX(change_pct) / 100.0", "label": "Bi\u1ebfn
+  \u0111\u1ed9ng (%)"}, "subheader": "So v\u1edbi quan s\u00e1t h\u1ee3p l\u1ec7 li\u1ec1n
+  tr\u01b0\u1edbc (%)", "y_axis_format": "+,.2%", "header_font_size": 0.42, "subheader_font_size":
+  0.16, "datasource": "4__table", "viz_type": "big_number_total"}, "result_format":
+  "json", "result_type": "full"}'
+cache_timeout: null
+uuid: 6adc18a7-b768-487e-8d52-200716bbdc66
+version: 1.0.0
+dataset_uuid: 64744e04-2847-42e9-b1c4-a309a8f425dd

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Chi tiết bản tin | CafeFlow Market BI{% endblock %}
+{% block section_title %}Bản tin thị trường{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <a class="back-link" href="{% url 'brief-list' %}">&larr; Về danh sách bản tin</a>
+    <div class="brief-badges" style="margin: .5rem 0;">
+      <span class="badge badge--info">{{ brief.get_period_display }}</span>
+      <span class="badge badge--neutral">Bản nháp</span>
+      {% if brief.snapshot.generation.mode == "ai_assisted" %}
+        <span class="badge badge--gold">Trợ giúp AI</span>
+      {% else %}
+        <span class="badge badge--success">Tổng hợp backend</span>
+      {% endif %}
+    </div>
+    <h1>
+      Bản tin {{ brief.get_period_display|lower }} {{ brief.period_start|date:"d/m/Y" }}
+      {% if brief.period == "weekly" %}– {{ brief.period_end|date:"d/m/Y" }}{% endif %}
+    </h1>
+    <p>Mốc dữ liệu {{ brief.as_of|date:"d/m/Y H:i" }} (giờ Việt Nam) ·
+      {% if brief.snapshot.generation.mode == "ai_assisted" %}
+        Thứ tự trình bày có trợ giúp AI. Số liệu do CafeFlow tính.
+      {% else %}
+        Tổng hợp từ dữ liệu đã lưu.{% if brief.snapshot.generation.error_code %} Phần sắp xếp bằng AI chưa khả dụng (fallback backend).{% endif %}
+      {% endif %}
+    </p>
+  </div>
+</header>
+
+<section class="overview-section" aria-labelledby="brief-metrics-heading">
+  <h2 id="brief-metrics-heading" class="section-subtitle">Chỉ số tổng hợp</h2>
+  {% if metrics %}
+    <div class="brief-kpi-grid">
+      {% for metric in metrics %}
+        <article class="card card-padded brief-kpi-card" id="metric-{{ metric.id }}" tabindex="-1">
+          <div class="brief-kpi-label">{{ metric.label }}</div>
+          <div class="brief-kpi-value">{{ metric.display_value|default:metric.value }} <span class="brief-kpi-unit">{{ metric.unit }}</span></div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <section class="card empty-state"><p>Chưa có chỉ số hợp lệ tại mốc dữ liệu.</p></section>
+  {% endif %}
+</section>
+
+<div class="overview-grid overview-section">
+  <section class="card card-padded" aria-labelledby="brief-findings-heading">
+    <h2 id="brief-findings-heading" class="section-subtitle">Nhận định và việc cần rà soát</h2>
+    <ul class="brief-item-list">
+      {% for finding in brief.snapshot.findings %}
+        <li>
+          <span class="brief-item-text">{{ finding.label }}</span>
+          <span class="brief-item-links">
+            {% for id in finding.metric_ids %}<a class="badge badge--info" href="#metric-{{ id }}">Chỉ số {{ id }}</a>{% endfor %}
+            {% for id in finding.evidence_ids %}<a class="badge badge--neutral" href="#{{ id }}">Chứng cứ {{ id }}</a>{% endfor %}
+          </span>
+        </li>
+      {% empty %}
+        <li class="brief-item-empty">Chưa có nhận định có đủ chứng cứ.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card card-padded" aria-labelledby="brief-notices-heading">
+    <h2 id="brief-notices-heading" class="section-subtitle">Tình trạng dữ liệu</h2>
+    <ul class="brief-item-list">
+      {% for notice in notices %}
+        <li>
+          <strong>{{ notice.scope }}</strong> · {{ notice.label }}
+          {% if notice.display_age %}<span class="brief-date-meta">(Tuổi dữ liệu {{ notice.display_age }})</span>{% elif notice.unit %}<span class="brief-date-meta">(Tuổi dữ liệu {{ notice.age }} {{ notice.unit }})</span>{% endif %}
+        </li>
+      {% empty %}
+        <li class="brief-item-empty">Không có cảnh báo trạng thái dữ liệu.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<section class="card card-padded overview-section" aria-labelledby="brief-evidence-heading">
+  <h2 id="brief-evidence-heading" class="section-subtitle">Chứng cứ đối chiếu</h2>
+  <ul class="brief-item-list">
+    {% for item in evidence %}
+      <li id="{{ item.id }}" tabindex="-1">
+        <a href="{{ item.url }}" rel="noopener noreferrer" target="_blank"><strong>{{ item.source }}</strong></a>
+        <span class="badge badge--neutral">{{ item.id }}</span>
+        <span>Hiệu lực {{ item.display_effective_at|default:item.effective_at }}</span>
+        {% if item.unit %}<span>· Giá trị <strong>{{ item.display_value|default:item.value }}</strong> {{ item.unit }}</span>{% endif %}
+        {% if item.revision %}<span>· Bản sửa {{ item.revision }}</span>{% endif %}
+        {% if item.collected_at %}<span class="brief-date-meta">· Thu thập {{ item.display_collected_at|default:item.collected_at }}</span>{% endif %}
+      </li>
+    {% empty %}
+      <li class="brief-item-empty">Chưa có chứng cứ trong bản tin này.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
