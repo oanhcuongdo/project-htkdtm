@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres_training_analytics
+    restart: always
+    environment:
+      POSTGRES_DB: training_analytics
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema_postgresql.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./seed_data_postgresql.sql:/docker-entrypoint-initdb.d/02_seed.sql
+      - ./dw_star_schema.sql:/docker-entrypoint-initdb.d/03_dw_star_schema.sql
+      - ./dw_etl_from_staging.sql:/docker-entrypoint-initdb.d/04_dw_etl.sql
+      - ./dw_views_academic.sql:/docker-entrypoint-initdb.d/05_views_academic.sql
+      - ./dw_views_quality.sql:/docker-entrypoint-initdb.d/06_views_quality.sql
+      - ./dw_views_careers.sql:/docker-entrypoint-initdb.d/07_views_careers.sql
+      - ./dw_ml_risk_predictions.sql:/docker-entrypoint-initdb.d/08_ml_risk_views.sql
+      - ./dw_skill_gap.sql:/docker-entrypoint-initdb.d/09_skill_gap.sql
+
+volumes:
+  pgdata:
