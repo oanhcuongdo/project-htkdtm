@@ -60,6 +60,7 @@ SUPPORTING_TABLES: tuple[str, ...] = (
     "users",
     "ai_spending_forecast",
     "log_dedup",
+    "pipeline_execution_logs",
 )
 
 CORE_SEMANTIC_VIEWS: tuple[tuple[str, Optional[str]], ...] = (
@@ -272,6 +273,26 @@ def verify_postgres_and_schema(
                         {"schema": settings.schema, "view_name": view_name},
                     ).scalar_one()
                     rls_status = "RLS OK (có user_id)" if has_user_id else "CẢNH BÁO: thiếu user_id"
+                    if view_name == "vw_spending_heatmap":
+                        has_day_label = conn.execute(
+                            text(
+                                """
+                                SELECT EXISTS (
+                                    SELECT 1
+                                    FROM information_schema.columns
+                                    WHERE table_schema = :schema
+                                      AND table_name = 'vw_spending_heatmap'
+                                      AND column_name = 'day_label'
+                                )
+                                """
+                            ),
+                            {"schema": settings.schema},
+                        ).scalar_one()
+                        rls_status += (
+                            ", day_label OK"
+                            if has_day_label
+                            else ", CẢNH BÁO: thiếu day_label (Thứ 2->CN)"
+                        )
                     if not has_user_id:
                         missing_rls_views.append(view_name)
                     print(f"    [✓] {view_name:<32} -> {rls_status}")

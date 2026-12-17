@@ -26,33 +26,96 @@ metadata:
   color_scheme: "supersetColors"
   refresh_frequency: 0
   native_filter_configuration:
-    - id: "NATIVE_FILTER-full-date-02"
-      name: "Khoảng thời gian giao dịch"
+    - id: "NATIVE_FILTER-time-range-02"
+      name: "Khoảng thời gian (Ngày / Tháng / Quý)"
       filterType: "filter_time"
+      type: "NATIVE_FILTER"
       targets:
-        - dataset_name: "vw_clean_transactions"
-          column: "full_date"
+        - {}
       defaultDataMask:
         extraFormData:
           time_range: "No filter"
-    - id: "NATIVE_FILTER-category-02"
-      name: "Danh mục chi tiêu"
+        filterState:
+          value: "No filter"
+      controlValues: {}
+      cascadeParentIds: []
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "709f63dc-fff3-4132-b3ba-2418d964e98c"
+
+    - id: "NATIVE_FILTER-account-type-02"
+      name: "Loại tài khoản (Ngân hàng / Ví điện tử / Tiền mặt)"
       filterType: "filter_select"
+      type: "NATIVE_FILTER"
       targets:
         - dataset_name: "vw_clean_transactions"
-          column: "category_name"
+          datasetId: 1
+          column: "account_type"
+      defaultDataMask:
+        extraFormData: {}
+        filterState: {}
+        ownState: {}
       controlValues:
-        multiSelect: true
         enableEmptyFilter: false
-    - id: "NATIVE_FILTER-account-02"
-      name: "Tài khoản / Ví thanh toán"
+        defaultToFirstItem: false
+        multiSelect: true
+        searchAllOptions: false
+        inverseSelection: false
+      cascadeParentIds: []
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "709f63dc-fff3-4132-b3ba-2418d964e98c"
+
+    - id: "NATIVE_FILTER-account-name-02"
+      name: "Tài khoản / Ví thanh toán chi tiết"
       filterType: "filter_select"
+      type: "NATIVE_FILTER"
       targets:
         - dataset_name: "vw_clean_transactions"
+          datasetId: 1
           column: "account_name"
+      defaultDataMask:
+        extraFormData: {}
+        filterState: {}
+        ownState: {}
       controlValues:
-        multiSelect: true
         enableEmptyFilter: false
+        defaultToFirstItem: false
+        multiSelect: true
+        searchAllOptions: false
+        inverseSelection: false
+      cascadeParentIds:
+        - "NATIVE_FILTER-account-type-02"
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "709f63dc-fff3-4132-b3ba-2418d964e98c"
+
+    - id: "NATIVE_FILTER-category-02"
+      name: "Danh mục chi tiêu (Đa lựa chọn)"
+      filterType: "filter_select"
+      type: "NATIVE_FILTER"
+      targets:
+        - dataset_name: "vw_clean_transactions"
+          datasetId: 1
+          column: "category_name"
+      defaultDataMask:
+        extraFormData: {}
+        filterState: {}
+        ownState: {}
+      controlValues:
+        enableEmptyFilter: false
+        defaultToFirstItem: false
+        multiSelect: true
+        searchAllOptions: false
+        inverseSelection: false
+      cascadeParentIds: []
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "709f63dc-fff3-4132-b3ba-2418d964e98c"
 
 layout:
   grid_columns: 12

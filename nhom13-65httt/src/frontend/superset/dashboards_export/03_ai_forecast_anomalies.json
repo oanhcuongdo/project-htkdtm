@@ -167,7 +167,114 @@
     "refresh_frequency": 0,
     "timed_refresh_immune_slices": [],
     "expanded_slices": {},
-    "shared_label_colors": {}
+    "shared_label_colors": {},
+    "native_filter_configuration": [
+      {
+        "id": "NATIVE_FILTER-time-range-03",
+        "name": "Khoảng thời gian (Ngày / Tháng / Quý)",
+        "filterType": "filter_time",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {}
+        ],
+        "defaultDataMask": {
+          "extraFormData": {
+            "time_range": "No filter"
+          },
+          "filterState": {
+            "value": "No filter"
+          }
+        },
+        "controlValues": {},
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            14,
+            15,
+            16
+          ]
+        }
+      },
+      {
+        "id": "NATIVE_FILTER-account-name-03",
+        "name": "Tài khoản / Ví phát sinh bất thường",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetId": 5,
+            "column": {
+              "name": "account_name"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "extraFormData": {},
+          "filterState": {},
+          "ownState": {}
+        },
+        "controlValues": {
+          "enableEmptyFilter": false,
+          "defaultToFirstItem": false,
+          "multiSelect": true,
+          "searchAllOptions": false,
+          "inverseSelection": false
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            14,
+            15,
+            16,
+            17
+          ]
+        }
+      },
+      {
+        "id": "NATIVE_FILTER-category-03",
+        "name": "Danh mục chi tiêu bất thường (Đa lựa chọn)",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetId": 5,
+            "column": {
+              "name": "category_name"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "extraFormData": {},
+          "filterState": {},
+          "ownState": {}
+        },
+        "controlValues": {
+          "enableEmptyFilter": false,
+          "defaultToFirstItem": false,
+          "multiSelect": true,
+          "searchAllOptions": false,
+          "inverseSelection": false
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            14,
+            15,
+            16,
+            17
+          ]
+        }
+      }
+    ]
   },
   "charts": [
     {
@@ -308,6 +415,7 @@
           "hour",
           "account_name",
           "category_name",
+          "merchant_name",
           "amount",
           "anomaly_score",
           "clean_description",

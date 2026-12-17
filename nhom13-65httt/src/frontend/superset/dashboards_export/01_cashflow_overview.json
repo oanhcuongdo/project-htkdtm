@@ -19,7 +19,8 @@
         "ROW-row-0",
         "ROW-row-1",
         "ROW-row-2",
-        "ROW-row-3"
+        "ROW-row-3",
+        "ROW-row-4"
       ],
       "parents": [
         "ROOT_ID"
@@ -227,6 +228,37 @@
         "sliceName": "Giám Sát Ngân Sách Vượt Trần Theo Danh Mục (Câu hỏi 2)",
         "uuid": "e9b03dfb-58cd-4d70-9984-e6e38fce20af"
       }
+    },
+    "ROW-row-4": {
+      "type": "ROW",
+      "id": "ROW-row-4",
+      "children": [
+        "CHART-c-4-0-19"
+      ],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID"
+      ],
+      "meta": {
+        "background": "BACKGROUND_TRANSPARENT"
+      }
+    },
+    "CHART-c-4-0-19": {
+      "type": "CHART",
+      "id": "CHART-c-4-0-19",
+      "children": [],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID",
+        "ROW-row-4"
+      ],
+      "meta": {
+        "width": 12,
+        "height": 50,
+        "chartId": 19,
+        "sliceName": "Cảnh Báo Vượt Ngưỡng Ngân Sách: Thực Chi vs Định Mức Theo Danh Mục",
+        "uuid": "d1010019-1365-4000-8000-000000000019"
+      }
     }
   },
   "json_metadata": {
@@ -235,7 +267,163 @@
     "refresh_frequency": 0,
     "timed_refresh_immune_slices": [],
     "expanded_slices": {},
-    "shared_label_colors": {}
+    "shared_label_colors": {},
+    "native_filter_configuration": [
+      {
+        "id": "NATIVE_FILTER-time-range-01",
+        "name": "Khoảng thời gian (Ngày / Tháng / Quý)",
+        "filterType": "filter_time",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {}
+        ],
+        "defaultDataMask": {
+          "extraFormData": {
+            "time_range": "No filter"
+          },
+          "filterState": {
+            "value": "No filter"
+          }
+        },
+        "controlValues": {},
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            7
+          ]
+        }
+      },
+      {
+        "id": "NATIVE_FILTER-account-type-01",
+        "name": "Loại tài khoản (Ngân hàng / Ví điện tử / Tiền mặt)",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetId": 1,
+            "column": {
+              "name": "account_type"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "extraFormData": {},
+          "filterState": {},
+          "ownState": {}
+        },
+        "controlValues": {
+          "enableEmptyFilter": false,
+          "defaultToFirstItem": false,
+          "multiSelect": true,
+          "searchAllOptions": false,
+          "inverseSelection": false
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19
+          ]
+        }
+      },
+      {
+        "id": "NATIVE_FILTER-parent-category-01",
+        "name": "Nhóm danh mục cha (Thiết yếu / Linh hoạt / Tiết kiệm)",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetId": 3,
+            "column": {
+              "name": "parent_category"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "extraFormData": {},
+          "filterState": {},
+          "ownState": {}
+        },
+        "controlValues": {
+          "enableEmptyFilter": false,
+          "defaultToFirstItem": false,
+          "multiSelect": true,
+          "searchAllOptions": false,
+          "inverseSelection": false
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "id": "NATIVE_FILTER-category-01",
+        "name": "Danh mục chi tiêu (Đa lựa chọn)",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetId": 3,
+            "column": {
+              "name": "category_name"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "extraFormData": {},
+          "filterState": {},
+          "ownState": {}
+        },
+        "controlValues": {
+          "enableEmptyFilter": false,
+          "defaultToFirstItem": false,
+          "multiSelect": true,
+          "searchAllOptions": false,
+          "inverseSelection": false
+        },
+        "cascadeParentIds": [
+          "NATIVE_FILTER-parent-category-01"
+        ],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    ]
   },
   "charts": [
     {
@@ -448,6 +636,111 @@
           "[\"over_budget_pct\", false]"
         ],
         "row_limit": 200,
+        "include_search": true,
+        "page_length": 15,
+        "show_cell_bars": true,
+        "color_pn": true,
+        "datasource": "3__table",
+        "viz_type": "table"
+      }
+    },
+    {
+      "id": 19,
+      "slice_name": "Cảnh Báo Vượt Ngưỡng Ngân Sách: Thực Chi vs Định Mức Theo Danh Mục",
+      "viz_type": "table",
+      "datasource_id": 3,
+      "params": {
+        "query_mode": "aggregate",
+        "groupby": [
+          "parent_category",
+          "category_name"
+        ],
+        "metrics": [
+          {
+            "expressionType": "SIMPLE",
+            "column": {
+              "column_name": "actual_spent"
+            },
+            "aggregate": "SUM",
+            "label": "Chi tiêu thực tế (VND)",
+            "optionName": "metric_actual_spent_sum"
+          },
+          {
+            "expressionType": "SIMPLE",
+            "column": {
+              "column_name": "monthly_budget"
+            },
+            "aggregate": "SUM",
+            "label": "Ngưỡng ngân sách (VND)",
+            "optionName": "metric_monthly_budget_sum"
+          },
+          {
+            "expressionType": "SQL",
+            "sqlExpression": "SUM(actual_spent) * 1.0 / NULLIF(SUM(monthly_budget), 0)",
+            "label": "budget_utilization_rate",
+            "optionName": "metric_budget_utilization_rate"
+          },
+          {
+            "expressionType": "SQL",
+            "sqlExpression": "SUM(actual_spent) - SUM(monthly_budget)",
+            "label": "Chênh lệch vượt ngưỡng (VND)",
+            "optionName": "metric_over_budget_amount"
+          }
+        ],
+        "adhoc_filters": [
+          {
+            "expressionType": "SIMPLE",
+            "subject": "monthly_budget",
+            "operator": ">",
+            "comparator": 0,
+            "clause": "WHERE",
+            "isExtra": false,
+            "isNew": false
+          }
+        ],
+        "column_config": {
+          "Chi tiêu thực tế (VND)": {
+            "d3NumberFormat": ",.0f"
+          },
+          "Ngưỡng ngân sách (VND)": {
+            "d3NumberFormat": ",.0f"
+          },
+          "budget_utilization_rate": {
+            "d3NumberFormat": ".1%"
+          },
+          "Chênh lệch vượt ngưỡng (VND)": {
+            "d3NumberFormat": "+,.0f"
+          }
+        },
+        "conditional_formatting": [
+          {
+            "column": "budget_utilization_rate",
+            "colorScheme": "#EFA1AA",
+            "operator": ">",
+            "targetValue": 1.0
+          },
+          {
+            "column": "budget_utilization_rate",
+            "colorScheme": "#FDE380",
+            "operator": "≤ x ≤",
+            "targetValueLeft": 0.8,
+            "targetValueRight": 1.0
+          },
+          {
+            "column": "budget_utilization_rate",
+            "colorScheme": "#ACE1C4",
+            "operator": "<",
+            "targetValue": 0.8
+          },
+          {
+            "column": "Chênh lệch vượt ngưỡng (VND)",
+            "colorScheme": "#EFA1AA",
+            "operator": ">",
+            "targetValue": 0
+          }
+        ],
+        "order_desc": true,
+        "row_limit": 50,
         "include_search": true,
         "page_length": 15,
         "show_cell_bars": true,

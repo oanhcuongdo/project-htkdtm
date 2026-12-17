@@ -181,7 +181,143 @@
     "refresh_frequency": 0,
     "timed_refresh_immune_slices": [],
     "expanded_slices": {},
-    "shared_label_colors": {}
+    "shared_label_colors": {},
+    "native_filter_configuration": [
+      {
+        "id": "NATIVE_FILTER-time-range-02",
+        "name": "Khoảng thời gian (Ngày / Tháng / Quý)",
+        "filterType": "filter_time",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {}
+        ],
+        "defaultDataMask": {
+          "extraFormData": {
+            "time_range": "No filter"
+          },
+          "filterState": {
+            "value": "No filter"
+          }
+        },
+        "controlValues": {},
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            9
+          ]
+        }
+      },
+      {
+        "id": "NATIVE_FILTER-account-type-02",
+        "name": "Loại tài khoản (Ngân hàng / Ví điện tử / Tiền mặt)",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetId": 1,
+            "column": {
+              "name": "account_type"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "extraFormData": {},
+          "filterState": {},
+          "ownState": {}
+        },
+        "controlValues": {
+          "enableEmptyFilter": false,
+          "defaultToFirstItem": false,
+          "multiSelect": true,
+          "searchAllOptions": false,
+          "inverseSelection": false
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            9
+          ]
+        }
+      },
+      {
+        "id": "NATIVE_FILTER-account-name-02",
+        "name": "Tài khoản / Ví thanh toán chi tiết",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetId": 1,
+            "column": {
+              "name": "account_name"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "extraFormData": {},
+          "filterState": {},
+          "ownState": {}
+        },
+        "controlValues": {
+          "enableEmptyFilter": false,
+          "defaultToFirstItem": false,
+          "multiSelect": true,
+          "searchAllOptions": false,
+          "inverseSelection": false
+        },
+        "cascadeParentIds": [
+          "NATIVE_FILTER-account-type-02"
+        ],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            9
+          ]
+        }
+      },
+      {
+        "id": "NATIVE_FILTER-category-02",
+        "name": "Danh mục chi tiêu (Đa lựa chọn)",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetId": 1,
+            "column": {
+              "name": "category_name"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "extraFormData": {},
+          "filterState": {},
+          "ownState": {}
+        },
+        "controlValues": {
+          "enableEmptyFilter": false,
+          "defaultToFirstItem": false,
+          "multiSelect": true,
+          "searchAllOptions": false,
+          "inverseSelection": false
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": [
+            9
+          ]
+        }
+      }
+    ]
   },
   "charts": [
     {

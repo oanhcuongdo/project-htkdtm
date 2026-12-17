@@ -29,16 +29,46 @@ SELECT user_id, report_month, parent_category, category_name, monthly_budget,
 FROM vw_category_budget_monitoring;
 
 CREATE OR REPLACE VIEW vw_bi_forecast_variance AS
-SELECT user_id, record_date, actual_spending, predicted_spending,
-       lower_bound, upper_bound, series_type,
-       CASE WHEN actual_spending IS NOT NULL AND predicted_spending IS NOT NULL
-            THEN actual_spending - predicted_spending END AS actual_minus_forecast,
-       CASE WHEN actual_spending IS NOT NULL AND predicted_spending IS NOT NULL
-                  AND predicted_spending <> 0
-            THEN ROUND((actual_spending - predicted_spending) * 100.0 /
-                       predicted_spending, 2)
+WITH actual_daily AS (
+    SELECT user_id,
+           full_date AS record_date,
+           SUM(abs_amount) AS actual_spending
+    FROM vw_clean_transactions
+    WHERE direction = 'EXPENSE'
+    GROUP BY user_id, full_date
+),
+forecast_daily AS (
+    SELECT DISTINCT ON (user_id, forecast_date)
+           user_id,
+           forecast_date AS record_date,
+           predicted_amount AS predicted_spending,
+           lower_bound,
+           upper_bound
+    FROM ai_spending_forecast
+    WHERE category_id IS NULL
+    ORDER BY user_id, forecast_date, run_date DESC
+)
+SELECT COALESCE(a.user_id, f.user_id) AS user_id,
+       COALESCE(a.record_date, f.record_date) AS record_date,
+       a.actual_spending,
+       f.predicted_spending,
+       f.lower_bound,
+       f.upper_bound,
+       CASE
+           WHEN a.actual_spending IS NOT NULL AND f.predicted_spending IS NOT NULL THEN 'Đối chiếu Thực tế & Dự báo'
+           WHEN a.actual_spending IS NOT NULL THEN 'Thực tế'
+           ELSE 'Dự báo AI (30 ngày)'
+       END AS series_type,
+       CASE WHEN a.actual_spending IS NOT NULL AND f.predicted_spending IS NOT NULL
+            THEN a.actual_spending - f.predicted_spending END AS actual_minus_forecast,
+       CASE WHEN a.actual_spending IS NOT NULL AND f.predicted_spending IS NOT NULL
+                  AND f.predicted_spending <> 0
+            THEN ROUND((a.actual_spending - f.predicted_spending) * 100.0 /
+                       f.predicted_spending, 2)
        END AS forecast_error_pct
-FROM vw_ai_forecast_combined;
+FROM actual_daily a
+FULL OUTER JOIN forecast_daily f
+    ON a.user_id = f.user_id AND a.record_date = f.record_date;
 
 CREATE OR REPLACE VIEW vw_bi_anomaly_rate AS
 SELECT user_id, full_date,

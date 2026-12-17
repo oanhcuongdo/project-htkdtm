@@ -68,6 +68,8 @@ SELECT
     f.direction,
     f.amount,
     ABS(f.amount) AS abs_amount,
+    f.balance_after,
+    f.balance_is_estimated,
     CASE WHEN f.direction = 'INCOME' THEN f.amount ELSE 0::NUMERIC(15, 2) END AS income_amount,
     CASE WHEN f.direction = 'EXPENSE' THEN ABS(f.amount) ELSE 0::NUMERIC(15, 2) END AS expense_amount,
     CASE
@@ -86,6 +88,8 @@ SELECT
         ELSE 'Thấp (< 0.65)'
     END AS anomaly_severity,
     f.reference_code,
+    f.transaction_type,
+    f.transaction_status,
     f.source_type,
     f.created_at
 FROM fact_transactions f
@@ -127,6 +131,7 @@ SELECT
     report_month,
     total_income,
     total_expense,
+    (total_income - total_expense) AS net_savings,
     (total_income - total_expense) AS net_cashflow,
     SUM(total_income - total_expense) OVER (
         PARTITION BY user_id
@@ -185,6 +190,7 @@ SELECT
     is_weekend,
     total_income,
     total_expense,
+    (total_income - total_expense) AS net_savings,
     (total_income - total_expense) AS net_cashflow,
     SUM(total_income - total_expense) OVER (
         PARTITION BY user_id
@@ -243,6 +249,10 @@ SELECT
         2
     ) AS spending_share_pct,
     (actual_spent - monthly_budget) AS over_budget_amount,
+    ROUND(
+        actual_spent * 1.0 / NULLIF(monthly_budget, 0),
+        4
+    ) AS budget_utilization_rate,
     ROUND(
         actual_spent * 100.0 / NULLIF(monthly_budget, 0),
         2
@@ -435,9 +445,15 @@ mtd_totals AS (
     GROUP BY lm.user_id, lm.year, lm.month, lm.days_elapsed
 ),
 total_budget AS (
-    SELECT COALESCE(SUM(monthly_budget), 0) AS total_monthly_budget
-    FROM dim_category
-    WHERE category_type = 'EXPENSE' AND is_active = TRUE
+    SELECT
+        lm.user_id,
+        COALESCE(SUM(c.monthly_budget), 0) AS total_monthly_budget
+    FROM latest_month lm
+    LEFT JOIN dim_category c
+        ON c.category_type = 'EXPENSE'
+       AND c.is_active = TRUE
+       AND (c.user_id IS NULL OR c.user_id = lm.user_id)
+    GROUP BY lm.user_id
 ),
 forecast_agg AS (
     SELECT
@@ -477,7 +493,7 @@ SELECT
     m.mtd_anomaly_count,
     ROUND(m.mtd_anomaly_count * 100.0 / NULLIF(m.mtd_transaction_count, 0), 2) AS mtd_anomaly_rate_pct
 FROM mtd_totals m
-CROSS JOIN total_budget b
+INNER JOIN total_budget b ON b.user_id = m.user_id
 LEFT JOIN forecast_agg fa ON fa.user_id = m.user_id;
 
 
