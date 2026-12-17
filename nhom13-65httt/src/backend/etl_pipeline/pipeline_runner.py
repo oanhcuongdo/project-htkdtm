@@ -4,6 +4,7 @@ from typing import List
 from sqlalchemy import text
 
 from api.dependencies import get_db_session
+from ai_service.personal_rule_engine import PersonalRuleEngine
 from ingestion.models import RawTransactionDTO
 from .cleaner import DataCleaner
 from .normalizer import DataNormalizer
@@ -43,8 +44,25 @@ class ETLPipelineRunner:
                         dto.raw_description, dto.counterparty_name, norm_dir, is_internal
                     )
 
-                    # Tích hợp mô hình AI NLP phân loại ngữ cảnh tiếng Việt cho các giao dịch chưa rõ danh mục
-                    if not is_internal and merch_id is None:
+                    # Tầng 0 (Ưu tiên cao nhất — Human-in-the-Loop): áp dụng quy tắc cá nhân AI đã học từ user
+                    personal_match = None
+                    try:
+                        personal_match = PersonalRuleEngine.match_transaction(
+                            db=db,
+                            user_id=effective_uid,
+                            raw_description=dto.raw_description,
+                            clean_description=clean_desc,
+                            counterparty_name=dto.counterparty_name,
+                            direction=norm_dir,
+                            increment_hit=True,
+                        )
+                    except Exception:
+                        personal_match = None
+
+                    if personal_match is not None:
+                        cat_id = int(personal_match["category_id"])
+                    elif not is_internal and merch_id is None:
+                        # Tầng 2: Mô hình AI NLP phân loại ngữ cảnh tiếng Việt cho các giao dịch chưa có quy tắc riêng
                         try:
                             from ai_service.category_classifier import get_classifier
                             ai_pred = get_classifier().predict(
