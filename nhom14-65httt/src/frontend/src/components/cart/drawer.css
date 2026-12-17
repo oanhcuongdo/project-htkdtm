@@ -1,0 +1,30 @@
+.cart-item-compact h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.cart-item-compact h3 a {
+  color: var(--vv-navy);
+  text-decoration: none;
+}
+.cart-item-compact h3 a:hover {
+  text-decoration: underline;
+}
+.cart-item-compact .cart-line-title {
+  margin-bottom: 12px;
+}
+.cart-item-compact .cart-drawer-line-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.cart-item-compact .cart-drawer-line-total button {
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  color: var(--vv-error);
+  cursor: pointer;
+}
