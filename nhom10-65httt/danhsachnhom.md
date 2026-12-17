@@ -14,8 +14,8 @@
 
 | STT | Họ và Tên | Mã Sinh Viên | Lớp Sinh Hoạt | Vai Trò | Nhiệm Vụ Phân Công | Tỷ Lệ Đóng Góp (%) | Email |
 | :-: | :--- | :---: | :---: | :--- | :--- | :---: | :--- |
-| 1 | Phan Văn Tâm | [Bổ sung] | 65HTTT | Nhóm trưởng | Quản lý dự án, phân tích yêu cầu nghiệp vụ, xây dựng kế hoạch và tích hợp hệ thống | [Bổ sung] | [Bổ sung] |
-| 2 | Trịnh Thị Vân | [Bổ sung] | 65HTTT | Thành viên | Thu thập dữ liệu khách sạn, tìm kiếm nguồn dữ liệu và tiền xử lý dữ liệu | [Bổ sung] | trinhvan250305@gmail.com |
+| 1 | Phan Văn Tâm | 2351160549 | 65HTTT | Nhóm trưởng | Quản lý dự án, phân tích yêu cầu nghiệp vụ, xây dựng kế hoạch và tích hợp hệ thống | [Bổ sung] | [Bổ sung] |
+| 2 | Trịnh Thị Vân | 2351160564 | 65HTTT | Thành viên | Thu thập dữ liệu khách sạn, tìm kiếm nguồn dữ liệu và tiền xử lý dữ liệu | [Bổ sung] | trinhvan250305@gmail.com |
 | 3 | Bùi Ngọc Tùng Sơn | 2351160546 | 65HTTT | Thành viên | Phân tích và thiết kế cơ sở dữ liệu, xây dựng và quản lý dữ liệu hệ thống | [Bổ sung] | buingoctungson@gmail.com |
 | 4 | Nguyễn Tuấn Kiệt | 2351160533 | 65HTTT | Thành viên | Thiết kế giao diện, xây dựng dashboard và trực quan hóa dữ liệu | [Bổ sung] | nguyentuankiet6112005@gmail.com |
 | 5 | Đỗ Quang Nam Anh | 2351160501 | 65HTTT | Thành viên | Phân tích các chỉ số KPI, kiểm thử hệ thống và hỗ trợ viết báo cáo | [Bổ sung] | namanhga2005@gmail.com |
