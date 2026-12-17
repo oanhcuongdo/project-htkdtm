@@ -260,6 +260,9 @@ ALTER TABLE fact_transactions
 ALTER TABLE dim_account
     ADD COLUMN IF NOT EXISTS user_id INT NOT NULL DEFAULT 1 REFERENCES users(user_id);
 
+ALTER TABLE dim_category
+    ADD COLUMN IF NOT EXISTS user_id INT REFERENCES users(user_id) ON DELETE CASCADE;
+
 ALTER TABLE ai_spending_forecast
     ADD COLUMN IF NOT EXISTS user_id INT NOT NULL DEFAULT 1 REFERENCES users(user_id);
 

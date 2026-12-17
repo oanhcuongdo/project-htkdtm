@@ -351,8 +351,10 @@ def get_filter_metadata(
         text("""
             SELECT category_id, category_name, parent_category, category_type
             FROM dim_category
+            WHERE is_active = TRUE AND (user_id IS NULL OR user_id = :uid)
             ORDER BY category_type, parent_category, category_name
-        """)
+        """),
+        {"uid": uid},
     ).mappings().all()
 
     sources = db.execute(
@@ -402,8 +404,12 @@ def update_transaction_category(
     uid = int(current_user["user_id"])
 
     cat = db.execute(
-        text("SELECT category_id, category_name, parent_category FROM dim_category WHERE category_id = :cid"),
-        {"cid": payload.category_id},
+        text("""
+            SELECT category_id, category_name, parent_category
+            FROM dim_category
+            WHERE category_id = :cid AND is_active = TRUE AND (user_id IS NULL OR user_id = :uid)
+        """),
+        {"cid": payload.category_id, "uid": uid},
     ).mappings().first()
     if not cat:
         raise HTTPException(

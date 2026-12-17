@@ -8,6 +8,7 @@ from api.routers import (
     ai_routes,
     analytics_routes,
     auth_routes,
+    categories_routes,
     chat_routes,
     ingestion_routes,
     open_banking_routes,
@@ -49,6 +50,7 @@ app.include_router(open_banking_routes.router)
 app.include_router(ingestion_routes.router)
 app.include_router(ai_routes.router)
 app.include_router(analytics_routes.router)
+app.include_router(categories_routes.router)
 app.include_router(transactions_routes.router)
 app.include_router(chat_routes.router)
 

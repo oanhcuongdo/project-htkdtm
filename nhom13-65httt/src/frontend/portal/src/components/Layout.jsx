@@ -1,12 +1,13 @@
 import React from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { ArrowLeftRight, BarChart3, Bot, Database, Home, LogOut } from 'lucide-react'
+import { ArrowLeftRight, BarChart3, Bot, Database, Home, LogOut, Tags } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import BrandWordmark from './brand/BrandWordmark'
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard BI', icon: BarChart3 },
   { to: '/cashflow', label: 'Chi tiết Dòng tiền', icon: ArrowLeftRight },
+  { to: '/categories', label: 'Danh mục & Ngân sách', icon: Tags },
   { to: '/chat', label: 'Trợ lý Gemini AI', icon: Bot },
   { to: '/data-sources', label: 'Nguồn Dữ liệu', icon: Database },
 ]

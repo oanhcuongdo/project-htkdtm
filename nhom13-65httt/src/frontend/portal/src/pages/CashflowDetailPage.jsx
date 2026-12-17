@@ -18,6 +18,7 @@ import {
   RotateCcw,
   Save,
   Search,
+  Tags,
   Wallet,
   X,
 } from 'lucide-react'
@@ -334,6 +335,13 @@ export default function CashflowDetailPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to="/categories"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-boulder-ehakivi border border-boulder-hellamaa hover:border-estonia-blue hover:text-estonia-blue text-xs font-semibold text-boulder-mustkivi transition-colors"
+          >
+            <Tags className="w-3.5 h-3.5" />
+            Quản lý danh mục
+          </Link>
           <button
             type="button"
             onClick={handleExportCsv}
