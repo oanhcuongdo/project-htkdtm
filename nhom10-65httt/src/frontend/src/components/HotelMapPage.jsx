@@ -9,6 +9,8 @@ import { VIETNAM_OUTLINE } from '../data/vietnamOutline';
 import {
   ARCHIPELAGOS, LABEL_SIDE, MAP_HEIGHT, MAP_WIDTH, buildCityStats, buildScale, googleMapsLinks, levelOf, outlinePath, placeMarkers, project,
 } from '../services/vietnamMap';
+import { parseCommand, resolveCommand } from '../services/mapVoice';
+import MapVoice from './MapVoice';
 import RealMap from './RealMap';
 import './hotelMap.css';
 
@@ -67,6 +69,32 @@ export default function HotelMapPage() {
     setHotelId(null);
     setSelectedName((current) => (current === name ? null : name));
   }, []);
+  // Lệnh nói hoặc gõ: thực hiện trên bản đồ và trả về câu trả lời để hiện/đọc
+  function handleCommand(text) {
+    const parsed = parseCommand(text);
+    let command = resolveCommand(parsed, cities);
+    const allCities = buildCityStats(hotels, priceRecords, performanceRecords);
+    if (parsed.type === 'city' && command.type === 'none') { // bị bộ lọc hạng sao che mất: bỏ lọc rồi tìm lại
+      command = resolveCommand(parsed, allCities);
+      if (command.type === 'city') setStars('all');
+    }
+    if (['city', 'all', 'stop', 'stars'].includes(command.type)) setTourIndex(null);
+    if (['city', 'all', 'stars'].includes(command.type)) {
+      setHotelId(null);
+      setSelectedName(command.type === 'city' ? command.name : null);
+    }
+    if (command.type === 'all') setStars('all');
+    if (command.type === 'tour') setTourIndex(0);
+    if (command.type === 'view') { setOffline(false); setView(command.value); }
+    if (command.type === 'stars') {
+      const count = hotels.filter((item) => item.stars === command.value).length;
+      if (!count) return `Không có khách sạn ${command.value} sao trong hệ thống.`;
+      setStars(String(command.value));
+      return `Có ${count} khách sạn ${command.value} sao.`;
+    }
+    if (command.type === 'all') return resolveCommand(command, allCities).reply;
+    return command.reply;
+  }
   const goOffline = useCallback(() => { setOffline(true); setView('simple'); }, []);
 
   // Trình chiếu: lần lượt bay tới các điểm đến đứng đầu bảng xếp hạng
@@ -95,6 +123,7 @@ export default function HotelMapPage() {
         {tourIndex === null ? <><Play size={14} />Trình chiếu top {tourStops.length}</> : <><Square size={13} />Dừng ({tourIndex + 1}/{tourStops.length})</>}
       </button>
     </div>
+    <MapVoice onCommand={handleCommand} />
     {offline && <div className="map-offline" role="status">Không tải được bản đồ nền, đã chuyển sang bản giản lược. Kiểm tra mạng rồi chọn lại “Bản đồ”.</div>}
     <div className="map-layout">
       <section className="panel map-panel">
