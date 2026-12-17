@@ -3,7 +3,7 @@ import asyncio
 import pytest
 from telegram.error import TimedOut
 
-from ingestion.telegram_bot import bot
+from ingestion.telegram_bot import bot, telegram_file_downloader
 
 
 class FakeDownloadedFile:
@@ -34,7 +34,7 @@ def test_download_telegram_file_retries_timeout(monkeypatch):
 
     downloaded_file = FakeDownloadedFile(fail_downloads=1)
     telegram_file = FakeTelegramFile(downloaded_file)
-    monkeypatch.setattr(bot.asyncio, "sleep", no_wait)
+    monkeypatch.setattr(telegram_file_downloader.asyncio, "sleep", no_wait)
 
     asyncio.run(bot._download_telegram_file(telegram_file, "/tmp/receipt.jpg"))
 
@@ -49,7 +49,7 @@ def test_download_telegram_file_raises_after_retry_limit(monkeypatch):
 
     downloaded_file = FakeDownloadedFile(fail_downloads=bot.TELEGRAM_FILE_DOWNLOAD_ATTEMPTS)
     telegram_file = FakeTelegramFile(downloaded_file)
-    monkeypatch.setattr(bot.asyncio, "sleep", no_wait)
+    monkeypatch.setattr(telegram_file_downloader.asyncio, "sleep", no_wait)
 
     with pytest.raises(TimedOut):
         asyncio.run(bot._download_telegram_file(telegram_file, "/tmp/receipt.jpg"))
