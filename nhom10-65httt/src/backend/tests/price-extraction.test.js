@@ -33,8 +33,8 @@ function geminiReply(payload) {
   });
 }
 
-async function startServer(role, fetchImpl) {
-  const server = createAiServer({ apiKey: 'server-only-key', supabase: mockSupabase(role), fetchImpl });
+async function startServer(role, fetchImpl, options = {}) {
+  const server = createAiServer({ apiKey: 'server-only-key', supabase: mockSupabase(role), fetchImpl, retryDelays: [1, 1], ...options });
   servers.push(server);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   return `http://127.0.0.1:${server.address().port}/api/ai/extract`;
@@ -132,4 +132,42 @@ test('đọc phản hồi: bỏ phần suy nghĩ của mô hình và báo rõ kh
   ] } }] });
   assert.equal(result.rows[0].price, 2500000);
   assert.throws(() => parseExtractionResponse({ candidates: [{ finishReason: 'MAX_TOKENS', content: { parts: [] } }] }), /giới hạn độ dài/);
+});
+
+test('Gemini quá tải (503): tự thử lại, hết lượt thì báo lỗi dễ hiểu', async () => {
+  const overloaded = () => new Response(JSON.stringify({ error: { message: 'high demand' } }), { status: 503 });
+  let calls = 0;
+  const recovering = await startServer('admin', async () => {
+    calls += 1;
+    return calls < 3 ? overloaded() : geminiReply({ rows: [{ roomType: 'Deluxe', price: 2500000 }] });
+  });
+  const ok = await post(recovering, { text: 'Deluxe VND 2.500.000' });
+  assert.equal(ok.status, 200);
+  assert.equal(calls, 3);
+
+  calls = 0;
+  const down = await startServer('admin', async () => { calls += 1; return overloaded(); });
+  const failed = await post(down, { text: 'Deluxe VND 2.500.000' });
+  assert.equal(failed.status, 503);
+  assert.match((await failed.json()).error, /quá tải/);
+  assert.equal(calls, 3);
+});
+
+test('rớt mạng thì thử lại và báo mã lỗi; quá thời gian thì báo riêng', async () => {
+  let calls = 0;
+  const offline = await startServer('admin', async () => {
+    calls += 1;
+    throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ENOTFOUND' } });
+  });
+  const failed = await post(offline, { text: 'Deluxe VND 2.500.000' });
+  assert.equal(failed.status, 502);
+  assert.match((await failed.json()).error, /ENOTFOUND/);
+  assert.equal(calls, 3);
+
+  const slow = await startServer('admin', (url, { signal }) => new Promise((_, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason));
+  }), { geminiTimeoutMs: 20 });
+  const timedOut = await post(slow, { text: 'Deluxe VND 2.500.000' });
+  assert.equal(timedOut.status, 504);
+  assert.match((await timedOut.json()).error, /không trả lời/);
 });

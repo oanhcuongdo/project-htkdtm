@@ -16,6 +16,7 @@ const MAX_METRICS = 15;
 const MAX_QUESTION_LENGTH = 1000;
 const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
 const RATE_LIMIT_REQUESTS = 10;
+const OVERLOAD_RETRY_DELAYS_MS = [2000, 5000]; // Gemini quá tải (503) hoặc rớt mạng: chờ rồi thử lại
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -109,6 +110,8 @@ export function createAiServer({
   createSupabaseForToken,
   fetchImpl = fetch,
   now = Date.now,
+  retryDelays = OVERLOAD_RETRY_DELAYS_MS,
+  geminiTimeoutMs = 90_000,
 }) {
   const userRequests = new Map();
 
@@ -198,9 +201,10 @@ export function createAiServer({
           generationConfig: { temperature: 0.4, maxOutputTokens: 8192 },
         };
       let geminiResponse;
-      try {
+      for (let attempt = 0; ; attempt += 1) {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 90_000);
+        const timeout = setTimeout(() => controller.abort(), geminiTimeoutMs);
+        let networkError = null;
         try {
           geminiResponse = await fetchImpl(GEMINI_ENDPOINT, {
             method: 'POST',
@@ -211,11 +215,26 @@ export function createAiServer({
             body: JSON.stringify(geminiBody),
             signal: controller.signal,
           });
+        } catch (error) {
+          if (controller.signal.aborted) {
+            console.error('Gemini request timed out.');
+            throw new HttpError(504, `Gemini không trả lời trong ${Math.round(geminiTimeoutMs / 1000)} giây. Vui lòng thử lại, hoặc cắt ảnh chỉ còn bảng giá.`);
+          }
+          networkError = error;
         } finally {
           clearTimeout(timeout);
         }
-      } catch {
-        throw new HttpError(502, 'Không thể kết nối Gemini. Vui lòng thử lại sau.');
+        const canRetry = attempt < retryDelays.length;
+        if (networkError && !canRetry) {
+          const code = networkError.cause?.code || networkError.code || networkError.name;
+          console.error('Gemini connection failed:', code);
+          throw new HttpError(502, `Không thể kết nối Gemini (${code}). Hãy kiểm tra mạng, VPN rồi thử lại.`);
+        }
+        if (!networkError && (geminiResponse.status !== 503 || !canRetry)) break;
+        await new Promise((resolve) => setTimeout(resolve, retryDelays[attempt]));
+      }
+      if (geminiResponse.status === 503) {
+        throw new HttpError(503, 'Máy chủ Gemini đang quá tải, đã tự thử lại nhưng chưa được. Vui lòng thử lại sau vài phút.');
       }
 
       const responseText = await geminiResponse.text();

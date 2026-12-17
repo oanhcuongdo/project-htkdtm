@@ -314,6 +314,7 @@ export function validateRows(rows, { hotels = [], existing = [], defaultSource =
     const price = basePrice !== null && taxFee !== null ? basePrice + Math.max(taxFee, 0) : null;
     if (price !== null && price > MAX_PRICE) errors.push(`Giá vượt mức tối đa ${MAX_PRICE.toLocaleString('vi-VN')} VND`);
     if (!/^[A-Z]{3}$/.test(currency)) errors.push(`Mã tiền tệ "${currency}" không hợp lệ`);
+    else if (currency !== 'VND') errors.push(`Giá đang là ${currency}. Hệ thống phân tích theo VND, hãy đổi trang sang VND rồi lấy lại giá`);
     if (!stay.ok) errors.push(`Ngày lưu trú "${cleanText(row.stayDate)}" không hợp lệ`);
     if (!observed.ok) errors.push(`Ngày ghi nhận "${cleanText(row.observedDate)}" không hợp lệ`);
     if (observed.value && todayText && observed.value > todayText) errors.push('Ngày ghi nhận nằm trong tương lai');

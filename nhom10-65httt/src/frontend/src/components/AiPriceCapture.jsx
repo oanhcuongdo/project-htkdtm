@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Clipboard, FileText, Image as ImageIcon, Sparkles, Wand2, X } from 'lucide-react';
 import { prepareImage, requestAiExtraction } from '../services/aiPriceExtraction';
 import { extractPricesFromText } from '../services/priceTextExtraction';
-import { matchHotel, buildHotelIndex } from '../services/priceImport';
+import { buildCaptureRows } from '../services/priceCapture';
 
 const CHANNELS = ['Booking', 'Agoda', 'Traveloka', 'Trip.com', 'Expedia', 'Website khách sạn'];
 
@@ -14,7 +14,7 @@ function todayIso() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-export default function AiPriceCapture({ hotels, disabled, onExtracted }) {
+export default function AiPriceCapture({ hotels, disabled: closed, onExtracted, onReset }) {
   const [inputKind, setInputKind] = useState('image');
   const [image, setImage] = useState(null); // { base64, mimeType, preview, name }
   const [text, setText] = useState('');
@@ -24,10 +24,13 @@ export default function AiPriceCapture({ hotels, disabled, onExtracted }) {
   const [url, setUrl] = useState('');
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
+  const [extraction, setExtraction] = useState(null); // { result, method, label, seconds }
   const dropRef = useRef(null);
+  const disabled = closed || Boolean(busy); // khóa đầu vào khi AI đang đọc để kết quả luôn đúng với ảnh đang hiện
 
   async function takeImage(file, name) {
-    setError('');
+    if (disabled) return;
+    clearExtraction();
     try {
       const prepared = await prepareImage(file);
       setImage({ ...prepared, name: name || file.name || 'ảnh dán từ clipboard' });
@@ -50,47 +53,35 @@ export default function AiPriceCapture({ hotels, disabled, onExtracted }) {
   }, [inputKind, disabled]);
 
   function finish(result, method, startedAt) {
-    const index = buildHotelIndex(hotels);
-    // Ưu tiên khách sạn người dùng chọn; nếu trống, dùng tên AI đọc được trên trang (khớp với danh mục)
-    const detected = result.hotel ? matchHotel(result.hotel, index) : null;
-    const hotelName = hotel.trim() || detected?.hotel?.name || detected?.suggestion?.name || result.hotel || '';
-    const observedDate = todayIso();
-    const rows = result.rows.map((row, i) => ({
-      rowNumber: i + 1,
-      hotel: hotelName,
-      roomType: row.roomType,
-      price: row.price,
-      taxFee: row.taxFee,
-      currency: row.currency,
-      stayDate,
-      observedDate,
-      source: channel,
-      sourceUrl: url.trim(),
-      extraWarnings: row.warnings || [],
-      notes: [
-        ...(row.cancellation ? [`Điều kiện hủy: ${row.cancellation}`] : []),
-        ...(row.breakfast ? ['Gồm bữa sáng'] : []),
-      ],
-    }));
     const label = method === 'rule'
       ? 'văn bản (quy tắc)'
       : `${inputKind === 'image' ? image.name : 'văn bản'} (AI)`;
-    onExtracted({
-      rows,
-      label,
-      method,
-      seconds: (performance.now() - startedAt) / 1000,
-      warnings: [
-        ...result.warnings,
-        ...(!hotel.trim() && result.hotel ? [`AI đọc được tên khách sạn trên trang: "${result.hotel}"`] : []),
-        ...(!hotelName ? ['Chưa xác định được khách sạn. Hãy chọn khách sạn rồi trích xuất lại.'] : []),
-      ],
-    });
+    setExtraction({ result, method, label, seconds: (performance.now() - startedAt) / 1000 });
+  }
+
+  // Đổi khách sạn, kênh, ngày hoặc link sau khi trích xuất: dựng lại bảng xem trước, không phải gọi AI lại
+  useEffect(() => {
+    if (!extraction) return;
+    const { result, ...info } = extraction;
+    onExtracted({ ...info, ...buildCaptureRows(result, { hotel, channel, stayDate, url, observedDate: todayIso() }, hotels) });
+  }, [extraction, hotel, channel, stayDate, url]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Đổi ảnh/văn bản: bỏ kết quả cũ để không nạp nhầm giá của trang trước
+  function clearExtraction() {
+    setError('');
+    setExtraction(null);
+    onReset();
+  }
+
+  function switchKind(kind) {
+    if (kind === inputKind) return;
+    clearExtraction();
+    setInputKind(kind);
   }
 
   async function runAi() {
+    clearExtraction();
     setBusy('ai');
-    setError('');
     const startedAt = performance.now();
     try {
       const result = await requestAiExtraction(inputKind === 'image'
@@ -106,13 +97,13 @@ export default function AiPriceCapture({ hotels, disabled, onExtracted }) {
   }
 
   function runRules() {
+    clearExtraction();
     const startedAt = performance.now();
     const result = extractPricesFromText(text);
     if (!result.rows.length) {
       setError(result.warnings[0]);
       return;
     }
-    setError('');
     finish({ hotel: '', ...result }, 'rule', startedAt);
   }
 
@@ -120,8 +111,8 @@ export default function AiPriceCapture({ hotels, disabled, onExtracted }) {
 
   return <div className="ai-capture">
     <div className="ai-capture-kind">
-      <button type="button" className={inputKind === 'image' ? 'active' : ''} onClick={() => setInputKind('image')} disabled={disabled}><ImageIcon size={14} />Ảnh chụp màn hình</button>
-      <button type="button" className={inputKind === 'text' ? 'active' : ''} onClick={() => setInputKind('text')} disabled={disabled}><FileText size={14} />Văn bản sao chép</button>
+      <button type="button" className={inputKind === 'image' ? 'active' : ''} onClick={() => switchKind('image')} disabled={disabled}><ImageIcon size={14} />Ảnh chụp màn hình</button>
+      <button type="button" className={inputKind === 'text' ? 'active' : ''} onClick={() => switchKind('text')} disabled={disabled}><FileText size={14} />Văn bản sao chép</button>
     </div>
 
     {inputKind === 'image'
@@ -132,7 +123,7 @@ export default function AiPriceCapture({ hotels, disabled, onExtracted }) {
           ? <>
             <img src={image.preview} alt="Ảnh bảng giá đã chọn" />
             <div className="ai-drop-meta"><b>{image.name}</b><span>{image.width}×{image.height}px</span>
-              <button type="button" className="icon-button" aria-label="Bỏ ảnh" onClick={() => setImage(null)} disabled={disabled}><X size={14} /></button>
+              <button type="button" className="icon-button" aria-label="Bỏ ảnh" onClick={() => { clearExtraction(); setImage(null); }} disabled={disabled}><X size={14} /></button>
             </div>
           </>
           : <div className="ai-drop-empty">
@@ -144,7 +135,7 @@ export default function AiPriceCapture({ hotels, disabled, onExtracted }) {
             <small>Mẹo: chụp riêng phần bảng "Phòng trống" (Windows + Shift + S) để AI đọc chính xác hơn.</small>
           </div>}
       </div>
-      : <textarea className="ai-text" value={text} onChange={(e) => setText(e.target.value)} maxLength={20000} disabled={disabled}
+      : <textarea className="ai-text" value={text} onChange={(e) => { if (extraction) clearExtraction(); setText(e.target.value); }} maxLength={20000} disabled={disabled}
         placeholder={'Bôi đen bảng phòng trên trang đặt phòng, Ctrl + C rồi dán vào đây.\nVí dụ:\nPhòng Deluxe Giường Đôi\nVND 2.500.000\n+VND 300.000 thuế và phí\nMiễn phí hủy trước 18/12'} />}
 
     <div className="ai-context">
