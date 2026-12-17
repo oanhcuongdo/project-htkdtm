@@ -20,7 +20,7 @@ const ORIGINAL_RE = /(giá gốc|giá ban đầu|giá cũ|giá trước đây|or
 const CURRENT_RE = /(giá hiện tại|giá mới|current price|now )/i;
 const PRICE_LABEL_RE = /^(giá|price|original|current|was|now)(?!\p{L})/iu;
 // Tiện nghi có chữ "phòng" nhưng không phải tên phòng; chữ đơn lẻ ("Phòng", "Suite") thường là nhãn loại chỗ ở
-const FACILITY_RE = /(phòng (?:tắm|vệ sinh|khách chung|không hút thuốc|gym|xông hơi)|dịch vụ phòng|bathroom|room service|non-smoking|^loại (?:phòng|chỗ))/i;
+const FACILITY_RE = /(còn (?:lại )?\d+ (?:phòng|căn)|\d+ rooms? left|phòng (?:tắm|vệ sinh|khách chung|không hút thuốc|gym|xông hơi)|dịch vụ phòng|bathroom|room service|non-smoking|^loại (?:phòng|chỗ))/i;
 const BARE_TYPE_RE = /^(?:phòng|room|suite|villa|biệt thự|studio|bungalow|apartment|căn hộ)$/i;
 const NOISE_RE = /(m²|m2|khách|guest|người lớn|adult|wifi|đánh giá|review|chỉ còn|only \d|left)/i;
 
@@ -102,7 +102,7 @@ export function extractPricesFromText(text) {
     const isLabel = FACILITY_RE.test(line) || (waitingForPrice && BARE_TYPE_RE.test(line));
     if (ROOM_RE.test(line) && !isLabel && !NOISE_RE.test(line) && line.length <= 90 && !/^\d/.test(line)) {
       flush();
-      room = line;
+      room = line.normalize('NFC'); // chữ sao chép từ web có thể ở dạng dấu tách rời
       waitingForPrice = true;
     }
   });

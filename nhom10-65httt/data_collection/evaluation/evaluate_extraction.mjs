@@ -19,7 +19,6 @@
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GEMINI_MODEL } from '../../src/backend/ai-server.js';
 import {
   buildExtractionRequest,
   parseExtractionResponse,
@@ -28,6 +27,7 @@ import {
 import { extractPricesFromText } from '../../src/frontend/src/services/priceTextExtraction.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite'; // cùng mặc định với src/backend/start-ai-server.js
 const SAMPLES = join(HERE, 'samples');
 const RESULTS = join(HERE, 'results');
 const IMAGE_TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
@@ -199,8 +199,8 @@ export async function postWithRetry(url, options, { fetchImpl = fetch, retries =
   }
 }
 
-async function runGemini(input, apiKey) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+async function runGemini(input, apiKey, model) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const body = JSON.stringify(buildExtractionRequest(validateExtractionInput(input)));
   const { json, seconds } = await postWithRetry(endpoint, {
     method: 'POST',
@@ -217,6 +217,7 @@ async function main() {
   const delay = Number(argValue('--delay', 2500));
   const env = { ...loadEnv(resolve(HERE, '../../src/backend/.env')), ...process.env };
   const apiKey = env.GEMINI_API_KEY;
+  const model = (env.GEMINI_MODEL || '').trim() || DEFAULT_MODEL; // đánh giá đúng model mà web đang dùng, không tự đổi sang model dự phòng
   if (!rulesOnly && !apiKey) {
     console.error('Thiếu GEMINI_API_KEY trong src/backend/.env. Dùng --rules-only để chỉ chạy phương pháp quy tắc.');
     process.exit(1);
@@ -245,8 +246,8 @@ async function main() {
     const textFile = files.find((f) => f === `${id}.txt`);
     const text = textFile ? readFileSync(join(SAMPLES, textFile), 'utf8') : null;
     const methods = [];
-    if (imageFile && !rulesOnly) methods.push(['ai_image', () => runGemini({ image: readFileSync(join(SAMPLES, imageFile)).toString('base64'), mimeType: IMAGE_TYPES[extname(imageFile).toLowerCase()] }, apiKey)]);
-    if (text && !rulesOnly) methods.push(['ai_text', () => runGemini({ text }, apiKey)]);
+    if (imageFile && !rulesOnly) methods.push(['ai_image', () => runGemini({ image: readFileSync(join(SAMPLES, imageFile)).toString('base64'), mimeType: IMAGE_TYPES[extname(imageFile).toLowerCase()] }, apiKey, model)]);
+    if (text && !rulesOnly) methods.push(['ai_text', () => runGemini({ text }, apiKey, model)]);
     if (text) methods.push(['rule_text', async () => extractPricesFromText(text)]);
 
     for (const [method, run] of methods) {
@@ -284,7 +285,7 @@ async function main() {
     '# Đánh giá phương pháp trích xuất giá phòng',
     '',
     `- Ngày chạy: ${new Date().toISOString().slice(0, 10)}`,
-    `- Mô hình AI: \`${GEMINI_MODEL}\` (nhiệt độ 0, đầu ra JSON có schema)`,
+    `- Mô hình AI: \`${model}\` (nhiệt độ 0, đầu ra JSON có schema)`,
     `- Số mẫu: ${truthBySample.size} trang, ${[...truthBySample.values()].reduce((s, t) => s + t.length, 0)} dòng giá đáp án`,
     `- Giá đúng: lệch ≤ ${PRICE_TOLERANCE * 100}% so với đáp án`,
     '',

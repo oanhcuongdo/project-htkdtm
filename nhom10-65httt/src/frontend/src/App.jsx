@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   Activity, Bell, Building2, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Heart,
-  ChevronsLeft, CircleHelp, Download, FileBarChart2, Filter, LayoutDashboard, LogOut,
+  ChevronsLeft, CircleHelp, Download, FileBarChart2, Filter, LayoutDashboard, LogOut, MapPin,
   Menu, Moon, Pencil, Plus, Search, Settings, Shield, Star, Sun, TableProperties, Target, Trash2,
   TrendingUp, Upload, Users, Sparkles,
 } from 'lucide-react';
@@ -20,6 +20,7 @@ import PriceImportDialog from './components/PriceImportDialog';
 import AiInsightsPanel from './components/AiInsightsPanel';
 import SupersetBiPage from './components/SupersetBiPage';
 import PerformanceDataPanel from './components/PerformanceDataPanel';
+import HotelMapPage from './components/HotelMapPage';
 import {
   buildCompetitorBenchmark,
   buildHotelBenchmarkComparison,
@@ -72,7 +73,7 @@ const NAV_GROUPS = [
     id: 'analysis',
     label: 'Phân tích kinh doanh',
     icon: Activity,
-    paths: ['/prices', '/revenue', '/performance', '/hotels', '/competitors', '/favorites', '/superset'],
+    paths: ['/prices', '/revenue', '/performance', '/hotels', '/competitors', '/favorites', '/superset', '/map'],
     items: [
       { label: 'Phân tích giá phòng', path: '/prices', icon: TrendingUp },
       { label: 'Phân tích doanh thu', path: '/revenue', icon: FileBarChart2 },
@@ -81,6 +82,7 @@ const NAV_GROUPS = [
       { label: 'Khách sạn yêu thích', path: '/favorites', icon: Heart, userOnly: true },
       { label: 'So sánh khách sạn', path: '/competitors', icon: Activity },
       { label: 'Superset BI (Nhúng)', path: '/superset', icon: LayoutDashboard },
+      { label: 'Bản đồ khách sạn', path: '/map', icon: MapPin },
     ],
   },
   {
@@ -314,6 +316,7 @@ function App() {
                 <Route path="/hotels/:hotelId" element={<HotelDetail />} />
                 <Route path="/competitors" element={<CompetitorAnalysis notify={notify} />} />
                 <Route path="/superset" element={<SupersetBiPage />} />
+                <Route path="/map" element={<HotelMapPage />} />
                 <Route path="/insights" element={<InsightWorkbench role={role} />} />
                 <Route path="/reports" element={role === 'admin' ? <Reports notify={notify} /> : <AccessDenied />} />
                 <Route path="/data" element={role === 'admin' ? <DataManagement notify={notify} /> : <AccessDenied />} />

@@ -103,3 +103,11 @@ Suite
 VND 4.000.000`);
   assert.deepEqual(rows.map((r) => [r.roomType, r.price]), [['Phòng Deluxe', 2029950], ['Suite', 4000000]]);
 });
+
+test('dòng "Chúng tôi còn 6 phòng" không thay tên phòng; tên phòng chuẩn hóa Unicode', () => {
+  const { rows } = extractPricesFromText(`${'Suite Junior Có Ban Công'.normalize('NFD')}
+ Chúng tôi còn 6 phòng
+VND 9.950.000
+VND 8.955.000 Giá gốc VND 9.950.000 Giá hiện tại VND 8.955.000`);
+  assert.deepEqual(rows.map((r) => [r.roomType, r.price]), [['Suite Junior Có Ban Công', 8955000]]);
+});
