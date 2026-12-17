@@ -23,6 +23,7 @@ class ETLPipelineRunner:
         inserted_count = 0
         deduplicated_count = 0
         failed_count = 0
+        inserted_ids = []
         touched_accounts = set()
 
         with get_db_session() as db:
@@ -116,7 +117,7 @@ class ETLPipelineRunner:
                         deduplicated_count += 1
                         continue
 
-                    db.execute(
+                    inserted_row = db.execute(
                         text("""
                             INSERT INTO fact_transactions (
                                 user_id, date_id, category_id, account_id, merchant_id, amount,
@@ -137,6 +138,7 @@ class ETLPipelineRunner:
                                 :transaction_type, :transaction_message, :transaction_status,
                                 :source_type, :created_at
                             )
+                            RETURNING transaction_id
                         """),
                         {
                             "uid": effective_uid,
@@ -166,7 +168,9 @@ class ETLPipelineRunner:
                             "source_type": dto.source_type,
                             "created_at": vn_dt,
                         },
-                    )
+                    ).first()
+                    if inserted_row:
+                        inserted_ids.append(int(inserted_row[0]))
                     inserted_count += 1
                     touched_accounts.add((effective_uid, account_id))
                 except Exception as exc:
@@ -216,5 +220,6 @@ class ETLPipelineRunner:
             "failed": failed_count,
             "duration_seconds": duration,
             "data_quality_passed": dq_report["all_passed"],
+            "inserted_ids": inserted_ids,
             "balance_updates": balance_updates,
         }
