@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import text
 
 from ai_service.forecasting import BurnRateAnalyzer
+from ai_service.planning import GoalsPlanningEngine, enrich_goal_projection
 from api.config import settings
 from api.dependencies import get_db_session
 
@@ -315,6 +316,73 @@ class GeminiFinanceChatAgent:
                 captured.append({"title": f"Kết quả tra cứu giao dịch ({len(rows)} bản ghi)", "rows": rows})
             return {"count": len(rows), "transactions": rows}
 
+        def get_budget_progress_and_savings_goals(year: int = 0, month: int = 0) -> dict:
+            """
+            Kiểm tra tiến độ ngân sách tháng theo từng danh mục (An toàn / Sắp chạm trần / Vượt ngân sách)
+            và tiến độ các mục tiêu tiết kiệm của người dùng kèm dự báo số tháng cán đích.
+            Args:
+                year: Năm cần xem ngân sách (truyền 0 để lấy tháng có dữ liệu gần nhất).
+                month: Tháng cần xem ngân sách (1-12, truyền 0 để lấy tháng gần nhất).
+            """
+            used.append(f"get_budget_progress_and_savings_goals(year={year}, month={month})")
+            with get_db_session() as db:
+                budget_data = GoalsPlanningEngine.compute_monthly_budget_progress(
+                    db=db,
+                    user_id=uid,
+                    year=year if year > 0 else None,
+                    month=month if month > 0 else None,
+                )
+                pace = GoalsPlanningEngine.compute_user_avg_monthly_savings(db=db, user_id=uid, lookback_months=3)
+                goal_rows = db.execute(
+                    text("""
+                        SELECT goal_id, goal_name, target_amount::FLOAT AS target_amount,
+                               current_amount::FLOAT AS current_amount, target_date::TEXT AS target_date, status
+                        FROM savings_goals
+                        WHERE user_id = :uid
+                        ORDER BY goal_id DESC
+                    """),
+                    {"uid": uid},
+                ).mappings().all()
+
+            goals = [
+                enrich_goal_projection(dict(g), avg_monthly_savings=float(pace["avg_monthly_net_savings"]))
+                for g in goal_rows
+            ]
+            if goals:
+                captured.append(
+                    {
+                        "title": f"Tiến độ mục tiêu tiết kiệm ({len(goals)} mục tiêu)",
+                        "rows": [
+                            {
+                                "goal_name": g["goal_name"],
+                                "saved_vnd": g["current_amount"],
+                                "target_vnd": g["target_amount"],
+                                "progress_pct": g["progress_pct"],
+                                "remaining_vnd": g["remaining_amount"],
+                                "status": g["status"],
+                            }
+                            for g in goals
+                        ],
+                    }
+                )
+            return {
+                "budget_period": budget_data["period"],
+                "budget_summary": budget_data["summary"],
+                "budget_categories": [
+                    {
+                        "category_name": c["category_name"],
+                        "spent_vnd": c["spent_amount"],
+                        "monthly_budget_vnd": c["monthly_budget"],
+                        "utilization_pct": c["utilization_pct"],
+                        "status": c["status"],
+                    }
+                    for c in budget_data["categories"]
+                    if c["monthly_budget"] > 0 or c["spent_amount"] > 0
+                ],
+                "savings_pace": pace,
+                "savings_goals": goals,
+            }
+
         return [
             get_top_recipients,
             get_top_senders,
@@ -323,6 +391,7 @@ class GeminiFinanceChatAgent:
             get_burn_rate_and_forecast,
             get_anomalies,
             search_transactions,
+            get_budget_progress_and_savings_goals,
         ]
 
     def ask(self, question: str, session_id: str = "default") -> Dict[str, Any]:
