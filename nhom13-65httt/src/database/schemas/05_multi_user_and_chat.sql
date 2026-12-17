@@ -73,3 +73,25 @@ CREATE INDEX IF NOT EXISTS idx_fact_user_account_amount_created
     ON fact_transactions(user_id, account_id, (ABS(amount)), created_at);
 CREATE INDEX IF NOT EXISTS idx_forecast_user_date ON ai_spending_forecast(user_id, forecast_date);
 CREATE INDEX IF NOT EXISTS idx_chat_user_created ON chat_messages(user_id, created_at DESC);
+
+-- 6. BẢNG QUY TẮC HỌC TỪ NGƯỜI DÙNG (HUMAN-IN-THE-LOOP / PERSONAL RULE ENGINE)
+CREATE TABLE IF NOT EXISTS user_category_rules (
+    rule_id BIGSERIAL PRIMARY KEY,
+    user_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    match_field VARCHAR(30) NOT NULL CHECK (match_field IN ('COUNTERPARTY', 'DESCRIPTION', 'ANY')),
+    match_pattern VARCHAR(200) NOT NULL,
+    normalized_pattern VARCHAR(200) NOT NULL,
+    direction VARCHAR(10) CHECK (direction IN ('INCOME', 'EXPENSE', 'TRANSFER')),
+    category_id INT NOT NULL REFERENCES dim_category(category_id) ON DELETE CASCADE,
+    priority INT NOT NULL DEFAULT 100,
+    hit_count INT NOT NULL DEFAULT 0,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_user_category_rules_key
+    ON user_category_rules (user_id, match_field, normalized_pattern, COALESCE(direction, 'ALL'));
+
+CREATE INDEX IF NOT EXISTS idx_user_category_rules_lookup
+    ON user_category_rules (user_id, is_active, priority DESC);
