@@ -9,6 +9,7 @@ import DashboardPage from './pages/DashboardPage'
 import DataSourcesPage from './pages/DataSourcesPage'
 import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
+import SavingsGoalsPage from './pages/SavingsGoalsPage'
 
 function ProtectedRoute({ children }) {
   const { token, loading } = useAuth()
@@ -42,6 +43,7 @@ export default function App() {
       >
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/cashflow" element={<CashflowDetailPage />} />
+        <Route path="/goals" element={<SavingsGoalsPage />} />
         <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/chat" element={<ChatAIPage />} />
         <Route path="/data-sources" element={<DataSourcesPage />} />
