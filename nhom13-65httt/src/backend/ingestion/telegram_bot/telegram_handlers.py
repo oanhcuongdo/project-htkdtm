@@ -24,12 +24,14 @@ ResponseFormatter = Callable[[dict[str, Any], int], str]
 UpdateHandler = Callable[[Any, Any], Awaitable[None]]
 
 
-def create_start_handler(allowed_chat_id: int) -> UpdateHandler:
+def create_start_handler(allowed_chat_id: int, allowed_user_id: int) -> UpdateHandler:
     async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         message = update.effective_message
         if (
             update.effective_chat
             and update.effective_chat.id == allowed_chat_id
+            and update.effective_user
+            and update.effective_user.id == allowed_user_id
             and message
         ):
             await message.reply_text(
@@ -41,6 +43,7 @@ def create_start_handler(allowed_chat_id: int) -> UpdateHandler:
 
 def create_photo_handler(
     allowed_chat_id: int,
+    allowed_user_id: int,
     process_image: ImageProcessor,
     format_response: ResponseFormatter,
 ) -> UpdateHandler:
@@ -48,7 +51,12 @@ def create_photo_handler(
     from telegram.ext import ContextTypes
 
     async def photo_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-        if not update.effective_chat or update.effective_chat.id != allowed_chat_id:
+        if (
+            not update.effective_chat
+            or update.effective_chat.id != allowed_chat_id
+            or not update.effective_user
+            or update.effective_user.id != allowed_user_id
+        ):
             return
 
         message = update.effective_message

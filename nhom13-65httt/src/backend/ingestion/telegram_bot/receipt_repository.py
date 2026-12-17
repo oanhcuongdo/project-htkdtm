@@ -1,4 +1,5 @@
-from typing import Optional
+from datetime import datetime
+from typing import Optional, Tuple
 
 from sqlalchemy import text
 
@@ -22,6 +23,7 @@ class ReceiptStagingRepository:
                     INSERT INTO stg_raw_receipts (
                         telegram_file_id, telegram_chat_id, image_url, ocr_raw_text,
                         extracted_amount, extracted_date, extracted_merchant, parsed_status,
+                        etl_status,
                         extracted_reference_code, extracted_sender_account_number,
                         extracted_receiver_account_number, extracted_unassigned_account_number,
                         extracted_sender_bank_name, extracted_receiver_bank_name,
@@ -29,7 +31,7 @@ class ReceiptStagingRepository:
                         extracted_transaction_message, extracted_transaction_status
                     ) VALUES (
                         :file_id, :chat_id, :image_url, :ocr_text,
-                        :amount, :tx_time, :merchant, :status, :reference_code,
+                        :amount, :tx_time, :merchant, :status, :etl_status, :reference_code,
                         :sender_account, :receiver_account, :unassigned_account,
                         :sender_bank, :receiver_bank, :unassigned_bank,
                         :transaction_type, :transaction_message, :transaction_status
@@ -46,6 +48,7 @@ class ReceiptStagingRepository:
                     "tx_time": transaction.transaction_time if transaction else None,
                     "merchant": transaction.counterparty_name if transaction else None,
                     "status": "PARSED" if transaction else "FAILED",
+                    "etl_status": "PENDING" if transaction else "NOT_APPLICABLE",
                     "reference_code": transaction.reference_code if transaction else None,
                     "sender_account": transaction.sender_account_number if transaction else None,
                     "receiver_account": transaction.receiver_account_number if transaction else None,
@@ -62,3 +65,48 @@ class ReceiptStagingRepository:
                 },
             ).first()
         return bool(inserted)
+
+    @staticmethod
+    def claim_for_etl(file_id: str) -> Tuple[bool, Optional[datetime]]:
+        with get_db_session() as db:
+            claimed = db.execute(
+                text("""
+                    UPDATE stg_raw_receipts
+                    SET etl_status = 'PROCESSING',
+                        etl_started_at = CURRENT_TIMESTAMP
+                    WHERE telegram_file_id = :file_id
+                      AND (
+                          etl_status IN ('PENDING', 'FAILED')
+                          OR (
+                              etl_status = 'PROCESSING'
+                              AND (
+                                  etl_started_at IS NULL
+                                  OR etl_started_at < CURRENT_TIMESTAMP - INTERVAL '15 minutes'
+                              )
+                          )
+                      )
+                    RETURNING extracted_date
+                """),
+                {"file_id": file_id},
+            ).first()
+        if not claimed:
+            return False, None
+        return True, claimed[0]
+
+    @staticmethod
+    def update_etl_status(file_id: str, etl_status: str) -> None:
+        allowed_statuses = {"PROCESSED", "FAILED", "RECEIPT_FAILED"}
+        if etl_status not in allowed_statuses:
+            raise ValueError(f"Trạng thái ETL biên lai không hợp lệ: {etl_status}")
+        with get_db_session() as db:
+            result = db.execute(
+                text("""
+                    UPDATE stg_raw_receipts
+                    SET etl_status = :etl_status,
+                        etl_started_at = NULL
+                    WHERE telegram_file_id = :file_id
+                """),
+                {"file_id": file_id, "etl_status": etl_status},
+            )
+            if result.rowcount != 1:
+                raise RuntimeError(f"Không tìm thấy staging biên lai cho file_id={file_id}.")

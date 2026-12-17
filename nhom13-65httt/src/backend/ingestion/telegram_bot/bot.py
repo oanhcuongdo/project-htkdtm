@@ -23,6 +23,18 @@ class FinanceTelegramBot:
             self.allowed_chat_id = int(chat_id) if chat_id else None
         except ValueError as exc:
             raise ValueError("TELEGRAM_CHAT_ID phải là chat ID dạng số.") from exc
+        sender_id = os.getenv("TELEGRAM_ALLOWED_USER_ID", "").strip()
+        try:
+            if sender_id:
+                self.allowed_sender_user_id = int(sender_id)
+            elif self.allowed_chat_id is not None and self.allowed_chat_id > 0:
+                self.allowed_sender_user_id = self.allowed_chat_id
+            else:
+                self.allowed_sender_user_id = None
+        except ValueError as exc:
+            raise ValueError("TELEGRAM_ALLOWED_USER_ID phải là Telegram user ID dạng số.") from exc
+        if self.allowed_sender_user_id is not None and self.allowed_sender_user_id < 1:
+            raise ValueError("TELEGRAM_ALLOWED_USER_ID phải là số nguyên dương.")
         self.user_id = int(os.getenv("TELEGRAM_USER_ID", "1"))
         if self.user_id < 1:
             raise ValueError("TELEGRAM_USER_ID phải là số nguyên dương.")
@@ -52,7 +64,13 @@ class FinanceTelegramBot:
             raise RuntimeError("Cần cấu hình TELEGRAM_BOT_TOKEN trước khi chạy bot.")
         if self.allowed_chat_id is None:
             raise RuntimeError("Cần cấu hình TELEGRAM_CHAT_ID để giới hạn người gửi được phép.")
+        if self.allowed_sender_user_id is None:
+            raise RuntimeError(
+                "Cần cấu hình TELEGRAM_ALLOWED_USER_ID khi sử dụng Telegram group."
+            )
 
+        allowed_chat_id = self.allowed_chat_id
+        allowed_sender_user_id = self.allowed_sender_user_id
         from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters
 
         app = (
@@ -60,12 +78,18 @@ class FinanceTelegramBot:
             .token(self.token)
             .build()
         )
-        app.add_handler(CommandHandler("start", create_start_handler(self.allowed_chat_id)))
+        app.add_handler(
+            CommandHandler(
+                "start",
+                create_start_handler(allowed_chat_id, allowed_sender_user_id),
+            )
+        )
         app.add_handler(
             MessageHandler(
                 filters.PHOTO | filters.Document.IMAGE,
                 create_photo_handler(
-                    self.allowed_chat_id,
+                    allowed_chat_id,
+                    allowed_sender_user_id,
                     self.handle_receipt_image,
                     self.format_receipt_response,
                 ),

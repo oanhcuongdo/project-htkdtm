@@ -31,20 +31,29 @@ class TelegramReceiptProcessor:
             ocr_text=ocr_text,
             transaction=transaction,
         )
-        if not inserted:
-            return {
-                "status": "duplicate",
-                "message": "Ảnh này đã được tiếp nhận trước đó; không nạp lại giao dịch.",
-            }
-
         if not transaction:
+            if not inserted:
+                return {
+                    "status": "duplicate",
+                    "message": "Ảnh này đã được tiếp nhận trước đó; không nạp lại giao dịch.",
+                }
             return {
                 "status": "failed",
                 "message": "Không nhận diện được số tiền hoặc ngày giao dịch hợp lệ từ ảnh biên lai.",
             }
 
+        claimed, staged_time = ReceiptStagingRepository.claim_for_etl(file_id)
+        if not claimed:
+            return {
+                "status": "duplicate",
+                "message": "Ảnh này đang được xử lý hoặc đã được nạp trước đó; không nạp lại giao dịch.",
+            }
+        if staged_time:
+            transaction.transaction_time = staged_time
+
         transaction_status = transaction.raw_metadata.get("transaction_status", "UNKNOWN")
         if transaction_status == "FAILED":
+            ReceiptStagingRepository.update_etl_status(file_id, "RECEIPT_FAILED")
             return self._build_result(
                 transaction,
                 {
@@ -53,7 +62,16 @@ class TelegramReceiptProcessor:
                 },
             )
 
-        summary = self._run_etl(transaction)
+        try:
+            summary = self._run_etl(transaction)
+        except Exception:
+            ReceiptStagingRepository.update_etl_status(file_id, "FAILED")
+            raise
+
+        if summary["failed"] or not (summary["inserted"] or summary["deduplicated"]):
+            ReceiptStagingRepository.update_etl_status(file_id, "FAILED")
+        else:
+            ReceiptStagingRepository.update_etl_status(file_id, "PROCESSED")
         return self._build_result(transaction, summary)
 
     def _run_etl(self, transaction: RawTransactionDTO) -> dict[str, Any]:
