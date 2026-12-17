@@ -1,0 +1,2789 @@
+{
+  "metadata": {
+    "title": "Ho Chi Minh City accommodation register",
+    "source": "Department of Tourism, Ho Chi Minh City",
+    "source_catalog_url": "https://opendata.hochiminhcity.gov.vn/dataset/d%E1%BB%AF-li%E1%BB%87u-c%C3%A1c-c%C6%A1-s%E1%BB%9F-l%C6%B0u-tr%C3%BA-du-l%E1%BB%8Bch/resource/af3bd2c3-819f-49f5-8f79-3e62a2a9ae13",
+    "source_file_url": "https://opendata.hochiminhcity.gov.vn/sites/default/files/CoSoLuuTruDuLich.xlsx",
+    "source_updated_at": "2025-04-22",
+    "retrieved_at": "2026-12-06T23:37:31+07:00",
+    "license": "CC0: Public Domain (as listed in the OpenScience.vn catalog)",
+    "license_url": "https://openscience.vn/cc0-public-domain-1",
+    "record_count": 308,
+    "unique_names_exact_case_insensitive": 293,
+    "limitations": "Contains establishment name, parent business, description, provider, original submission date, update frequency, and note only. Does not include address, star rating, room types, room prices, availability, revenue, ADR, occupancy, or RevPAR."
+  },
+  "records": [
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN  TIẾN AN",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI KHÁCH SẠN TIẾN AN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THIÊN NGÂN",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN THIÊN NGÂN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐÔNG DU",
+      "trucThuoc": "CÔNG TY TNHH MTV THƯƠNG MẠI KHÁCH SẠN ĐÔNG DU",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN SAO MAY MẮN",
+      "trucThuoc": "CÔNG TY TNHH DỊCH VỤ THƯƠNG MẠI KHÁCH SẠN SAO MAY MẮN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN GEMINI SAIGON",
+      "trucThuoc": "HỘ KINH DOANH GEMINI SAIGON",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN TD HOTEL",
+      "trucThuoc": "CÔNG TY TNHH TD HOTEL",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN LUCKYSTAR",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ KHÁCH SẠN LUCKY STAR",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THÁI BÌNH",
+      "trucThuoc": "CHI NHÁNH CÔNG TY TNHH XÂY DỰNG KINH DOANH NHÀ VÀ KHÁCH SẠN THÁI BÌNH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "SILVERLAND YEN ",
+      "trucThuoc": "Công ty TNHH Một Thành viên Khách sạn Silverland Yen",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀNG SA",
+      "trucThuoc": "CÔNG TY TNHH MTV THƯƠNG MẠI DỊCH VỤ KHÁCH SẠN HOÀNG SA",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HỒNG GIAO",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN HỒNG GIAO",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN TRIỀU HÂN",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN NHÀ HÀNG & KHÁCH SẠN TRIỀU HÂN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐÔNG HỒ",
+      "trucThuoc": "CÔNG TY TNHH KS DV ĐÔNG HỒ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NGÂN HÀ",
+      "trucThuoc": "KHÁCH SẠN NGÂN HÀ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN LỆ ÁI",
+      "trucThuoc": "CÔNG TY TNHH LỆ ÁI",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN TẢN ĐÀ 3",
+      "trucThuoc": "CÔNG TY CP KHÁCH SẠN CHỢ LỚN - KS TẢN ĐÀ 3",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NHƯ PHƯỢNG",
+      "trucThuoc": "CHI NHÁNH DOANH NGHIỆP TƯ NHÂN THANH VÂN-KS NHƯ PHƯỢNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN TUẤN LONG",
+      "trucThuoc": "CHI NHÁNH DOANH NGHIỆP TƯ NHÂN MAY - THIÊU TUẤN LONG - KHÁCH SẠN TUẤN LONG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀNG ANH",
+      "trucThuoc": "CHI NHÁNH DOANH NGHIỆP TƯ NHÂN MY-THÊU TUẤN LONG-KHÁCH SẠN HOÀNG ANH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN LÊ TRÚC",
+      "trucThuoc": "CÔNG TY TNHH DỊCH VỤ KHÁCH SẠN LÊ TRÚC",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ANH THƯ",
+      "trucThuoc": "CÔNG TY TNHH MTV TM DV KHÁCH SẠN ANH THƯ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐẠI HOÀNG GIA",
+      "trucThuoc": "CÔNG TY CỔ PHẦN DU LỊCH KHÁCH SẠN ĐẠI HOÀNG GIA",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN MAYVILL",
+      "trucThuoc": "CÔNG TY TNHH MTV THƯƠNG MẠI KHÁCH SẠN MAYVIL",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NGÂN GIANG",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ ĐẦU TƯ NGÂN GIANG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NGỌC LOAN",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN ĐẦU TƯ KHÁCH SẠN NGỌC LOAN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN LÊ HOÀNG ĐẠT",
+      "trucThuoc": "CHI NHÁNH CÔNG TY TNHH MỌT THÀNH VIÊN LÊ HOÀNG ĐẠT",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PHÁT ĐẠT LỢI",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN PHÁT ĐẠT LỢI",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PHÚ ĐẠT",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI KHÁNH THIỆN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN MY VY",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN MY VY",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HUY LỘC",
+      "trucThuoc": "CHI NHÁNH 2 CÔNG TY TNHH NHÀ HÁNG KHÁCH SẠN ĐỊA ỐC ĐA LỘC",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN BẢO TRÂN 2",
+      "trucThuoc": "CÔNG TY TNHH MTV DL KS BẢO TRÂN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NGỌC CHÂU",
+      "trucThuoc": "CÔNG TY TNHH ĐẦU TƯ KHÁCH SẠN NGỌC CHÂU",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN DONA",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN DO NA",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN SEN VÀNG",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN NHÀ HÀNG KHÁCH SẠN SEN VÀNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN LINH GIANG",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN LINH GIANG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN MINH PHỤNG",
+      "trucThuoc": "CÔNG TY CỔ PHẦN PHÚ THẠNH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "ĐẠI PHÚ",
+      "trucThuoc": "CÔNG TY TNHH XD TM KS ĐẠI PHÚ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "QUỲNH HOA",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN QUỲNH HOA",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN KIM ANH",
+      "trucThuoc": "CÔNG TY TNHH SX TM DV DƯƠNG ANH MINH - KS KIM ANH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PHỤNG HOÀNG",
+      "trucThuoc": "CÔNG TY TNHH MTV DỊCH VỤ KHÁCH SẠN PHỤNG HOÀNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THANH VÂN",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN THANH VÂN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐÔNG ĐÔ",
+      "trucThuoc": "CÔNG TY TNHH ĐẦU DƯ DỊCH VỤ KHÁCH SẠN ĐÔNG ĐÔ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐẠI LẠC",
+      "trucThuoc": "CÔNG TY TNHH ĐẠI LẠC",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐẠI HỒNG",
+      "trucThuoc": "CÔNG TY TNHH DỊCH VỤ ĐẠI HỒNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PHÚC THỊNH",
+      "trucThuoc": "CÔNG TY TNHH XÂY DỰNG DU LỊCH THƯƠNG MẠI PHÚC THỊNH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "HÙNG ANH",
+      "trucThuoc": "CÔNG TY TNHH DỊCH VỤ & KHÁCH SẠN HÙNG ANH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "HUYỀN TRANG",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN HUYỀN TRANG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN KỲ UYÊN",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN KỲ UYÊN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PHÚ HƯNG",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN PHÚ HƯNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PHƯƠNG THANH",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN ĐẦU TƯ KHÁCH SẠN PHƯƠNG THANH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THÀNH VINH",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ DU LỊCH KHÁCH SẠN THÀNH VINH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HỒNG TƯƠI",
+      "trucThuoc": "HỒNG TƯƠI",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "SONG PHƯƠNG",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN SONG PHƯƠNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN MINH THI",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN MINH THY",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "MEKONG HOTEL",
+      "trucThuoc": "Cty TNHH MEKONG LAND SERVICES",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THÁI ĐẠT",
+      "trucThuoc": "DNTN Thái Đạt",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀNG OANH",
+      "trucThuoc": "Công ty TNHH MTV khách sạn Hoàng Oanh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN SAO ĐÊM",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN SAO ĐÊM",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN MINH NHƯ",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN DỊCH VỤ KHÁCH SẠN MINH NHƯ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN CHÂU THIÊN TỬ",
+      "trucThuoc": "CÔNG TY TNHH THIÊN TỬ - KHÁCH SẠN CHÂU THIÊN TỬ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN AN AN",
+      "trucThuoc": "CHI NHÁNH CÔNG TY TNHH MTV XÂY DỰNG THƯƠNG MẠI DỊCH VỤ AN AN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THIÊN VŨ",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN THIÊN VŨ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THÙY DƯƠNG 2",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN CƯỜNG THỊNH - KHÁCH SẠN THÙY DƯƠNG 2",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THÙY DƯƠNG",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN DUHUS - KHÁCH SẠN THÙY DƯƠNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN YẾN HÀ",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN YẾN HÀ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NGỌC ANH",
+      "trucThuoc": "CÔNG TY TNHH NGỌC ANH HOTEL",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀNG MINH",
+      "trucThuoc": "DNTN KHÁCH SẠN HOÀNG MINH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐÔNG ĐÔ",
+      "trucThuoc": "CÔNG TY TNHH MTV DV TM ĐÔNG ĐÔ AIRPORT HOTEL",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoàng Anh Anh",
+      "trucThuoc": "CTTNHH HOÀNG ANH ANH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NGỌC ANH",
+      "trucThuoc": "CÔNG TY TNHH NGỌC ANH HOTEL",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": " KHÁCH SẠN AN AN",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN XÂY DỰNG THƯƠNG MẠI DỊCH VỤ AN AN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HƯNG HƯƠNG",
+      "trucThuoc": "DNTN KHÁCH SẠN HƯNG HƯƠNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOA ĐỆ NHẤT",
+      "trucThuoc": "CÔNG TY TNHH HOA ĐỆ NHẤT",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HÀ NGỌC",
+      "trucThuoc": "DNTN HÀ NGỌC",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HƯƠNG LAN 2",
+      "trucThuoc": "CÔNG TY TNHH MTV DỊCH VỤ KHÁCH SẠN HƯƠNG LAN - CHI NHÁNH HƯƠNG LAN 2",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN MAI HƯƠNG",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN MAI HƯƠNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN BẢO ĐĂNG",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN BẢO ĐĂNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN TUẤN PHÁT",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN TUẤN PHÁT",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN KIM THUẬN PHÁT-KHÁCH SẠN SÔNG HƯƠNG",
+      "trucThuoc": "CÔNG TY TNHH MTV TM DV KIM THUẬN PHÁT - KHÁCH SẠN SÔNG HƯƠNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀNG NGUYÊN",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN HOÀNG NGUYÊN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀI HƯƠNG",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN THƯƠNG MẠI DỊCH VỤ XÂY DỰNG HOÀI THƯƠNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NGỌC OANH",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN NGỌC OANH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HỒNG NHUNG",
+      "trucThuoc": "CÔNG TY TNHH TN KHÁCH SẠN HỒNG NHUNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN AMY",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN THƯƠNG MẠI DỊCH VỤ KHÁCH SẠN AMY",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PHƯỢNG HOÀNG",
+      "trucThuoc": "CÔNG TY TNHH MTV & KHÁCH SẠN PHƯỢNG HOÀNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "ĐẶNG ĐẠI LỘC - CÁT TƯỜNG",
+      "trucThuoc": "CHI NHÁNH CÔNG TY TNHH MỘT THÀNH VIÊN THƯƠNG MẠI DỊCH VỤ ĐẶNG ĐẠI LỘC - KHÁCH SẠN CÁT TƯỜNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NAM PHÚ",
+      "trucThuoc": "CÔNG TY TRÁCH NHIỆM HỮU HẠN KHÁCH SẠN NAM PHÚ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THÀNH VINH",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI XÂY DỰNG GIAO THÔNG THÀNH VINH ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN TULIPE",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN TULIPE",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN SAO BIỂN",
+      "trucThuoc": "CÔNG TY TNHH ĐẦU TƯ PHÁT TRIỂN SAO BIỂN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NGUYÊN ĐẠT",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN NGUYÊN ĐẠT",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HY VỌNG",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN HY VỌNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN CATINA",
+      "trucThuoc": "CHI NHÁNH CÔNG TY TNHH TNT - KHÁCH SẠN CATINA",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐÌNH PHÁT",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN ĐÌNH PHÁT",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN BÌNH MINH LÊ LAI",
+      "trucThuoc": "CÔNG TY TNHH DỊCH VỤ KHÁCH SẠN BÌNH MINH LÊ LAI",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NGÂN HÀ",
+      "trucThuoc": "CHI NHÁNH CÔNG TY CỔ PHẦN DỊCH VỤ DU LỊCH BẾN THÀNH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN AZUMAYA",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN KHÁCH SẠN AZUMAYA",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN BÔNG SEN 2",
+      "trucThuoc": "CÔNG TY CỔ PHẦN BÔNG SEN - CHI NHÁNH KHÁCH SẠN BÔNG SEN 2",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "SILVERLAND MIN ",
+      "trucThuoc": "Công ty TNHH Dịch vụ Khách sạn Silverland Min",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN TÀI NGUYÊN FORTUNE II",
+      "trucThuoc": "CHI NHÁNH CÔNG TY TNHH TRƯỜNG THUẬT - NHÀ HÀNG KHÁCH SẠN TÀI NGUYÊN FORTUNE II",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "PHƯỚC LỘC THỌ 1",
+      "trucThuoc": "KHÁCH SẠN PHƯỚC LỘC THỌ 1",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "VĂN HOA",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN VĂN HOA",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PHƯỚC LỘC THỌ 2",
+      "trucThuoc": "CÔNG TY CP DỊCH VỤ DU LỊCH CHỢ LỚN KHÁCH SẠN PHƯỚC LỘC THỌ 2",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN XÊ NA",
+      "trucThuoc": "CÔNG TY TNHH TƯ VẤN - THƯƠNG MẠI - DỊCH VỤ ĐỊA ỐC - NHÀ HÀNG - KHÁCH SẠN XÊ NA",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀNG YẾN",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN THƯƠNG MẠI DỊCH VỤ KHÁCH SẠN HOÀNG YẾN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN WHITE STONE",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ HOTEL WHITE STONE",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "FELIX",
+      "trucThuoc": "CHI NHÁNH CÔNG TY CỔ PHẦN THƯƠNG MẠI QUANG LIÊM-KS FELIX",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "GOLD LION",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN GOLD LION",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN KEN 2",
+      "trucThuoc": "CÔNG TY TNHH 27/7 KHÁCH SẠN KEN 2",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khách sạn Phú Thọ",
+      "trucThuoc": "Công ty TNHH một thành viên Phú Thọ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "TÂN HẢI LONG SÁU",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN KHÁCH SẠN TÂN HẢI LONG SÁU",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "QUEEN VICTORIA",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ MINH KHÔI",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THIÊN PHÚ LOGIA",
+      "trucThuoc": "CÔNG TY TNHH MTV DV DL KS THIÊN PHÚ LOGIA",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "PACIFIC PROPERTY VN",
+      "trucThuoc": "CÔNG TY TNHH PACIFIC PROPERTY VIỆT NAM",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHU DU LỊCH BÌNH QUỚI 2",
+      "trucThuoc": "TỔNG CÔNG TY DU LỊCH SÀI GÒN TNHH MTV LÀNG DU LỊCH BÌNH QUỚI",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PHÚ AN",
+      "trucThuoc": "CHI NHÁNH 3 CÔNG TY TNHH PHÚ AN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN VENUS",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN VENUS",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀNG HÀ",
+      "trucThuoc": "CN Cty TNHH MTV Du lịch - DV và KS Phương Nam - KS Hoàng Hà",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THẦN TÌNH YÊU",
+      "trucThuoc": "CN Công ty TNHH khách sạn Thần tình yêu",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀNG LONG",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN HOÀNG LONG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN CHÂU THIÊN TỬ",
+      "trucThuoc": "Doanh nghiệp tư nhân Khách sạn Châu Thiên Tứ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀNG ANH ANH",
+      "trucThuoc": "CÔNG TY TNHH TM DV XD HOÀNG ANH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": " KHÁCH SẠN LY LY",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN LY LY",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOA LƯ",
+      "trucThuoc": "DOANH NGHIỆP TƯ NHÂN KHÁCH SẠN HOA LƯ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN MINH HOÀNG",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN VÀ DỊCH VỤ MINH HOÀNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khách sạn Hùng Miami",
+      "trucThuoc": "DNTN Nhà hàng Khách sạn Hùng Miami",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐÔNG ĐÔ",
+      "trucThuoc": "CÔNG TY TNHH MTV DV TM ĐÔNG ĐÔ ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NGỌC CHÂU",
+      "trucThuoc": "CÔNG TY CỔ PHẦN ĐẦU TƯ XÂY DỰNG THIẾT KẾ THÀNH LONG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN BẢO ĐĂNG",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN BẢO ĐĂNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN YUMI",
+      "trucThuoc": "CÔNG TY CỔ PHẦN KHÁCH SẠN YUMI",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOA VINH",
+      "trucThuoc": "CÔNG TY TNHH MTV KHÁCH SẠN HOA VINH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN VISION (AVANTI)",
+      "trucThuoc": "CÔNG TY CỔ PHẦN ĐẦU TƯ QUẢN LÝ KHÁCH SẠN VISION",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN VIỄN ĐÔNG",
+      "trucThuoc": "CHI NHÁNH CÔNG TY CỔ PHẦN DỊCH VỤ DU LỊCH BẾN THÀNH KHÁCH SẠN VIỄN ĐÔNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOMESTEAD PARKVIEW",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ SỨC SỐNG XANH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN LIBERTY SG PARKVIEW",
+      "trucThuoc": "CHI NHÁNH CÔNG TY CỔ PHẦN QUÊ HƯƠNG LIBERTY",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN M BOUTIQUE",
+      "trucThuoc": "CÔNG TY TNHH MILLENNIUM BOUTIQUE HOTEL",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN BÔNG SEN",
+      "trucThuoc": "CÔNG TY CỔ PHẦN BÔNG SEN - CHI NHÁNH KHÁCH SẠN BÔNG SEN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN GK CENTRAL",
+      "trucThuoc": "Công ty TNHH Đầu tư phát triển Gia Khang",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐẠI  NAM",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN ĐẠI NAM",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HƯƠNG SEN",
+      "trucThuoc": "ỦY BAN NHÂN DÂN THÀNH PHỐ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN RẠNG ĐÔNG",
+      "trucThuoc": "CÔNG TY CP DU LỊCH CÔNG ĐOÀN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN SEN VIỆT",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN KHÁCH SẠN SEN VIỆT",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THẮNG LỢI (VICTORY)",
+      "trucThuoc": "TỔNG CỤC HẬU CẦN - BQP",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khách sạn Êmm Hotel Sài Gòn",
+      "trucThuoc": "Chi nhánh công ty cổ phần du lịch Thiên Minh Hoà Bình",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THIÊN HỒNG",
+      "trucThuoc": " KHÁCH SẠN THIÊN HỒNG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khách sạn Đồng Khánh",
+      "trucThuoc": "Tổng Công ty Du lịch Sài Gòn - TNHH MTV",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN RIVERSIDE",
+      "trucThuoc": "CÔNG TY TNHH QUẢN LÝ NỢ VÀ KHAI THÁC TÀI SẢN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOÀNG HẢI LONG",
+      "trucThuoc": "CÔNG TY TNHH MỘT THÀNH VIÊN KHÁCH SẠN HOÀNG HẢI LONG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NHẬT HẠ 1",
+      "trucThuoc": "CHI NHÁNH 1 - CÔNG TY TNHH NHẬT HẠ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khách sạn Ngọc Lan",
+      "trucThuoc": null,
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN TTC",
+      "trucThuoc": "CHI NHÁNH CÔNG TY CỔ PHẦN DU LỊCH THANH BÌNH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN LE SÀI GÒN",
+      "trucThuoc": "CÔNG TY TNHH LE SÀI GÒN HOTEL",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THE MYST ĐỒNG KHỞI",
+      "trucThuoc": "TẬP ĐOÀN SILVERLAND HOSPITALITY",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN KIM ĐÔ",
+      "trucThuoc": "Tổng Công ty Du lịch Sài Gòn - TNHH MTV",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN OSCAR",
+      "trucThuoc": "Tổng Công ty Du lịch Sài Gòn - TNHH MTV",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN CONTINENTAL",
+      "trucThuoc": "Tổng Công ty Du lịch Sài Gòn - TNHH MTV",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN SAIGON PRINCE",
+      "trucThuoc": "Công ty TNHH Vinametric ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN EDEN SÀI GÒN",
+      "trucThuoc": "Công ty TNHH Eden Sài Gòn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HAMORNY",
+      "trucThuoc": "CÔNG TY TNHH HARMONY HOTEL",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN QUÝ PHƯƠNG BẮC",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ KHÁCH SẠN QUÝ PHƯƠNG BẮC",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "LIBERTY CENTRAL SAIGON RIVERSIDE",
+      "trucThuoc": "Chi nhánh Công ty Cổ phần Quê hương Liberty",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NORFOLK",
+      "trucThuoc": "Công ty TNHH Khách sạn Bến Thành - Norfork",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "LIBERTY CENTRAL SAIGON CENTRE",
+      "trucThuoc": "Chi nhánh Công ty Cổ phần Quê hương Liberty",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PARAGON SG",
+      "trucThuoc": "Công Ty TNHH Khách Sạn Paragon Sài Gòn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN LIBERTY CENTRAL SAIGON CITYPOINT",
+      "trucThuoc": "Chi nhánh Công ty Cổ phần Sài Gòn Quê hương",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN CENTRAL PALACE",
+      "trucThuoc": "CHI NHÁNH CÔNG TY TNHH MỘT THÀNH VIÊN DU LỊCH THƯƠNG MẠI KỲ HÒA ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN MƯỜNG THANH",
+      "trucThuoc": "CHI NHÁNH DOANH NGHIỆP TƯ NHÂN XÂY DỰNG SỐ 1 TỈNH ĐIỆN BIÊN",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PHƯƠNG BẮC",
+      "trucThuoc": "CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ KHÁCH SẠN PHƯƠNG BẮC",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Norfolk Mansion",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN BẾN THÀNH - NORFOLK",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN TÂN THÁI BÌNH (NEW PACIFIC)",
+      "trucThuoc": "CT TNHH XD - TM & DL TÂN THÁI BÌNH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NOVOTEL",
+      "trucThuoc": "Công ty TNHH MTV Khách sạn Quốc tế Thiên Phúc",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN RAMANA SÀI GÒN",
+      "trucThuoc": "Công Ty TNHH Khách Sạn Ngôi Sao Việt",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khách sạn Crystal Palace",
+      "trucThuoc": "CÔNG TY CỔ PHẦN HÒN TẰM BIỂN NHA TRANG",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN MƯỜNG THANH",
+      "trucThuoc": "KS Mường Thanh Luxury Sài Gòn - CN CTCP Tập đoàn Mường Thanh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN VISSAI SÀI GÒN",
+      "trucThuoc": "Công ty CP Sài Gòn Givral",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐỆ NHẤT",
+      "trucThuoc": "CN Tổng Công ty Du lịch Sài Gòn - TNHH MTV - Trường TCDL và KS Saigontourist",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PARK ROYAL",
+      "trucThuoc": "Công ty TNHH Garden Plaza",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HÀ ĐÔ SAIGON AIRPORT (Ibis Saigon)",
+      "trucThuoc": "KS IBIS  TẬP ĐOÀN HÀ ĐÔ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN MAI HOUSE SAIGON",
+      "trucThuoc": "CÔNG TY CỔ PHẦN MAI HOUSE HOSPTALITY VIỆT NAM",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN ĐỒNG KHỞI (GRAND HOTEL)",
+      "trucThuoc": "Tổng Công ty Du lịch Sài Gòn - TNHH MTV",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN BẾN THÀNH (REX)",
+      "trucThuoc": "Tổng Công ty Du lịch Sài Gòn - TNHH MTV",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN RENAISSANCE RIVERSIDE HOTEL SAIGON",
+      "trucThuoc": "Công ty Liên doanh khách sạn Sài Gòn Riverside",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN SHERATON",
+      "trucThuoc": "Công ty Liên doanh Đại Dương",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NEW WORLD",
+      "trucThuoc": "Công ty Liên doanh Khách sạn Saigon Inn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN CỬU LONG (MAJESTIC)",
+      "trucThuoc": "Tổng Công Ty Du Lịch Sài Gòn - Trách Nhiệm Hữu Hạn Một Thành Viên",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN SOFITEL PLAZA",
+      "trucThuoc": "Công ty CP Quốc tế Diplomat",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN INTERCONTINENTAL SAIGON",
+      "trucThuoc": "Công ty TNHH Sài Gòn Boulevard Complex",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN LOTTE LEGEND",
+      "trucThuoc": "Công ty Liên doanh Hải Thành Kotobuki",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PULLMAN SAIGON CENTRE",
+      "trucThuoc": "Công ty TNHH MTV Khách sạn Quốc tế Bình Minh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN PARK HYATT",
+      "trucThuoc": "Công ty TNHH Khách sạn Grand Imperial Saigon",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN CARAVELLE",
+      "trucThuoc": "Công ty Liên doanh HH Khách sạn Chains Caravelle",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN NIKKO SAIGON",
+      "trucThuoc": "Công ty TNHH Fei-Yueh Việt Nam",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN THE REVERIE SAIGON",
+      "trucThuoc": "Công ty CP Đầu tư Time Square Việt Nam",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "LE MERIDIEN SAIGON",
+      "trucThuoc": "CN CT Cp Royal Canary - Khách sạn LM SaiGon",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN LA VELA SG",
+      "trucThuoc": "Công ty cổ phần Đầu tư – Kinh doanh Nhà ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOTEL DES ARTS SAIGON",
+      "trucThuoc": "Công ty Cổ Phần Quốc Tế Diplomat",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "EQUATORIAL TP HỒ CHÍ MINH",
+      "trucThuoc": "CÔNG TY TNHH PLANERGO",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "THƯƠNG MẠI AN ĐÔNG\n(WINDSOR PLAZA HOTEL)",
+      "trucThuoc": "Công ty Cổ phần Đầu tư An Đông",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khách sạn Vinpearl Landmark 81 Autograph Collection",
+      "trucThuoc": "Chi nhánh Thành phố Hồ Chí Minh - Công ty Cổ phần Vinpearl",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN EASTIN GRAND SÀI GÒN",
+      "trucThuoc": "CÔNG TY TNHH KHÁCH SẠN VÀ VĂN PHÒNG LÀM VIỆC A-IVY",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "TÂN SƠN NHẤT SÀI GÒN",
+      "trucThuoc": "Chi nhánh Công ty TNHH MTV sản xuất nhập khẩu Tây Nam - Khách sạn Tân Sơn Nhất",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "KHÁCH SẠN HOLIDAY INN",
+      "trucThuoc": "CÔNG TY CỔ PHẦN THƯƠNG MẠI THÙY DƯƠNG - ĐỨC BÌNH",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "CĂN HỘ SHERWOOD RESIDENCE",
+      "trucThuoc": "CN CT CP Tập đoàn Đầu tư Vạn Thịnh Phát",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "White Lion",
+      "trucThuoc": "Công ty TNHH DV DL Khách sạn White Lion",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "A25",
+      "trucThuoc": "Công ty CP A25 Sài Gòn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoàng Vinh",
+      "trucThuoc": "Công ty TNHH DV KS Hoàng Vinh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Lavis 18 residence",
+      "trucThuoc": "Công ty CP phát triển BĐS Việt Bác",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Ga Sài Gòn",
+      "trucThuoc": "CN Công ty Cp Sài Gòn Hỏa Xa - Khách sạn Ga Sài Gòn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Tuấn Hưng",
+      "trucThuoc": "Công ty TNHH Khách sạn Tuấn Hưng",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Đông Sen",
+      "trucThuoc": "Chi nhánh Công ty TNHH Đầu tư Đông Sen",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Đông Sen 2",
+      "trucThuoc": "Công ty TNHH Đầu tư Đông Sen",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Căn hộ khách sạn Luxel Apt",
+      "trucThuoc": "Công ty TNHH Luxel Apt",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Thiên Phát",
+      "trucThuoc": "Công ty TNHH TM DV hotel Thiên Phát",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khách sạn Amura",
+      "trucThuoc": "Công ty TNHH DV Khách sạn Amura ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Park Hill",
+      "trucThuoc": "Công ty TNHH Khách sạn Park Hill",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoàng Triều",
+      "trucThuoc": "Công ty TNHH DV Khách sạn Hoàng Triều",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Quang Huy",
+      "trucThuoc": "Công ty TNHH Khách sạn Quang Huy",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Minh Nguyệt",
+      "trucThuoc": "Công ty TNHH MTV Khách sạn Minh Nguyệt",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khải Lộc Minh",
+      "trucThuoc": "Công ty TNHH khách sạn Khải Lộc Minh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Lotus Saigon",
+      "trucThuoc": "Công ty TNHH Thương mại Vũ Tân",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Eros 2",
+      "trucThuoc": "Công ty TNHH Khách sạn Eros 2",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Vườn Tao Đàn",
+      "trucThuoc": "Công ty TNHH Vườn Tao Đàn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoàng Lâm 1",
+      "trucThuoc": "Hộ kinh doanh Khách sạn Hoàng Lâm 1",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Kim Thịnh Phát",
+      "trucThuoc": "Chi nhánh công ty CP TM DV Nhân Ái",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Ngân Vũ",
+      "trucThuoc": "DNTN Ngân Vũ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Đồng Khánh",
+      "trucThuoc": "Tổng Công ty Du lịch Saigon - TNHH MTV",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoàng Gia",
+      "trucThuoc": "Công ty TNHH kinh doanh khách sạn Hoàng Gia",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoa Lan",
+      "trucThuoc": "Công ty TNHH DV KS Hoa Lan",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Ngọc Anh",
+      "trucThuoc": "Hộ kinh doanh Khách sạn \nNgọc Anh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Bình An",
+      "trucThuoc": "Chi nhánh Công ty TNHH Đầu tư XD TM Chiến Thắng - Khách sạn Bình An",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Good For You",
+      "trucThuoc": "Chi nhánh Công ty TNHH Đầu tư XD TM Chiến Thắng - Khách sạn Good For You",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Tân Hà Nam",
+      "trucThuoc": "Công ty TNHH Tân Hà Nam",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Glenwood City resort",
+      "trucThuoc": "Công ty CP Glenwood Horeca",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Good For You 1",
+      "trucThuoc": "Chi nhánh Công ty TNHH Đầu tư XD TM Chiến Thắng - Khách sạn Good For You 1",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Nguyễn Anh",
+      "trucThuoc": "Công ty TNHH TMDV Khách sạn Nguyễn Anh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Huyền Thoại",
+      "trucThuoc": "Công ty TNHH Khách sạn Huyền Thoại",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "A-in Glamour",
+      "trucThuoc": "Công TNHH A-In Plus",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Thanh Hiền",
+      "trucThuoc": "Công ty TNHH MTV Nhà hàng Khách sạn Thanh Hiền",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Chi nhánh công ty TNHH MTV Hồng Thu Củ Chi",
+      "trucThuoc": "Chi nhánh công ty TNHH MTV Hồng Thu Củ Chi",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Công ty TNHH MTV Hồng Thu Củ Chi",
+      "trucThuoc": "Công ty TNHH MTV \nHồng Thu Củ Chi",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Calista Sài Gòn",
+      "trucThuoc": "CN Công ty CP Vận tải và TM Xuân Trường Hai tại Tp.HCM",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Wink",
+      "trucThuoc": "Công ty CP Đầu tư Phát triển Phúc Điền",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoàng Anh Star",
+      "trucThuoc": "DNTN Khách sạn Hoàng Anh Star",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Atana",
+      "trucThuoc": "Công ty TNHH MTV DV Khách sạn Atana",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Thanh An",
+      "trucThuoc": "Chi nhánh Công ty TNHH Đầu tư XD TM Chiến Thắng - Khách sạn Thanh An",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Thảo Thy",
+      "trucThuoc": "Công ty TNHH Kinh doanh Khách sạn Thảo Thy",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Sanouva",
+      "trucThuoc": "Công ty Cổ phần Viên mãn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "The One ",
+      "trucThuoc": "Công ty TNHH Khách sạn  Thiên Nhân",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "A EM ",
+      "trucThuoc": "Công ty TNHH  MTV A Em",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "A EM ",
+      "trucThuoc": "Chi nhánh Công ty TNHH MTV A & Em Corner hotel",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Bon Ami",
+      "trucThuoc": "Công ty TNHH TM - DV Thiên Xuân",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "A25",
+      "trucThuoc": "Công ty CP Tập đoàn \nKhách sạn A25 TP.HCM",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Palago MC",
+      "trucThuoc": "Công ty TNHH Khách sạn Lafelix",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Meraki",
+      "trucThuoc": "Công ty TNHH MTV \nKhách sạn Meraki",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Lotus Central",
+      "trucThuoc": "Công ty TNHH MTV Khách sạn Nhà hàng Lotus Central",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Vân Anh Luxury",
+      "trucThuoc": "Công ty TNHH Khách sạn Vân Anh Luxury",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Meander Sài Gòn",
+      "trucThuoc": "Công ty TNHH Meander Sài Gòn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "A - In Hotel Del Luna",
+      "trucThuoc": "Công ty TNHH Dịch vụ Choi Life",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "A-In Delluna",
+      "trucThuoc": "Chi nhánh Công ty TNHH Dịch vụ Khách sạn Cùng với Chúng tôi",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "NTA Serviced Apartments",
+      "trucThuoc": "Công ty TNHH MTV \nBài Thơ Hạ Long ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "A25",
+      "trucThuoc": "Công ty CP A25 Sài Gòn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Chi nhánh số 2 - Khách sạn A25",
+      "trucThuoc": "Công ty TNHH Khách sạn A25",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Vilion",
+      "trucThuoc": "Công ty TNHH Khách sạn Vilion",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Nhà nghỉ Tân Thái Dương",
+      "trucThuoc": "Nhà nghỉ Tân Thái Dương",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Nhà nghỉ Thái Dương",
+      "trucThuoc": "Nhà nghỉ Thái Dương",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Mangrove",
+      "trucThuoc": "Nhà nghỉ Mangrove",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Thiên Toàn Phúc",
+      "trucThuoc": "Công ty TNHH TM Khách sạn Thiên Toàn Phúc",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Bình Phương",
+      "trucThuoc": "Hộ kinh doanh Hotel Bình Phương",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khánh Hà",
+      "trucThuoc": "Công ty TNHH DV Phát triển Khánh Hà",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Bông sen",
+      "trucThuoc": "Công ty TNHH TM DV DL Khách sạn Bông Sen",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Adachi",
+      "trucThuoc": "DNTN Khách sạn Adachi",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Bamboo Sài Gòn",
+      "trucThuoc": "Công ty CP Khách sạn Bamboo Sài Gòn - Chi nhánh Sư Vạn Hạnh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Thái Sơn",
+      "trucThuoc": "Hộ kinh doanh khách sạn Thái Sơn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Bonita Grand THT",
+      "trucThuoc": "Công ty TNHH DV Khách sạn Bonita Grand THT",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoàng Oanh",
+      "trucThuoc": "Công ty TNHH DV Khách sạn Hoàng Oanh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Mỹ Hưng",
+      "trucThuoc": "DNTN Khách sạn Mỹ Hưng",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Phòng Cho thuê Hồng Ngọc 1",
+      "trucThuoc": "Hộ kinh doanh nhà nghỉ Hồng Ngọc 1",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Thiên Xuân",
+      "trucThuoc": "Cty TNHH TM - DV Thiên Xuân",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Triple E Hotel",
+      "trucThuoc": "Địa điểm kinh doanh - Công ty CP Saigonese",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "A25",
+      "trucThuoc": "Địa điểm kinh doanh - Công ty TNHH Khách sạn A25 - Khách sạn A25 255 - 257 Lê Thánh Tôn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Khách sạn Boss Palace",
+      "trucThuoc": "Công ty TNHH TM và DV Khách sạn Nhựt Quang Boss Palace",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Thạnh Phát",
+      "trucThuoc": "DNTN DV khách sạn Thanh Phat",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Quỳnh Anh",
+      "trucThuoc": "Công ty TNHH MTV Khách sạn Quỳnh Anh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Vương Quang",
+      "trucThuoc": "Công ty TNHH TM DV Khách sạn Vương Quang",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Gia Khang",
+      "trucThuoc": "Công ty TNHH MTV DV \nKhách sạn Gia Khang",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Phước Tài",
+      "trucThuoc": "Công ty TNHH Nhà hàng Khách sạn Phước Tài",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoa Đệ Nhất",
+      "trucThuoc": "Công ty TNHH Hoa Đệ Nhất Hotel",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoàng Tuấn",
+      "trucThuoc": "Công ty TNHH kinh doanh khách sạn Hoàng Tuấn",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoa Tràng An",
+      "trucThuoc": "DNTN Khách sạn Hoa Tràng An",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Lynh Nhi",
+      "trucThuoc": "Công ty TNHH MTV Lynh Nhi",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoàng Thanh Thủy",
+      "trucThuoc": "Công ty TNHH MTV TM DV khách sạn Hoàng Thanh Thủy",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Thành Đạt",
+      "trucThuoc": "Công ty TNHH TM DV DL Khách sạn Thành Đạt",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Tuấn Anh 3",
+      "trucThuoc": "Công ty TNHH Đầu tư Khách sạn Tuấn Anh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Tuấn Anh ",
+      "trucThuoc": "Công ty TNHH MTV TM DV Khách sạn Tuấn Anh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Cát Phúc",
+      "trucThuoc": "Chi nhánh Công ty TNHH MTV Cát Phúc",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hoàng Phi Yến",
+      "trucThuoc": "DNTN Hoàng Phi Yến",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Huy Phụng",
+      "trucThuoc": "DNTN Khách sạn Huy Phụng",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "HaBaNa",
+      "trucThuoc": "DNTN Ha Ba Na",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Cao Gia Hải",
+      "trucThuoc": "DNTN Khách sạn Cao Gia Hải",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Ánh Linh",
+      "trucThuoc": "Công ty TNHH DV Khách sạn Ánh Linh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Hải Phong 2",
+      "trucThuoc": "Công ty TNHH DV Khách sạn Hải Phong 2",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Ánh Linh",
+      "trucThuoc": "DNTN Khách sạn Ánh Linh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Đại An ",
+      "trucThuoc": "Công ty TNHH DV Khách sạn Đại An ",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Sao Mai Xanh",
+      "trucThuoc": "Công ty TNHH MTV Khách sạn Sao Mai Xanh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Luxury",
+      "trucThuoc": "Công ty TNHH kinh doanh Khách sạn Ánh Linh",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Quang Tiến",
+      "trucThuoc": "DNTN Khách sạn Quang Tiến",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Yến Nhi",
+      "trucThuoc": "Công ty TNHH MTV DV DL Khách sạn Yến Nhi",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    },
+    {
+      "tenCoSoLuuTruDuLich": "Edenroc",
+      "trucThuoc": "Công ty TNHH Khách sạn Edenroc",
+      "moTa": "Khách sạn",
+      "donViChuTriCungCap": "Sở Du lịch",
+      "ngayCungCapLanDau": "2024-05-28",
+      "tanSuatCungCap": "01 năm/lần",
+      "ghiChu": null
+    }
+  ]
+}

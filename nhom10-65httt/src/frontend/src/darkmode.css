@@ -1,0 +1,466 @@
+[data-theme="dark"] {
+  --bg-page: #0b1320;
+  --bg-surface: #121d2f;
+  --bg-elevated: #17243a;
+  --bg-subtle: #1c2c46;
+  --border-subtle: #24354f;
+  --border-strong: #324869;
+  --text-primary: #e6edf7;
+  --text-secondary: #a8b7ce;
+  --text-muted: #7f91ac;
+  --accent-blue: #6090ff;
+  color: var(--text-primary);
+  background: var(--bg-page);
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] .app-shell,
+[data-theme="dark"] .main-area {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .sidebar {
+  background: #0d1726;
+  border-right: 1px solid #1e2d44;
+}
+
+[data-theme="dark"] .role-admin .sidebar {
+  background: #0b1628;
+}
+
+[data-theme="dark"] .role-user .sidebar {
+  background: #0e1a2b;
+}
+
+[data-theme="dark"] .topbar {
+  background: var(--bg-surface);
+  border-bottom-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .breadcrumb {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .breadcrumb b,
+[data-theme="dark"] .page-heading h1,
+[data-theme="dark"] .panel-heading h2,
+[data-theme="dark"] .kpi-value,
+[data-theme="dark"] .metric-card > b,
+[data-theme="dark"] .hotel-title h3,
+[data-theme="dark"] .hotel-data b,
+[data-theme="dark"] .insight-card h3,
+[data-theme="dark"] .insight-values b,
+[data-theme="dark"] .settings-list b,
+[data-theme="dark"] .modal-title h2,
+[data-theme="dark"] .report-summary > div:nth-child(2) > b,
+[data-theme="dark"] .donut-label b,
+[data-theme="dark"] .segment-legend b,
+[data-theme="dark"] td b,
+[data-theme="dark"] .user-copy b {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .page-heading p,
+[data-theme="dark"] .panel-heading p,
+[data-theme="dark"] .kpi-top,
+[data-theme="dark"] .kpi-bottom,
+[data-theme="dark"] .metric-card > span,
+[data-theme="dark"] .metric-card > small,
+[data-theme="dark"] .footer,
+[data-theme="dark"] .empty-state,
+[data-theme="dark"] .filter-count,
+[data-theme="dark"] .result-count,
+[data-theme="dark"] .pagination,
+[data-theme="dark"] .settings-list small,
+[data-theme="dark"] .setting-value,
+[data-theme="dark"] .report-note,
+[data-theme="dark"] .radar-note,
+[data-theme="dark"] .position-legend,
+[data-theme="dark"] .position-legend-note,
+[data-theme="dark"] .matrix-legend,
+[data-theme="dark"] .insight-status,
+[data-theme="dark"] .insight-card p,
+[data-theme="dark"] .hotel-card-body > p,
+[data-theme="dark"] td {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .kpi-card,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .metric-card,
+[data-theme="dark"] .filter-bar,
+[data-theme="dark"] .hotel-card,
+[data-theme="dark"] .report-summary,
+[data-theme="dark"] .insight-card,
+[data-theme="dark"] .modal-card {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] .search-box,
+[data-theme="dark"] .period-select,
+[data-theme="dark"] .table-search,
+[data-theme="dark"] .filter-select,
+[data-theme="dark"] .filter-input,
+[data-theme="dark"] .icon-button,
+[data-theme="dark"] .button-outline,
+[data-theme="dark"] .pagination button,
+[data-theme="dark"] .row-actions button,
+[data-theme="dark"] .modal-card input,
+[data-theme="dark"] .modal-card select,
+[data-theme="dark"] .scenario-field select,
+[data-theme="dark"] .table-wrap select,
+[data-theme="dark"] .competitor-chip,
+[data-theme="dark"] .watchlist-button {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .search-box input,
+[data-theme="dark"] .table-search input,
+[data-theme="dark"] .period-select select,
+[data-theme="dark"] .filter-select select {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .period-select option,
+[data-theme="dark"] .filter-select option,
+[data-theme="dark"] .modal-card select option,
+[data-theme="dark"] .scenario-field select option,
+[data-theme="dark"] .table-wrap select option {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .button-outline:hover,
+[data-theme="dark"] .icon-button:hover,
+[data-theme="dark"] .row-actions button:hover {
+  border-color: var(--accent-blue);
+  color: #93b4ff;
+}
+
+[data-theme="dark"] .theme-toggle {
+  color: #f6c453;
+}
+
+[data-theme="dark"] thead {
+  background: var(--bg-elevated);
+}
+
+[data-theme="dark"] th,
+[data-theme="dark"] td,
+[data-theme="dark"] .hotel-data,
+[data-theme="dark"] .insight-values,
+[data-theme="dark"] .room-list > div,
+[data-theme="dark"] .settings-list > div,
+[data-theme="dark"] .comparison-metrics > div,
+[data-theme="dark"] .watchlist-list button {
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .watchlist-list button {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .watchlist-list b {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .money-cell,
+[data-theme="dark"] .text-button,
+[data-theme="dark"] .anomaly-source,
+[data-theme="dark"] .scenario-result b {
+  color: #7aa6ff;
+}
+
+[data-theme="dark"] .source-tag,
+[data-theme="dark"] .room-chips span,
+[data-theme="dark"] .rank-badge {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .top-rank {
+  background: rgba(96, 144, 255, 0.2);
+  color: #8eb4ff;
+}
+
+[data-theme="dark"] .scenario-result div {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .ai-quick-prompts button {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .ai-quick-prompts button:hover {
+  background: rgba(96, 144, 255, 0.14);
+  border-color: var(--accent-blue);
+  color: #9cc0ff;
+}
+
+[data-theme="dark"] .competitor-chip.selected {
+  background: rgba(96, 144, 255, 0.18);
+  border-color: var(--accent-blue);
+  color: #9cc0ff;
+}
+
+[data-theme="dark"] .formula-note,
+[data-theme="dark"] .read-only-note {
+  background: rgba(50, 104, 233, 0.14);
+  border-color: rgba(96, 144, 255, 0.3);
+  color: #b7ccf7;
+}
+
+[data-theme="dark"] .formula-note b {
+  color: #dbe7ff;
+}
+
+[data-theme="dark"] .formula-note > div > span {
+  color: #a9bde6;
+}
+
+[data-theme="dark"] .formula-icon {
+  background: var(--bg-elevated);
+  color: #7aa6ff;
+}
+
+[data-theme="dark"] .demo-banner,
+[data-theme="dark"] .estimate-notice,
+[data-theme="dark"] .estimate-badge,
+[data-theme="dark"] .demo-label {
+  background: rgba(211, 155, 41, 0.14);
+  border-color: rgba(211, 155, 41, 0.35);
+  color: #f3cf7a;
+}
+
+[data-theme="dark"] .banner-refresh {
+  color: #ffd980;
+}
+
+[data-theme="dark"] .chart-tooltip,
+[data-theme="dark"] .position-tooltip {
+  background: #17243a;
+  border-color: #2f4364;
+  color: var(--text-secondary);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .chart-tooltip > b,
+[data-theme="dark"] .chart-tooltip strong,
+[data-theme="dark"] .position-tooltip > b,
+[data-theme="dark"] .position-tooltip strong {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .toggle {
+  background: #334766;
+}
+
+[data-theme="dark"] .access-denied h2 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .access-denied p {
+  color: var(--text-secondary);
+}
+
+/* Auth pages */
+[data-theme="dark"] .auth-page {
+  background: radial-gradient(circle at top left, rgba(50, 104, 233, 0.22), transparent 45%), var(--bg-page);
+}
+
+[data-theme="dark"] .auth-card {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .auth-brand b,
+[data-theme="dark"] .auth-heading h1 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .auth-heading p,
+[data-theme="dark"] .auth-form label,
+[data-theme="dark"] .auth-switch {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .auth-input {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .auth-input input {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .auth-error {
+  background: rgba(215, 101, 101, 0.16);
+  border-color: rgba(215, 101, 101, 0.35);
+  color: #ffb3b3;
+}
+
+[data-theme="dark"] .auth-message {
+  background: rgba(36, 155, 121, 0.16);
+  border-color: rgba(36, 155, 121, 0.35);
+  color: #8ee5c9;
+}
+
+/* Price Import & AI Capture Dialog */
+[data-theme="dark"] .import-steps li,
+[data-theme="dark"] .import-summary button,
+[data-theme="dark"] .import-filter button,
+[data-theme="dark"] .import-pager button,
+[data-theme="dark"] .ai-capture-kind button,
+[data-theme="dark"] .ai-text,
+[data-theme="dark"] .ai-context input,
+[data-theme="dark"] .ai-context select {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .import-summary button b,
+[data-theme="dark"] .ai-drop-empty b,
+[data-theme="dark"] .ai-text,
+[data-theme="dark"] .ai-context input,
+[data-theme="dark"] .ai-context select {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .import-mode,
+[data-theme="dark"] .import-file {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .import-mode button.active,
+[data-theme="dark"] .ai-drop.has-image {
+  background: var(--bg-subtle);
+  color: #93b4ff;
+}
+
+[data-theme="dark"] .ai-drop {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .import-table {
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .import-extract-info {
+  background: rgba(50, 104, 233, 0.14);
+  border-color: rgba(96, 144, 255, 0.3);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .import-note {
+  background: rgba(211, 155, 41, 0.14);
+  border-color: rgba(211, 155, 41, 0.35);
+  color: #f3cf7a;
+}
+
+[data-theme="dark"] .import-row.invalid td {
+  background: rgba(215, 101, 101, 0.1);
+}
+
+[data-theme="dark"] .import-row.duplicate td {
+  background: rgba(139, 98, 219, 0.1);
+}
+
+/* Recharts dark mode */
+[data-theme="dark"] .recharts-cartesian-grid line,
+[data-theme="dark"] .recharts-polar-grid line,
+[data-theme="dark"] .recharts-polar-grid path {
+  stroke: #24354f;
+}
+
+[data-theme="dark"] .recharts-cartesian-axis-tick-value,
+[data-theme="dark"] .recharts-polar-angle-axis-tick-value,
+[data-theme="dark"] .recharts-label {
+  fill: #9fb0c9;
+}
+
+[data-theme="dark"] .recharts-legend-item-text {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .recharts-reference-area-rect {
+  fill-opacity: 0.14;
+}
+
+@media print {
+  [data-theme="dark"],
+  [data-theme="dark"] body,
+  [data-theme="dark"] .app-shell,
+  [data-theme="dark"] .main-area,
+  [data-theme="dark"] .panel,
+  [data-theme="dark"] .kpi-card,
+  [data-theme="dark"] .metric-card,
+  [data-theme="dark"] .report-summary {
+    background: #fff !important;
+    color: #26344a !important;
+    border-color: #edf0f5 !important;
+  }
+}
+
+[data-theme="dark"] .executive-card{background:#152033;border-color:#26344a}
+[data-theme="dark"] .executive-card p{color:#d0dcf0}
+[data-theme="dark"] .executive-card.tone-positive{background:#132722}
+[data-theme="dark"] .executive-card.tone-warning{background:#292116}
+[data-theme="dark"] .segmented-toggle{background:#121b2b;border-color:#26344a}
+[data-theme="dark"] .segmented-toggle button{color:#94a6c2}
+[data-theme="dark"] .segmented-toggle button.active{background:#1f2e47;color:#7ca8ff}
+[data-theme="dark"] .heat-none{background:#141e2e;color:#62738c}
+[data-theme="dark"] .heat-low{background:#3a1d1f;color:#f5988e}
+[data-theme="dark"] .heat-mid{background:#382a16;color:#f3be72}
+[data-theme="dark"] .heat-mid-high{background:#192a47;color:#8bb4ff}
+[data-theme="dark"] .heat-high{background:#15332a;color:#6ee2b8}
+
+[data-theme="dark"] .copilot-scope-pill,
+[data-theme="dark"] .copilot-toolbar{background:#121b2b;border-color:#253349;color:#b2c1d9}
+[data-theme="dark"] .copilot-scope-filters select,
+[data-theme="dark"] .copilot-input-bar input{background:#0f1726;border-color:#2a3a54;color:#e2ebfa}
+[data-theme="dark"] .copilot-thread{background:#0e1624;border-color:#243248}
+[data-theme="dark"] .copilot-welcome h3,
+[data-theme="dark"] .copilot-highlight-chip b,
+[data-theme="dark"] .copilot-section-head h4{color:#eaf1ff}
+[data-theme="dark"] .copilot-welcome p,
+[data-theme="dark"] .copilot-highlight-chip span{color:#94a6c2}
+[data-theme="dark"] .copilot-ai-bubble{background:#152033;border-color:#26354d}
+[data-theme="dark"] .copilot-highlight-chip{background:#111a2a;border-color:#25344b}
+[data-theme="dark"] .copilot-section{background:#111a2a;border-color:#25344b}
+[data-theme="dark"] .copilot-section.tone-info{background:#122038}
+[data-theme="dark"] .copilot-section.tone-positive{background:#112621}
+[data-theme="dark"] .copilot-section.tone-warning{background:#271f14}
+[data-theme="dark"] .copilot-section p{color:#d0dcf0}
+[data-theme="dark"] .copilot-code{background:#24334b;color:#e2ebfa}
+[data-theme="dark"] .copilot-inline-table{border-color:#26354d}
+[data-theme="dark"] .copilot-hotel-link{color:#7ca8ff}
+[data-theme="dark"] .copilot-fallback-note{background:#2b2113;border-color:#573f1c;color:#f3c681}
+[data-theme="dark"] .optimizer-controls-bar{background:#152033;border-color:#26354d}
+[data-theme="dark"] .optimizer-slider-field{color:#a8b8d0}
+[data-theme="dark"] .optimizer-presets button{background:#111a2a;border-color:#26354d;color:#a8b8d0}
+[data-theme="dark"] .optimizer-presets button.active,
+[data-theme="dark"] .optimizer-presets button:hover{background:#1c3054;border-color:#5b8bf5;color:#cfe0ff}
+[data-theme="dark"] .stress-card{background:#121c2e;border-color:#26354d}
+[data-theme="dark"] .stress-card.tone-positive{background:#112621}
+[data-theme="dark"] .stress-card.tone-warning{background:#271f14}
+[data-theme="dark"] .stress-card.tone-info{background:#132138}
+[data-theme="dark"] .stress-card-head,
+[data-theme="dark"] .stress-card-metrics b{color:#eaf1ff}
+[data-theme="dark"] .stress-card-metrics span{color:#94a6c2}
+[data-theme="dark"] .health-bar{background:#24334b}
+[data-theme="dark"] .copilot-thinking-head{color:#7ca8ff}
+[data-theme="dark"] .copilot-thinking-dots i{background:#7ca8ff}
+[data-theme="dark"] .copilot-thinking-step{color:#94a6c2}
