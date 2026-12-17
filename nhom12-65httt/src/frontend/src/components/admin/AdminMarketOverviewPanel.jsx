@@ -1,44 +1,21 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import {
   AlertTriangle,
   BarChart3,
-  Bot,
   Building2,
-  Check,
-  ExternalLink,
-  LayoutDashboard,
-  RefreshCw,
-  RotateCcw,
   ShieldAlert,
-  TrendingUp,
 } from 'lucide-react';
-import {
-  DEFAULT_SUPERSET_DASHBOARD_URL,
-  DEFAULT_SUPERSET_HOME,
-  getEffectiveSupersetUrl,
-  MarketBICharts,
-  SUPERSET_URL_STORAGE_KEY,
-} from '../bi/MarketBICharts';
 
 /**
- * Tab Tổng quan & Thị trường BI dành riêng cho Quản trị viên trong Admin Dashboard.
+ * Tab Tổng quan vận hành dành cho Quản trị viên trong Admin Dashboard.
  */
 export function AdminMarketOverviewPanel({
   biData,
-  isBiLoading,
-  biError,
-  onReloadBi,
   anomaliesData,
   pendingReportsCount,
   onNavigateTab,
   onFilterDistrictInAnomalies,
-  onAskChatbot,
 }) {
-  const [biSubTab, setBiSubTab] = useState('live');
-  const [supersetUrl, setSupersetUrl] = useState(() => getEffectiveSupersetUrl());
-  const [supersetDraft, setSupersetDraft] = useState(() => getEffectiveSupersetUrl());
-  const [urlSaved, setUrlSaved] = useState(false);
-
   const summary = anomaliesData?.summary;
   const anomalyItems = anomaliesData?.items || [];
 
@@ -64,34 +41,6 @@ export function AdminMarketOverviewPanel({
     return { total, high, medium, safe, pct, topDistricts };
   }, [summary, anomalyItems]);
 
-  const handleSaveSupersetUrl = (e) => {
-    e.preventDefault();
-    const cleaned = supersetDraft.trim();
-    try {
-      if (cleaned) {
-        localStorage.setItem(SUPERSET_URL_STORAGE_KEY, cleaned);
-      } else {
-        localStorage.removeItem(SUPERSET_URL_STORAGE_KEY);
-      }
-    } catch {
-      // Ignore storage errors
-    }
-    setSupersetUrl(cleaned || DEFAULT_SUPERSET_DASHBOARD_URL);
-    setUrlSaved(true);
-    setTimeout(() => setUrlSaved(false), 2000);
-  };
-
-  const handleResetSupersetUrl = () => {
-    try {
-      localStorage.removeItem(SUPERSET_URL_STORAGE_KEY);
-    } catch {
-      // Ignore storage errors
-    }
-    const fallback = (import.meta.env.VITE_SUPERSET_DASHBOARD_URL || DEFAULT_SUPERSET_DASHBOARD_URL).trim();
-    setSupersetDraft(fallback);
-    setSupersetUrl(fallback);
-  };
-
   return (
     <div className="space-y-6">
       {/* KPI vận hành hợp nhất */}
@@ -105,7 +54,7 @@ export function AdminMarketOverviewPanel({
             {biData ? biData.total_active_listings.toLocaleString('vi-VN') : '—'}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500">
-            {biData ? `${biData.total_districts} quận/huyện Hà Nội` : 'Đang đồng bộ BI'}
+            {biData ? `${biData.total_districts} quận/huyện Hà Nội` : 'Đang tải số liệu'}
           </p>
         </div>
 
@@ -216,23 +165,13 @@ export function AdminMarketOverviewPanel({
           </div>
 
           <div className="rounded-2xl border border-teal-100 bg-white p-5 shadow-xs">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <h2 className="text-sm font-bold text-[#134E4A]">
-                  Khu vực nhiều tin cảnh báo nhất
-                </h2>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  Nhấn tên quận để lọc rà soát hoặc phân tích nhanh qua Chatbot BI.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onAskChatbot('Thống kê số tin rủi ro cao theo từng quận', true)}
-                className="inline-flex items-center gap-1 rounded-xl border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-[#0F766E] hover:bg-teal-100"
-              >
-                <Bot className="h-3.5 w-3.5" />
-                Hỏi BI toàn thị trường
-              </button>
+            <div>
+              <h2 className="text-sm font-bold text-[#134E4A]">
+                Khu vực nhiều tin cảnh báo nhất
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Nhấn tên quận để lọc nhanh danh sách tin cần rà soát.
+              </p>
             </div>
 
             {riskStats.topDistricts.length === 0 ? (
@@ -256,19 +195,6 @@ export function AdminMarketOverviewPanel({
                         {d.highCount} cao
                       </span>
                       <span className="text-slate-500">{d.count} cảnh báo</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onAskChatbot(
-                            `Phân tích các tin đăng rủi ro cao và giá bất thường tại ${d.district}`,
-                            true
-                          )
-                        }
-                        title={`Hỏi Chatbot BI về ${d.district}`}
-                        className="rounded-lg border border-slate-200 bg-white p-1 text-[#0F766E] hover:bg-teal-50"
-                      >
-                        <Bot className="h-3.5 w-3.5" />
-                      </button>
                     </div>
                   </div>
                 ))}
@@ -276,109 +202,6 @@ export function AdminMarketOverviewPanel({
             )}
           </div>
         </section>
-      )}
-
-      {/* Thanh chuyển đổi BI Trực tiếp vs Apache Superset */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal-100 bg-white p-3.5 shadow-xs">
-        <div className="flex rounded-xl bg-slate-100 p-1">
-          <button
-            type="button"
-            onClick={() => setBiSubTab('live')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
-              biSubTab === 'live'
-                ? 'bg-white text-[#0F766E] shadow-xs'
-                : 'text-[#475569] hover:text-[#134E4A]'
-            }`}
-          >
-            <TrendingUp className="h-4 w-4" />
-            Thị trường BI (3 Nhóm Insight)
-          </button>
-          <button
-            type="button"
-            onClick={() => setBiSubTab('superset')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
-              biSubTab === 'superset'
-                ? 'bg-white text-[#0F766E] shadow-xs'
-                : 'text-[#475569] hover:text-[#134E4A]'
-            }`}
-          >
-            <LayoutDashboard className="h-4 w-4" />
-            Apache Superset Embedded
-          </button>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onReloadBi}
-            disabled={isBiLoading}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#134E4A] hover:bg-slate-50 disabled:opacity-50"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${isBiLoading ? 'animate-spin' : ''}`} />
-            Làm mới BI
-          </button>
-          <a
-            href={supersetUrl || DEFAULT_SUPERSET_HOME}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/70 px-3 py-2 text-xs font-semibold text-[#0F766E] hover:bg-teal-100"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            Mở Superset
-          </a>
-        </div>
-      </div>
-
-      {biSubTab === 'live' ? (
-        <MarketBICharts biData={biData} isLoading={isBiLoading} errorMsg={biError} />
-      ) : (
-        <div className="space-y-4">
-          <form
-            onSubmit={handleSaveSupersetUrl}
-            className="flex flex-col gap-2 rounded-2xl border border-teal-100 bg-white p-4 shadow-xs sm:flex-row sm:items-center"
-          >
-            <label htmlFor="admin-superset-url" className="text-xs font-semibold text-[#134E4A] shrink-0">
-              URL Superset Dashboard:
-            </label>
-            <input
-              id="admin-superset-url"
-              type="url"
-              value={supersetDraft}
-              onChange={(e) => setSupersetDraft(e.target.value)}
-              placeholder={DEFAULT_SUPERSET_DASHBOARD_URL}
-              className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-700 outline-none focus:border-[#0F766E] sm:text-sm"
-            />
-            <div className="flex items-center gap-2">
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F766E] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#134E4A]"
-              >
-                {urlSaved ? <Check className="h-3.5 w-3.5" /> : null}
-                {urlSaved ? 'Đã lưu' : 'Áp dụng URL'}
-              </button>
-              <button
-                type="button"
-                onClick={handleResetSupersetUrl}
-                title="Khôi phục URL mặc định"
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Mặc định
-              </button>
-            </div>
-          </form>
-
-          {supersetUrl ? (
-            <div className="overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-sm">
-              <iframe
-                src={supersetUrl}
-                title="Apache Superset BI Dashboard (Admin)"
-                className="h-[74vh] w-full border-0"
-                allowFullScreen
-              />
-            </div>
-          ) : null}
-        </div>
       )}
     </div>
   );

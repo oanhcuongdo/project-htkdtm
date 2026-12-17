@@ -3,7 +3,6 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle,
   BarChart3,
-  Bot,
   CheckCircle2,
   Clock,
   ExternalLink,
@@ -18,7 +17,6 @@ import {
   XCircle,
 } from 'lucide-react';
 import { AdminMarketOverviewPanel } from '../components/admin/AdminMarketOverviewPanel';
-import { ChatbotWorkspace } from '../components/chat/ChatbotWorkspace';
 import { useSession } from '../contexts/SessionContext';
 import {
   exportMarketAnomaliesCsv,
@@ -38,7 +36,7 @@ const STATUS_TABS = [
   { key: 'dismissed', label: 'Đã bác bỏ' },
 ];
 
-const VALID_MAIN_TABS = new Set(['overview', 'reports', 'anomalies', 'chatbot']);
+const VALID_MAIN_TABS = new Set(['overview', 'reports', 'anomalies']);
 
 export function AdminPage() {
   const { user, isAdmin } = useSession();
@@ -78,11 +76,8 @@ export function AdminPage() {
   const [isExportingCsv, setIsExportingCsv] = useState(false);
   const [togglingFactId, setTogglingFactId] = useState(null);
 
-  // State Thị trường BI & Chatbot
+  // State số liệu tổng quan nguồn cung
   const [biData, setBiData] = useState(null);
-  const [isBiLoading, setIsBiLoading] = useState(false);
-  const [biError, setBiError] = useState('');
-  const [chatbotPrompt, setChatbotPrompt] = useState(null);
 
   const [feedbackMsg, setFeedbackMsg] = useState(null);
 
@@ -122,15 +117,11 @@ export function AdminPage() {
   );
 
   const loadBiOverview = useCallback(async () => {
-    setIsBiLoading(true);
-    setBiError('');
     try {
       const data = await fetchMarketBIOverview();
       setBiData(data);
     } catch (err) {
-      setBiError(err?.response?.data?.detail || 'Không thể tải dữ liệu phân tích thị trường.');
-    } finally {
-      setIsBiLoading(false);
+      console.error('Không thể tải số liệu tổng quan nguồn cung:', err);
     }
   }, []);
 
@@ -148,14 +139,6 @@ export function AdminPage() {
     if (!isAdmin) return;
     loadBiOverview();
   }, [isAdmin, loadBiOverview]);
-
-  const handleAskChatbot = useCallback(
-    (text, autoSend = true) => {
-      setChatbotPrompt({ id: `${Date.now()}_${Math.random()}`, text, autoSend });
-      setActiveMainTab('chatbot');
-    },
-    [setActiveMainTab]
-  );
 
   const handleFilterDistrictInAnomalies = useCallback(
     (district) => {
@@ -326,7 +309,7 @@ export function AdminPage() {
   }
 
   const mainTabs = [
-    { id: 'overview', label: 'Tổng quan & BI', icon: BarChart3 },
+    { id: 'overview', label: 'Tổng quan', icon: BarChart3 },
     { id: 'reports', label: 'Báo cáo vi phạm', icon: AlertTriangle, badge: pendingReportsCount },
     {
       id: 'anomalies',
@@ -334,7 +317,6 @@ export function AdminPage() {
       icon: ShieldCheck,
       badge: anomaliesData?.summary?.high_risk_count || 0,
     },
-    { id: 'chatbot', label: 'Chatbot BI', icon: Bot },
   ];
 
   return (
@@ -348,16 +330,16 @@ export function AdminPage() {
             </span>
             <div>
               <h1 className="text-xl font-bold text-[#134E4A]">
-                Trung tâm Điều hành Quản trị &amp; BI
+                Trung tâm Điều hành Quản trị
               </h1>
               <p className="text-xs text-[#475569] sm:text-sm">
-                Quản trị viên: <strong className="text-[#0F766E]">{user?.full_name || user?.email}</strong> · Giám sát thị trường, kiểm duyệt &amp; Text-to-SQL
+                Quản trị viên: <strong className="text-[#0F766E]">{user?.full_name || user?.email}</strong> · Kiểm duyệt báo cáo &amp; giám sát rủi ro tin đăng
               </p>
             </div>
           </div>
         </div>
 
-        {/* 4 Tab phân khu */}
+        {/* 3 Tab phân khu */}
         <div className="flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
           {mainTabs.map((tab) => {
             const Icon = tab.icon;
@@ -408,18 +390,14 @@ export function AdminPage() {
         </div>
       )}
 
-      {/* TAB 1: TỔNG QUAN & THỊ TRƯỜNG BI */}
+      {/* TAB 1: TỔNG QUAN QUẢN TRỊ */}
       {activeMainTab === 'overview' && (
         <AdminMarketOverviewPanel
           biData={biData}
-          isBiLoading={isBiLoading}
-          biError={biError}
-          onReloadBi={loadBiOverview}
           anomaliesData={anomaliesData}
           pendingReportsCount={pendingReportsCount}
           onNavigateTab={setActiveMainTab}
           onFilterDistrictInAnomalies={handleFilterDistrictInAnomalies}
-          onAskChatbot={handleAskChatbot}
         />
       )}
 
@@ -603,20 +581,6 @@ export function AdminPage() {
                                   Bác bỏ
                                 </button>
                               )}
-
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleAskChatbot(
-                                    `Kiểm tra thông tin rủi ro và số lượt báo cáo của tin đăng "${rep.listing_title || rep.fact_id}"`,
-                                    true
-                                  )
-                                }
-                                title="Phân tích tin này bằng Chatbot BI"
-                                className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50/70 px-2 py-1 text-xs font-medium text-[#0F766E] hover:bg-teal-100"
-                              >
-                                <Bot className="h-3.5 w-3.5" />
-                              </button>
                             </div>
                           </td>
                         </tr>
@@ -840,43 +804,28 @@ export function AdminPage() {
                             >
                               {item.is_active ? 'Đang hiển thị' : 'Đã ẩn'}
                             </span>
-                            <div className="flex items-center gap-1">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleAskChatbot(
-                                    `Thống kê các tin rủi ro cao tại ${item.district || 'Hà Nội'} và lý do bất thường`,
-                                    true
-                                  )
-                                }
-                                title="Hỏi Chatbot BI về khu vực này"
-                                className="inline-flex items-center rounded-lg border border-teal-200 bg-teal-50/70 p-1 text-[#0F766E] hover:bg-teal-100"
-                              >
-                                <Bot className="h-3.5 w-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                disabled={togglingFactId === item.fact_id}
-                                onClick={() => handleToggleListingStatus(item.fact_id, !item.is_active)}
-                                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors disabled:opacity-50 ${
-                                  item.is_active
-                                    ? 'border border-red-200 bg-red-50 text-red-700 hover:bg-red-100'
-                                    : 'border border-teal-200 bg-teal-50 text-[#0F766E] hover:bg-teal-100'
-                                }`}
-                              >
-                                {item.is_active ? (
-                                  <>
-                                    <EyeOff className="h-3 w-3" />
-                                    {togglingFactId === item.fact_id ? 'Đang xử lý...' : 'Ẩn tin'}
-                                  </>
-                                ) : (
-                                  <>
-                                    <Eye className="h-3 w-3" />
-                                    {togglingFactId === item.fact_id ? 'Đang xử lý...' : 'Khôi phục'}
-                                  </>
-                                )}
-                              </button>
-                            </div>
+                            <button
+                              type="button"
+                              disabled={togglingFactId === item.fact_id}
+                              onClick={() => handleToggleListingStatus(item.fact_id, !item.is_active)}
+                              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors disabled:opacity-50 ${
+                                item.is_active
+                                  ? 'border border-red-200 bg-red-50 text-red-700 hover:bg-red-100'
+                                  : 'border border-teal-200 bg-teal-50 text-[#0F766E] hover:bg-teal-100'
+                              }`}
+                            >
+                              {item.is_active ? (
+                                <>
+                                  <EyeOff className="h-3 w-3" />
+                                  {togglingFactId === item.fact_id ? 'Đang xử lý...' : 'Ẩn tin'}
+                                </>
+                              ) : (
+                                <>
+                                  <Eye className="h-3 w-3" />
+                                  {togglingFactId === item.fact_id ? 'Đang xử lý...' : 'Khôi phục'}
+                                </>
+                              )}
+                            </button>
                           </div>
                         </td>
                       </tr>
@@ -887,11 +836,6 @@ export function AdminPage() {
             )}
           </div>
         </div>
-      )}
-
-      {/* TAB 4: CHATBOT BI (ADMIN) */}
-      {activeMainTab === 'chatbot' && (
-        <ChatbotWorkspace mode="embedded" externalPrompt={chatbotPrompt} />
       )}
     </div>
   );
