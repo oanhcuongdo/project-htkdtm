@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import {
   AlertTriangle,
+  Brain,
   CheckCircle2,
   Eye,
   EyeOff,
   Loader2,
   Pencil,
+  Play,
   Plus,
   RotateCcw,
   Save,
@@ -56,6 +58,29 @@ export default function CategoriesPage() {
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState('')
 
+  // Quy tắc AI học từ người dùng (Human-in-the-Loop)
+  const [rules, setRules] = useState([])
+  const [rulesHits, setRulesHits] = useState(0)
+  const [ruleModalOpen, setRuleModalOpen] = useState(false)
+  const [newRuleField, setNewRuleField] = useState('COUNTERPARTY')
+  const [newRulePattern, setNewRulePattern] = useState('')
+  const [newRuleDirection, setNewRuleDirection] = useState('EXPENSE')
+  const [newRuleCatId, setNewRuleCatId] = useState('')
+  const [newRuleApplyExisting, setNewRuleApplyExisting] = useState(true)
+  const [savingRule, setSavingRule] = useState(false)
+  const [ruleError, setRuleError] = useState('')
+  const [applyingRuleId, setApplyingRuleId] = useState(null)
+
+  const loadRules = useCallback(async () => {
+    try {
+      const res = await api.get('/categories/rules')
+      setRules(res.data.items || [])
+      setRulesHits(Number(res.data.total_hits || 0))
+    } catch (err) {
+      console.error(err)
+    }
+  }, [])
+
   const loadCategories = useCallback(async () => {
     setLoading(true)
     try {
@@ -73,7 +98,74 @@ export default function CategoriesPage() {
 
   useEffect(() => {
     loadCategories()
-  }, [loadCategories])
+    loadRules()
+  }, [loadCategories, loadRules])
+
+  const openCreateRuleModal = () => {
+    setNewRuleField('COUNTERPARTY')
+    setNewRulePattern('')
+    setNewRuleDirection('EXPENSE')
+    const firstActive = items.find((c) => c.is_active)
+    setNewRuleCatId(firstActive ? String(firstActive.category_id) : '')
+    setNewRuleApplyExisting(true)
+    setRuleError('')
+    setRuleModalOpen(true)
+  }
+
+  const handleSaveRule = async (e) => {
+    e.preventDefault()
+    if (newRulePattern.trim().length < 2) {
+      setRuleError('Từ khóa quy tắc cần ít nhất 2 ký tự.')
+      return
+    }
+    if (!newRuleCatId) {
+      setRuleError('Vui lòng chọn danh mục đích.')
+      return
+    }
+    setSavingRule(true)
+    setRuleError('')
+    try {
+      const res = await api.post('/categories/rules', {
+        match_field: newRuleField,
+        match_pattern: newRulePattern.trim(),
+        category_id: Number(newRuleCatId),
+        direction: newRuleDirection === 'ALL' ? null : newRuleDirection,
+        apply_to_existing: newRuleApplyExisting,
+      })
+      setNotice({ type: 'success', text: res.data.message || 'Đã lưu quy tắc AI cá nhân!' })
+      setRuleModalOpen(false)
+      loadRules()
+      loadCategories()
+    } catch (err) {
+      setRuleError(err.response?.data?.detail || 'Không thể lưu quy tắc AI.')
+    } finally {
+      setSavingRule(false)
+    }
+  }
+
+  const handleApplyRule = async (ruleId) => {
+    setApplyingRuleId(ruleId)
+    try {
+      const res = await api.post(`/categories/rules/${ruleId}/apply`)
+      setNotice({ type: 'success', text: res.data.message })
+      loadRules()
+      loadCategories()
+    } catch (err) {
+      setNotice({ type: 'error', text: err.response?.data?.detail || 'Không thể áp dụng quy tắc.' })
+    } finally {
+      setApplyingRuleId(null)
+    }
+  }
+
+  const handleDeleteRule = async (ruleId) => {
+    try {
+      const res = await api.delete(`/categories/rules/${ruleId}`)
+      setNotice({ type: 'success', text: res.data.message || 'Đã xóa quy tắc AI.' })
+      loadRules()
+    } catch (err) {
+      setNotice({ type: 'error', text: err.response?.data?.detail || 'Không thể xóa quy tắc.' })
+    }
+  }
 
   const openCreateModal = () => {
     setEditingCat(null)
@@ -427,6 +519,217 @@ export default function CategoriesPage() {
           </div>
         )}
       </div>
+
+      {/* Khu vực Quy tắc AI học từ người dùng (Human-in-the-Loop) */}
+      <div className="bg-boulder-ehakivi rounded-limestone border border-boulder-hellamaa overflow-hidden">
+        <div className="px-5 py-4 bg-boulder-pahkla border-b border-boulder-hellamaa flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-estonia-blue text-white flex items-center justify-center shrink-0">
+              <Brain className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="font-display font-bold text-sm text-boulder-mustkivi">
+                Quy tắc AI đã học từ bạn (Human-in-the-Loop)
+              </h3>
+              <p className="text-xs text-boulder-kabelikivi">
+                Ưu tiên cao nhất (Tầng 0) cho mọi giao dịch SePay, CSV, Email & OCR mới • Đã học{' '}
+                <strong>{rules.length}</strong> quy tắc ({rulesHits} lượt phân loại tự động)
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={openCreateRuleModal}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-boulder-mustkivi hover:bg-estonia-blue text-white text-xs font-semibold transition-colors"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Thêm quy tắc AI
+          </button>
+        </div>
+
+        {rules.length === 0 ? (
+          <div className="py-10 px-6 text-center text-xs text-boulder-kabelikivi space-y-2">
+            <p>
+              Chưa có quy tắc cá nhân nào. Khi bạn sửa danh mục 1 giao dịch trong <strong>Chi tiết Dòng tiền</strong> và tích{' '}
+              <em>“Ghi nhớ quy tắc cho AI”</em>, quy tắc sẽ xuất hiện tại đây!
+            </p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-xs">
+              <thead className="bg-boulder-pahkla/60 text-boulder-majakivi border-b border-boulder-hellamaa">
+                <tr>
+                  <th className="px-4 py-3 text-left font-semibold">Từ khóa nhận diện</th>
+                  <th className="px-4 py-3 text-left font-semibold">Phạm vi khớp</th>
+                  <th className="px-4 py-3 text-left font-semibold">Chiều</th>
+                  <th className="px-4 py-3 text-left font-semibold">Tự gán Danh mục</th>
+                  <th className="px-4 py-3 text-right font-semibold">Số lần khớp</th>
+                  <th className="px-4 py-3 text-right font-semibold">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-boulder-pahkla">
+                {rules.map((r) => (
+                  <tr key={r.rule_id} className="hover:bg-estonia-parnu/20">
+                    <td className="px-4 py-3 font-mono font-semibold text-boulder-mustkivi">{r.match_pattern}</td>
+                    <td className="px-4 py-3 text-boulder-majakivi">
+                      {r.match_field === 'COUNTERPARTY'
+                        ? 'Tên đối tác'
+                        : r.match_field === 'DESCRIPTION'
+                        ? 'Nội dung GD'
+                        : 'Cả hai'}
+                    </td>
+                    <td className="px-4 py-3">
+                      {r.direction === 'INCOME'
+                        ? 'Tiền vào (+)'
+                        : r.direction === 'EXPENSE'
+                        ? 'Tiền ra (-)'
+                        : r.direction === 'TRANSFER'
+                        ? 'Nội bộ'
+                        : 'Mọi chiều'}
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-estonia-parnu/70 text-estonia-blue font-semibold">
+                        {r.category_name}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-right font-mono font-semibold text-boulder-mustkivi tabular-nums-vnd">
+                      {r.hit_count} lần
+                    </td>
+                    <td className="px-4 py-3 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleApplyRule(r.rule_id)}
+                          disabled={applyingRuleId === r.rule_id}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-estonia-parnu/70 hover:bg-estonia-blue text-estonia-blue hover:text-white font-semibold transition-colors"
+                        >
+                          <Play className="w-3 h-3" />
+                          {applyingRuleId === r.rule_id ? 'Đang áp dụng...' : 'Áp dụng GD cũ'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteRule(r.rule_id)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold transition-colors"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {/* Modal Thêm Quy tắc AI thủ công */}
+      {ruleModalOpen && (
+        <div className="fixed inset-0 z-50 bg-boulder-mustkivi/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-boulder-ehakivi rounded-limestone border border-boulder-hellamaa w-full max-w-md p-6 space-y-4 shadow-xl">
+            <div className="flex items-center justify-between">
+              <h3 className="font-display font-bold text-lg text-boulder-mustkivi">Dạy AI Quy tắc Phân loại Mới</h3>
+              <button
+                type="button"
+                onClick={() => setRuleModalOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-boulder-pahkla text-boulder-kabelikivi"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveRule} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-boulder-mustkivi mb-1">
+                  Từ khóa đối tác hoặc nội dung *
+                </label>
+                <input
+                  type="text"
+                  value={newRulePattern}
+                  onChange={(e) => setNewRulePattern(e.target.value)}
+                  placeholder="VD: HA KIEU LIEN, tiền trọ, cafe..."
+                  className="w-full px-3.5 py-2.5 text-sm font-mono border border-boulder-hellamaa rounded-xl bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-boulder-mustkivi mb-1">Phạm vi khớp</label>
+                  <select
+                    value={newRuleField}
+                    onChange={(e) => setNewRuleField(e.target.value)}
+                    className="w-full px-3 py-2.5 text-xs font-semibold border border-boulder-hellamaa rounded-xl bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue"
+                  >
+                    <option value="COUNTERPARTY">Tên đối tác</option>
+                    <option value="DESCRIPTION">Nội dung giao dịch</option>
+                    <option value="ANY">Cả hai</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-boulder-mustkivi mb-1">Chiều giao dịch</label>
+                  <select
+                    value={newRuleDirection}
+                    onChange={(e) => setNewRuleDirection(e.target.value)}
+                    className="w-full px-3 py-2.5 text-xs font-semibold border border-boulder-hellamaa rounded-xl bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue"
+                  >
+                    <option value="EXPENSE">Chỉ tiền ra (-)</option>
+                    <option value="INCOME">Chỉ tiền vào (+)</option>
+                    <option value="ALL">Mọi chiều</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-boulder-mustkivi mb-1">Tự động gán vào danh mục *</label>
+                <select
+                  value={newRuleCatId}
+                  onChange={(e) => setNewRuleCatId(e.target.value)}
+                  className="w-full px-3 py-2.5 text-xs font-semibold border border-boulder-hellamaa rounded-xl bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue"
+                >
+                  {items
+                    .filter((c) => c.is_active)
+                    .map((c) => (
+                      <option key={c.category_id} value={c.category_id}>
+                        {c.category_name} ({c.parent_category})
+                      </option>
+                    ))}
+                </select>
+              </div>
+
+              <label className="flex items-center gap-2 text-xs text-boulder-majakivi cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={newRuleApplyExisting}
+                  onChange={(e) => setNewRuleApplyExisting(e.target.checked)}
+                  className="w-4 h-4 accent-estonia-blue"
+                />
+                <span>Áp dụng ngay cho tất cả giao dịch cũ khớp quy tắc này</span>
+              </label>
+
+              {ruleError && <p className="text-xs font-medium text-rose-600">{ruleError}</p>}
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setRuleModalOpen(false)}
+                  className="px-4 py-2 rounded-full bg-boulder-pahkla text-boulder-majakivi text-xs font-semibold"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingRule}
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-estonia-blue hover:bg-estonia-paldiski disabled:opacity-60 text-white text-xs font-semibold transition-colors"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  {savingRule ? 'Đang lưu...' : 'Lưu quy tắc AI'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Modal Thêm / Sửa Danh mục */}
       {formOpen && (

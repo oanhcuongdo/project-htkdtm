@@ -95,9 +95,13 @@ export default function CashflowDetailPage() {
   const [loading, setLoading] = useState(true)
   const [exporting, setExporting] = useState(false)
 
-  // Ngăn xem chi tiết giao dịch & sửa danh mục
+  // Ngăn xem chi tiết giao dịch & sửa danh mục (Human-in-the-Loop)
   const [selectedTx, setSelectedTx] = useState(null)
   const [editCategoryId, setEditCategoryId] = useState('')
+  const [rememberRule, setRememberRule] = useState(false)
+  const [ruleField, setRuleField] = useState('COUNTERPARTY')
+  const [rulePattern, setRulePattern] = useState('')
+  const [applyToExisting, setApplyToExisting] = useState(true)
   const [savingCategory, setSavingCategory] = useState(false)
   const [saveNotice, setSaveNotice] = useState('')
 
@@ -227,6 +231,16 @@ export default function CashflowDetailPage() {
   const openDetail = (tx) => {
     setSelectedTx(tx)
     setEditCategoryId(String(tx.category_id))
+    const hasCounterparty =
+      tx.counterparty_name && tx.counterparty_name.trim() && tx.counterparty_name.trim() !== 'Khác / Cá nhân'
+    setRuleField(hasCounterparty ? 'COUNTERPARTY' : 'DESCRIPTION')
+    setRulePattern(
+      hasCounterparty
+        ? tx.counterparty_name.trim()
+        : (tx.clean_description || tx.raw_description || '').trim().slice(0, 60)
+    )
+    setRememberRule(false)
+    setApplyToExisting(true)
     setSaveNotice('')
   }
 
@@ -235,9 +249,17 @@ export default function CashflowDetailPage() {
     setSavingCategory(true)
     setSaveNotice('')
     try {
-      const res = await api.patch(`/transactions/${selectedTx.transaction_id}/category`, {
+      const payload = {
         category_id: Number(editCategoryId),
-      })
+        remember_rule: rememberRule,
+      }
+      if (rememberRule) {
+        payload.match_field = ruleField
+        payload.match_pattern = rulePattern.trim() || undefined
+        payload.match_direction = selectedTx.direction
+        payload.apply_to_existing = applyToExisting
+      }
+      const res = await api.patch(`/transactions/${selectedTx.transaction_id}/category`, payload)
       const updatedCatName = res.data.category_name
       const updatedParent = res.data.parent_category
       setSelectedTx((prev) =>
@@ -262,7 +284,19 @@ export default function CashflowDetailPage() {
             : row
         )
       )
-      setSaveNotice('Đã cập nhật danh mục thành công!')
+      const retroCount = Number(res.data.retroactive_updated_count || 0)
+      if (res.data.rule_saved) {
+        setSaveNotice(
+          retroCount > 0
+            ? `Đã lưu danh mục, ghi nhớ quy tắc cho AI và tự động cập nhật thêm ${retroCount} giao dịch cũ!`
+            : `Đã lưu danh mục và dạy AI ghi nhớ quy tắc "${res.data.rule?.match_pattern}" cho các lần sau!`
+        )
+        if (retroCount > 0) {
+          fetchTransactions()
+        }
+      } else {
+        setSaveNotice('Đã cập nhật danh mục thành công!')
+      }
     } catch (err) {
       setSaveNotice(err.response?.data?.detail || 'Không thể cập nhật danh mục.')
     } finally {
@@ -1135,13 +1169,18 @@ export default function CashflowDetailPage() {
                 </div>
               </div>
 
-              {/* Sửa nhanh Danh mục AI (Human-in-the-Loop) */}
+              {/* Sửa nhanh Danh mục AI & Dạy AI học (Human-in-the-Loop) */}
               <div className="p-4 rounded-limestone border border-estonia-blue/30 bg-estonia-parnu/25 space-y-3">
-                <h4 className="font-display font-bold text-xs text-estonia-blue uppercase tracking-wider">
-                  Điều chỉnh Danh mục Phân loại
-                </h4>
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="font-display font-bold text-xs text-estonia-blue uppercase tracking-wider">
+                    Điều chỉnh Danh mục & Dạy AI học
+                  </h4>
+                  <Link to="/categories" className="text-[11px] font-semibold text-estonia-blue hover:underline">
+                    Xem quy tắc AI →
+                  </Link>
+                </div>
                 <p className="text-xs text-boulder-majakivi">
-                  Nếu AI phân loại chưa đúng ý, bạn có thể đổi lại danh mục cho giao dịch này ngay tại đây:
+                  Sửa danh mục cho giao dịch này và tùy chọn dạy AI ghi nhớ quy tắc riêng cho các giao dịch SePay/CSV/OCR sau này:
                 </p>
                 <div className="flex gap-2">
                   <select
@@ -1158,17 +1197,83 @@ export default function CashflowDetailPage() {
                   <button
                     type="button"
                     onClick={handleSaveCategory}
-                    disabled={savingCategory || Number(editCategoryId) === selectedTx.category_id}
+                    disabled={savingCategory || (!rememberRule && Number(editCategoryId) === selectedTx.category_id)}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-estonia-blue hover:bg-estonia-paldiski disabled:opacity-50 text-white text-xs font-semibold transition-colors"
                   >
                     <Save className="w-3.5 h-3.5" />
                     {savingCategory ? 'Đang lưu...' : 'Lưu'}
                   </button>
                 </div>
+
+                <label className="flex items-center gap-2 text-xs font-semibold text-boulder-mustkivi cursor-pointer pt-1">
+                  <input
+                    type="checkbox"
+                    checked={rememberRule}
+                    onChange={(e) => setRememberRule(e.target.checked)}
+                    className="w-4 h-4 accent-estonia-blue"
+                  />
+                  <span>Ghi nhớ quy tắc này cho AI các lần sau (Human-in-the-Loop)</span>
+                </label>
+
+                {rememberRule && (
+                  <div className="p-3 rounded-xl bg-boulder-ehakivi border border-boulder-hellamaa space-y-2.5 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-boulder-kabelikivi mb-1">
+                          Khớp theo trường
+                        </label>
+                        <select
+                          value={ruleField}
+                          onChange={(e) => {
+                            const nextField = e.target.value
+                            setRuleField(nextField)
+                            if (
+                              nextField === 'COUNTERPARTY' &&
+                              selectedTx.counterparty_name &&
+                              selectedTx.counterparty_name !== 'Khác / Cá nhân'
+                            ) {
+                              setRulePattern(selectedTx.counterparty_name)
+                            } else if (nextField === 'DESCRIPTION') {
+                              setRulePattern((selectedTx.clean_description || selectedTx.raw_description || '').slice(0, 60))
+                            }
+                          }}
+                          className="w-full px-2.5 py-1.5 text-xs font-medium border border-boulder-hellamaa rounded-lg bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue"
+                        >
+                          <option value="COUNTERPARTY">Tên đối tác</option>
+                          <option value="DESCRIPTION">Nội dung giao dịch</option>
+                          <option value="ANY">Cả đối tác & nội dung</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-boulder-kabelikivi mb-1">
+                          Từ khóa nhận diện (không phân biệt dấu)
+                        </label>
+                        <input
+                          type="text"
+                          value={rulePattern}
+                          onChange={(e) => setRulePattern(e.target.value)}
+                          placeholder="VD: HA KIEU LIEN, tien tro..."
+                          className="w-full px-2.5 py-1.5 text-xs font-mono border border-boulder-hellamaa rounded-lg bg-boulder-ehakivi focus:outline-none focus:border-estonia-blue"
+                        />
+                      </div>
+                    </div>
+
+                    <label className="flex items-center gap-2 text-xs text-boulder-majakivi cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={applyToExisting}
+                        onChange={(e) => setApplyToExisting(e.target.checked)}
+                        className="w-3.5 h-3.5 accent-estonia-blue"
+                      />
+                      <span>Áp dụng ngay cho tất cả giao dịch cũ khớp quy tắc này</span>
+                    </label>
+                  </div>
+                )}
+
                 {saveNotice && (
                   <p className="text-xs font-semibold text-emerald-700 inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    {saveNotice}
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>{saveNotice}</span>
                   </p>
                 )}
               </div>
