@@ -24,6 +24,24 @@
 BEGIN;
 
 -- =============================================================================
+-- 0. ĐẢM BẢO TÀI KHOẢN DEMO MẶC ĐỊNH (USER_ID = 1) KHI ĐÃ CÓ BẢNG USERS
+--    Tương thích khóa ngoại dim_account.user_id -> users(user_id) của 05_multi_user_and_chat.sql
+-- =============================================================================
+DO $$
+BEGIN
+    IF to_regclass('public.users') IS NOT NULL THEN
+        INSERT INTO users (user_id, email, password_hash, full_name, is_active)
+        VALUES (1, 'demo@finance.local', 'PENDING_INIT', 'Tài khoản Demo (Nhóm 13)', TRUE)
+        ON CONFLICT (email) DO NOTHING;
+
+        PERFORM setval(
+            'users_user_id_seq',
+            GREATEST((SELECT COALESCE(MAX(user_id), 1) FROM users), 1)
+        );
+    END IF;
+END $$;
+
+-- =============================================================================
 -- 1. BẢNG CHIỀU DANH MỤC THU / CHI (DIM_CATEGORY)
 -- Ràng buộc: category_type IN ('INCOME', 'EXPENSE')
 -- =============================================================================

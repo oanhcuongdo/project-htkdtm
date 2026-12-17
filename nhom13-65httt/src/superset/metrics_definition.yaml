@@ -139,7 +139,7 @@ calculated_columns:
   - column_name: "time_slot"
     verbose_name: "Khung giờ chi tiêu"
     dataset: "ds_transactions_enriched"
-    data_type: "VARCHAR"
+    data_type: "TEXT"
     expression: |
       CASE
           WHEN hour BETWEEN 0 AND 5 THEN 'Đêm muộn (00h-05h)'
@@ -152,14 +152,14 @@ calculated_columns:
   - column_name: "day_type"
     verbose_name: "Loại ngày (Ngày thường / Cuối tuần)"
     dataset: "ds_transactions_enriched"
-    data_type: "VARCHAR"
+    data_type: "TEXT"
     expression: "CASE WHEN is_weekend THEN 'Cuối tuần' ELSE 'Ngày thường' END"
     description: "Phân tách hành vi chi tiêu giữa ngày làm việc (Thứ 2 - Thứ 6) và cuối tuần (Thứ 7 - Chủ Nhật)."
 
   - column_name: "budget_status"
     verbose_name: "Trạng thái ngân sách danh mục"
     dataset: "ds_category_budget_share"
-    data_type: "VARCHAR"
+    data_type: "TEXT"
     expression: |
       CASE
           WHEN monthly_budget <= 0 THEN 'Không đặt hạn mức'
@@ -172,7 +172,7 @@ calculated_columns:
   - column_name: "anomaly_severity"
     verbose_name: "Mức độ bất thường AI"
     dataset: "ds_transactions_enriched"
-    data_type: "VARCHAR"
+    data_type: "TEXT"
     expression: |
       CASE
           WHEN NOT is_anomaly THEN 'Bình thường'
@@ -224,8 +224,9 @@ core_metrics:
     category: "Dòng tiền cốt lõi"
     business_question: "BQ1"
     dataset: "ds_transactions_enriched"
-    alternative_view: "vw_bi_cashflow_daily"
+    alternative_view: "vw_clean_transactions"
     expression: "SUM(CASE WHEN direction = 'INCOME' THEN amount WHEN direction = 'EXPENSE' THEN -ABS(amount) ELSE 0 END)"
+    alternative_expression_on_summary_view: "SUM(net_cashflow) trên vw_bi_cashflow_daily hoặc SUM(net_savings) trên vw_monthly_savings_rate"
     d3format: "+,.0f"
     unit: "VND"
     aggregation_rule: "Cộng dồn trực tiếp (Additive) = Tổng thu - Tổng chi"
@@ -237,8 +238,9 @@ core_metrics:
     category: "Dòng tiền cốt lõi"
     business_question: "BQ1"
     dataset: "ds_transactions_enriched"
-    alternative_view: "vw_monthly_savings_rate"
+    alternative_view: "vw_clean_transactions"
     expression: "(SUM(CASE WHEN direction = 'INCOME' THEN amount ELSE 0 END) - SUM(CASE WHEN direction = 'EXPENSE' THEN ABS(amount) ELSE 0 END)) * 100.0 / NULLIF(SUM(CASE WHEN direction = 'INCOME' THEN amount ELSE 0 END), 0)"
+    alternative_expression_on_summary_view: "SUM(net_savings) * 100.0 / NULLIF(SUM(total_income), 0) trên vw_monthly_savings_rate"
     d3format: ".2f"
     unit: "%"
     aggregation_rule: "Phi cộng dồn (Non-additive - Ratio of Sums); tuyệt đối không lấy AVG hay SUM của cột % tính sẵn theo tháng"
@@ -348,7 +350,7 @@ core_metrics:
     unit: "%"
     aggregation_rule: "Trung bình sai số phần trăm tuyệt đối theo ngày có cả actual (>0) và predicted"
     warning_threshold: "> 15% (KPI mục tiêu của đề cương: MAPE <= 15%)"
-    description: "Chỉ số đánh giá chất lượng mô hình dự báo chuỗi thời gian (Prophet/ARIMA) so với dữ liệu thực tế."
+    description: "Chỉ số đánh giá chất lượng mô hình dự báo chuỗi thời gian (SARIMAX_ARIMA_v1.1) so với dữ liệu thực tế."
 
   - metric_name: "forecast_ci_coverage_pct"
     verbose_name: "Tỷ lệ thực tế nằm trong khoảng tin cậy 95% (%)"

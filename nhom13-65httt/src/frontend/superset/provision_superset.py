@@ -587,6 +587,7 @@ def provision():
                     "hour",
                     "account_name",
                     "category_name",
+                    "merchant_name",
                     "amount",
                     "anomaly_score",
                     "clean_description",

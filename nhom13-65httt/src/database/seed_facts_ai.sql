@@ -382,7 +382,7 @@ SELECT
     v.predicted_amount,
     v.lower_bound,
     v.upper_bound,
-    'SARIMAX_Prophet_v1.0' AS model_version,
+    'SARIMAX_ARIMA_v1.1' AS model_version,
     '2026-11-30 23:00:00+07'::TIMESTAMPTZ AS run_date
 FROM (
     VALUES
@@ -440,7 +440,7 @@ WHERE NOT EXISTS (
     FROM ai_spending_forecast fc
     WHERE fc.forecast_date = v.forecast_date
       AND fc.category_id IS NULL
-      AND fc.model_version = 'SARIMAX_Prophet_v1.0'
+      AND fc.model_version = 'SARIMAX_ARIMA_v1.1'
 );
 
 COMMIT;
