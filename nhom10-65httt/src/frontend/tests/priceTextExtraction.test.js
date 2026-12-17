@@ -39,7 +39,7 @@ Free cancellation before December 18, 2026`;
   assert.equal(rows.length, 1);
   assert.equal(rows[0].price, 2500000);
   assert.equal(rows[0].nights, 2);
-  assert.equal(rows[0].taxFee, 600000);
+  assert.equal(rows[0].taxFee, 300000); // thuế 2 đêm cũng phải chia về 1 đêm
   assert.match(rows[0].cancellation, /Free cancellation/);
 });
 
@@ -62,4 +62,44 @@ VND 14.500.000`);
 test('bỏ qua giá không gắn với tên phòng và báo khi không tìm thấy gì', () => {
   assert.equal(extractPricesFromText('Ưu đãi hôm nay VND 1.000.000').rows.length, 0);
   assert.match(extractPricesFromText('').warnings[0], /Không tìm thấy/);
+});
+
+test('giá gạch ngang ở dòng riêng và tiền bữa sáng không bị tính là giá phòng', () => {
+  const { rows } = extractPricesFromText(`Phòng Deluxe Giường Đôi
+VND 3.200.000
+VND 2.500.000
+Bữa sáng VND 250.000 (tùy chọn)
+Hủy miễn phí trước 18:00 17/12/2026
+Giá gốc VND 3.000.000
+Giá hiện tại VND 2.300.000
+Không hoàn tiền`);
+  assert.deepEqual(rows.map((r) => [r.price, r.cancellation]), [
+    [2500000, 'Hủy miễn phí trước 18:00 17/12/2026'],
+    [2300000, 'Không hoàn tiền'],
+  ]);
+});
+
+test('hai lựa chọn giá khác nhau của cùng phòng vẫn được giữ riêng', () => {
+  const { rows } = extractPricesFromText(`Phòng Deluxe
+VND 2.500.000
+Miễn phí hủy
+VND 2.300.000
+Không hoàn tiền`);
+  assert.deepEqual(rows.map((r) => r.price), [2500000, 2300000]);
+});
+
+test('tiện nghi có chữ "phòng" không thay tên phòng, tín dụng ăn uống không phải giá', () => {
+  const { rows } = extractPricesFromText(`Phòng Deluxe
+Chọn giường bạn muốn (tùy tình trạng sẵn có)
+Phòng
+36 m²
+Phòng tắm riêng
+VND 2.255.500
+VND 2.029.950
+Đã bao gồm thuế và phí
+Bao gồm 150000.00 VND tín dụng ăn/uống
+Hủy miễn phí trước 9 tháng 1, 2027
+Suite
+VND 4.000.000`);
+  assert.deepEqual(rows.map((r) => [r.roomType, r.price]), [['Phòng Deluxe', 2029950], ['Suite', 4000000]]);
 });

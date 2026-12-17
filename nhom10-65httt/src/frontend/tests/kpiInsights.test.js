@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildAiBenchmarkSummary,
   buildCompetitorBenchmark,
   buildHotelBenchmarkComparison,
   calculateRevenueScenario,
@@ -79,4 +80,26 @@ test('buildHotelBenchmarkComparison compares hotel against same-city/star peers'
   assert.equal(comparison.segmentAvg.revpar, 1200000);
   assert.equal(comparison.rgi, 200);
   assert.equal(comparison.monthly.length, 1);
+});
+
+test('buildAiBenchmarkSummary caps payload at 15 hotels to match AI proxy limit', () => {
+  const manyHotels = Array.from({ length: 20 }, (_, index) => ({
+    id: index + 1,
+    name: `Hotel ${index + 1}`,
+    city: 'Hà Nội',
+    stars: 5,
+  }));
+  const manyPerf = manyHotels.map((hotel, index) => ({
+    hotelId: hotel.id,
+    hotel: hotel.name,
+    city: hotel.city,
+    month: '2026-06-01',
+    roomsAvailable: 1000,
+    roomsSold: 600,
+    roomRevenue: (index + 1) * 100000000,
+  }));
+
+  const summary = buildAiBenchmarkSummary(manyHotels, [], manyPerf);
+  assert.equal(summary.length, 15);
+  assert.equal(summary[0].hotelId, 20);
 });

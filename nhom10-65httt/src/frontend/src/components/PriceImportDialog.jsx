@@ -199,7 +199,7 @@ export default function PriceImportDialog({ hotels, existing, onClose, onImporte
         <li className={done ? 'done' : ''}>Nạp vào hệ thống</li>
       </ol>
 
-      {mode === 'ai' && <AiPriceCapture hotels={hotels} disabled={importing || Boolean(done)} onExtracted={handleExtracted} />}
+      {mode === 'ai' && <AiPriceCapture hotels={hotels} disabled={importing || Boolean(done)} onExtracted={handleExtracted} onReset={() => { resetResult(); setFileName(''); }} />}
 
       {mode === 'file' && <><div className="import-upload">
         <label className="button button-primary upload-button">

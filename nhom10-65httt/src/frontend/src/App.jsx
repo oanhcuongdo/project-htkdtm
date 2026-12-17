@@ -319,7 +319,7 @@ function App() {
                 <Route path="/users" element={role === 'admin' ? <UserManagement notify={notify} /> : <AccessDenied />} />
                 <Route path="/settings" element={<SettingsPage notify={notify} theme={theme} onToggleTheme={handleToggleTheme} />} />
                 <Route path="/profile" element={user ? <ProfilePage notify={notify} /> : <Navigate to="/login" replace />} />
-                <Route path="*" element={<Dashboard period={period} />} />
+                <Route path="*" element={<Dashboard period={period} role={role} />} />
               </Routes>}
           <footer className="footer"><span>Hotel Business Intelligence <b>·</b> Hệ thống hỗ trợ quyết định kinh doanh</span><span>© {DASHBOARD_YEAR} Hotel BI</span></footer>
         </div>
