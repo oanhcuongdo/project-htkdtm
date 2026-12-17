@@ -29,6 +29,7 @@ Kho tài liệu này chứa toàn bộ các đặc tả kỹ thuật, kiến tr�
 | **20** | [20_phuong_phap_xay_dung_luong_telegram_bot_ocr.md](20_phuong_phap_xay_dung_luong_telegram_bot_ocr.md) | - Sơ đồ luồng Telegram → OCR → parser → staging → ETL; phương pháp chuẩn hóa, mở rộng và kiểm thử. |
 | **21** | [21_thiet_ke_tab_chi_tiet_dong_tien.md](21_thiet_ke_tab_chi_tiet_dong_tien.md) | - Thiết kế tab mới **Chi tiết Dòng tiền (`/cashflow`)** giúp xem chi tiết từng dòng giao dịch sau khi upload CSV/Excel/PDF/OCR, lọc đa chiều, xem đối soát chi tiết, sửa danh mục AI và xuất CSV sạch (cô lập theo `user_id`). |
 | **22** | [22_tich_hop_open_banking_sepay.md](22_tich_hop_open_banking_sepay.md) | - Tích hợp **Open Banking API (SePay)** hỗ trợ đồng bộ trực tiếp biến động số dư ngân hàng Việt Nam (MB Bank, Techcombank, VCB, ACB...) qua REST API Pull (v1/v2) & Webhook thời gian thực có mã hóa Fernet. |
+| **24** | [24_ai_hoc_tu_chinh_sua_nguoi_dung_hitl.md](24_ai_hoc_tu_chinh_sua_nguoi_dung_hitl.md) | - Đặc tả & triển khai cơ chế **AI Học từ chỉnh sửa của người dùng (Human-in-the-Loop / Personal Rule Engine)** cô lập theo `user_id`, ưu tiên Tier-0 trong ETL và áp dụng hồi tố cho lịch sử giao dịch. |
 
 ---
 
