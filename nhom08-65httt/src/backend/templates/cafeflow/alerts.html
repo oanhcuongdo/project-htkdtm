@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Xử lý cảnh báo | CafeFlow Market BI{% endblock %}
+{% block section_title %}Cảnh báo{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'cafeflow/alerts.css' %}">
+  <script src="{% static 'cafeflow/alerts.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="alert-page" data-alert-list>
+  <header class="page-heading">
+    <div>
+      <h1>Xử lý cảnh báo</h1>
+      <p>Danh sách cảnh báo theo quyền truy cập của tài khoản hiện tại.</p>
+    </div>
+    <a class="button" href="{% url 'alert-history-page' %}">Lịch sử xử lý</a>
+  </header>
+
+  <section class="card alert-filter" aria-labelledby="alert-filter-heading">
+    <div class="alert-section-heading">
+      <h2 id="alert-filter-heading">Bộ lọc</h2>
+    </div>
+    <form class="alert-filter-form" data-alert-filter-form>
+      <div class="alert-filter-grid">
+        <div class="field">
+          <label for="alert-filter-status">Trạng thái</label>
+          <select id="alert-filter-status" name="status">
+            <option value="">Tất cả trạng thái</option>
+            <option value="open">open</option>
+            <option value="in_progress">in_progress</option>
+            <option value="resolved">resolved</option>
+            <option value="dismissed">dismissed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="alert-filter-priority">Mức ưu tiên</label>
+          <select id="alert-filter-priority" name="priority">
+            <option value="">Tất cả mức ưu tiên</option>
+            <option value="low">low</option>
+            <option value="medium">medium</option>
+            <option value="high">high</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="alert-filter-type">Loại cảnh báo</label>
+          <select id="alert-filter-type" name="alert_type">
+            <option value="">Tất cả loại</option>
+            <option value="market_price_threshold">market_price_threshold</option>
+            <option value="market_price_threshold_crossing">market_price_threshold_crossing</option>
+            <option value="market_price_change">market_price_change</option>
+            <option value="procurement_budget_exceeded">procurement_budget_exceeded</option>
+            <option value="data_quality_stale">data_quality_stale</option>
+            <option value="data_quality_missing">data_quality_missing</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="alert-filter-assignee">ID người phụ trách</label>
+          <input id="alert-filter-assignee" name="assignee" type="number" min="1" step="1" inputmode="numeric">
+        </div>
+      </div>
+      <div class="alert-filter-actions">
+        <button class="button" type="submit">Áp dụng bộ lọc</button>
+        <button class="alert-reset-button" type="reset" data-alert-filter-reset>Xóa bộ lọc</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="alert-section" aria-labelledby="alert-results-heading" data-alert-results aria-busy="true">
+    <div class="alert-section-heading">
+      <div>
+        <h2 id="alert-results-heading">Danh sách cảnh báo</h2>
+        <p class="overview-state" data-alert-count hidden></p>
+      </div>
+    </div>
+
+    <p class="alert-loading" data-alert-loading role="status" aria-live="polite">Đang tải danh sách cảnh báo…</p>
+
+    <section class="card empty-state alert-empty" data-alert-empty aria-labelledby="alert-empty-heading" hidden>
+      <h3 id="alert-empty-heading">Không có cảnh báo phù hợp</h3>
+      <p>API trả về danh sách rỗng cho bộ lọc hiện tại.</p>
+    </section>
+
+    <section class="card alert-error" data-alert-error role="alert" aria-labelledby="alert-error-heading" hidden>
+      <h3 id="alert-error-heading">Không thể tải danh sách cảnh báo</h3>
+      <p data-alert-error-message></p>
+      <button class="button" type="button" data-alert-retry>Thử lại</button>
+    </section>
+
+    <div class="alert-results-content" data-alert-results-content hidden>
+      <p class="table-hint">Cuộn ngang để xem đầy đủ bảng.</p>
+      <div class="card table-scroll alert-table-scroll" tabindex="0" role="region" aria-label="Bảng danh sách cảnh báo">
+        <table class="data-table">
+          <caption class="alert-visually-hidden">Danh sách cảnh báo; dữ liệu tải từ API</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mã cảnh báo</th>
+              <th scope="col">Loại cảnh báo</th>
+              <th scope="col">Mức ưu tiên</th>
+              <th scope="col">Lý do</th>
+              <th scope="col">Trạng thái xử lý</th>
+              <th scope="col">Người phụ trách</th>
+              <th scope="col">Ngày tạo</th>
+              <th scope="col">Cập nhật lần cuối</th>
+            </tr>
+          </thead>
+          <tbody data-alert-rows></tbody>
+        </table>
+      </div>
+
+      <nav class="alert-pagination" aria-label="Phân trang danh sách cảnh báo" data-alert-pagination hidden>
+        <button class="button" type="button" data-alert-previous disabled>Trang trước</button>
+        <span data-alert-page aria-live="polite"></span>
+        <button class="button" type="button" data-alert-next disabled>Trang tiếp</button>
+      </nav>
+    </div>
+  </section>
+</div>
+{% endblock %}

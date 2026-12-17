@@ -1,0 +1,82 @@
+name: ${STAGING_PROJECT:?Set a unique STAGING_PROJECT name}
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${STAGING_POSTGRES_DB:?Set STAGING_POSTGRES_DB in the staging env file}
+      POSTGRES_USER: ${STAGING_POSTGRES_USER:?Set STAGING_POSTGRES_USER in the staging env file}
+      POSTGRES_PASSWORD: ${STAGING_POSTGRES_PASSWORD:?Set STAGING_POSTGRES_PASSWORD in the staging env file}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - staging-postgres-data:/var/lib/postgresql/data
+    networks:
+      - staging-data
+
+  web:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DJANGO_SECRET_KEY: ${STAGING_DJANGO_SECRET_KEY:?Set STAGING_DJANGO_SECRET_KEY in the staging env file}
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,web
+      POSTGRES_DB: ${STAGING_POSTGRES_DB:?Set STAGING_POSTGRES_DB in the staging env file}
+      POSTGRES_USER: ${STAGING_POSTGRES_USER:?Set STAGING_POSTGRES_USER in the staging env file}
+      POSTGRES_PASSWORD: ${STAGING_POSTGRES_PASSWORD:?Set STAGING_POSTGRES_PASSWORD in the staging env file}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      N8N_INTERNAL_TOKEN: ${STAGING_N8N_INTERNAL_TOKEN:?Set STAGING_N8N_INTERNAL_TOKEN in the staging env file}
+      N8N_ALERT_CONFIG: ${STAGING_N8N_ALERT_CONFIG:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${STAGING_DJANGO_PORT:-18000}:8000"
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000 --noreload"]
+    networks:
+      - staging-data
+      - staging-automation
+
+  n8n:
+    image: n8nio/n8n:1.106.3
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      GENERIC_TIMEZONE: Asia/Ho_Chi_Minh
+      N8N_HOST: 127.0.0.1
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      N8N_SECURE_COOKIE: "false"
+      N8N_ENCRYPTION_KEY: ${STAGING_N8N_ENCRYPTION_KEY:?Set STAGING_N8N_ENCRYPTION_KEY in the staging env file}
+      N8N_EDITOR_BASE_URL: http://127.0.0.1:${STAGING_N8N_PORT:-15678}/
+      WEBHOOK_URL: http://127.0.0.1:${STAGING_N8N_PORT:-15678}/
+      EXECUTIONS_DATA_SAVE_ON_ERROR: all
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: all
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "336"
+    depends_on:
+      web:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${STAGING_N8N_PORT:-15678}:5678"
+    volumes:
+      - staging-n8n-data:/home/node/.n8n
+    networks:
+      - staging-automation
+
+networks:
+  staging-data:
+    name: ${STAGING_PROJECT:?Set a unique STAGING_PROJECT name}_data
+    internal: true
+  staging-automation:
+    name: ${STAGING_PROJECT:?Set a unique STAGING_PROJECT name}_automation
+
+volumes:
+  staging-postgres-data:
+    name: ${STAGING_PROJECT:?Set a unique STAGING_PROJECT name}_postgres-data
+  staging-n8n-data:
+    name: ${STAGING_PROJECT:?Set a unique STAGING_PROJECT name}_n8n-data

@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}AI Market Assistant | CafeFlow Market BI{% endblock %}
+{% block section_title %}AI Market Assistant · Read-only development{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'cafeflow/assistant.css' %}">
+  <script src="{% static 'cafeflow/assistant.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="assistant-page">
+  <header class="page-heading assistant-heading">
+    <div>
+      <p class="assistant-eyebrow">CF-012 · DEVELOPMENT PREVIEW</p>
+      <h1>AI Market Assistant</h1>
+      <p>Đặt câu hỏi về giá cà phê, tỷ giá, biến động, tin tức hoặc độ mới dữ liệu.</p>
+    </div>
+    <span class="assistant-mode-badge">Read-only mode</span>
+  </header>
+
+  <aside class="assistant-notice" role="note">
+    Assistant chỉ đọc dữ liệu đã lưu và được phép sử dụng. Không gọi AI hoặc nguồn dữ liệu bên ngoài.
+    Độ mới chỉ được đánh giá khi có ngưỡng đã cấu hình.
+  </aside>
+
+  <section class="assistant-card" aria-labelledby="assistant-form-heading">
+    <h2 id="assistant-form-heading">Bạn muốn tìm hiểu điều gì?</h2>
+    <form method="post" action="{% url 'assistant-page' %}" data-assistant-form>
+      {% csrf_token %}
+      <label for="assistant-question">Câu hỏi</label>
+      <textarea id="assistant-question" name="question" rows="3" maxlength="1000" required
+                placeholder="Ví dụ: What is the latest ICO Robusta indicator price?"
+                data-assistant-input>{{ question }}</textarea>
+      <div class="assistant-form-footer">
+        <span class="assistant-hint">Tối đa 1.000 ký tự · Có thể hỏi bằng tiếng Việt hoặc tiếng Anh</span>
+        <button class="assistant-submit" type="submit" data-assistant-submit>
+          <span data-submit-label>Gửi câu hỏi</span>
+          <span class="assistant-spinner" aria-hidden="true" hidden></span>
+        </button>
+      </div>
+      <p class="assistant-loading" role="status" aria-live="polite" data-assistant-loading hidden>
+        Đang phân loại câu hỏi…
+      </p>
+    </form>
+  </section>
+
+  {% if assistant_status %}
+    <section class="assistant-result assistant-result--{{ assistant_status }}" aria-labelledby="assistant-result-heading"
+             aria-live="polite">
+      <div class="assistant-result-header">
+        <div>
+          <p class="assistant-eyebrow">KẾT QUẢ ROUTER</p>
+          <h2 id="assistant-result-heading">{{ status_label }}</h2>
+        </div>
+        {% if routed_group %}<span class="assistant-group-id">{{ routed_group.id }}</span>{% endif %}
+      </div>
+      {% if routed_group %}
+        <p class="assistant-group-name">{{ routed_group.display_name }}</p>
+        <p>{{ routed_group.description }}</p>
+      {% endif %}
+      <p class="assistant-answer">{{ answer }}</p>
+      {% if assistant_status == "answered" %}
+        <p class="assistant-answer-origin" role="note">
+          {% if assistant_answer_mode == "mock_ordered" %}
+            Mock provider chạy nội bộ chỉ sắp xếp bản ghi; không gọi AI Provider hoặc gửi dữ liệu ra ngoài.
+          {% else %}
+            Câu trả lời và evidence được dựng từ dữ liệu backend; không có nội dung do AI tạo.
+          {% endif %}
+        </p>
+        {% if answer_lines %}
+          <ul class="assistant-answer-lines" aria-label="Dữ liệu trả lời">
+            {% for line in answer_lines %}<li>{{ line }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% if routed_group.id == "coffee_prices" %}
+          <p class="assistant-data-caption">Mặc định ICO Robustas; không thay bằng series khác nếu không có dữ liệu mặc định.</p>
+        {% elif routed_group.id == "exchange_rates" %}
+          <p class="assistant-data-caption">Evidence lấy từ dữ liệu đã lưu; từng currency và rate type được giữ riêng.</p>
+        {% elif routed_group.id == "market_movements" %}
+          <p class="assistant-data-caption">Biến động do backend tính từ các quan sát cùng series, source và unit.</p>
+        {% elif routed_group.id == "market_news" %}
+          <p class="assistant-data-caption">Chỉ hiển thị fixture tổng hợp, không chứa tiêu đề hoặc excerpt tin thật.</p>
+        {% else %}
+          <p class="assistant-data-caption">Thời điểm hiệu lực và thu thập được phân biệt; chưa có threshold để xác định stale.</p>
+        {% endif %}
+        <div class="assistant-data-grid">
+          {% for record in assistant_records %}
+            <article class="assistant-data-card" aria-label="Evidence từ bản ghi backend">
+              <p class="assistant-evidence-label">Evidence · bản ghi backend</p>
+              <div class="assistant-result-header">
+                <h3>{{ record.label }}</h3>
+                {% if record.freshness_status == "threshold_unconfigured" %}
+                  <span class="assistant-freshness-badge">Chưa cấu hình ngưỡng độ mới</span>
+                {% elif record.is_stale %}
+                  <span class="assistant-freshness-badge assistant-freshness-badge--stale" role="alert">Cảnh báo: dữ liệu đã cũ</span>
+                {% endif %}
+              </div>
+              {% if record.value != None %}
+                <p class="assistant-data-value">{{ record.value }}{% if record.unit %} <span>{{ record.unit }}</span>{% endif %}</p>
+              {% else %}
+                <p class="assistant-data-missing">Bản ghi không có giá trị.</p>
+              {% endif %}
+              <dl class="assistant-data-details">
+                <dt>Nguồn</dt><dd>{% if record.source %}{{ record.source }}{% else %}Chưa ghi nhận{% endif %}</dd>
+                <dt>Record ID</dt><dd>{% if record.record_id %}{{ record.record_id }}{% else %}Không có ID nguồn{% endif %}</dd>
+                {% if record.unit %}<dt>Đơn vị</dt><dd>{{ record.unit }}</dd>{% else %}<dt>Đơn vị</dt><dd>Chưa ghi nhận</dd>{% endif %}
+                {% if record.observed_at %}<dt>Thời điểm hiệu lực/đăng</dt><dd>{{ record.observed_at|date:"c" }}</dd>{% else %}<dt>Thời điểm hiệu lực/đăng</dt><dd>Chưa ghi nhận</dd>{% endif %}
+                {% if record.retrieved_at %}<dt>Thu thập lúc</dt><dd>{{ record.retrieved_at|date:"c" }}</dd>{% else %}<dt>Thu thập lúc</dt><dd>Chưa ghi nhận</dd>{% endif %}
+                <dt>Freshness status</dt><dd>{{ record.freshness_status|default:"Chưa xác định" }}</dd>
+                <dt>Dữ liệu cũ (is_stale)</dt>
+                <dd>{% if record.is_stale == None %}Chưa xác định{% elif record.is_stale %}Có{% else %}Không{% endif %}</dd>
+                {% for key, value in record.attributes %}<dt>{{ key }}</dt><dd>{{ value }}</dd>{% endfor %}
+              </dl>
+              {% if record.source_url %}<a href="{{ record.source_url }}" target="_blank" rel="noopener noreferrer">Mở nguồn</a>{% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  <section class="assistant-groups" aria-labelledby="assistant-groups-heading">
+    <div class="assistant-section-heading">
+      <div>
+        <p class="assistant-eyebrow">DỮ LIỆU BACKEND</p>
+        <h2 id="assistant-groups-heading">{{ connected_question_groups|length }} nhóm đã kết nối</h2>
+      </div>
+      <p>Giá cà phê, tỷ giá và trạng thái freshness được đọc từ dữ liệu đã lưu.</p>
+    </div>
+    <div class="assistant-group-grid">
+      {% for group in connected_question_groups %}
+        <article class="assistant-group-card">
+          <span class="assistant-group-id">{{ group.id }}</span>
+          <span class="assistant-group-status">Đã kết nối</span>
+          <h3>{{ group.display_name }}</h3>
+          <p>{{ group.description }}</p>
+          <div class="assistant-examples" aria-label="Câu hỏi ví dụ">
+            {% for example in group.example_questions %}
+              <button class="assistant-example" type="button" data-assistant-example="{{ example }}">{{ example }}</button>
+            {% endfor %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="assistant-groups assistant-groups--unavailable" aria-labelledby="assistant-unavailable-heading">
+    <div class="assistant-section-heading">
+      <div>
+        <p class="assistant-eyebrow">CHƯA ĐƯỢC BẬT</p>
+        <h2 id="assistant-unavailable-heading">{{ unavailable_question_groups|length }} nhóm hiện unavailable</h2>
+      </div>
+      <p>Không dùng dữ liệu tin tức hoặc tự suy luận biến động.</p>
+    </div>
+    <div class="assistant-group-grid">
+      {% for group in unavailable_question_groups %}
+        <article class="assistant-group-card assistant-group-card--unavailable">
+          <span class="assistant-group-id">{{ group.id }}</span>
+          <span class="assistant-group-status assistant-group-status--pending">Chưa khả dụng</span>
+          <h3>{{ group.display_name }}</h3>
+          <p>{{ group.description }}</p>
+          {% if group.id == "market_movements" %}
+            <p class="assistant-group-notice">Chờ duyệt series, khoảng so sánh và cách xử lý thiếu kỳ.</p>
+          {% elif group.id == "market_news" %}
+            <p class="assistant-group-notice">Chờ xác nhận quyền nguồn; không đọc excerpt hoặc analysis.</p>
+          {% endif %}
+          <div class="assistant-examples" aria-label="Câu hỏi ví dụ">
+            {% for example in group.example_questions %}
+              <button class="assistant-example" type="button" data-assistant-example="{{ example }}">{{ example }}</button>
+            {% endfor %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

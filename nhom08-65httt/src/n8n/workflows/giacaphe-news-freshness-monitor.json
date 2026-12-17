@@ -1,0 +1,85 @@
+{
+  "id": "cafeflow-giacaphe-news-freshness-monitor",
+  "name": "CafeFlow - Giacaphe News Freshness Monitor",
+  "nodes": [
+    {
+      "parameters": {"rule": {"interval": [{"field": "days", "daysInterval": 1, "triggerAtHour": 9, "triggerAtMinute": 15}]}},
+      "id": "schedule-trigger-news-freshness",
+      "name": "Daily 09:15 ICT",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {},
+      "id": "manual-trigger-news-freshness",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 440]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://web:8000/api/v1/internal/collectors/giacaphe-news/status/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {"response": {"response": {"fullResponse": true, "neverError": true}}, "timeout": 15000}
+      },
+      "id": "check-giacaphe-news-freshness",
+      "name": "Check Collector Freshness",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 340],
+      "retryOnFail": false,
+      "credentials": {"httpHeaderAuth": {"id": "cafeflow-internal-token", "name": "CafeFlow Internal Token"}}
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {"caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2},
+          "conditions": [
+            {"id": "freshness-http-200", "leftValue": "={{ $json.statusCode }}", "rightValue": 200, "operator": {"type": "number", "operation": "equals"}},
+            {"id": "freshness-not-stale", "leftValue": "={{ $json.body.is_stale }}", "rightValue": false, "operator": {"type": "boolean", "operation": "equals"}},
+            {"id": "latest-run-succeeded", "leftValue": "={{ $json.body.latest_run_status }}", "rightValue": "succeeded", "operator": {"type": "string", "operation": "equals"}}
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-news-freshness-result",
+      "name": "Check Freshness Result",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [740, 340]
+    },
+    {
+      "parameters": {},
+      "id": "log-news-freshness-ok",
+      "name": "Log Freshness OK",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [980, 240]
+    },
+    {
+      "parameters": {"errorType": "errorMessage", "errorMessage": "=Giacaphe news collector status is stale or unavailable (HTTP {{ $json.statusCode }})."},
+      "id": "fail-news-stale",
+      "name": "Record Stale Collector Status",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [980, 440]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Daily 09:15 ICT": {"main": [[{"node": "Check Collector Freshness", "type": "main", "index": 0}]]},
+    "Manual Trigger": {"main": [[{"node": "Check Collector Freshness", "type": "main", "index": 0}]]},
+    "Check Collector Freshness": {"main": [[{"node": "Check Freshness Result", "type": "main", "index": 0}]]},
+    "Check Freshness Result": {"main": [[{"node": "Log Freshness OK", "type": "main", "index": 0}], [{"node": "Record Stale Collector Status", "type": "main", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1", "timezone": "Asia/Ho_Chi_Minh", "saveExecutionProgress": true, "saveManualExecutions": true, "saveDataErrorExecution": "all", "saveDataSuccessExecution": "all"},
+  "versionId": "cafeflow-giacaphe-news-freshness-v1",
+  "meta": {"templateCredsSetupCompleted": false},
+  "tags": []
+}

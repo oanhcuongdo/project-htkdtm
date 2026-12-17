@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Kế hoạch thu mua | CafeFlow Market BI{% endblock %}
+{% block section_title %}Kế hoạch thu mua{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'cafeflow/procurement.css' %}">
+  <script src="{% static 'cafeflow/procurement.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="procurement">
+  <header class="page-heading procurement-heading">
+    <div>
+      {% if plan %}
+        <a href="{% url 'procurement-plan-detail' plan.pk %}">Quay lại kế hoạch</a>
+        <h1>Lập kịch bản thu mua</h1>
+        <p>{{ plan.name }} · Phiên bản {{ plan.plan_version }}</p>
+      {% else %}
+        <h1>Kế hoạch thu mua</h1>
+        <p>Tính chi phí tham chiếu và so sánh với ngân sách từ giá ICO và tỷ giá Vietcombank.</p>
+        <a href="{% url 'procurement-plan-list' %}">Xem kế hoạch đã lưu</a>
+      {% endif %}
+    </div>
+  </header>
+  <div class="procurement-columns">
+    <section class="card procurement-card" aria-labelledby="procurement-form-title">
+      <h2 id="procurement-form-title">Đầu vào kịch bản</h2>
+      {% if has_prices is False %}<p class="procurement-note">{% if plan %}Chưa có chuỗi giá phù hợp với hàng hóa của kế hoạch.{% else %}Chưa có chuỗi giá ICO đủ điều kiện.{% endif %}</p>{% endif %}
+      {% if has_fx is False %}<p class="procurement-note">Chưa có dữ liệu tỷ giá USD Vietcombank.</p>{% endif %}
+      <form method="post" class="procurement-form" data-procurement-form>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% if plan %}
+          {{ form.expected_plan_version }}
+          {{ form.expected_plan_version.errors }}
+        {% endif %}
+        <div>
+          {% include "cafeflow/procurement_field.html" with field=form.selection_mode only %}
+          <div id="procurement-mode-help" class="procurement-mode-help" aria-live="polite">
+            <p class="procurement-help" data-mode-description="current_planning"><strong>Lập kế hoạch hiện tại.</strong> Dùng giá và tỷ giá phù hợp tại thời điểm lập kịch bản.</p>
+            <p class="procurement-help" data-mode-description="historical_reference"><strong>Tham chiếu lịch sử.</strong> Giá và tỷ giá phải phù hợp với mốc tham chiếu lịch sử.</p>
+          </div>
+        </div>
+        <div data-historical-time>
+          {% include "cafeflow/procurement_field.html" with field=form.reference_at only %}
+        </div>
+        {% include "cafeflow/procurement_field.html" with field=form.price_series_id only %}
+        {% include "cafeflow/procurement_field.html" with field=form.fx_rate_type only %}
+        {% if plan %}
+          <dl class="procurement-metrics">
+            <dt>Khối lượng đã lưu</dt><dd>{{ plan.quantity_kg }} kg</dd>
+            <dt>Ngân sách đã lưu</dt><dd>{{ plan.budget_vnd }} VND</dd>
+          </dl>
+        {% else %}
+          <div class="procurement-amount-fields">
+            {% include "cafeflow/procurement_field.html" with field=form.quantity_kg only %}
+            {% include "cafeflow/procurement_field.html" with field=form.budget_vnd only %}
+          </div>
+        {% endif %}
+        <details class="procurement-advanced"{% if form.has_advanced_values %} open{% endif %}>
+          <summary>Tùy chọn nâng cao</summary>
+          <div class="procurement-advanced-fields">
+            {% include "cafeflow/procurement_field.html" with field=form.price_observation_id only %}
+            {% include "cafeflow/procurement_field.html" with field=form.fx_observation_id only %}
+            <p class="procurement-help">
+              Tra ID trong <a href="{% url 'price-list' %}?source=ico">API giá ICO</a>
+              hoặc <a href="{% url 'exchange-rate-list' %}?currency=USD">API tỷ giá USD</a>.
+            </p>
+          </div>
+        </details>
+        <button type="submit" class="button">{% if plan %}Tính và lưu kịch bản{% else %}Tính chi phí tham chiếu{% endif %}</button>
+      </form>
+    </section>
+
+    <section class="card procurement-card" aria-labelledby="procurement-result-title">
+      <h2 id="procurement-result-title">Kết quả tham chiếu</h2>
+      {% if result %}
+        <p class="procurement-note">
+          {% if result.selection_mode == "current_planning" %}Lập kế hoạch hiện tại{% else %}Tham chiếu lịch sử{% endif %}
+          · <time datetime="{{ result.reference_at|date:'c' }}">{{ result.reference_at|date:"d/m/Y H:i:s" }} (giờ Việt Nam)</time>
+        </p>
+        <div class="procurement-total">
+          <span>Chi phí tham chiếu</span>
+          <strong>{{ amounts.total }} VND</strong>
+          {% if result.cost.over_budget %}
+            <span class="procurement-status procurement-status--over">Vượt ngân sách</span>
+          {% elif result.cost.budget_delta_vnd == 0 %}
+            <span class="procurement-status">Bằng ngân sách</span>
+          {% else %}
+            <span class="procurement-status">Không vượt ngân sách</span>
+          {% endif %}
+        </div>
+        <dl class="procurement-metrics">
+          <dt>Giá gốc</dt><dd>{{ amounts.original }} US cents/lb</dd>
+          <dt>Giá quy đổi</dt><dd>{{ amounts.converted }} VND/kg</dd>
+          <dt>Khối lượng</dt><dd>{{ amounts.quantity }} kg</dd>
+          <dt>Ngân sách</dt><dd>{{ amounts.budget }} VND</dd>
+          <dt>Chênh lệch</dt><dd>{% if result.cost.over_budget %}+{% endif %}{{ amounts.delta }} VND</dd>
+          <dt>Tỷ lệ chênh lệch</dt><dd>{{ amounts.percentage }}%</dd>
+        </dl>
+        <p class="procurement-note">Chi phí chỉ mang tính tham chiếu, chưa bao gồm giao hàng, thuế, điều chỉnh chất lượng và phụ phí.</p>
+        <div class="procurement-trace">
+          <h3>Nguồn và truy vết</h3>
+          <dl class="procurement-metrics">
+            <dt>Nguồn giá</dt>
+            <dd>{% if price_url %}<a href="{{ price_url }}">{{ result.price.trace.source_name }}</a>{% else %}{{ result.price.trace.source_name }}{% endif %} · {{ result.price.series_name }}</dd>
+            <dt>Quan sát giá</dt><dd>ID {{ result.price.price_observation_id }} · Bản {{ result.price.revision }}</dd>
+            <dt>Ngày hiệu lực giá</dt><dd>{{ result.price.effective_date|date:"d/m/Y" }}</dd>
+            <dt>Tuổi giá</dt><dd>{{ result.price_freshness.age }} ngày{% if result.price_freshness.status == "stale" %} · Quá ngưỡng{% elif result.price_freshness.status == "within_threshold" %} · Trong ngưỡng{% endif %}</dd>
+            {% if result.fx %}
+              <dt>Nguồn FX</dt>
+              <dd>{% if fx_url %}<a href="{{ fx_url }}">{{ result.fx.trace.source_name }}</a>{% else %}{{ result.fx.trace.source_name }}{% endif %} · {{ fx_rate_label }}</dd>
+              <dt>Quan sát FX</dt><dd>ID {{ result.fx.fx_observation_id }} · Bản {{ result.fx.revision }}</dd>
+              <dt>Tỷ giá</dt><dd>{{ fx_amount }} VND/USD</dd>
+              <dt>Hiệu lực FX</dt><dd>{{ result.fx.effective_at|date:"d/m/Y H:i:s" }}</dd>
+              <dt>Mốc chọn FX</dt><dd>{{ result.fx_reference_at|date:"d/m/Y H:i:s" }}</dd>
+              <dt>Tuổi FX khi lập kịch bản</dt><dd>{{ fx_age_text }}</dd>
+              {% if result.fx_reference_at != result.reference_at %}
+                <dt>Tuổi FX tại mốc chọn</dt><dd>{{ fx_selection_age_text }}</dd>
+              {% endif %}
+              <dt>So với ngày giá</dt>
+              <dd>{% if result.fx_price_date_delta_days == 0 %}Cùng ngày{% elif result.fx_price_date_delta_days > 0 %}FX muộn hơn {{ result.fx_price_date_delta_days }} ngày{% else %}FX sớm hơn {{ result.fx_price_date_delta_days|stringformat:"d"|slice:"1:" }} ngày{% endif %}</dd>
+            {% endif %}
+          </dl>
+          {% if result.price_freshness.status == "threshold_unconfigured" or result.fx_freshness.status == "threshold_unconfigured" %}
+            <p class="procurement-note">Chưa cấu hình ngưỡng quá hạn cho dữ liệu tham chiếu.</p>
+          {% endif %}
+          {% if result.fx_freshness.status == "stale" %}
+            <p class="procurement-note">Tỷ giá quá ngưỡng tại mốc chọn FX.</p>
+          {% elif result.fx_freshness.status == "within_threshold" %}
+            <p class="procurement-note">Tỷ giá trong ngưỡng tại mốc chọn FX.</p>
+          {% endif %}
+        </div>
+      {% else %}
+        <p class="procurement-note">Chọn đầu vào rồi tính để xem chi phí, chênh lệch và nguồn dữ liệu.</p>
+      {% endif %}
+      {% if plan %}
+        <p class="procurement-note">Khi lưu thành công, hệ thống mở bản ghi bất biến trong lịch sử kế hoạch.</p>
+      {% else %}
+        <p class="procurement-note">Phép tính tại đây chỉ dùng để tham khảo. Để lưu kết quả, hãy lập kịch bản từ một kế hoạch đã lưu.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

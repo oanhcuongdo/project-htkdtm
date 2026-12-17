@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Dashboard BI | CafeFlow{% endblock %}
+{% block section_title %}Dashboard BI{% endblock %}
+{% block content %}
+<section class="card">
+  {% if form %}
+    <h1>Đăng nhập để mở Dashboard BI</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="button">Đăng nhập</button>
+    </form>
+  {% elif access_denied %}
+    <h1>Bạn chưa có quyền xem Dashboard BI</h1>
+    <p>Trang này dành cho Admin hoặc Analyst.</p>
+  {% else %}
+    <h1>Dashboard BI</h1>
+    {% if dashboard_url %}
+      <p>Superset xác thực bằng tài khoản và quyền riêng.</p>
+      <a class="button" href="{{ dashboard_url }}" rel="noopener noreferrer">Mở dashboard trên Superset</a>
+    {% else %}
+      <p>Chưa có liên kết dashboard cho môi trường này.</p>
+    {% endif %}
+    <p><a href="{% url 'overview' %}#source-status">Xem tình trạng nguồn dữ liệu</a></p>
+  {% endif %}
+</section>
+{% endblock %}

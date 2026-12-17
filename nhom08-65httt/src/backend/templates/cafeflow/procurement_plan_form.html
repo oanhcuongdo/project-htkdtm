@@ -1,0 +1,37 @@
+{% extends "cafeflow/procurement_workspace.html" %}
+{% load static %}
+{% block procurement_content %}
+<header class="page-heading">
+  <div>
+    {% if plan %}<a href="{% url 'procurement-plan-detail' plan.pk %}">Quay lại kế hoạch</a>{% else %}<a href="{% url 'procurement-plan-list' %}">Quay lại danh sách</a>{% endif %}
+    <h1>{% if plan %}Chỉnh sửa kế hoạch{% else %}Tạo kế hoạch{% endif %}</h1>
+  </div>
+</header>
+<section class="card procurement-card procurement-editor">
+  <form method="post" class="procurement-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form.hidden_fields %}
+      {% if field.name != "civicrm_organization_id" %}{{ field }}{{ field.errors }}{% endif %}
+    {% endfor %}
+    {% if form.civicrm_enabled %}
+      <div class="civicrm-picker" data-civicrm-picker data-search-url="{% url 'civicrm-organization-search' %}">
+        {{ form.civicrm_organization_id }}
+        <label for="civicrm-organization-search">Tổ chức nhà cung cấp (CiviCRM)</label>
+        <input id="civicrm-organization-search" type="search" autocomplete="off" maxlength="100"
+               value="{{ form.civicrm_selected_name }}" placeholder="Nhập ít nhất 2 ký tự để tìm"
+               aria-controls="civicrm-organization-results" aria-describedby="civicrm-organization-status">
+        {% for error in form.civicrm_organization_id.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <button class="button button-secondary" type="button" data-civicrm-clear>Bỏ liên kết</button>
+        <p id="civicrm-organization-status" class="procurement-note" aria-live="polite">Chỉ chọn tổ chức; thông tin liên hệ cá nhân không được sao chép.</p>
+        <ul id="civicrm-organization-results" class="civicrm-results" role="listbox"></ul>
+      </div>
+      <script src="{% static 'cafeflow/civicrm.js' %}" defer></script>
+    {% endif %}
+    {% for field in form.visible_fields %}
+      {% include "cafeflow/procurement_field.html" with field=field only %}
+    {% endfor %}
+    <button class="button" type="submit">Lưu kế hoạch</button>
+  </form>
+</section>
+{% endblock %}

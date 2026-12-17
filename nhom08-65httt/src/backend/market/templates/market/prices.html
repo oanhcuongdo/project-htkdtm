@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Giá cà phê | CafeFlow Market BI{% endblock %}
+{% block section_title %}Thị trường{% endblock %}
+
+{% block content %}
+  <header class="page-heading">
+    <div>
+      <h1>Giá cà phê</h1>
+      <p>Giá nội địa, giá kỳ hạn được Giacaphe.com công bố lại và giá chỉ báo được lưu thành các nhóm riêng.</p>
+    </div>
+    <a class="button" href="{% url 'price-list' %}?format=json">Xem dữ liệu JSON</a>
+  </header>
+
+  {% for group in price_groups %}
+    <section class="price-section" aria-labelledby="price-group-{{ forloop.counter }}">
+      <header class="page-heading">
+        <div>
+          <h2 id="price-group-{{ forloop.counter }}">{{ group.title }}</h2>
+          <p>{{ group.description }}</p>
+        </div>
+      </header>
+      {% if group.prices %}
+        <p class="table-hint">Cuộn ngang để xem đầy đủ bảng. Thời điểm thu thập hiển thị theo giờ Việt Nam.</p>
+        <div class="card table-scroll" tabindex="0" role="region" aria-label="{{ group.title }}">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Ngày hiệu lực</th>
+                <th scope="col">Chuỗi giá</th>
+                <th scope="col" class="numeric">Giá</th>
+                <th scope="col">Đơn vị</th>
+                <th scope="col">Loại giá</th>
+                <th scope="col">Nguồn</th>
+                <th scope="col">Thu thập</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for price in group.prices %}
+              <tr>
+                <td>{{ price.effective_date|date:"d/m/Y" }}</td>
+                <td class="series-name">{{ price.series.name }}</td>
+                <td class="numeric">{{ price.value|floatformat:"-4" }}</td>
+                <td>
+                  {% if price.series.unit == "vnd_per_kg" %}VND/kg
+                  {% elif price.series.unit == "usd_per_tonne" %}USD/tấn
+                  {% elif price.series.unit == "usd_cent_per_lb" or price.series.unit == "usd_cent_per_lb_futures" %}US cents/lb
+                  {% else %}{{ price.series.unit }}{% endif %}
+                </td>
+                <td><span class="status">{{ price.series.get_price_type_display }}</span></td>
+                <td><a href="{{ price.run.source_url }}">{{ price.series.source.name }}</a></td>
+                <td>{{ price.run.collected_at|date:"d/m/Y H:i:s" }}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <section class="card empty-state">
+          <p>Chưa có dữ liệu trong nhóm giá này.</p>
+        </section>
+      {% endif %}
+    </section>
+  {% endfor %}
+{% endblock %}

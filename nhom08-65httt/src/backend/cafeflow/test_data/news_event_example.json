@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "purpose": "prompt_unit_test",
+  "article": {
+    "article_id": "fixture-001",
+    "title": "Bài mẫu kiểm thử: thời tiết tại vùng trồng cà phê",
+    "excerpt": "Mưa kéo dài làm chậm tiến độ thu hoạch Robusta tại vùng thử nghiệm. Bài mẫu không nêu ngày hoặc sản lượng."
+  },
+  "expected_output": {
+    "schema_version": "1.0.0",
+    "article_id": "fixture-001",
+    "relevant": true,
+    "topics": [
+      "weather_crop"
+    ],
+    "event_type": "Chậm tiến độ thu hoạch",
+    "assertion_kind": "reported_event",
+    "commodity": "Robusta",
+    "geography": "vùng thử nghiệm",
+    "event_date": null,
+    "reported_value": null,
+    "evidence": [
+      {
+        "evidence_id": "e1",
+        "source_field": "excerpt",
+        "quote": "Mưa kéo dài làm chậm tiến độ thu hoạch Robusta tại vùng thử nghiệm."
+      }
+    ],
+    "market_impact_inference": null,
+    "uncertainty": [
+      "Bài mẫu không nêu ngày hoặc sản lượng."
+    ]
+  }
+}
