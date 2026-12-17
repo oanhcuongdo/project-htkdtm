@@ -13,7 +13,7 @@ from etl_pipeline.pipeline_runner import ETLPipelineRunner
 from ingestion.email_collector.imap_client import IMAPEmailCollector
 from ingestion.open_banking import SePayAPIError, SePayOpenBankingClient
 from ingestion.statement_parser import StatementPDFParser, StatementTabularParser
-from notification import WeeklyReportAgent
+from notification import RealtimeAlertService, WeeklyReportAgent
 
 logger = logging.getLogger(__name__)
 
@@ -248,6 +248,24 @@ def job_poll_sepay_open_banking() -> dict:
                     )
                     summary["inserted"] += int(etl.get("inserted", 0))
                     summary["deduplicated"] += int(etl.get("deduplicated", 0))
+
+                    new_ids = etl.get("inserted_ids") or []
+                    if new_ids:
+                        try:
+                            alert_res = RealtimeAlertService.notify_new_transactions(
+                                user_id=uid,
+                                transaction_ids=new_ids,
+                                channel_label="SePay Open Banking (Tự động)",
+                            )
+                            logger.info(
+                                "Telegram realtime alert user_id=%s: sent=%s mode=%s count=%s",
+                                uid,
+                                alert_res.get("sent"),
+                                alert_res.get("mode"),
+                                alert_res.get("notified_count"),
+                            )
+                        except Exception as alert_exc:
+                            logger.warning("Không thể gửi cảnh báo Telegram cho user_id=%s: %s", uid, alert_exc)
 
                 with get_db_session() as db_upd:
                     db_upd.execute(
