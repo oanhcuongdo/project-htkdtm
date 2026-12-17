@@ -1,0 +1,19 @@
+{
+    "recordViews": {
+        "detail": "custom:views/lead/record/detail"
+    },
+    "menu": {
+        "detail": {
+            "buttons": [
+                "__APPEND__",
+                {
+                    "name": "revealPhone",
+                    "label": "Reveal Phone",
+                    "iconHtml": "<span class=\"fas fa-phone\"></span>",
+                    "handler": "custom:handlers/lead/reveal-phone",
+                    "actionFunction": "reveal"
+                }
+            ]
+        }
+    }
+}

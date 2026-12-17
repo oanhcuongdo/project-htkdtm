@@ -1,0 +1,222 @@
+name: htkdtm-nhom04
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: htkdtm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Các file .sql chạy theo thứ tự tên, chỉ ở lần khởi tạo đầu tiên (volume trống)
+      - ./src/database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # CSDL riêng của EspoCRM (tách khỏi kho dữ liệu)
+  espocrm-db:
+    image: mariadb:11.4
+    container_name: htkdtm-espocrm-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${ESPOCRM_DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: espocrm
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: ${ESPOCRM_DB_PASSWORD}
+    volumes:
+      - espocrm_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  espocrm:
+    image: espocrm/espocrm:9.0
+    container_name: htkdtm-espocrm
+    restart: unless-stopped
+    depends_on:
+      espocrm-db:
+        condition: service_healthy
+    environment:
+      ESPOCRM_DATABASE_PLATFORM: Mysql
+      ESPOCRM_DATABASE_HOST: espocrm-db
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: ${ESPOCRM_DB_PASSWORD}
+      ESPOCRM_ADMIN_USERNAME: ${ESPOCRM_ADMIN_USERNAME}
+      ESPOCRM_ADMIN_PASSWORD: ${ESPOCRM_ADMIN_PASSWORD}
+      # CRM dùng bên trong cổng http://localhost:8090/crm (link trong email mở đúng chỗ đó)
+      ESPOCRM_SITE_URL: http://localhost:${ADMIN_PORT:-8090}/crm
+      ESPOCRM_CONFIG_TIME_ZONE: Asia/Ho_Chi_Minh
+      ESPOCRM_CONFIG_LANGUAGE: vi_VN
+    ports:
+      - "${ESPOCRM_PORT:-8080}:80"
+    volumes:
+      - espocrm_data:/var/www/html
+      # Phần tùy biến CRM (Lộc): trường lead, ACL, hook, nút "Liên hệ", dashlet Superset.
+      # Sau khi tạo lại container: docker compose exec espocrm php command.php rebuild
+      - ./src/backend/crm/espocrm/custom/Espo/Custom:/var/www/html/custom/Espo/Custom
+      - ./src/backend/crm/espocrm/client/custom:/var/www/html/client/custom
+
+  superset:
+    build: ./src/superset
+    container_name: htkdtm-superset
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
+      SUPERSET_ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
+      MAPBOX_API_KEY: ${MAPBOX_API_KEY:-}
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "${SUPERSET_PORT:-8088}:8088"
+    volumes:
+      - superset_home:/app/superset_home
+
+
+  # AI Service - Phase 4
+  api:
+    build:
+      context: ./src/ai
+      dockerfile: Dockerfile
+    image: htkdtm-ai:local
+    container_name: htkdtm-ai
+    restart: unless-stopped
+
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      AI_OWNER_MODEL_DIR: ${AI_OWNER_MODEL_HOST:+/models/owner}
+      AI_OWNER_MODEL_CONFIG: ${AI_OWNER_MODEL_CONFIG:-}
+      # Tầng 3 bóc tách (POST /extract/llm). Trống key thì tắt, /extract vẫn chạy cục bộ.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-gemini-3.1-flash-lite}
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+
+    volumes:
+      - type: bind
+        # Trống AI_OWNER_MODEL_HOST: mount thư mục rỗng ./src/ai/models (gitignore), API chạy baseline.
+        # create_host_path: Docker Engine trên Linux báo lỗi nếu thư mục nguồn chưa có.
+        source: ${AI_OWNER_MODEL_HOST:-./src/ai/models}
+        target: /models/owner
+        read_only: true
+        bind:
+          create_host_path: true
+
+    ports:
+      - "127.0.0.1:${AI_API_PORT:-8001}:8000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # Phase 7: lịch chạy tự động (crawl -> ETL -> lead, đồng bộ CRM, xóa theo hạn, email).
+  # Chỉ chạy khi bật profile (hỏi giảng viên trước): docker compose --profile scheduler up -d
+  scheduler:
+    profiles: ["scheduler"]
+    build:
+      context: ./src/backend
+    image: htkdtm-backend:local
+    container_name: htkdtm-scheduler
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      AI_API_URL: http://api:8000
+      ESPO_URL: http://espocrm
+      SUPERSET_URL: http://superset:8088
+      # Địa chỉ trình duyệt mở được, dùng cho link trong email khuyến nghị (ESPO_URL ở trên là tên service nội bộ)
+      ESPOCRM_SITE_URL: http://localhost:${ADMIN_PORT:-8090}/crm
+      SUPERSET_PUBLIC_URL: http://localhost:${SUPERSET_PORT:-8088}
+    volumes:
+      # Bản lưu dữ liệu thô (data/) và file SQL (08_admin.sql tạo bảng ops.job_run)
+      - ./src/database:/app/src/database
+
+  # Website tích hợp (Thịnh): một địa chỉ http://localhost:8090 cho cả hệ thống.
+  # Đăng nhập một lần bằng tài khoản EspoCRM; CRM (EspoCRM ở /crm), 4 dashboard Superset và AI
+  # nằm ngay trong trang, không mở link riêng. Quản trị viên vào Vận hành -> "Khởi tạo hệ thống"
+  # ở lần chạy đầu; lịch chạy tự động bật/tắt trên giao diện.
+  admin:
+    build:
+      context: ./src
+      dockerfile: frontend/Dockerfile
+    image: htkdtm-admin:local
+    container_name: htkdtm-admin
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      ADMIN_HOST: 0.0.0.0
+      ADMIN_PORT: "8090"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      AI_API_URL: http://api:8000
+      ESPO_URL: http://espocrm
+      SUPERSET_URL: http://superset:8088
+      ESPOCRM_SITE_URL: http://localhost:${ADMIN_PORT:-8090}/crm
+      # Địa chỉ EspoCRM cũ (để sửa link chuyển hướng về /crm) và địa chỉ Superset trình duyệt
+      # tải khung dashboard nhúng (người dùng không cần mở trực tiếp)
+      ESPOCRM_PUBLIC_URL: http://localhost:${ESPOCRM_PORT:-8080}
+      SUPERSET_PUBLIC_URL: http://localhost:${SUPERSET_PORT:-8088}
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-8090}:8090"
+    volumes:
+      - ./src/database:/app/src/database
+
+  # Công cụ gán nhãn Owner Score (Phase 4) - chỉ bật khi gán nhãn:
+  #   docker compose --profile labeling up -d label-studio
+  # Dữ liệu nhãn nằm trong volume riêng, không đi vào repo / GitHub.
+  label-studio:
+    profiles: ["labeling"]
+    image: heartexlabs/label-studio:1.23.2
+    container_name: htkdtm-label-studio
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      LABEL_STUDIO_USERNAME: ${LABEL_STUDIO_USERNAME:-admin@nhom04.local}
+      LABEL_STUDIO_PASSWORD: ${LABEL_STUDIO_PASSWORD:-}
+      LABEL_STUDIO_USER_TOKEN: ${LABEL_STUDIO_TOKEN:-}
+      LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK: "true"
+    ports:
+      - "127.0.0.1:${LABEL_STUDIO_PORT:-8091}:8080"
+    volumes:
+      - label_studio_data:/label-studio/data
+
+
+volumes:
+  pgdata:
+  label_studio_data:
+  espocrm_db:
+  espocrm_data:
+  superset_home:

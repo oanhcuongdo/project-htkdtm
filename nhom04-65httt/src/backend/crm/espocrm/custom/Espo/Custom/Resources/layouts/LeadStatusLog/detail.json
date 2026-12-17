@@ -1,0 +1,29 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [
+                {
+                    "name": "lead"
+                },
+                {
+                    "name": "createdBy"
+                }
+            ],
+            [
+                {
+                    "name": "fromStatus"
+                },
+                {
+                    "name": "toStatus"
+                }
+            ],
+            [
+                {
+                    "name": "createdAt"
+                },
+                false
+            ]
+        ]
+    }
+]

@@ -1,0 +1,10 @@
+# Dữ liệu thật (tin đăng, mẫu gán nhãn) – không commit
+data/
+# Bản lưu raw thật dùng khi mất mạng (có SĐT, tên người đăng) – không commit, xóa sau đồ án
+src/database/data/
+
+# Mô hình Owner Score huấn luyện (joblib) - chia sẻ riêng, không commit
+src/ai/models/
+
+# Ảnh chụp màn hình làm slide / báo cáo - giữ trên máy, không commit
+docs/anh-ket-qua/
