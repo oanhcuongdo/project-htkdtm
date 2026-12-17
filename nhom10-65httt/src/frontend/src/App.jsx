@@ -35,6 +35,11 @@ import {
   buildSeasonalityAnalysis,
 } from './services/advancedAnalytics';
 import { buildPricePositionData, detectPriceAnomalies } from './services/priceAnomalies';
+import {
+  buildElasticityCurve,
+  buildHotelHealthScores,
+  buildStressTestScenarios,
+} from './services/revenueOptimizer';
 import { buildHotelPerformanceMatrix, buildHotelPerformanceRadar } from './services/dashboardCharts';
 import { applyTheme, getInitialTheme, toggleTheme } from './services/theme';
 import {
@@ -81,9 +86,10 @@ const NAV_GROUPS = [
     id: 'intelligence',
     label: 'Cảnh báo & dự báo',
     icon: Sparkles,
-    paths: ['/forecast', '/anomalies', '/insights'],
+    paths: ['/forecast', '/optimizer', '/anomalies', '/insights'],
     items: [
       { label: 'Dự báo & Tính mùa vụ', path: '/forecast', icon: CalendarDays },
+      { label: 'Tối ưu giá & Sức khỏe BI', path: '/optimizer', icon: Sparkles },
       { label: 'Cảnh báo giá bất thường', path: '/anomalies', icon: Activity },
       { label: 'Trợ lý AI & mô phỏng doanh thu', path: '/insights', icon: Target },
     ],
@@ -298,6 +304,7 @@ function App() {
                 <Route path="/" element={<Dashboard period={period} role={role} />} />
                 <Route path="/prices" element={<PriceAnalysis />} />
                 <Route path="/forecast" element={<ForecastAndSeasonality />} />
+                <Route path="/optimizer" element={<RevenueOptimizerPage />} />
                 <Route path="/anomalies" element={<PriceAnomalyAnalysis />} />
                 <Route path="/revenue" element={<RevenueAnalysis />} />
                 <Route path="/performance" element={<Performance />} />
@@ -843,6 +850,259 @@ function ForecastAndSeasonality() {
         ) : <EmptyData>Chưa có dữ liệu vận hành theo khu vực để dựng ma trận nhiệt.</EmptyData>}
       </Panel>
     </div>
+  </>;
+}
+
+function RevenueOptimizerPage() {
+  const { hotels, cities, priceRecords, performanceRecords } = useHotelData();
+  const [selectedHotelId, setSelectedHotelId] = useState('ALL');
+  const [elasticity, setElasticity] = useState(-1.2);
+  const [gradeFilter, setGradeFilter] = useState('Tất cả');
+  const [cityFilter, setCityFilter] = useState('Tất cả');
+  const [scoreQuery, setScoreQuery] = useState('');
+
+  const kpis = useMemo(() => calculateHotelKpis(performanceRecords), [performanceRecords]);
+  const anomalies = useMemo(() => detectPriceAnomalies(priceRecords), [priceRecords]);
+
+  const targetMetrics = useMemo(() => {
+    if (selectedHotelId === 'ALL') {
+      const totalRev = kpis.reduce((sum, item) => sum + item.revenue, 0);
+      const totalSold = kpis.reduce((sum, item) => sum + item.roomsSold, 0);
+      const totalAvail = kpis.reduce((sum, item) => sum + item.roomsAvailable, 0);
+      const avgMonthlyAvail = kpis.length
+        ? Math.round(kpis.reduce((sum, item) => sum + (item.roomsAvailable / Math.max(1, item.monthsTracked)), 0))
+        : 0;
+      return {
+        label: 'Toàn bộ danh mục khách sạn',
+        baseAdr: totalSold > 0 ? Math.round(totalRev / totalSold) : 0,
+        baseOccupancy: totalAvail > 0 ? Number(((totalSold / totalAvail) * 100).toFixed(1)) : 0,
+        roomsAvailable: Math.round(avgMonthlyAvail / 30) || 100,
+      };
+    }
+
+    const found = kpis.find((item) => String(item.hotelId) === String(selectedHotelId));
+    if (!found) return { label: 'Chưa có dữ liệu', baseAdr: 0, baseOccupancy: 0, roomsAvailable: 0 };
+    const dailyRooms = Math.max(1, Math.round((found.roomsAvailable / Math.max(1, found.monthsTracked)) / 30));
+    return {
+      label: found.hotel,
+      baseAdr: found.adr,
+      baseOccupancy: found.occupancy,
+      roomsAvailable: dailyRooms,
+    };
+  }, [kpis, selectedHotelId]);
+
+  const curve = useMemo(
+    () => buildElasticityCurve({ ...targetMetrics, elasticity, nights: 30 }),
+    [targetMetrics, elasticity],
+  );
+  const scenarios = useMemo(
+    () => buildStressTestScenarios({ ...targetMetrics, elasticity, nights: 30 }),
+    [targetMetrics, elasticity],
+  );
+  const healthScores = useMemo(
+    () => buildHotelHealthScores({ hotels, priceRecords, performanceRecords, anomalies }),
+    [hotels, priceRecords, performanceRecords, anomalies],
+  );
+
+  const filteredScores = useMemo(() => healthScores.filter((item) =>
+    (gradeFilter === 'Tất cả' || `Hạng ${item.grade}` === gradeFilter) &&
+    (cityFilter === 'Tất cả' || item.city === cityFilter) &&
+    item.hotel.toLowerCase().includes(scoreQuery.trim().toLowerCase())), [healthScores, gradeFilter, cityFilter, scoreQuery]);
+
+  const exportHealthCsv = () => {
+    exportCsv(filteredScores.map((item, idx) => ({
+      rank: idx + 1,
+      hotel: item.hotel,
+      city: item.city,
+      stars: item.stars || '',
+      totalScore: item.totalScore,
+      grade: item.grade,
+      revparScore: item.revparScore,
+      occupancyScore: item.occupancyScore,
+      momentumScore: item.momentumScore,
+      pricingScore: item.pricingScore,
+      adr: item.adr,
+      occupancy: item.occupancy,
+      revpar: item.revpar,
+    })), 'hotel-bi-health-score.csv');
+  };
+
+  return <>
+    <PageHeading
+      eyebrow="REVENUE MANAGEMENT LAB (PRESCRIPTIVE BI)"
+      title="Tối ưu giá động, Đa kịch bản & Sức khỏe BI"
+      description="Tìm mức giá tối ưu P* theo độ co giãn cầu, kiểm thử 4 kịch bản rủi ro và chấm điểm sức khỏe kinh doanh toàn danh mục (0–100)."
+      action={<button className="button button-outline" disabled={!filteredScores.length} onClick={exportHealthCsv}><Download size={15} />Xuất bảng điểm CSV</button>}
+    />
+
+    <div className="optimizer-controls-bar">
+      <label className="filter-field">
+        <span>Đối tượng tối ưu</span>
+        <div className="filter-select">
+          <select value={selectedHotelId} onChange={(event) => setSelectedHotelId(event.target.value)}>
+            <option value="ALL">Toàn danh mục ({kpis.length} KS)</option>
+            {kpis.map((item) => <option key={item.hotelId} value={item.hotelId}>{item.hotel} ({item.city})</option>)}
+          </select>
+          <ChevronDown size={14} />
+        </div>
+      </label>
+
+      <label className="optimizer-slider-field">
+        <span>Độ co giãn cầu theo giá (ε): <b>{elasticity.toFixed(1)}</b></span>
+        <input
+          type="range"
+          min="-2.5"
+          max="-0.4"
+          step="0.1"
+          value={elasticity}
+          onChange={(event) => setElasticity(Number(event.target.value))}
+        />
+      </label>
+
+      <div className="optimizer-presets">
+        <button type="button" className={elasticity === -0.7 ? 'active' : ''} onClick={() => setElasticity(-0.7)}>Cao điểm (-0.7)</button>
+        <button type="button" className={elasticity === -1.2 ? 'active' : ''} onClick={() => setElasticity(-1.2)}>Tiêu chuẩn (-1.2)</button>
+        <button type="button" className={elasticity === -1.8 ? 'active' : ''} onClick={() => setElasticity(-1.8)}>Nhạy cảm giá (-1.8)</button>
+      </div>
+    </div>
+
+    <div className="metric-strip">
+      <Metric
+        label="Giá tối ưu đề xuất (P*)"
+        value={curve.ready ? `${money(curve.optimal.price)} ₫` : '—'}
+        note={curve.ready ? `So với ADR hiện tại ${money(curve.baseline.price)} ₫ (${curve.optimal.label})` : 'Chưa có dữ liệu vận hành'}
+      />
+      <Metric
+        label="RevPAR tại P*"
+        value={curve.ready ? `${money(curve.optimal.revpar)} ₫` : '—'}
+        note={curve.ready ? `${curve.revparUpliftPercent >= 0 ? '+' : ''}${curve.revparUpliftPercent}% so với hiện tại` : '—'}
+      />
+      <Metric
+        label="Công suất dự kiến tại P*"
+        value={curve.ready ? `${curve.optimal.occupancy}%` : '—'}
+        note={curve.ready ? `Hiện tại: ${curve.baseline.occupancy}%` : '—'}
+      />
+      <Metric
+        label="Chênh lệch doanh thu / 30 ngày"
+        value={curve.ready ? `${curve.monthlyRevenueGain >= 0 ? '+' : ''}${compactRevenue(curve.monthlyRevenueGain)}` : '—'}
+        note={targetMetrics.label}
+      />
+    </div>
+
+    <div className="dashboard-grid">
+      <Panel
+        title="Đường cong tối ưu hóa giá phòng (Price Elasticity Curve)"
+        subtitle="Đường xanh: RevPAR theo mức điều chỉnh giá (-30% đến +30%) · Đường cam: Công suất dự kiến (%)"
+        className="panel-large"
+      >
+        {curve.ready ? (
+          <div className="chart-area tall-chart">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={curve.points} margin={{ top: 12, right: 16, left: 0, bottom: 0 }}>
+                <CartesianGrid stroke="#edf0f5" vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} interval={2} />
+                <YAxis yAxisId="left" tickFormatter={(v) => `${(v / 1000000).toFixed(1)}tr`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={44} />
+                <YAxis yAxisId="right" orientation="right" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 10, fill: '#929bac' }} axisLine={false} tickLine={false} width={38} />
+                <ReferenceLine yAxisId="left" x="0%" stroke="#64748b" strokeDasharray="4 4" />
+                <ReferenceLine yAxisId="left" x={curve.optimal.label} stroke="#27a77a" strokeWidth={2} strokeDasharray="3 3" />
+                <Tooltip
+                  formatter={(value, name) => name === 'Công suất (%)' ? [`${value}%`, name] : [`${money(value)} ₫`, name]}
+                  labelFormatter={(label) => `Điều chỉnh giá: ${label}`}
+                />
+                <Legend />
+                <Bar yAxisId="left" dataKey="revpar" name="RevPAR dự kiến" fill="#3268e9" radius={[3, 3, 0, 0]} barSize={14}>
+                  {curve.points.map((pt) => (
+                    <Cell key={pt.label} fill={pt.deltaPct === curve.optimal.deltaPct ? '#27a77a' : pt.deltaPct === 0 ? '#64748b' : '#5282e8'} />
+                  ))}
+                </Bar>
+                <Line yAxisId="right" type="monotone" dataKey="occupancy" name="Công suất (%)" stroke="#df9a43" strokeWidth={2.5} dot={false} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        ) : <EmptyData>Chưa có dữ liệu vận hành để dựng đường cong co giãn giá.</EmptyData>}
+      </Panel>
+
+      <Panel
+        title="Kiểm thử đa kịch bản rủi ro (Stress-Testing)"
+        subtitle="So sánh 4 kịch bản kinh doanh 30 ngày & quy đổi năm"
+        action={scenarios.length ? <button type="button" className="button button-outline" onClick={() => exportCsv(scenarios, 'hotel-bi-stress-test.csv')}><Download size={14} />CSV</button> : null}
+      >
+        {scenarios.length ? (
+          <div className="scenario-stress-list">
+            {scenarios.map((sc) => (
+              <div key={sc.id} className={`stress-card tone-${sc.tone}`}>
+                <div className="stress-card-head">
+                  <b>{sc.name}</b>
+                  <span className={`stress-delta ${sc.deltaPercent > 0 ? 'up' : sc.deltaPercent < 0 ? 'down' : 'flat'}`}>
+                    {sc.deltaPercent > 0 ? '+' : ''}{sc.deltaPercent}%
+                  </span>
+                </div>
+                <div className="stress-card-metrics">
+                  <div><span>ADR</span><b>{money(sc.adr)} ₫</b></div>
+                  <div><span>Công suất</span><b>{sc.occupancy}%</b></div>
+                  <div><span>RevPAR</span><b>{money(sc.revpar)} ₫</b></div>
+                  <div><span>DT 30 ngày</span><b>{compactRevenue(sc.revenue30d)}</b></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : <EmptyData>Chưa có dữ liệu để kiểm thử kịch bản.</EmptyData>}
+      </Panel>
+    </div>
+
+    <Panel
+      title="Bảng Chấm điểm Sức khỏe Kinh doanh (Hotel BI Health Score 0–100)"
+      subtitle="Tổng hợp 4 trụ cột: RevPAR (35đ) · Công suất (25đ) · Tăng trưởng doanh thu (20đ) · Kỷ luật định giá (20đ)"
+      className="panel-full"
+    >
+      <div className="filter-bar health-filters">
+        <div className="filter-title"><Filter size={15} />Lọc xếp hạng</div>
+        <SelectFilter label="Xếp hạng" value={gradeFilter} options={['Hạng S', 'Hạng A', 'Hạng B', 'Hạng C']} onChange={setGradeFilter} />
+        <SelectFilter label="Khu vực" value={cityFilter} options={cities} onChange={setCityFilter} />
+        <label className="table-search"><Search size={14} /><input value={scoreQuery} onChange={(e) => setScoreQuery(e.target.value)} placeholder="Tìm khách sạn..." /></label>
+        <div className="filter-count">{filteredScores.length} khách sạn</div>
+      </div>
+
+      {filteredScores.length ? (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>KHÁCH SẠN</th>
+                <th>KHU VỰC</th>
+                <th>REVPAR (35)</th>
+                <th>CÔNG SUẤT (25)</th>
+                <th>TĂNG TRƯỞNG (20)</th>
+                <th>KỶ LUẬT GIÁ (20)</th>
+                <th>ĐIỂM SỨC KHỎE</th>
+                <th>HẠNG</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredScores.map((item, idx) => (
+                <tr key={item.hotelId}>
+                  <td>{idx + 1}</td>
+                  <td><Link to={`/hotels/${item.hotelId}`} className="copilot-hotel-link"><b>{item.hotel}</b></Link></td>
+                  <td>{item.city}{item.stars ? ` · ${item.stars}★` : ''}</td>
+                  <td>{item.revparScore}/35</td>
+                  <td>{item.occupancyScore}/25</td>
+                  <td>{item.momentumScore}/20 <small className="health-sub">({item.growthPercent > 0 ? '+' : ''}{item.growthPercent}%)</small></td>
+                  <td>{item.pricingScore}/20</td>
+                  <td>
+                    <div className="health-bar-wrap">
+                      <div className="health-bar"><span className={`grade-${item.grade}`} style={{ width: `${item.totalScore}%` }} /></div>
+                      <b>{item.totalScore}</b>
+                    </div>
+                  </td>
+                  <td><span className={`grade-badge grade-${item.grade}`}>Hạng {item.grade}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : <EmptyData>Chưa có dữ liệu vận hành để chấm điểm sức khỏe khách sạn.</EmptyData>}
+    </Panel>
   </>;
 }
 

@@ -448,3 +448,17 @@
 [data-theme="dark"] .copilot-inline-table{border-color:#26354d}
 [data-theme="dark"] .copilot-hotel-link{color:#7ca8ff}
 [data-theme="dark"] .copilot-fallback-note{background:#2b2113;border-color:#573f1c;color:#f3c681}
+
+[data-theme="dark"] .optimizer-controls-bar{background:#152033;border-color:#26354d}
+[data-theme="dark"] .optimizer-slider-field{color:#a8b8d0}
+[data-theme="dark"] .optimizer-presets button{background:#111a2a;border-color:#26354d;color:#a8b8d0}
+[data-theme="dark"] .optimizer-presets button.active,
+[data-theme="dark"] .optimizer-presets button:hover{background:#1c3054;border-color:#5b8bf5;color:#cfe0ff}
+[data-theme="dark"] .stress-card{background:#121c2e;border-color:#26354d}
+[data-theme="dark"] .stress-card.tone-positive{background:#112621}
+[data-theme="dark"] .stress-card.tone-warning{background:#271f14}
+[data-theme="dark"] .stress-card.tone-info{background:#132138}
+[data-theme="dark"] .stress-card-head,
+[data-theme="dark"] .stress-card-metrics b{color:#eaf1ff}
+[data-theme="dark"] .stress-card-metrics span{color:#94a6c2}
+[data-theme="dark"] .health-bar{background:#24334b}
