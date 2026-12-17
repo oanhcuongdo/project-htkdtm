@@ -73,7 +73,7 @@ Nếu database được khởi tạo trước khi có schema staging biên lai m
 
 ```powershell
 Get-Content -Raw src/database/migrations/20261130_add_receipt_details.sql | docker exec -i htkdtm_postgres psql -U finance_user -d personal_finance_dw
-Get-Content -Raw src/database/migrations/20261218_add_telegram_etl_state.sql | docker exec -i htkdtm_postgres psql -U finance_user -d personal_finance_dw
+Get-Content -Raw src/database/migrations/20261217_add_telegram_etl_state.sql | docker exec -i htkdtm_postgres psql -U finance_user -d personal_finance_dw
 ```
 
 Migration ETL state có thể chạy lặp lại. Không cần chạy migration trên database mới đã khởi tạo từ `init_database.sql`.
