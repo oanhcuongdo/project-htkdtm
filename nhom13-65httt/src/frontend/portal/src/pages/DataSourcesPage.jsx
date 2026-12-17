@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
+  BellRing,
   Building2,
   CheckCircle2,
   Cpu,
@@ -45,6 +46,7 @@ export default function DataSourcesPage() {
   const [imapEnabled, setImapEnabled] = useState(false)
   const [tgChatId, setTgChatId] = useState('')
   const [tgEnabled, setTgEnabled] = useState(false)
+  const [tgTestResult, setTgTestResult] = useState(null)
   const [saveMsg, setSaveMsg] = useState('')
 
   const loadSources = async () => {
@@ -213,6 +215,7 @@ export default function DataSourcesPage() {
     e.preventDefault()
     setBusy('tg')
     setSaveMsg('')
+    setTgTestResult(null)
     try {
       const res = await api.post('/sources/configure', {
         source_type: 'TELEGRAM_OCR',
@@ -223,6 +226,32 @@ export default function DataSourcesPage() {
       loadSources()
     } catch (err) {
       setSaveMsg(err.response?.data?.detail || 'Lỗi lưu cấu hình Telegram.')
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const handleTestTelegramAlert = async () => {
+    setBusy('tg-test')
+    setTgTestResult(null)
+    try {
+      // Nếu người dùng vừa điền Chat ID mới, tự động lưu & bật trước khi gửi tin nhắn kiểm thử
+      if (tgChatId.trim()) {
+        await api.post('/sources/configure', {
+          source_type: 'TELEGRAM_OCR',
+          is_enabled: true,
+          telegram_chat_id: tgChatId.trim(),
+        })
+        setTgEnabled(true)
+        loadSources()
+      }
+      const res = await api.post('/sources/telegram/test-alert')
+      setTgTestResult({ ok: true, text: res.data.message })
+    } catch (err) {
+      setTgTestResult({
+        ok: false,
+        text: err.response?.data?.detail || 'Không thể gửi tin nhắn test Telegram.',
+      })
     } finally {
       setBusy('')
     }
@@ -436,6 +465,15 @@ export default function DataSourcesPage() {
                     {sepaySyncResult.etl_summary?.data_quality_passed ? 'ĐẠT 100%' : 'Cần kiểm tra'}
                   </strong>
                 </p>
+
+                {sepaySyncResult.telegram_alert?.sent && (
+                  <p className="text-emerald-700 font-semibold">
+                    🔔 Đã gửi cảnh báo Telegram tức thì cho {sepaySyncResult.telegram_alert.notified_count} giao dịch mới
+                    {sepaySyncResult.telegram_alert.budget_warnings > 0
+                      ? ` (kèm ${sepaySyncResult.telegram_alert.budget_warnings} cảnh báo ngân sách)`
+                      : ''}!
+                  </p>
+                )}
 
                 {Array.isArray(sepaySyncResult.bank_accounts) && sepaySyncResult.bank_accounts.length > 0 && (
                   <div className="flex flex-wrap gap-2 pt-1">
@@ -699,8 +737,12 @@ export default function DataSourcesPage() {
                 <Send className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-boulder-mustkivi text-sm">5. Kết nối Bot Telegram Cá nhân</h3>
-                <p className="text-xs text-boulder-kabelikivi">Nhận cảnh báo bất thường & gửi ảnh biên lai từ điện thoại</p>
+                <h3 className="font-display font-bold text-boulder-mustkivi text-sm">
+                  5. Bot Telegram Cá nhân & Cảnh báo Realtime
+                </h3>
+                <p className="text-xs text-boulder-kabelikivi">
+                  Tự động báo giao dịch SePay mới, số dư Realtime, bất thường & vượt 80%/100% ngân sách
+                </p>
               </div>
             </div>
             <input
@@ -716,17 +758,40 @@ export default function DataSourcesPage() {
             placeholder="Telegram Chat ID của bạn (VD: 5123456789)"
             value={tgChatId}
             onChange={(e) => setTgChatId(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm border border-boulder-hellamaa rounded-xl focus:outline-none focus:border-estonia-blue focus:ring-2 focus:ring-estonia-parnu"
+            className="w-full px-3.5 py-2.5 text-sm font-mono border border-boulder-hellamaa rounded-xl focus:outline-none focus:border-estonia-blue focus:ring-2 focus:ring-estonia-parnu"
           />
 
-          <button
-            type="submit"
-            disabled={busy === 'tg'}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-boulder-mustkivi hover:bg-estonia-blue text-white text-xs font-semibold transition-colors"
-          >
-            <Save className="w-3.5 h-3.5" />
-            Lưu kết nối Telegram
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="submit"
+              disabled={busy === 'tg' || busy === 'tg-test'}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-boulder-mustkivi hover:bg-estonia-blue disabled:opacity-60 text-white text-xs font-semibold transition-colors"
+            >
+              <Save className="w-3.5 h-3.5" />
+              Lưu kết nối Telegram
+            </button>
+
+            <button
+              type="button"
+              onClick={handleTestTelegramAlert}
+              disabled={busy === 'tg-test' || busy === 'tg'}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-estonia-blue hover:bg-estonia-paldiski disabled:opacity-60 text-white text-xs font-semibold transition-colors"
+            >
+              <BellRing className="w-3.5 h-3.5" />
+              {busy === 'tg-test' ? 'Đang gửi test...' : 'Gửi tin nhắn test Telegram'}
+            </button>
+          </div>
+
+          {tgTestResult && (
+            <p
+              className={`text-xs font-medium ${
+                tgTestResult.ok ? 'text-emerald-700' : 'text-rose-600'
+              }`}
+            >
+              {tgTestResult.ok ? '✓ ' : '✗ '}
+              {tgTestResult.text}
+            </p>
+          )}
         </form>
       </div>
     </div>
