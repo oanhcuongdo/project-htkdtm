@@ -244,6 +244,10 @@ SELECT
     ) AS spending_share_pct,
     (actual_spent - monthly_budget) AS over_budget_amount,
     ROUND(
+        actual_spent * 1.0 / NULLIF(monthly_budget, 0),
+        4
+    ) AS budget_utilization_rate,
+    ROUND(
         actual_spent * 100.0 / NULLIF(monthly_budget, 0),
         2
     ) AS budget_utilization_pct,

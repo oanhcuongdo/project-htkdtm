@@ -124,7 +124,7 @@ alerts:
     report_content:
       type: "chart"
       dashboard_slug: "cashflow-overview"
-      chart_slice_name: "Giám Sát Ngân Sách Vượt Trần Theo Danh Mục (Câu hỏi 2)"
+      chart_slice_name: "Cảnh Báo Vượt Ngưỡng Ngân Sách: Thực Chi vs Định Mức Theo Danh Mục"
       report_format: "TEXT"
     notification:
       subject: "[HTKDTM Cảnh Báo Sớm] Danh mục chi tiêu đã đạt >= 80% ngân sách"
