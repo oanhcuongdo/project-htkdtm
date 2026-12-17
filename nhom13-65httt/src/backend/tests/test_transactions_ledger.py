@@ -148,6 +148,7 @@ def test_patch_category_blocks_cross_user_update():
     }
     upd_res = MagicMock()
     upd_res.first.return_value = None  # Không khớp user_id hiện tại
+    upd_res.mappings.return_value.first.return_value = None
     fake_db.execute.side_effect = [cat_res, upd_res]
 
     app.dependency_overrides[get_current_user] = lambda: {"user_id": 4, "email": "s1@gmail.com"}
