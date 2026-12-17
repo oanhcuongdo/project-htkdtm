@@ -4,7 +4,7 @@
 
 Luồng nhận ảnh cần tách riêng các trách nhiệm để có thể kiểm thử parser mà không cần gọi Telegram hoặc chạy OCR trên ảnh thật:
 
-1. Bot tiếp nhận ảnh và kiểm tra nguồn gửi.
+1. Bot tiếp nhận ảnh, kiểm tra chat và Telegram user được phép gửi.
 2. OCR biến ảnh thành văn bản.
 3. Parser chuyển văn bản thành transaction DTO thống nhất.
 4. Repository lưu ảnh/văn bản OCR và kết quả nhận diện vào staging.
@@ -15,12 +15,13 @@ Luồng nhận ảnh cần tách riêng các trách nhiệm để có thể ki�
 
 ```text
 Telegram photo/document
-  -> chat allowlist, kiểm tra kích thước, tải file tạm
+  -> chat + sender allowlist, kiểm tra kích thước, tải file tạm
   -> Pillow grayscale/autocontrast
   -> Tesseract vie+eng
   -> ReceiptTextParser -> RawTransactionDTO
-  -> stg_raw_receipts (duy nhất theo telegram_file_id)
-  -> bỏ qua ảnh trùng / từ chối giao dịch thất bại / chạy ETL
+  -> stg_raw_receipts (duy nhất theo telegram_file_id, có trạng thái ETL)
+  -> claim ETL nguyên tử / bỏ qua ảnh đang xử lý hoặc đã xử lý
+  -> từ chối giao dịch thất bại / chạy ETL và ghi trạng thái kết quả
   -> fact_transactions, log khử trùng và log pipeline
   -> phản hồi Telegram
   -> xóa file tạm
@@ -32,14 +33,14 @@ Bot dùng long polling, được đăng ký trong Compose dưới profile `teleg
 
 | Module | Trách nhiệm |
 | --- | --- |
-| [`bot.py`](../src/backend/ingestion/telegram_bot/bot.py) | Khởi tạo Telegram application, xác thực chat ID, nhận photo/document ảnh, giới hạn 10 MB, tải ảnh, gọi processor và định dạng phản hồi. |
+| [`bot.py`](../src/backend/ingestion/telegram_bot/bot.py) | Khởi tạo Telegram application, xác thực chat ID và cấu hình sender, nhận photo/document ảnh, giới hạn 10 MB, tải ảnh, gọi processor và định dạng phản hồi. |
 | [`ocr_engine.py`](../src/backend/ingestion/telegram_bot/ocr_engine.py) | Đọc ảnh bằng Pillow, chuyển grayscale, tăng tương phản bằng autocontrast và gọi Tesseract với `vie+eng`. Đồng thời điều phối parser. |
 | [`receipt_text_parser.py`](../src/backend/ingestion/telegram_bot/receipt_text_parser.py) | Điều phối chuẩn hóa và trích xuất để tạo `RawTransactionDTO`, giữ API parser mà OCR engine đang sử dụng. |
 | [`receipt_text_normalizer.py`](../src/backend/ingestion/telegram_bot/receipt_text_normalizer.py) | Chuẩn hóa số tiền, ngày/giờ, trạng thái, tên cửa hàng và dấu tiếng Việt. |
 | [`receipt_field_extractor.py`](../src/backend/ingestion/telegram_bot/receipt_field_extractor.py) | Nhận diện các trường có nhãn như mã tham chiếu, tài khoản, ngân hàng, loại giao dịch và lời nhắn. |
 | [`receipt_description_extractor.py`](../src/backend/ingestion/telegram_bot/receipt_description_extractor.py) | Làm sạch mô tả và tìm mô tả thay thế khi OCR không có nội dung gắn nhãn. |
-| [`receipt_repository.py`](../src/backend/ingestion/telegram_bot/receipt_repository.py) | Ghi văn bản OCR và trường đã nhận diện vào `stg_raw_receipts`; `ON CONFLICT (telegram_file_id) DO NOTHING` ngăn cùng một file Telegram được lưu lại. |
-| [`receipt_processor.py`](../src/backend/ingestion/telegram_bot/receipt_processor.py) | Gắn `user_id`, lưu staging, chặn giao dịch có trạng thái thất bại và chuyển giao dịch còn lại cho ETL. |
+| [`receipt_repository.py`](../src/backend/ingestion/telegram_bot/receipt_repository.py) | Ghi văn bản OCR và trường đã nhận diện vào `stg_raw_receipts`; atomically claim ETL theo `telegram_file_id` và lưu trạng thái xử lý. |
+| [`receipt_processor.py`](../src/backend/ingestion/telegram_bot/receipt_processor.py) | Gắn `user_id`, lưu staging, claim xử lý, chặn giao dịch thất bại và chuyển giao dịch còn lại cho ETL; cho phép retry khi ETL lỗi. |
 | [`pipeline_runner.py`](../src/backend/etl_pipeline/pipeline_runner.py) | Chuẩn hóa, phân loại, khử trùng, nạp fact table và ghi log thực thi. |
 
 `ReceiptOCREngine` và `TelegramReceiptProcessor` được inject vào nhau qua constructor, giúp thay engine hoặc runner giả trong kiểm thử mà không cần Telegram thực.
@@ -68,7 +69,9 @@ Các từ khóa thất bại như “thất bại”, “bị từ chối”, `f
 
 ## 5. Staging, khử trùng và nạp dữ liệu
 
-Processor lưu kết quả OCR vào `stg_raw_receipts` trước khi trả phản hồi. Nếu `telegram_file_id` đã tồn tại, processor trả trạng thái duplicate và không chạy ETL lại. Nếu parser không tạo được giao dịch, staging vẫn có thể ghi nhận ảnh/văn bản cùng trạng thái lỗi để phục vụ kiểm tra.
+Processor lưu kết quả OCR vào `stg_raw_receipts` trước khi chạy ETL. `telegram_file_id` là khóa chống trùng ảnh; trạng thái ETL gồm `PENDING`, `PROCESSING`, `PROCESSED`, `FAILED`, `RECEIPT_FAILED` và `NOT_APPLICABLE`. Một câu lệnh cập nhật nguyên tử chỉ cho phép một tiến trình claim file; claim `PROCESSING` cũ hơn 15 phút có thể được nhận lại nếu worker trước bị dừng đột ngột. Lỗi ETL chuyển staging sang `FAILED`, cho phép người dùng gửi lại cùng ảnh để retry. Khi retry, processor dùng lại `extracted_date` đã lưu để thời điểm giao dịch không thay đổi do suy luận lại.
+
+Ảnh đang được xử lý hoặc đã hoàn tất trả duplicate và không chạy ETL lần nữa. Nếu parser không tạo được giao dịch, staging vẫn ghi nhận ảnh/văn bản với `parsed_status=FAILED` và `etl_status=NOT_APPLICABLE`.
 
 Giao dịch vượt qua bước trạng thái được gửi vào `ETLPipelineRunner` với `user_id` cấu hình. ETL chuẩn hóa thời gian theo múi giờ Việt Nam, làm sạch mô tả, suy luận danh mục/đơn vị, kiểm tra trùng dựa trên mã tham chiếu hoặc dữ liệu tương tự trong cửa sổ thời gian, rồi ghi `fact_transactions` và log. Khử trùng theo giao dịch là bước riêng với khử trùng file ID tại staging.
 
@@ -84,7 +87,7 @@ Khi mở rộng nhận diện ngân hàng hoặc sửa chuẩn hóa:
 
    ```powershell
    $env:PYTHONPATH = "."
-   pytest tests/test_phase2_etl.py tests/test_telegram_receipt_response.py tests/test_telegram_bot_download.py -q
+   python -m pytest tests/test_phase2_etl.py tests/test_telegram_receipt_response.py tests/test_telegram_bot_download.py tests/test_telegram_handler.py -q
    ```
 
 Các bài test parser không cần token Telegram thật. Kiểm thử end-to-end cần PostgreSQL đã khởi tạo; kiểm thử trực tiếp OCR cần ảnh mẫu và Tesseract cùng gói ngôn ngữ `vie+eng`.
