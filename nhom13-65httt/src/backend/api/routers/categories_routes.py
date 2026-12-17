@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from api.dependencies import get_db
 from api.security import get_current_user
+from ai_service.personal_rule_engine import PersonalRuleEngine
 
 router = APIRouter(prefix="/api/v1/categories", tags=["Categories & Budgets Management"])
 
@@ -37,6 +38,15 @@ class CategoryUpdateRequest(BaseModel):
     monthly_budget: Optional[float] = Field(default=None, ge=0)
     icon: Optional[str] = Field(default=None, max_length=50)
     is_active: Optional[bool] = Field(default=None)
+
+
+class PersonalRuleCreateRequest(BaseModel):
+    match_field: str = Field(default="COUNTERPARTY", description="COUNTERPARTY | DESCRIPTION | ANY")
+    match_pattern: str = Field(..., min_length=2, max_length=200, description="Từ khóa đối tác hoặc nội dung")
+    category_id: int = Field(..., ge=1, description="Danh mục đích sẽ tự động gán")
+    direction: Optional[str] = Field(default=None, description="INCOME | EXPENSE | TRANSFER hoặc None (mọi chiều)")
+    priority: int = Field(default=100, ge=1, le=1000)
+    apply_to_existing: bool = Field(default=False, description="Áp dụng ngay cho các giao dịch cũ khớp quy tắc")
 
 
 def _normalize_category_type(raw_type: str) -> str:
@@ -197,6 +207,136 @@ def create_category(
         },
         "message": f"Đã thêm danh mục '{clean_name}'.",
     }
+
+
+# =====================================================================
+# QUẢN LÝ QUY TẮC AI HỌC TỪ NGƯỜI DÙNG (HUMAN-IN-THE-LOOP RULES)
+# =====================================================================
+
+
+@router.get("/rules")
+def list_personal_rules(
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Liệt kê toàn bộ quy tắc phân loại cá nhân AI đã học cho user đang đăng nhập."""
+    uid = int(current_user["user_id"])
+    rows = db.execute(
+        text("""
+            SELECT
+                r.rule_id,
+                r.match_field,
+                r.match_pattern,
+                r.normalized_pattern,
+                r.direction,
+                r.category_id,
+                c.category_name,
+                c.parent_category,
+                c.category_type,
+                r.priority,
+                r.hit_count,
+                r.is_active,
+                r.created_at::TEXT AS created_at,
+                r.updated_at::TEXT AS updated_at
+            FROM user_category_rules r
+            JOIN dim_category c ON c.category_id = r.category_id
+            WHERE r.user_id = :uid AND r.is_active = TRUE
+            ORDER BY r.updated_at DESC, r.rule_id DESC
+        """),
+        {"uid": uid},
+    ).mappings().all()
+
+    items = [dict(r) for r in rows]
+    return {
+        "user_id": uid,
+        "total_rules": len(items),
+        "total_hits": sum(int(i.get("hit_count") or 0) for i in items),
+        "items": items,
+    }
+
+
+@router.post("/rules", status_code=status.HTTP_201_CREATED)
+def create_or_update_personal_rule(
+    payload: PersonalRuleCreateRequest,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Tạo hoặc cập nhật 1 quy tắc phân loại cá nhân (tùy chọn áp dụng hồi tố cho giao dịch cũ)."""
+    uid = int(current_user["user_id"])
+    try:
+        rule = PersonalRuleEngine.upsert_rule(
+            db=db,
+            user_id=uid,
+            match_field=payload.match_field,
+            match_pattern=payload.match_pattern,
+            category_id=payload.category_id,
+            direction=payload.direction,
+            priority=payload.priority,
+        )
+        retro_count = 0
+        if payload.apply_to_existing:
+            retro_count = PersonalRuleEngine.apply_rule_to_history(db=db, user_id=uid, rule_id=rule["rule_id"])
+            rule["hit_count"] = int(rule["hit_count"]) + retro_count
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+    db.commit()
+    msg = f"Đã lưu quy tắc AI cho '{rule['match_pattern']}' → '{rule['category_name']}'."
+    if retro_count > 0:
+        msg += f" Đã tự động cập nhật {retro_count} giao dịch cũ."
+    return {
+        "status": "saved",
+        "rule": rule,
+        "retroactive_updated_count": retro_count,
+        "message": msg,
+    }
+
+
+@router.post("/rules/{rule_id}/apply")
+def apply_personal_rule_to_history(
+    rule_id: int,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Áp dụng lại 1 quy tắc cá nhân lên toàn bộ giao dịch lịch sử khớp của user."""
+    uid = int(current_user["user_id"])
+    try:
+        updated_count = PersonalRuleEngine.apply_rule_to_history(db=db, user_id=uid, rule_id=int(rule_id))
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+    db.commit()
+    return {
+        "status": "applied",
+        "rule_id": int(rule_id),
+        "updated_transactions": updated_count,
+        "message": (
+            f"Đã tự động cập nhật {updated_count} giao dịch lịch sử theo quy tắc."
+            if updated_count > 0
+            else "Tất cả giao dịch khớp quy tắc này đều đã ở đúng danh mục."
+        ),
+    }
+
+
+@router.delete("/rules/{rule_id}")
+def delete_personal_rule(
+    rule_id: int,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Xóa 1 quy tắc phân loại cá nhân thuộc user đang đăng nhập."""
+    uid = int(current_user["user_id"])
+    deleted = db.execute(
+        text("DELETE FROM user_category_rules WHERE rule_id = :rid AND user_id = :uid RETURNING rule_id"),
+        {"rid": int(rule_id), "uid": uid},
+    ).first()
+    if not deleted:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Không tìm thấy quy tắc thuộc tài khoản của bạn.",
+        )
+    db.commit()
+    return {"status": "deleted", "rule_id": int(rule_id), "message": "Đã xóa quy tắc AI cá nhân."}
 
 
 @router.put("/{category_id}")
@@ -402,6 +542,14 @@ def delete_category(
             text("""
                 UPDATE ai_spending_forecast
                 SET category_id = :rcid
+                WHERE user_id = :uid AND category_id = :cid
+            """),
+            {"rcid": int(replacement_category_id), "uid": uid, "cid": cid},
+        )
+        db.execute(
+            text("""
+                UPDATE user_category_rules
+                SET category_id = :rcid, updated_at = CURRENT_TIMESTAMP
                 WHERE user_id = :uid AND category_id = :cid
             """),
             {"rcid": int(replacement_category_id), "uid": uid, "cid": cid},

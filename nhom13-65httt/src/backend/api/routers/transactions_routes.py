@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from api.dependencies import get_db
 from api.security import get_current_user
+from ai_service.personal_rule_engine import PersonalRuleEngine
 from etl_pipeline.balance_engine import BalanceEngine
 
 router = APIRouter(prefix="/api/v1/transactions", tags=["Cashflow Detail Ledger"])
@@ -33,6 +34,11 @@ SORT_CLAUSES = {
 
 class UpdateCategoryRequest(BaseModel):
     category_id: int = Field(..., ge=1, description="Mã danh mục mới trong dim_category")
+    remember_rule: bool = Field(default=False, description="Ghi nhớ quy tắc phân loại cho AI các lần sau (HITL)")
+    match_field: str = Field(default="COUNTERPARTY", description="COUNTERPARTY | DESCRIPTION | ANY")
+    match_pattern: Optional[str] = Field(default=None, max_length=200, description="Từ khóa đối khớp (tự suy nếu bỏ trống)")
+    match_direction: Optional[str] = Field(default=None, description="Khóa theo chiều giao dịch (INCOME/EXPENSE/ALL)")
+    apply_to_existing: bool = Field(default=False, description="Áp dụng ngay cho các giao dịch cũ khớp quy tắc")
 
 
 class CalibrateBalanceRequest(BaseModel):
@@ -422,23 +428,65 @@ def update_transaction_category(
             UPDATE fact_transactions
             SET category_id = :cid
             WHERE transaction_id = :tid AND user_id = :uid
-            RETURNING transaction_id
+            RETURNING transaction_id, counterparty_name, clean_description, raw_description, direction
         """),
         {"cid": payload.category_id, "tid": transaction_id, "uid": uid},
-    ).first()
+    ).mappings().first()
     if not updated:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Không tìm thấy giao dịch thuộc tài khoản của bạn.",
         )
 
+    saved_rule = None
+    retro_count = 0
+    if payload.remember_rule:
+        raw_pattern = (payload.match_pattern or "").strip()
+        effective_field = (payload.match_field or "COUNTERPARTY").strip().upper()
+        if not raw_pattern:
+            cp_val = (updated.get("counterparty_name") or "").strip()
+            if cp_val and cp_val.lower() != "khác / cá nhân":
+                raw_pattern = cp_val
+                effective_field = "COUNTERPARTY"
+            else:
+                raw_pattern = (updated.get("clean_description") or updated.get("raw_description") or "").strip()[:80]
+                effective_field = "DESCRIPTION"
+
+        effective_dir = payload.match_direction
+        if effective_dir is None:
+            effective_dir = updated.get("direction")
+        elif str(effective_dir).strip().upper() == "ALL":
+            effective_dir = None
+
+        try:
+            saved_rule = PersonalRuleEngine.upsert_rule(
+                db=db,
+                user_id=uid,
+                match_field=effective_field,
+                match_pattern=raw_pattern,
+                category_id=payload.category_id,
+                direction=effective_dir,
+            )
+            if payload.apply_to_existing:
+                retro_count = PersonalRuleEngine.apply_rule_to_history(
+                    db=db,
+                    user_id=uid,
+                    rule_id=saved_rule["rule_id"],
+                )
+                saved_rule["hit_count"] = int(saved_rule["hit_count"]) + retro_count
+        except ValueError as exc:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
     db.commit()
     return {
         "status": "updated",
-        "transaction_id": int(updated[0]),
+        "transaction_id": int(updated["transaction_id"]),
         "category_id": int(cat["category_id"]),
         "category_name": cat["category_name"],
         "parent_category": cat["parent_category"],
+        "rule_saved": saved_rule is not None,
+        "rule": saved_rule,
+        "retroactive_updated_count": retro_count,
     }
 
 
