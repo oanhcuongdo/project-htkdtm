@@ -32,10 +32,15 @@ mau_01,Phòng Deluxe Giường Đôi,2300000,276000,Không hoàn tiền
 
 ```bash
 cd nhom10-65httt/data_collection/evaluation
+node check_samples.mjs                      # kiểm tra bộ mẫu trước, không cần key
 node evaluate_extraction.mjs                # cần GEMINI_API_KEY trong src/backend/.env
 node evaluate_extraction.mjs --rules-only   # chỉ chạy phương pháp quy tắc, không cần key
 node --test evaluate_extraction.test.mjs    # kiểm thử phần chấm điểm
 ```
+
+`check_samples.mjs` báo mẫu thiếu ảnh/văn bản, ô đáp án trống hoặc sai định dạng, và giá đáp án không tìm thấy trong văn bản (thường do gõ nhầm số). Công cụ này không thay cho việc đối chiếu đáp án bằng mắt.
+
+Khi bị giới hạn lượt, lỗi máy chủ hoặc lỗi mạng, script tự thử lại tối đa 3 lần. Nếu vẫn lỗi, lần chạy đó không được chấm và báo cáo sẽ ghi chú để chạy lại; kết quả AI trả về nhưng sai hoặc không đọc được thì vẫn bị tính lỗi.
 
 Script nghỉ 2,5 giây giữa các lần gọi AI (`--delay` để đổi) để tránh bị giới hạn lượt. Không cần cài thêm thư viện.
 

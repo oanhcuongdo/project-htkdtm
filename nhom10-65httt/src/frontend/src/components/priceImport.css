@@ -1,5 +1,6 @@
 /* Hộp thoại nhập & kiểm tra giá phòng từ file */
-.modal-card.import-dialog{width:min(1040px,100%);max-height:calc(100vh - 36px);overflow:auto}
+/* grid-auto-rows: giữ bảng xem trước không bị ép còn 0px trên màn hình thấp */
+.modal-card.import-dialog{width:min(1040px,100%);max-height:calc(100vh - 36px);overflow:auto;grid-auto-rows:max-content}
 .import-steps{display:flex;gap:6px;list-style:none;padding:0;margin:0;counter-reset:step}
 .import-steps li{flex:1;counter-increment:step;font-size:9px;color:#9aa4b2;padding:7px 9px;border:1px solid #edf0f5;border-radius:6px;background:#fafbfd}
 .import-steps li::before{content:counter(step);display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;margin-right:6px;background:#e9edf4;color:#7f8ca0;font-weight:700}

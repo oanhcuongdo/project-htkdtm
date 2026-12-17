@@ -11,6 +11,7 @@
 // Chạy tại thư mục nhom10-65httt/data_collection/evaluation:
 //   node evaluate_extraction.mjs                 # cần GEMINI_API_KEY trong src/backend/.env
 //   node evaluate_extraction.mjs --rules-only    # chỉ chạy phương pháp quy tắc (không cần key)
+//   node check_samples.mjs                       # kiểm tra bộ mẫu trước khi chạy
 //   node evaluate_extraction.mjs --delay 4000    # nghỉ giữa các lần gọi AI (tránh giới hạn lượt)
 //
 // Kết quả: results/evaluation_report.md, results/rows.csv
@@ -139,7 +140,9 @@ export function scoreSample(predicted, truth) {
   };
 }
 
-export function summarize(results) {
+export function summarize(allResults) {
+  // Lần gọi không tới được AI (mất mạng, hết lượt) không phản ánh chất lượng trích xuất -> không chấm
+  const results = allResults.filter((r) => !r.notScored);
   const tp = results.reduce((s, r) => s + r.score.tp, 0);
   const fp = results.reduce((s, r) => s + r.score.fp, 0);
   const fn = results.reduce((s, r) => s + r.score.fn, 0);
@@ -153,8 +156,9 @@ export function summarize(results) {
   const exactRows = matches.filter((m) => m.fields.price && m.fields.taxFee).length;
   const okRuns = results.filter((r) => !r.error);
   return {
-    samples: results.length,
-    errors: results.length - okRuns.length,
+    samples: allResults.length,
+    scored: results.length,
+    errors: allResults.length - okRuns.length,
     tp, fp, fn, precision, recall, f1,
     fieldAcc,
     usableRate: truthRows ? exactRows / truthRows : 0, // tỉ lệ dòng đáp án lấy được đúng giá + thuế
@@ -164,16 +168,46 @@ export function summarize(results) {
 
 // ---------- Chạy các phương pháp ----------
 
+/** Lỗi hạ tầng khi gọi AI: mất mạng, quá thời gian, HTTP lỗi (khác với AI trả kết quả sai). */
+export class ApiCallError extends Error {}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Gọi API, tự thử lại khi bị giới hạn lượt (429), máy chủ lỗi (5xx) hoặc lỗi mạng.
+ * seconds chỉ tính lần gọi thành công, không gồm thời gian chờ thử lại.
+ */
+export async function postWithRetry(url, options, { fetchImpl = fetch, retries = 3, baseDelay = 15000, timeoutMs = 90000 } = {}) {
+  for (let attempt = 0; ; attempt += 1) {
+    let retryable = true;
+    let message;
+    const started = performance.now();
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      const response = await fetchImpl(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
+      const json = await response.json().catch(() => null); // eslint-disable-line no-await-in-loop
+      if (response.ok && json) return { json, seconds: (performance.now() - started) / 1000 };
+      retryable = response.ok || response.status === 429 || response.status >= 500;
+      message = json?.error?.message || `Gemini HTTP ${response.status}`;
+    } catch (error) {
+      message = error.message;
+    }
+    if (!retryable || attempt >= retries) throw new ApiCallError(message);
+    const wait = baseDelay * 2 ** attempt;
+    console.log(`  ... ${message.slice(0, 120)} -> thử lại sau ${wait / 1000}s`);
+    await sleep(wait); // eslint-disable-line no-await-in-loop
+  }
+}
+
 async function runGemini(input, apiKey) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
-  const response = await fetch(endpoint, {
+  const body = JSON.stringify(buildExtractionRequest(validateExtractionInput(input)));
+  const { json, seconds } = await postWithRetry(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-    body: JSON.stringify(buildExtractionRequest(validateExtractionInput(input))),
+    body,
   });
-  const json = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(json?.error?.message || `Gemini HTTP ${response.status}`);
-  return parseExtractionResponse(json).rows;
+  return { rows: parseExtractionResponse(json).rows, seconds };
 }
 
 const pct = (v) => `${(v * 100).toFixed(1)}%`;
@@ -213,20 +247,23 @@ async function main() {
     const methods = [];
     if (imageFile && !rulesOnly) methods.push(['ai_image', () => runGemini({ image: readFileSync(join(SAMPLES, imageFile)).toString('base64'), mimeType: IMAGE_TYPES[extname(imageFile).toLowerCase()] }, apiKey)]);
     if (text && !rulesOnly) methods.push(['ai_text', () => runGemini({ text }, apiKey)]);
-    if (text) methods.push(['rule_text', async () => extractPricesFromText(text).rows]);
+    if (text) methods.push(['rule_text', async () => extractPricesFromText(text)]);
 
     for (const [method, run] of methods) {
       const started = performance.now();
       let predicted = [];
+      let callSeconds;
       let error = null;
+      let notScored = false;
       try {
         // eslint-disable-next-line no-await-in-loop
-        predicted = await run();
+        ({ rows: predicted, seconds: callSeconds } = await run());
       } catch (e) {
         error = e.message;
+        notScored = e instanceof ApiCallError;
       }
-      const seconds = (performance.now() - started) / 1000;
-      const result = { id, method, seconds, error, score: scoreSample(predicted, truth) };
+      const seconds = callSeconds ?? (performance.now() - started) / 1000;
+      const result = { id, method, seconds, error, notScored, score: scoreSample(predicted, truth) };
       runs.push(result);
       console.log(`${id.padEnd(12)} ${method.padEnd(10)} ${error ? `LỖI: ${error}` : `TP ${result.score.tp} FP ${result.score.fp} FN ${result.score.fn} (${seconds.toFixed(1)}s)`}`);
       if (method !== 'rule_text' && delay) await new Promise((r) => setTimeout(r, delay)); // eslint-disable-line no-await-in-loop
@@ -240,7 +277,7 @@ async function main() {
   const methods = [...new Set(runs.map((r) => r.method))];
   const labels = { ai_image: 'AI – ảnh chụp màn hình', ai_text: 'AI – văn bản', rule_text: 'Quy tắc (không AI)' };
   const table = methods.map((m) => [m, summarize(runs.filter((r) => r.method === m))]);
-  const best = [...table].sort((a, b) => b[1].f1 - a[1].f1)[0];
+  const best = table.filter(([, s]) => s.scored).sort((a, b) => b[1].f1 - a[1].f1)[0];
 
   mkdirSync(RESULTS, { recursive: true });
   const md = [
@@ -255,10 +292,11 @@ async function main() {
     '',
     '| Phương pháp | Mẫu | Precision | Recall | F1 | Đúng tên phòng | Đúng giá | Đúng thuế/phí | Đúng điều kiện hủy | Dòng dùng được ngay | Thời gian TB |',
     '| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |',
-    ...table.map(([m, s]) => `| ${labels[m]} | ${s.samples - s.errors}/${s.samples} | ${pct(s.precision)} | ${pct(s.recall)} | **${pct(s.f1)}** | ${pct(s.fieldAcc.roomType)} | ${pct(s.fieldAcc.price)} | ${pct(s.fieldAcc.taxFee)} | ${pct(s.fieldAcc.cancellation)} | ${pct(s.usableRate)} | ${s.seconds.toFixed(1)} s |`),
+    ...table.map(([m, s]) => (!s.scored ? `| ${labels[m]} | 0/${s.samples} |${' - |'.repeat(9)}` : `| ${labels[m]} | ${s.scored}/${s.samples} | ${pct(s.precision)} | ${pct(s.recall)} | **${pct(s.f1)}** | ${pct(s.fieldAcc.roomType)} | ${pct(s.fieldAcc.price)} | ${pct(s.fieldAcc.taxFee)} | ${pct(s.fieldAcc.cancellation)} | ${pct(s.usableRate)} | ${s.seconds.toFixed(1)} s |`)),
     '',
-    `**Phương pháp tốt nhất theo F1:** ${labels[best[0]]} (F1 = ${pct(best[1].f1)}).`,
+    best ? `**Phương pháp tốt nhất theo F1:** ${labels[best[0]]} (F1 = ${pct(best[1].f1)}).` : 'Chưa có lần chạy nào được chấm.',
     '',
+    ...(runs.some((r) => r.notScored) ? ['> **Lưu ý:** có lần gọi AI bị lỗi mạng/hết lượt nên không được chấm (xem cột Mẫu). Các phương pháp chưa được so trên cùng bộ mẫu; hãy chạy lại trước khi đưa số liệu vào báo cáo.', ''] : []),
     '## Cách đọc chỉ số',
     '',
     '- **Precision**: trong các dòng phương pháp trích ra, bao nhiêu % là dòng giá có thật trên trang (trích thừa/bịa làm giảm chỉ số này).',
@@ -271,13 +309,13 @@ async function main() {
     '',
     '| Mẫu | Phương pháp | Bỏ sót | Trích thừa | Sai giá | Ghi chú |',
     '| :--- | :--- | :-: | :-: | :-: | :--- |',
-    ...runs.map((r) => `| ${r.id} | ${labels[r.method]} | ${r.score.fn} | ${r.score.fp} | ${r.score.matches.filter((m) => !m.fields.price).length} | ${r.error ? `Lỗi: ${r.error}` : r.score.missed.map((t) => `thiếu "${t.roomType}"`).slice(0, 2).join('; ')} |`),
+    ...runs.map((r) => `| ${r.id} | ${labels[r.method]} | ${r.notScored ? '-' : r.score.fn} | ${r.notScored ? '-' : r.score.fp} | ${r.notScored ? '-' : r.score.matches.filter((m) => !m.fields.price).length} | ${r.error ? `Lỗi: ${r.error}` : r.score.missed.map((t) => `thiếu "${t.roomType}"`).slice(0, 2).join('; ')} |`),
     '',
   ].join('\n');
   writeFileSync(join(RESULTS, 'evaluation_report.md'), md, 'utf8');
 
   const rows = [['sample_id', 'method', 'status', 'truth_roomType', 'pred_roomType', 'truth_price', 'pred_price', 'truth_taxFee', 'pred_taxFee', 'price_ok', 'tax_ok', 'room_ok', 'cancel_ok']];
-  runs.forEach((r) => {
+  runs.filter((r) => !r.notScored).forEach((r) => {
     r.score.matches.forEach((m) => rows.push([r.id, r.method, 'matched', m.truth.roomType, m.predicted.roomType, m.truth.price, m.predicted.price, m.truth.taxFee, m.predicted.taxFee, m.fields.price, m.fields.taxFee, m.fields.roomType, m.fields.cancellation]));
     r.score.missed.forEach((t) => rows.push([r.id, r.method, 'missed', t.roomType, '', t.price, '', t.taxFee, '', '', '', '', '']));
     r.score.extra.forEach((p) => rows.push([r.id, r.method, 'extra', '', p.roomType, '', p.price, '', p.taxFee, '', '', '', '']));

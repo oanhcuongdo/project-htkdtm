@@ -12,6 +12,16 @@ const TAX_RE = /(thuế|phí|tax|fee|charges)/i;
 const TAX_INCLUDED_RE = /(đã bao gồm|bao gồm thuế|includes? taxes|taxes and fees included|incl\.? taxes)/i;
 const CANCEL_RE = /(hủy|huỷ|hoàn tiền|cancel|refund)/i;
 const NIGHTS_RE = /(\d+)\s*(đêm|night)/i;
+// Giá dịch vụ thêm ("Bữa sáng VND 250.000"), không phải giá phòng
+const ADDON_RE = /(bữa (?:sáng|trưa|tối)|ăn sáng|breakfast|lunch|dinner)/i;
+const INCLUDED_RE = /(bao gồm|gồm|included|includes|with)/i;
+// Nhãn giá gạch ngang; nhãn giá không kèm số thì không ngắt chuỗi "giá gốc -> giá sau giảm"
+const ORIGINAL_RE = /(giá gốc|giá ban đầu|giá cũ|giá trước đây|original price|was )/i;
+const CURRENT_RE = /(giá hiện tại|giá mới|current price|now )/i;
+const PRICE_LABEL_RE = /^(giá|price|original|current|was|now)(?!\p{L})/iu;
+// Tiện nghi có chữ "phòng" nhưng không phải tên phòng; chữ đơn lẻ ("Phòng", "Suite") thường là nhãn loại chỗ ở
+const FACILITY_RE = /(phòng (?:tắm|vệ sinh|khách chung|không hút thuốc|gym|xông hơi)|dịch vụ phòng|bathroom|room service|non-smoking|^loại (?:phòng|chỗ))/i;
+const BARE_TYPE_RE = /^(?:phòng|room|suite|villa|biệt thự|studio|bungalow|apartment|căn hộ)$/i;
 const NOISE_RE = /(m²|m2|khách|guest|người lớn|adult|wifi|đánh giá|review|chỉ còn|only \d|left)/i;
 
 function amountToNumber(text) {
@@ -43,6 +53,8 @@ export function extractPricesFromText(text) {
   let room = '';
   let nights = 1;
   let current = null;
+  let waitingForPrice = false; // đã có tên phòng nhưng chưa gặp giá nào
+  let justPriced = false; // dòng ngay trước là giá -> giá thấp hơn ở dòng này là giá sau giảm
 
   const flush = () => {
     if (current && current.price) rows.push(current);
@@ -50,12 +62,14 @@ export function extractPricesFromText(text) {
   };
 
   lines.forEach((line) => {
+    const afterPrice = justPriced;
+    justPriced = false;
     const nightsMatch = line.match(NIGHTS_RE);
     if (nightsMatch && !PRICE_RE.test(line)) nights = Math.max(1, Number(nightsMatch[1]));
 
     const isTax = TAX_RE.test(line) && /^\+|\+\s*(VND|₫|\d)/i.test(line);
     if (isTax && current) {
-      current.taxFee = lastPrice(line) || 0;
+      current.taxFee = Math.round((lastPrice(line) || 0) / current.nights); // thuế/phí của cả kỳ -> mỗi đêm
       return;
     }
     if (TAX_INCLUDED_RE.test(line) && current) {
@@ -67,8 +81,16 @@ export function extractPricesFromText(text) {
       return;
     }
     if (PRICE_RE.test(line) && !isTax) {
+      if (ADDON_RE.test(line) && !INCLUDED_RE.test(line)) return;
+      if (ORIGINAL_RE.test(line) && !CURRENT_RE.test(line)) { justPriced = afterPrice; return; }
       const price = lastPrice(line);
       if (!price || !room) return;
+      justPriced = true;
+      waitingForPrice = false;
+      if (afterPrice && current && Math.round(price / current.nights) <= current.price) {
+        current.price = Math.round(price / current.nights); // giá gạch ngang ở dòng trên, giá sau giảm ở dòng này
+        return;
+      }
       // Giá mới cho cùng loại phòng = lựa chọn giá khác (vd không hoàn tiền / có bữa sáng)
       flush();
       const lineNights = line.match(NIGHTS_RE);
@@ -76,9 +98,12 @@ export function extractPricesFromText(text) {
       current = { roomType: room, price: Math.round(price / n), taxFee: 0, currency: currencyOf(line), nights: n, cancellation: '' };
       return;
     }
-    if (ROOM_RE.test(line) && !NOISE_RE.test(line) && line.length <= 90 && !/^\d/.test(line)) {
+    if (afterPrice && PRICE_LABEL_RE.test(line)) { justPriced = true; return; }
+    const isLabel = FACILITY_RE.test(line) || (waitingForPrice && BARE_TYPE_RE.test(line));
+    if (ROOM_RE.test(line) && !isLabel && !NOISE_RE.test(line) && line.length <= 90 && !/^\d/.test(line)) {
       flush();
       room = line;
+      waitingForPrice = true;
     }
   });
   flush();

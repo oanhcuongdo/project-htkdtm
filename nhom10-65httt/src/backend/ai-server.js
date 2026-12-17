@@ -19,6 +19,7 @@ const MAX_METRICS = 15;
 const MAX_QUESTION_LENGTH = 1000;
 const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
 const RATE_LIMIT_REQUESTS = 10;
+const OVERLOAD_RETRY_DELAYS_MS = [2000, 5000]; // Gemini quá tải (503) hoặc rớt mạng: chờ rồi thử lại
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -106,18 +107,30 @@ function validateMetrics(metrics) {
   }
 }
 
-async function callGeminiWithFallback({ fetchImpl, apiKey, geminiBody, models }) {
+async function callGeminiWithFallback({
+  fetchImpl,
+  apiKey,
+  geminiBody,
+  models,
+  retryDelays,
+  geminiTimeoutMs,
+}) {
   let lastError = null;
 
   for (let index = 0; index < models.length; index += 1) {
     const modelName = models[index];
     const hasFallback = index < models.length - 1;
-    const timeoutMs = hasFallback ? 30_000 : 90_000;
+    const timeoutMs = hasFallback && geminiTimeoutMs === 90_000 ? 30_000 : geminiTimeoutMs;
+    const maxAttempts = hasFallback ? 1 : retryDelays.length + 1;
 
-    let geminiResponse;
-    try {
+    let geminiResponse = null;
+    let shouldTryNextModel = false;
+
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      let networkError = null;
+
       try {
         geminiResponse = await fetchImpl(buildGeminiEndpoint(modelName), {
           method: 'POST',
@@ -128,25 +141,64 @@ async function callGeminiWithFallback({ fetchImpl, apiKey, geminiBody, models })
           body: JSON.stringify(geminiBody),
           signal: controller.signal,
         });
+      } catch (error) {
+        if (controller.signal.aborted) {
+          console.error(`Gemini request timed out (${modelName}).`);
+          lastError = new HttpError(
+            504,
+            `Gemini không trả lời trong ${Math.round(timeoutMs / 1000)} giây. Vui lòng thử lại, hoặc cắt ảnh chỉ còn bảng giá.`,
+          );
+          if (hasFallback) {
+            shouldTryNextModel = true;
+            break;
+          }
+          throw lastError;
+        }
+        networkError = error;
       } finally {
         clearTimeout(timeout);
       }
-    } catch (error) {
-      console.error(
-        `Gemini request failed (${modelName}):`,
-        error?.name || 'Error',
-        error?.message || error,
-        error?.cause?.code || '',
-      );
-      lastError = new HttpError(
-        502,
-        error?.name === 'AbortError'
-          ? 'Gemini phản hồi quá thời gian cho phép. Vui lòng thử lại sau.'
-          : 'Không thể kết nối Gemini. Vui lòng thử lại sau.',
-      );
-      if (hasFallback) continue;
-      throw lastError;
+
+      const canRetry = attempt < maxAttempts - 1;
+      if (networkError) {
+        const code = networkError.cause?.code || networkError.code || networkError.name;
+        console.error(`Gemini connection failed (${modelName}):`, code);
+        lastError = new HttpError(
+          502,
+          `Không thể kết nối Gemini (${code}). Hãy kiểm tra mạng, VPN rồi thử lại.`,
+        );
+        if (canRetry) {
+          await new Promise((resolve) => setTimeout(resolve, retryDelays[attempt]));
+          continue;
+        }
+        if (hasFallback) {
+          shouldTryNextModel = true;
+          break;
+        }
+        throw lastError;
+      }
+
+      if (geminiResponse.status === 503) {
+        console.error(`Gemini HTTP 503 (${modelName}): high demand`);
+        lastError = new HttpError(
+          503,
+          'Máy chủ Gemini đang quá tải, đã tự thử lại nhưng chưa được. Vui lòng thử lại sau vài phút.',
+        );
+        if (canRetry) {
+          await new Promise((resolve) => setTimeout(resolve, retryDelays[attempt]));
+          continue;
+        }
+        if (hasFallback) {
+          shouldTryNextModel = true;
+          break;
+        }
+        throw lastError;
+      }
+
+      break;
     }
+
+    if (shouldTryNextModel) continue;
 
     const responseText = await geminiResponse.text();
     let result;
@@ -179,7 +231,9 @@ export function createAiServer({
   fetchImpl = fetch,
   now = Date.now,
   model = GEMINI_MODEL,
-  fallbackModels = GEMINI_FALLBACK_MODELS,
+  fallbackModels = [],
+  retryDelays = OVERLOAD_RETRY_DELAYS_MS,
+  geminiTimeoutMs = 90_000,
 }) {
   const modelCandidates = [...new Set([model, ...fallbackModels].filter(Boolean))];
   const userRequests = new Map();
@@ -274,6 +328,8 @@ export function createAiServer({
         apiKey,
         geminiBody,
         models: modelCandidates,
+        retryDelays,
+        geminiTimeoutMs,
       });
 
       if (isExtract) {

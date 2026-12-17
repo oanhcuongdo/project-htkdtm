@@ -130,6 +130,7 @@ test('falls back to backup Gemini model when primary model returns 503', async (
   const baseUrl = await startServer({
     apiKey: 'server-only-key',
     supabase: mockSupabase('user'),
+    fallbackModels: ['gemini-3.5-flash-lite'],
     fetchImpl: async (url) => {
       calledModels.push(url);
       if (url.includes('gemini-4-hydrogen')) {
