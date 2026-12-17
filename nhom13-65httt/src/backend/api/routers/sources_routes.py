@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from api.dependencies import get_db
 from api.security import decrypt_config, encrypt_config, get_current_user
+from notification import RealtimeAlertService
 
 router = APIRouter(prefix="/api/v1/sources", tags=["User Data Sources Configuration"])
 
@@ -217,3 +218,22 @@ def configure_data_source(
         if generated_webhook_secret:
             resp["webhook_secret_once"] = generated_webhook_secret
     return resp
+
+
+@router.post("/telegram/test-alert")
+def send_telegram_test_alert(
+    current_user: dict = Depends(get_current_user),
+):
+    """Gửi 1 tin nhắn kiểm thử cảnh báo Telegram tới Telegram Chat ID cá nhân của user đang đăng nhập."""
+    uid = int(current_user["user_id"])
+    res = RealtimeAlertService.send_test_alert(user_id=uid)
+    if not res.get("sent"):
+        raise HTTPException(
+            status_code=400,
+            detail=res.get("reason") or res.get("error") or "Không thể gửi tin nhắn kiểm thử Telegram.",
+        )
+    return {
+        "status": "sent",
+        "mode": res.get("mode"),
+        "message": "Đã gửi tin nhắn kiểm thử cảnh báo realtime tới Telegram của bạn! Hãy kiểm tra điện thoại.",
+    }
