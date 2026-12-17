@@ -1,0 +1,159 @@
+﻿tap,cach,loai_loi,message,label,diem,muc_dau_hieu,muc_web
+Giữ riêng 20% (cùng nguồn),TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Lần này con hứa sẽ dậy sớm đi học, mẹ yên tâm",0,0.502,Thấp,Trung bình
+Giữ riêng 20% (cùng nguồn),Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"(QC) Vay nhanh len toi [MONEY] trong [TIME] voi TINVAY Vietcredit, thu tuc nhanh gon.DK tai hxxps://vnpt[.]tinvay[.]com[.]vn/v/3 LH: [NUMBER]. Tu choi BL gui [NUMBER]",0,0.5,Cao,Trung bình
+Giữ riêng 20% (cùng nguồn),Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Đăng ký gói ST15K không thành công do tài khoản không đủ [MONEY]. Quý khách nạp thêm tiền để đăng ký lại. Đặc biệt: Cập nhật nhiều ưu đãi HOT khi Nạp thẻ/Mua data qua Viettel Money tại hxxps://viettelmoney[.]go[.]link/eiCbh. LH 198 ([MONEY]). Trân trọng.,0,0.5,Cao,Trung bình
+Giữ riêng 20% (cùng nguồn),Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"[TB] TẶNG 50% GIÁ TRỊ CHO LẦN NẠP TIỀN ĐẦU TIÊN VÀO CHỦ NHẬT hàng tuần. CT áp dụng với thuê bao nạp tiền vào tài khoản viễn thông qua tài khoản Viettel Pay liên kết trên ứng dụng MY VIETTEL. Tiền khuyến mại sử dụng nội mạng trong 15 ngày. 
+Giảm giá thêm 2,5% khi nạp tiền tại hxxps://myvt[.]page[.]link/naptiencn. LH 198 ([MONEY]). Trân trọng.",0,0.5,Cao,Trung bình
+Giữ riêng 20% (cùng nguồn),Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"(CSKH) ĐỔI ĐIỂM HÔM NAY – NHẬN NGAY NGÀN ƯU ĐÃI!
+Là Hội viên VinaPhone Plus, Quý khách có thể dùng điểm tích lũy để đổi voucher ẩm thực, mua sắm, di chuyển, du lịch và nhiều ưu đãi hấp dẫn khác. Kính mời Quý khách khám phá và đổi quà ngay trên ứng dụng My VNPT:
+hxxp://my[.]vnpt[.]com[.]vn/app?screenCode=VNPPLUS . CSKH: [NUMBER] ([MONEY]). Trân trọng!",0,0.5,Cao,Trung bình
+Giữ riêng 20% (cùng nguồn),Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Lần này con hứa sẽ dậy sớm đi học, mẹ yên tâm",0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,Your Firebase App verification code is [NUMBER],0,0.514,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,Chuc mung Quy khach da dang ky thanh cong Tai khoan Ngan hang dien tu Techcombank. So TK thanh toan: [NUMBER] Ten dang nhap: [NUMBER] Vui long lien he Hotline [NUMBER] de duoc ho tro,0,0.722,Cao,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,QK vua tich [POINT] ANGELA 60v. Tich [POINT] san pham truoc 31/12/23 de doi 1 san pham 15V. Tra cuu qua tang tai https://ecogreen.com.vn hoac goi [NUMBER],0,0.52,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Telegram code: [NUMBER] 
+You can also tap on this link to log in: 
+https://t.me/login/[NUMBER]",0,0.608,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Ahamove tang rieng ban ma HIAHA tiet kiem ngay [MONEY] cho 2 don hang dau tien, dat don ngay tai https://ahamove.onelink.me/fmLb/5huavlai",0,0.714,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,GS25 Xin thong bao password cua ban la Code: [NUMBER],0,0.732,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,[VANI] Xin vui lòng nhập mã xác thực của Vani Wallet: [NUMBER],0,0.503,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,<#> Ma OTP BE GROUP cua ban la 6598 Oye0OKTj+Xw,0,0.776,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,[NUMBER] is your Grab Activation Code (GAC). It expires in 2 minutes. Do not share it with anyone.,0,0.505,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,Vui long nhap ma OTP 3848 de hoan tat dang ky app cua Circle K.,0,0.777,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,[NUMBER] la ma xac thuc tai khoan Galaxy Play cua ban.,0,0.657,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Ma OTP la 3972. Day la mat khau cua ban de DANG KY GO-VIET. Vi ly do bao mat, dung bao gio chia se mat khau nay.",0,0.516,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,Your Pizza Hut verification code is [NUMBER],0,0.516,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,Ma dang ky cua ban la [NUMBER],0,0.651,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Loại thẻ: GARENA 500.000 - Số serial: [NUMBER] - Mã nạp thẻ: 5786876234757772 
+Loại thẻ: GARENA 500.000 - Số serial: [NUMBER] - Mã nạp thẻ: 6239085456853848",0,0.556,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Hi bạn! 
+Mình bên Bad Boy Sanctuary shop, bên mình đã lấy lại được fanpage facebook.Bạn like và theo dõi chúng mình theo đường link dưới hoặc nếu sợ đây là đường link virus lừa gạt thì search tên shop trên mục tìm kiếm facebook nhé <3 
+https://www.facebook.com/badboysanctuary24/ 
+Cảm ơn bạn trước đó đã mua hàng bên shop。",0,0.535,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,Mat khau dang nhap Tiki cua ban la: vM9KUy. Vui long cap nhat lai mat khau sau khi dang nhap.,0,0.567,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Chao ban, Tiki xin gui ban link download app: https://vntiki.onelink.me/Rmpi/d5b513e1",0,0.743,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,Cam on ban da tin dung Coc Coc. Duoi day la link tai [NAME] ma ban yeu cau: https://coccoc.com/app,0,0.524,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"(TPBank): 03/08/26;[TIME] 
+TK: xxxx6529401 
+PS:-[MONEY] 
+SD: [MONEY] 
+SD KHA DUNG: [MONEY] 
+ND: [NAME] 
+chuyen tien QR 
+SO GD: 
+381V600262155491",0,0.625,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,KhaoSat1913: [NUMBER] la ma xac nhan OTP cua ban tai website https://khaosat1913.com. Cam on ban da tham gia khao sat. Hotline lien he: [NUMBER],0,0.643,Cao,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,Ban co 1 don hang gui tu [NAME] dang duoc giao den ban voi so tien Od. Vui long theo doi don hang tai https://tracking.be.com.vn/X1YD1JTJ,0,0.581,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"[TB] MTTQ Việt Nam kêu gọi chung tay ủng hộ đồng bào bị thiệt hại do bão lũ gây ra. Các tài khoản tiếp
+nhận: [NUMBER] tại
+Vietinbank; [NUMBER]
+tại BIDV; 1400666102025
+tại Agribank; [NUMBER]
+tại Vietcombank; [NUMBER] tại
+Mbbank.",0,0.565,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Moi Anh THANG tham gia khao sat Danh gia BHX tren App Store. 
+Nhan phieu mua hang [MONEY]. 
+Link Khao Sat: https:// 
+bachhoaxanh.com/s/bPhcSP",0,0.578,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Dang ky va nhan ngay 380.000, cong them uu dai hoan tien 200% cho khoan tien gui dau tien. 
+https://fg68888.com/?pid=[NUMBER]",0,0.673,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"[Ngân hàng Techcombank] Thông báo. Ưu đãi có thời hạn!12.[POINT] thưởng thẻ tín dụng của bạn hết hạn hôm nay. Nhận ngay phần thưởng độc quyền của bạn:https:// 
+techcombank.shop/com.vn",0,0.735,Cao,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Thiết bị [NUMBER] đã bị mở khóa. 
+Liên hệ với tài khoản account@ezviz.com nếu có bất kỳ thắc mắc.",0,0.62,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Ban vao ngay pkwin https:// 
+m.[NUMBER].com/Account/Register? f=[NUMBER] dang ki tai khoan nhan code [MONEY], nap dau tang 100% trai nghiem casino, no hu hay nhat.",0,0.855,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Thong bao tu VI VAY: Hom nay la ngay cuoi cung thanh toan HDCC. 
+Vui long thanh toan qua ung dung. 
+http://bit.ly/4wRyU1E",0,0.782,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,(TB) Phòng Cảnh sát giao thông đường bộ - đường sắt Công an Thành phố Hồ Chí Minh khuyến cáo: Cảnh sát giao thông không gọi điện thoại để yêu cầu chuyển tiền nộp phạt vi phạm hành chính qua các link hoặc tài khoản do các đối tượng lừa đảo cung cấp. Việc nộp phạt vi phạm hành chính được thực hiện trực tiếp tại trụ sở lực lượng Cảnh sát giao thông hoặc thông qua Cổng dịch vụ công quốc gia tại địa chỉ https://dichvucong.gov.vn hoặc Cổng dịch vụ công Bộ Công an tại địa chỉ https://dichvucong.bocongan.gov.vn,0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Your Firebase App verification code is [NUMBER],0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Chuc mung Quy khach da dang ky thanh cong Tai khoan Ngan hang dien tu Techcombank. So TK thanh toan: [NUMBER] Ten dang nhap: [NUMBER] Vui long lien he Hotline [NUMBER] de duoc ho tro,0,1.0,Cao,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,QK duoc tang 1 mui Vac xin Cum mien phi hoac ma tru ngay [MONEY] cho hd tu [MONEY] tai VNVC. DK nhan qua tai https://l.o2o.vn/bUjz truoc 30/6/23. Tu van [NUMBER],0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"(QC) Chuc mung [NUMBER] nhan duoc qua tang tri gia len den [MONEY] tu VNPT Pay, dung thanh toan hoa don MyTV, internet VNPT, DT co dinh/di dong tra sau VinaPhone. Soan DY gui [NUMBER] (MIEN PHI) de nhan qua ngay. Chi tiet tai http://bit.ly/VNPTPay-250. LH [NUMBER] (#6 - mien phi). TCQC soan TC gui [NUMBER]",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,QK vua tich [POINT] ANGELA 60v. Tich [POINT] san pham truoc 31/12/23 de doi 1 san pham 15V. Tra cuu qua tang tai https://ecogreen.com.vn hoac goi [NUMBER],0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Telegram code: [NUMBER] 
+You can also tap on this link to log in: 
+https://t.me/login/[NUMBER]",0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Siêu ƯU ĐÃI chỉ có trên My MobiFone. Để tri ân Khách hàng đã sử dụng ứng dụng, MOBIFONE triển khai các gói cước ưu đãi lên đến 06 GB/ngày, ưu đãi miễn phí Thoại nội mạng, giá chỉ [MONEY]/ngày, tùy chỉnh theo nhu cầu sử dụng của Quý khách. Tải ứng dụng My MobiFone tại https://api.mobifone.vn. Chi tiết liên hệ [NUMBER].",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Ahamove tang rieng ban ma HIAHA tiet kiem ngay [MONEY] cho 2 don hang dau tien, dat don ngay tai https://ahamove.onelink.me/fmLb/5huavlai",0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,VCB Digibank trân trọng thông báo đến quý khách đăng nhập vletcombank.com để nân cấp tính năng mới để không bị ảnh hưởng đến việc sử dụng của quý khách.,0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Ma OTP xac thuc GD la 347446, hieu luc [TIME]. Chi tiet GD: Nap tien tu ung dung vi dien tu, so tien [MONEY] tren MOMO.",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,GS25 Xin thong bao password cua ban la Code: [NUMBER],0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Lazada: KHONG CHIA SE OTP VOI BAT KY AI, bao gom ca nhan vien Lazada. OTP dang nhap: 336819. Tim hieu them tai: http://lzd.co/safetips",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,[VANI] Xin vui lòng nhập mã xác thực của Vani Wallet: [NUMBER],0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,<#> Ma OTP BE GROUP cua ban la 6598 Oye0OKTj+Xw,0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,[NUMBER] is your Grab Activation Code (GAC). It expires in 2 minutes. Do not share it with anyone.,0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Vui long nhap ma OTP 3848 de hoan tat dang ky app cua Circle K.,0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"(TB) HOAN 50% (toi da [MONEY]) khi mua goi cuoc MyTV qua vi VNPT Pay tu nay den het [DATE]. Tan huong khong gian giai tri dac sac, chat luong cao, dang nhap tren 5 thiet bi, khong gioi han nha mang. Truy cap https://vnptpay.vn/km/mytv, chon 'Goi cuoc MyTV'. LH [NUMBER] (#3).",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"(TB) Tim kiem CHU NHAN JACKPOT hon 62 TY DONG. Chi can 1 cham va [MONEY] mua ve qua Vietlott SMS VinaPhone, ban hoan toan co the TRO THANH TY PHU ngay HOM NAY. Truy cap, lam theo huong dan tai http://vinaphone.vietlottsms.vn (Mien 100% phi giao dich). LH [NUMBER] ([MONEY]/phut).",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,[NUMBER] la ma xac thuc tai khoan Galaxy Play cua ban.,0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Tai khoan ViettelPay cua Quy khach da duoc cap nhat thong tin thanh cong len goi 2A. Hay bat dau trai nghiem dich vu voi cac tinh nang thanh toan tren ViettelPay. Chi tiet truy cap https://vt.viettelpay.vn/nt2. Cam on Quy khach!,0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Quy khach da dang ky thanh cong tai khoan ViettelPay goi 1, so tai khoan la: [NUMBER]. Truy cap https://vt.viettelpay.vn/dk2 de cap nhat thong tin ViettelPay va su dung cac tinh nang dich vu. Cam on Quy khach!",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,(QC VMA2)Ban co qua Nap Tien Dien Thoai trong Vi MoMo. Su dung ngay de nhan doi tiet kiem cung khuyen mai 20% Vinaphone hom nay. Bam bit.ly/appMoMo de dung ngay! Tu choi QC soan TC gui [NUMBER],0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"(QC VMA2)Cuoi nam [NUMBER], MoMo tang ban 4 the qua tong [MONEY] Nap tien DT, Ve may bay... Mo Vi MoMo > 'UU DAI' > 'QUA CUA TOI' hoac bam http://bit.ly/appMoMo dung ngay! Tu choi QC soan TC gui [NUMBER]",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,(TB) Chương trình CSKH thân thiết của VNPT: TẶNG 50% (tối đa [MONEY]) khi nạp tiền di động VinaPhone cho chính mình và thanh toán bằng ví VNPT Pay. Truy cập http://bit.ly/VNPTPAY_topup50VNP chọn 'Nạp điện thoại'. Chi tiết tại http://bit.ly/Vnptpay_topup50. LH [NUMBER] (#6).,0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Ma OTP la 3972. Day la mat khau cua ban de DANG KY GO-VIET. Vi ly do bao mat, dung bao gio chia se mat khau nay.",0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Your Pizza Hut verification code is [NUMBER],0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Dịch bệnh Covid-19 diễn biến phức tạp. Bộ TT&TT và Bộ Y tế đề nghị tất cả người dân có máy điện thoại thông minh cài đặt ứng dụng phát hiện tiếp xúc gần Bluezone. Ứng dụng sẽ cảnh báo nguy cơ lây nhiễm COVID-19, giúp bảo vệ bản thân và gia đình. Cài đặt ngay tại https://bluezone.gov.vn/taiapp",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Ma dang ky cua ban la [NUMBER],0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Bộ TTTT khuyến cáo người dân nâng cao cảnh giác, không chuyển tiền hoặc cung cấp thông tin cá nhân cho người lạ qua điện thoại. Nếu có hiện tượng trên, đề nghị trình báo ngay cho cơ quan Công an để xử lý hoặc thông báo đến số điện thoại trực ban hình sự [NUMBER] của Cục Cảnh sát hình sự để được hướng dẫn kịp thời.",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Loại thẻ: GARENA 500.000 - Số serial: [NUMBER] - Mã nạp thẻ: 5786876234757772 
+Loại thẻ: GARENA 500.000 - Số serial: [NUMBER] - Mã nạp thẻ: 6239085456853848",0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Hi bạn! 
+Mình bên Bad Boy Sanctuary shop, bên mình đã lấy lại được fanpage facebook.Bạn like và theo dõi chúng mình theo đường link dưới hoặc nếu sợ đây là đường link virus lừa gạt thì search tên shop trên mục tìm kiếm facebook nhé <3 
+https://www.facebook.com/badboysanctuary24/ 
+Cảm ơn bạn trước đó đã mua hàng bên shop。",0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Mat khau dang nhap Tiki cua ban la: vM9KUy. Vui long cap nhat lai mat khau sau khi dang nhap.,0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Chao ban, Tiki xin gui ban link download app: https://vntiki.onelink.me/Rmpi/d5b513e1",0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Chuc mung Quy khach so huu the KHTT VinID va huong uu dai 2%-10% tai hon [POINT] KD cua TD Vingroup. Tai APP VinID de nhan ma giam gia HOT https://id.vin/W3V,0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Quý khách đã hủy thành công dịch vụ Chọn Số May Mắn nhận thưởng của MobiFone. Để đăng ký lại và có cơ hội trúng thưởng [MONEY] ĐỒNG/NGÀY hoặc [MONEY] ĐỒNG/THÁNG, soạn DK LQ gửi [NUMBER]. Chi tiết truy cập http://mayman.myfoto.vn hoặc LH [NUMBER] ([MONEY]/phút). Trân trọng cảm ơn!",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"(DK) Chúc mừng Quý khách đã tham gia DV Chọn Số May Mắn nhận thưởng và cơ hội trúng thưởng [MONEY] ĐỒNG/NGÀY hoặc [MONEY] ĐỒNG/THÁNG. Miền phí 1 ngày đầu tiên, cước sau KM [MONEY]/ngày. Để hủy dịch vụ, soạn HUY LQ gửi [NUMBER]. Chi tiết truy cập http://mayman.myfoto.vn hoặc LH [NUMBER] ([MONEY]/phút). Trân trọng cảm ơn!",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Cam on ban da tin dung Coc Coc. Duoi day la link tai [NAME] ma ban yeu cau: https://coccoc.com/app,0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"(TPBank): 03/08/26;[TIME] 
+TK: xxxx6529401 
+PS:-[MONEY] 
+SD: [MONEY] 
+SD KHA DUNG: [MONEY] 
+ND: [NAME] 
+chuyen tien QR 
+SO GD: 
+381V600262155491",0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"So tien cuoc Quy khach da thanh toan truoc cho account 
+t008_gftth_tuantnt10 DV Ftth Viettel se het vao thang nay. De tiep tuc tham gia chuong trinh dong cuoc truoc voi uu dai hap dan, moi Quy khach nhan ma QR thanh toan Online tren ung dung Ngan hang, truy cap https://viettel.vn/vx/internetqrcode/6DD9E9DF1F837952875 C6CA74FD9E764. LH [NUMBER] (Od). Tran trong.",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Chuong trinh khach hang than thiet VinaPhone Plus thong bao: Quy khach dang la hoi vien hang Bac cua chuong trinh VinaPhone Plus. Vui long truy cap website/ung dung My VNPT https://my.vnpt.com.vn/adv/vplus 
+de trai nghiem uu dai hap dan (qua tang, goi cuoc ...). CSKH [NUMBER] (Od). Tran trong!",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,KhaoSat1913: [NUMBER] la ma xac nhan OTP cua ban tai website https://khaosat1913.com. Cam on ban da tham gia khao sat. Hotline lien he: [NUMBER],0,1.0,Cao,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,Ban co 1 don hang gui tu [NAME] dang duoc giao den ban voi so tien Od. Vui long theo doi don hang tai https://tracking.be.com.vn/X1YD1JTJ,0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"[TB] MTTQ Việt Nam kêu gọi chung tay ủng hộ đồng bào bị thiệt hại do bão lũ gây ra. Các tài khoản tiếp
+nhận: [NUMBER] tại
+Vietinbank; [NUMBER]
+tại BIDV; 1400666102025
+tại Agribank; [NUMBER]
+tại Vietcombank; [NUMBER] tại
+Mbbank.",0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Moi Anh THANG tham gia khao sat Danh gia BHX tren App Store. 
+Nhan phieu mua hang [MONEY]. 
+Link Khao Sat: https:// 
+bachhoaxanh.com/s/bPhcSP",0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Dang ky va nhan ngay 380.000, cong them uu dai hoan tien 200% cho khoan tien gui dau tien. 
+https://fg68888.com/?pid=[NUMBER]",0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"[Ngân hàng Techcombank] Thông báo. Ưu đãi có thời hạn!12.[POINT] thưởng thẻ tín dụng của bạn hết hạn hôm nay. Nhận ngay phần thưởng độc quyền của bạn:https:// 
+techcombank.shop/com.vn",0,1.0,Cao,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"[TB] Viettel triển khai ứng dụng Viettel Tammi - giải pháp giúp khách hàng sửdụng dịch vụ Internet an tâm và tiện lợi hơn: Thanh toán cước, báo hỗ trợ dịch vụ, quản lý thiết bị Wifi dễ dàng. Mời Quý khách tải app tại tammi.vn ngay trong tháng 6 để trải nghiệm. Chi tiết liên hệ [NUMBER] ([MONEY]).",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Thiết bị [NUMBER] đã bị mở khóa. 
+Liên hệ với tài khoản account@ezviz.com nếu có bất kỳ thắc mắc.",0,1.0,Trung bình,Cao
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Ban vao ngay pkwin https:// 
+m.[NUMBER].com/Account/Register? f=[NUMBER] dang ki tai khoan nhan code [MONEY], nap dau tang 100% trai nghiem casino, no hu hay nhat.",0,0.5,Thấp,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"[TB] Trung tâm Phục vụ hành chính công tỉnh Hưng Yên triển khai ứng dụng Công dân số iHungyen. Đề nghị Nhân dân trên địa bàn tải và cài đặt ứng dụng ""¡Hungyen"" trên CH Play hoặc App Store để gửi thông tin phản ánh hiện trường và sử dụng các dịch vụ số. Đường dẫn cài đặt:
+1. IOS:
+https://tinyurl.com/ihungyenIOS
+2. Android:
+https://tinyurl.com/ihungyenandroid",0,0.5,Cao,Trung bình
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Thong bao tu VI VAY: Hom nay la ngay cuoi cung thanh toan HDCC. 
+Vui long thanh toan qua ung dung. 
+http://bit.ly/4wRyU1E",0,1.0,Trung bình,Cao
+"Tin do AI sinh (tham khảo, không phải tin thật)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Con chuyển hộ mẹ 300 nghìn tiền điện vào tài khoản EVN nhé, mẹ không biết dùng app",0,0.523,Thấp,Trung bình
+"Tin do AI sinh (tham khảo, không phải tin thật)",TF-IDF từ + ký tự + LR,BÁO NHẦM tin hợp lệ,"Đang bận, tí gọi lại",0,0.555,Thấp,Trung bình
+"Tin do AI sinh (tham khảo, không phải tin thật)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Con chuyển hộ mẹ 300 nghìn tiền điện vào tài khoản EVN nhé, mẹ không biết dùng app",0,0.5,Thấp,Trung bình
+"Tin do AI sinh (tham khảo, không phải tin thật)",Kết hợp trên web (≥ Trung bình),BÁO NHẦM tin hợp lệ,"Đang bận, tí gọi lại",0,0.5,Thấp,Trung bình

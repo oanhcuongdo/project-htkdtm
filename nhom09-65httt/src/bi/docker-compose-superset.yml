@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # CSDL PostgreSQL dùng chung của dự án HTKDTM
+  db:
+    image: postgres:15-alpine
+    container_name: htkdtm_postgres_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: supersecretpassword
+      POSTGRES_DB: htkdtm_scam_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../sql/init_schema.sql:/docker-entrypoint-initdb.d/01_init.sql
+      - ../sql/seed_categories.sql:/docker-entrypoint-initdb.d/02_seed.sql
+      - ../sql/views_superset.sql:/docker-entrypoint-initdb.d/03_views.sql
+    restart: unless-stopped
+
+  # Hệ thống Apache Superset phục vụ BI Dashboard (Thành viên 4)
+  superset:
+    image: apache/superset:3.1.0
+    container_name: htkdtm_superset_bi
+    depends_on:
+      - db
+    environment:
+      SUPERSET_SECRET_KEY: "htkdtm_nhom09_super_secret_bi_key"
+      SQLALCHEMY_DATABASE_URI: "postgresql://postgres:supersecretpassword@db:5432/htkdtm_scam_db"
+    ports:
+      - "8088:8088"
+    volumes:
+      - superset_home:/app/superset_home
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+      - ./dashboard_export_superset.json:/app/dashboard_export_superset.json
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  superset_home:

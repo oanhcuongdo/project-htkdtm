@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-16T09:39:24.313490+00:00",
+  "target_requests": 0,
+  "dns_resolution_attempts": 0,
+  "socket_attempts": 0,
+  "source_network_imports": 0,
+  "test_results": [
+    {
+      "group": "benign",
+      "url_status": "defanged",
+      "score": 0.0014
+    },
+    {
+      "group": "benign",
+      "url_status": "defanged",
+      "score": 0.1134
+    },
+    {
+      "group": "benign",
+      "url_status": "defanged",
+      "score": 0.115
+    },
+    {
+      "group": "suspicious",
+      "url_status": "defanged",
+      "score": 0.9998
+    },
+    {
+      "group": "suspicious",
+      "url_status": "defanged",
+      "score": 0.9984
+    },
+    {
+      "group": "suspicious",
+      "url_status": "defanged",
+      "score": 0.9931
+    }
+  ],
+  "conclusion": "PASS – 0 outbound request in URL analysis path"
+}

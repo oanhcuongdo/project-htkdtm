@@ -1,0 +1,4 @@
+﻿Mô hình,Macro-F1 TB 10 cách chia,Độ lệch chuẩn,Thấp nhất,Cao nhất,Macro-F1 bài mới nhất,Accuracy bài mới nhất,Số bài học,Số bài mới nhất
+TF-IDF + Logistic Regression,0.6705,0.0229,0.6329,0.6987,0.5881,0.6,197,50
+TF-IDF + Linear SVM,0.6708,0.0101,0.6564,0.691,0.591,0.62,197,50
+TF-IDF + từ khóa + LR,0.7531,0.0138,0.7324,0.775,0.7785,0.76,197,50

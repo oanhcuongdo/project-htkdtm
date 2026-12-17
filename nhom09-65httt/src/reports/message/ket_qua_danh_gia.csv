@@ -1,0 +1,17 @@
+﻿Tập,Cách,n,Precision,Recall,F1,Báo nhầm tin hợp lệ,PR_AUC,TP,FP,TN,FN
+Giữ riêng 20% (cùng nguồn),Bộ chấm dấu hiệu,70,0.675,0.7105,0.6923,0.4062,0.635,27,13,19,11
+Giữ riêng 20% (cùng nguồn),TF-IDF từ + ký tự + LR,70,0.973,0.9474,0.96,0.0312,0.9961,36,1,31,2
+Giữ riêng 20% (cùng nguồn),TF-IDF từ + LR,70,1.0,0.9211,0.9589,0.0,0.9943,35,0,32,3
+Giữ riêng 20% (cùng nguồn),Kết hợp trên web (≥ Trung bình),70,0.878,0.9474,0.9114,0.1562,0.9471,36,5,27,2
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Bộ chấm dấu hiệu,474,0.2732,0.7368,0.3986,0.3744,0.247,56,149,249,20
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + ký tự + LR,474,0.6848,0.8289,0.75,0.0729,0.8336,63,29,369,13
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",TF-IDF từ + LR,474,0.6154,0.8421,0.7111,0.1005,0.8059,64,40,358,12
+"test.csv công khai (cùng nguồn, đã bỏ gần giống)",Kết hợp trên web (≥ Trung bình),474,0.5517,0.8421,0.6667,0.1307,0.6008,64,52,346,12
+"Tin lừa đảo từ báo (ĐỘC LẬP, chỉ có tin lừa đảo)",Bộ chấm dấu hiệu,10,,1.0,,,,10,0,0,0
+"Tin lừa đảo từ báo (ĐỘC LẬP, chỉ có tin lừa đảo)",TF-IDF từ + ký tự + LR,10,,0.9,,,,9,0,0,1
+"Tin lừa đảo từ báo (ĐỘC LẬP, chỉ có tin lừa đảo)",TF-IDF từ + LR,10,,1.0,,,,10,0,0,0
+"Tin lừa đảo từ báo (ĐỘC LẬP, chỉ có tin lừa đảo)",Kết hợp trên web (≥ Trung bình),10,,0.9,,,,9,0,0,1
+"Tin do AI sinh (tham khảo, không phải tin thật)",Bộ chấm dấu hiệu,50,1.0,0.5,0.6667,0.0,0.6,5,0,40,5
+"Tin do AI sinh (tham khảo, không phải tin thật)",TF-IDF từ + ký tự + LR,50,0.8333,1.0,0.9091,0.05,1.0,10,2,38,0
+"Tin do AI sinh (tham khảo, không phải tin thật)",TF-IDF từ + LR,50,0.6667,1.0,0.8,0.125,1.0,10,5,35,0
+"Tin do AI sinh (tham khảo, không phải tin thật)",Kết hợp trên web (≥ Trung bình),50,0.8333,1.0,0.9091,0.05,0.9167,10,2,38,0

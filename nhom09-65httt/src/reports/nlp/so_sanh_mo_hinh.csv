@@ -1,0 +1,6 @@
+﻿Mô hình,Macro-F1,Macro-F1 TB 5 fold,± độ lệch,Macro-Precision,Macro-Recall,Accuracy
+Từ khóa (rule),0.5303,0.508,0.029,0.6029,0.5511,0.4737
+TF-IDF + Logistic Regression,0.6437,0.6414,0.0734,0.6962,0.6197,0.7247
+TF-IDF + Linear SVM,0.6122,0.616,0.0955,0.6276,0.6112,0.6964
+TF-IDF + từ khóa + LR,0.7286,0.7429,0.1001,0.7865,0.7103,0.7611
+PhoBERT fine-tune,0.6991,0.7026,0.0477,0.7141,0.6923,0.7814
