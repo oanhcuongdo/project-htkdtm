@@ -27,26 +27,118 @@ metadata:
   color_scheme: "supersetColors"
   refresh_frequency: 0
   native_filter_configuration:
-    - id: "NATIVE_FILTER-report-month-01"
-      name: "Kỳ báo cáo (Tháng)"
+    - id: "NATIVE_FILTER-time-range-01"
+      name: "Khoảng thời gian (Ngày / Tháng / Quý)"
       filterType: "filter_time"
+      type: "NATIVE_FILTER"
       targets:
-        - dataset_name: "vw_monthly_savings_rate"
-          column: "report_month"
-        - dataset_name: "vw_category_budget_monitoring"
-          column: "report_month"
+        - {}
       defaultDataMask:
         extraFormData:
           time_range: "No filter"
-    - id: "NATIVE_FILTER-parent-category-01"
-      name: "Nhóm danh mục cha"
+        filterState:
+          value: "No filter"
+      controlValues: {}
+      cascadeParentIds: []
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "053fb5ae-b22f-425e-b18d-f04ddd7e084c"
+
+    - id: "NATIVE_FILTER-account-type-01"
+      name: "Loại tài khoản (Ngân hàng / Ví điện tử / Tiền mặt)"
       filterType: "filter_select"
+      type: "NATIVE_FILTER"
+      targets:
+        - dataset_name: "vw_clean_transactions"
+          datasetId: 1
+          column: "account_type"
+      defaultDataMask:
+        extraFormData: {}
+        filterState: {}
+        ownState: {}
+      controlValues:
+        enableEmptyFilter: false
+        defaultToFirstItem: false
+        multiSelect: true
+        searchAllOptions: false
+        inverseSelection: false
+      cascadeParentIds: []
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "21651f0d-2c3f-4e46-af5a-51171eb76301"
+          - "c534ab3e-7ced-4c1b-a324-17528ddb0c6e"
+          - "bba276ce-bcc1-4f9c-8179-efaa91e1eb67"
+          - "862529c4-f03c-4755-9e3b-69a9cfb38dfa"
+          - "0c19a136-edde-472b-9356-6027793029fe"
+          - "72fe17ef-352f-4561-be2d-8c92b84f2678"
+          - "d1010009-1365-4000-8000-000000000009"
+          - "053fb5ae-b22f-425e-b18d-f04ddd7e084c"
+          - "e9b03dfb-58cd-4d70-9984-e6e38fce20af"
+
+    - id: "NATIVE_FILTER-parent-category-01"
+      name: "Nhóm danh mục cha (Thiết yếu / Linh hoạt / Tiết kiệm)"
+      filterType: "filter_select"
+      type: "NATIVE_FILTER"
       targets:
         - dataset_name: "vw_category_budget_monitoring"
+          datasetId: 3
           column: "parent_category"
+      defaultDataMask:
+        extraFormData: {}
+        filterState: {}
+        ownState: {}
       controlValues:
-        multiSelect: true
         enableEmptyFilter: false
+        defaultToFirstItem: false
+        multiSelect: true
+        searchAllOptions: false
+        inverseSelection: false
+      cascadeParentIds: []
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "21651f0d-2c3f-4e46-af5a-51171eb76301"
+          - "c534ab3e-7ced-4c1b-a324-17528ddb0c6e"
+          - "bba276ce-bcc1-4f9c-8179-efaa91e1eb67"
+          - "862529c4-f03c-4755-9e3b-69a9cfb38dfa"
+          - "0c19a136-edde-472b-9356-6027793029fe"
+          - "72fe17ef-352f-4561-be2d-8c92b84f2678"
+          - "d1010009-1365-4000-8000-000000000009"
+          - "053fb5ae-b22f-425e-b18d-f04ddd7e084c"
+
+    - id: "NATIVE_FILTER-category-01"
+      name: "Danh mục chi tiêu (Đa lựa chọn)"
+      filterType: "filter_select"
+      type: "NATIVE_FILTER"
+      targets:
+        - dataset_name: "vw_category_budget_monitoring"
+          datasetId: 3
+          column: "category_name"
+      defaultDataMask:
+        extraFormData: {}
+        filterState: {}
+        ownState: {}
+      controlValues:
+        enableEmptyFilter: false
+        defaultToFirstItem: false
+        multiSelect: true
+        searchAllOptions: false
+        inverseSelection: false
+      cascadeParentIds:
+        - "NATIVE_FILTER-parent-category-01"
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "21651f0d-2c3f-4e46-af5a-51171eb76301"
+          - "c534ab3e-7ced-4c1b-a324-17528ddb0c6e"
+          - "bba276ce-bcc1-4f9c-8179-efaa91e1eb67"
+          - "862529c4-f03c-4755-9e3b-69a9cfb38dfa"
+          - "0c19a136-edde-472b-9356-6027793029fe"
+          - "72fe17ef-352f-4561-be2d-8c92b84f2678"
+          - "d1010009-1365-4000-8000-000000000009"
+          - "053fb5ae-b22f-425e-b18d-f04ddd7e084c"
 
 layout:
   grid_columns: 12

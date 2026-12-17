@@ -602,8 +602,143 @@ def provision():
         )
 
         # ------------------------------------------------------------------
-        # 4. Xây dựng 3 Dashboards Hoàn Chỉnh
+        # 4. Xây dựng 3 Dashboards Hoàn Chỉnh (kèm Native Filters tương tác)
         # ------------------------------------------------------------------
+        def make_time_native_filter(filter_id: str, name: str, excluded_slices: list) -> dict:
+            return {
+                "id": filter_id,
+                "name": name,
+                "filterType": "filter_time",
+                "type": "NATIVE_FILTER",
+                "targets": [{}],
+                "defaultDataMask": {
+                    "extraFormData": {"time_range": "No filter"},
+                    "filterState": {"value": "No filter"},
+                },
+                "controlValues": {},
+                "cascadeParentIds": [],
+                "scope": {
+                    "rootPath": ["ROOT_ID"],
+                    "excluded": [int(s.id) for s in excluded_slices],
+                },
+            }
+
+        def make_select_native_filter(
+            filter_id: str,
+            name: str,
+            dataset_key: str,
+            column_name: str,
+            excluded_slices: list,
+            cascade_parent_ids: Optional[list[str]] = None,
+        ) -> dict:
+            return {
+                "id": filter_id,
+                "name": name,
+                "filterType": "filter_select",
+                "type": "NATIVE_FILTER",
+                "targets": [
+                    {
+                        "datasetId": int(datasets[dataset_key].id),
+                        "column": {"name": column_name},
+                    }
+                ],
+                "defaultDataMask": {"extraFormData": {}, "filterState": {}, "ownState": {}},
+                "controlValues": {
+                    "enableEmptyFilter": False,
+                    "defaultToFirstItem": False,
+                    "multiSelect": True,
+                    "searchAllOptions": False,
+                    "inverseSelection": False,
+                },
+                "cascadeParentIds": cascade_parent_ids or [],
+                "scope": {
+                    "rootPath": ["ROOT_ID"],
+                    "excluded": [int(s.id) for s in excluded_slices],
+                },
+            }
+
+        native_filters_by_slug = {
+            "cashflow-overview": [
+                make_time_native_filter(
+                    "NATIVE_FILTER-time-range-01",
+                    "Khoảng thời gian (Ngày / Tháng / Quý)",
+                    [c1_sankey],
+                ),
+                make_select_native_filter(
+                    "NATIVE_FILTER-account-type-01",
+                    "Loại tài khoản (Ngân hàng / Ví điện tử / Tiền mặt)",
+                    "vw_clean_transactions",
+                    "account_type",
+                    [c1_income, c1_expense, c1_savings_rate, c1_eom_balance, c1_gauge, c1_monthly_bar, c1_sankey, c1_budget_table],
+                ),
+                make_select_native_filter(
+                    "NATIVE_FILTER-parent-category-01",
+                    "Nhóm danh mục cha (Thiết yếu / Linh hoạt / Tiết kiệm)",
+                    "vw_category_budget_monitoring",
+                    "parent_category",
+                    [c1_income, c1_expense, c1_savings_rate, c1_eom_balance, c1_gauge, c1_monthly_bar, c1_sankey],
+                ),
+                make_select_native_filter(
+                    "NATIVE_FILTER-category-01",
+                    "Danh mục chi tiêu (Đa lựa chọn)",
+                    "vw_category_budget_monitoring",
+                    "category_name",
+                    [c1_income, c1_expense, c1_savings_rate, c1_eom_balance, c1_gauge, c1_monthly_bar, c1_sankey],
+                    cascade_parent_ids=["NATIVE_FILTER-parent-category-01"],
+                ),
+            ],
+            "spending-behavior": [
+                make_time_native_filter(
+                    "NATIVE_FILTER-time-range-02",
+                    "Khoảng thời gian (Ngày / Tháng / Quý)",
+                    [c2_heatmap],
+                ),
+                make_select_native_filter(
+                    "NATIVE_FILTER-account-type-02",
+                    "Loại tài khoản (Ngân hàng / Ví điện tử / Tiền mặt)",
+                    "vw_clean_transactions",
+                    "account_type",
+                    [c2_heatmap],
+                ),
+                make_select_native_filter(
+                    "NATIVE_FILTER-account-name-02",
+                    "Tài khoản / Ví thanh toán chi tiết",
+                    "vw_clean_transactions",
+                    "account_name",
+                    [c2_heatmap],
+                    cascade_parent_ids=["NATIVE_FILTER-account-type-02"],
+                ),
+                make_select_native_filter(
+                    "NATIVE_FILTER-category-02",
+                    "Danh mục chi tiêu (Đa lựa chọn)",
+                    "vw_clean_transactions",
+                    "category_name",
+                    [c2_heatmap],
+                ),
+            ],
+            "ai-forecast-anomalies": [
+                make_time_native_filter(
+                    "NATIVE_FILTER-time-range-03",
+                    "Khoảng thời gian (Ngày / Tháng / Quý)",
+                    [c3_fc_total, c3_anom_count, c3_eom_balance],
+                ),
+                make_select_native_filter(
+                    "NATIVE_FILTER-account-name-03",
+                    "Tài khoản / Ví phát sinh bất thường",
+                    "vw_anomaly_feed",
+                    "account_name",
+                    [c3_fc_total, c3_anom_count, c3_eom_balance, c3_forecast_line],
+                ),
+                make_select_native_filter(
+                    "NATIVE_FILTER-category-03",
+                    "Danh mục chi tiêu bất thường (Đa lựa chọn)",
+                    "vw_anomaly_feed",
+                    "category_name",
+                    [c3_fc_total, c3_anom_count, c3_eom_balance, c3_forecast_line],
+                ),
+            ],
+        }
+
         dashboards_spec = [
             (
                 "01. Tổng quan Dòng tiền (Cashflow Overview)",
@@ -653,6 +788,7 @@ def provision():
                 "timed_refresh_immune_slices": [],
                 "expanded_slices": {},
                 "shared_label_colors": {},
+                "native_filter_configuration": native_filters_by_slug.get(slug, []),
             }
 
             dash = db.session.query(Dashboard).filter_by(slug=slug).first()

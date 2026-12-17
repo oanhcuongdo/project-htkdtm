@@ -28,35 +28,81 @@ metadata:
   refresh_frequency: 0
   linked_alerts_config: "../alerts_config.yaml"
   native_filter_configuration:
-    - id: "NATIVE_FILTER-anomaly-date-03"
-      name: "Thời gian phát sinh bất thường"
+    - id: "NATIVE_FILTER-time-range-03"
+      name: "Khoảng thời gian (Ngày / Tháng / Quý)"
       filterType: "filter_time"
+      type: "NATIVE_FILTER"
       targets:
-        - dataset_name: "vw_anomaly_feed"
-          column: "full_date"
-        - dataset_name: "vw_bi_anomaly_rate"
-          column: "full_date"
+        - {}
       defaultDataMask:
         extraFormData:
           time_range: "No filter"
-    - id: "NATIVE_FILTER-anomaly-category-03"
-      name: "Danh mục bất thường"
+        filterState:
+          value: "No filter"
+      controlValues: {}
+      cascadeParentIds: []
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "07401c5a-06e0-4268-ad8d-874a541414a0"
+          - "31f3268e-3f96-4dda-ab3d-642116d41467"
+          - "970d11e3-4c3c-4e73-9249-cd9743483a6a"
+
+    - id: "NATIVE_FILTER-account-name-03"
+      name: "Tài khoản / Ví phát sinh bất thường"
       filterType: "filter_select"
+      type: "NATIVE_FILTER"
       targets:
         - dataset_name: "vw_anomaly_feed"
-          column: "category_name"
-      controlValues:
-        multiSelect: true
-        enableEmptyFilter: false
-    - id: "NATIVE_FILTER-anomaly-account-03"
-      name: "Tài khoản phát sinh bất thường"
-      filterType: "filter_select"
-      targets:
-        - dataset_name: "vw_anomaly_feed"
+          datasetId: 5
           column: "account_name"
+      defaultDataMask:
+        extraFormData: {}
+        filterState: {}
+        ownState: {}
       controlValues:
-        multiSelect: true
         enableEmptyFilter: false
+        defaultToFirstItem: false
+        multiSelect: true
+        searchAllOptions: false
+        inverseSelection: false
+      cascadeParentIds: []
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "07401c5a-06e0-4268-ad8d-874a541414a0"
+          - "31f3268e-3f96-4dda-ab3d-642116d41467"
+          - "970d11e3-4c3c-4e73-9249-cd9743483a6a"
+          - "f18a0f43-fc0f-4df5-b067-16249b9e7480"
+          - "d1030019-1365-4000-8000-000000000019"
+
+    - id: "NATIVE_FILTER-category-03"
+      name: "Danh mục chi tiêu bất thường (Đa lựa chọn)"
+      filterType: "filter_select"
+      type: "NATIVE_FILTER"
+      targets:
+        - dataset_name: "vw_anomaly_feed"
+          datasetId: 5
+          column: "category_name"
+      defaultDataMask:
+        extraFormData: {}
+        filterState: {}
+        ownState: {}
+      controlValues:
+        enableEmptyFilter: false
+        defaultToFirstItem: false
+        multiSelect: true
+        searchAllOptions: false
+        inverseSelection: false
+      cascadeParentIds: []
+      scope:
+        rootPath: ["ROOT_ID"]
+        excluded_chart_uuids:
+          - "07401c5a-06e0-4268-ad8d-874a541414a0"
+          - "31f3268e-3f96-4dda-ab3d-642116d41467"
+          - "970d11e3-4c3c-4e73-9249-cd9743483a6a"
+          - "f18a0f43-fc0f-4df5-b067-16249b9e7480"
+          - "d1030019-1365-4000-8000-000000000019"
 
 layout:
   grid_columns: 12

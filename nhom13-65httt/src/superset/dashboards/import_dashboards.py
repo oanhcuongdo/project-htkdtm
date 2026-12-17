@@ -102,32 +102,52 @@ def build_position_json(
 def build_native_filters(
     filter_specs: list[dict[str, Any]],
     datasets_by_name: dict[str, Any],
+    slices_by_uuid: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    """Ánh xạ `dataset_name` trong YAML sang `datasetId` thực tế của Superset."""
+    """Ánh xạ `dataset_name`, `column` và `excluded_chart_uuids` sang ID thực tế của Superset."""
     resolved: list[dict[str, Any]] = []
     for f_spec in filter_specs:
-        targets = []
-        for tgt in f_spec.get("targets", []):
-            ds = datasets_by_name.get(tgt["dataset_name"])
-            if ds is None:
+        filter_type = f_spec["filterType"]
+        targets: list[dict[str, Any]] = []
+        if filter_type == "filter_time":
+            targets = [{}]
+        else:
+            for tgt in f_spec.get("targets", []):
+                ds_name = tgt.get("dataset_name")
+                ds = datasets_by_name.get(ds_name) if ds_name else None
+                if ds is None:
+                    continue
+                target_obj: dict[str, Any] = {"datasetId": ds.id}
+                col_val = tgt.get("column")
+                if isinstance(col_val, dict) and col_val.get("name"):
+                    target_obj["column"] = {"name": col_val["name"]}
+                elif isinstance(col_val, str) and col_val:
+                    target_obj["column"] = {"name": col_val}
+                targets.append(target_obj)
+            if not targets:
                 continue
-            target_obj: dict[str, Any] = {"datasetId": ds.id}
-            if tgt.get("column"):
-                target_obj["column"] = {"name": tgt["column"]}
-            targets.append(target_obj)
-        if not targets:
-            continue
+
+        scope_cfg = f_spec.get("scope", {})
+        excluded_ids: list[int] = []
+        for ch_uuid in scope_cfg.get("excluded_chart_uuids", []):
+            slc = slices_by_uuid.get(ch_uuid)
+            if slc is not None:
+                excluded_ids.append(int(slc.id))
+
         resolved.append(
             {
                 "id": f_spec["id"],
                 "name": f_spec["name"],
-                "filterType": f_spec["filterType"],
+                "filterType": filter_type,
                 "targets": targets,
                 "defaultDataMask": f_spec.get("defaultDataMask", {}),
                 "controlValues": f_spec.get("controlValues", {}),
-                "cascadeParentIds": [],
-                "scope": {"rootPath": ["ROOT_ID"], "excluded": []},
-                "type": "NATIVE_FILTER",
+                "cascadeParentIds": list(f_spec.get("cascadeParentIds", [])),
+                "scope": {
+                    "rootPath": list(scope_cfg.get("rootPath", ["ROOT_ID"])),
+                    "excluded": excluded_ids,
+                },
+                "type": f_spec.get("type", "NATIVE_FILTER"),
             }
         )
     return resolved
@@ -200,7 +220,8 @@ def import_dashboards(target_slug: Optional[str] = None, dry_run: bool = False) 
             }
             for nf in spec.get("metadata", {}).get("native_filter_configuration", []):
                 for tgt in nf.get("targets", []):
-                    needed_datasets.add(tgt["dataset_name"])
+                    if isinstance(tgt, dict) and tgt.get("dataset_name"):
+                        needed_datasets.add(tgt["dataset_name"])
 
             datasets_by_name: dict[str, Any] = {}
             for ds_name in sorted(needed_datasets):
@@ -265,6 +286,7 @@ def import_dashboards(target_slug: Optional[str] = None, dry_run: bool = False) 
             native_filters = build_native_filters(
                 meta_cfg.get("native_filter_configuration", []),
                 datasets_by_name,
+                slices_by_uuid,
             )
             meta_json = {
                 "cross_filters_enabled": bool(meta_cfg.get("cross_filters_enabled", True)),
