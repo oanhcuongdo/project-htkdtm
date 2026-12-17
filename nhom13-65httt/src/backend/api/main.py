@@ -10,6 +10,7 @@ from api.routers import (
     auth_routes,
     categories_routes,
     chat_routes,
+    goals_routes,
     ingestion_routes,
     open_banking_routes,
     sources_routes,
@@ -51,6 +52,7 @@ app.include_router(ingestion_routes.router)
 app.include_router(ai_routes.router)
 app.include_router(analytics_routes.router)
 app.include_router(categories_routes.router)
+app.include_router(goals_routes.router)
 app.include_router(transactions_routes.router)
 app.include_router(chat_routes.router)
 
@@ -98,6 +100,7 @@ def system_status():
             "ai_anomaly_detector": "active",
             "ai_forecaster": "active",
             "ai_gemini_chat": "active",
+            "planning_goals_and_budgets": "active",
             "analytics_kpi_api": "active",
             "superset_bi": "active",
             "react_portal": "active",
