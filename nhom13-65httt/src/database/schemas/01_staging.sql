@@ -42,6 +42,8 @@ CREATE TABLE IF NOT EXISTS stg_raw_receipts (
     extracted_date TIMESTAMP WITH TIME ZONE,
     extracted_merchant VARCHAR(255),
     parsed_status VARCHAR(50) DEFAULT 'PENDING',
+    etl_status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+    etl_started_at TIMESTAMP WITH TIME ZONE,
     extracted_reference_code VARCHAR(100),
     extracted_sender_account_number VARCHAR(100),
     extracted_receiver_account_number VARCHAR(100),
