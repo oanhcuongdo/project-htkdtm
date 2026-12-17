@@ -1,0 +1,314 @@
+dashboard_title: "Ph\xE2n t\xEDch kh\xEDa c\u1EA1nh (ABSA)"
+description: null
+css: null
+slug: phan-tich-khia-canh
+certified_by: null
+certification_details: null
+published: true
+uuid: 450a7584-3e97-483e-8996-c718486fa57b
+position:
+  CHART-kc-0:
+    children: []
+    id: CHART-kc-0
+    meta:
+      chartId: 52
+      height: 70
+      sliceName: "Kh\xEDa c\u1EA1nh: t\u1EF7 l\u1EC7 ti\xEAu c\u1EF1c theo n\u1EC1\
+        n t\u1EA3ng (heatmap)"
+      uuid: 58f371f6-c543-4b7b-8e05-8c9b1e7f948b
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-kc-1
+    type: CHART
+  CHART-kc-1:
+    children: []
+    id: CHART-kc-1
+    meta:
+      chartId: 53
+      height: 70
+      sliceName: "Kh\xEDa c\u1EA1nh: t\u1EF7 l\u1EC7 ti\xEAu c\u1EF1c theo th\xE1\
+        ng"
+      uuid: 7c52f2c9-0110-4f75-be8c-8ac5a67dd534
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-kc-1
+    type: CHART
+  CHART-kc-2:
+    children: []
+    id: CHART-kc-2
+    meta:
+      chartId: 54
+      height: 70
+      sliceName: "Kh\xEDa c\u1EA1nh: drill-down nh\xF3m \u2192 n\u1EC1n t\u1EA3ng\
+        \ \u2192 kh\xEDa c\u1EA1nh"
+      uuid: 1d4eedd3-e9be-4a6d-b44a-c41c9d9628e4
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-kc-2
+    type: CHART
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children:
+    - ROW-note
+    - ROW-kc-1
+    - ROW-kc-2
+    - ROW-m4-topics
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: "Ph\xE2n t\xEDch kh\xEDa c\u1EA1nh (ABSA)"
+    type: HEADER
+  MARKDOWN-kc:
+    children: []
+    id: MARKDOWN-kc
+    meta:
+      code: "**\u0110\u1EA7u ra m\xF4 h\xECnh M2.** Ch\u1EC9 c\u1ED9t *Academic* \u0111\
+        \u1EE7 tin c\u1EADy \u0111\u1EC3 so s\xE1nh gi\u1EEFa c\xE1c n\u1EC1n t\u1EA3\
+        ng. *Technical* v\xE0 *Customer Service* b\u1ECB \u0111\u1EA9y cao v\xEC M2\
+        \ g\xE1n ti\xEAu c\u1EF1c ph\u1EA7n l\u1EDBn c\u1EA3 nh\u1EEFng c\xE2u kh\xF4\
+        ng ph\xE0n n\xE0n; *Pricing* \u0111\u1ECDc th\u1EADn tr\u1ECDng."
+      height: 14
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-note
+    type: MARKDOWN
+  ROOT_ID:
+    children:
+    - GRID_ID
+    id: ROOT_ID
+    type: ROOT
+  ROW-kc-1:
+    children:
+    - CHART-kc-0
+    - CHART-kc-1
+    id: ROW-kc-1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-kc-2:
+    children:
+    - CHART-kc-2
+    id: ROW-kc-2
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-m4-topics:
+    children:
+    - ROW-m4-topics-CHART-56
+    id: ROW-m4-topics
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-m4-topics-CHART-56:
+    children: []
+    id: ROW-m4-topics-CHART-56
+    meta:
+      chartId: 56
+      height: 60
+      sliceName: "Ch\u1EE7 \u0111\u1EC1 \u0111\xE1nh gi\xE1 ti\xEAu c\u1EF1c (M4:\
+        \ TF-IDF + KMeans)"
+      uuid: db2eb049-b9a8-4724-8b0b-61156f23bc56
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-m4-topics
+    type: CHART
+  ROW-note:
+    children:
+    - MARKDOWN-kc
+    id: ROW-note
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+metadata:
+  chart_configuration:
+    '53':
+      id: 53
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 52
+        - 54
+        - 56
+    '54':
+      id: 54
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 52
+        - 53
+        - 56
+    '56':
+      id: 56
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 52
+        - 53
+        - 54
+  global_chart_configuration:
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    chartsInScope:
+    - 52
+    - 53
+    - 54
+    - 56
+  map_label_colors:
+    "S\u1ED1 \u0111\xE1nh gi\xE1": '#1FA8C9'
+    "Ti\xEAu c\u1EF1c chung": '#454E7C'
+    "H\u1ECDc kh\xF4ng hi\u1EC7u qu\u1EA3, b\u1ECF h\u1ECDc": '#5AC189'
+    "Kh\xF4ng \u0111\u0103ng nh\u1EADp, kh\xF4ng d\xF9ng \u0111\u01B0\u1EE3c": '#FF7F44'
+    "L\u1ED7i \u1EE9ng d\u1EE5ng": '#666666'
+    "Ch\u1EA5m sai ph\xE1t \xE2m, \u0111\xE1p \xE1n": '#E04355'
+    "B\u1EAFt tr\u1EA3 ph\xED, \u0111\xF3ng ti\u1EC1n": '#FCC700'
+    "T\u1EF1 \u0111\u1ED9ng tr\u1EEB ti\u1EC1n, gia h\u1EA1n g\xF3i": '#A868B7'
+    "Qu\u1EA3ng c\xE1o xen ngang video": '#3CCCCB'
+    Customer Service: '#1FA8C9'
+    Technical: '#454E7C'
+    Pricing: '#5AC189'
+    Academic: '#FF7F44'
+  timed_refresh_immune_slices: []
+  expanded_slices: {}
+  refresh_frequency: 0
+  color_scheme: supersetColors
+  label_colors: {}
+  shared_label_colors: []
+  color_scheme_domain:
+  - '#1FA8C9'
+  - '#454E7C'
+  - '#5AC189'
+  - '#FF7F44'
+  - '#666666'
+  - '#E04355'
+  - '#FCC700'
+  - '#A868B7'
+  - '#3CCCCB'
+  - '#A38F79'
+  - '#8FD3E4'
+  - '#A1A6BD'
+  - '#ACE1C4'
+  - '#FEC0A1'
+  - '#B2B2B2'
+  - '#EFA1AA'
+  - '#FDE380'
+  - '#D3B3DA'
+  - '#9EE5E5'
+  - '#D1C6BC'
+  cross_filters_enabled: true
+  native_filter_configuration:
+  - id: NATIVE_FILTER-TIME-1
+    controlValues:
+      enableEmptyFilter: false
+    name: "Th\u1EDDi gian"
+    filterType: filter_time
+    targets:
+    - column:
+        name: month_start
+      datasetUuid: 6af709aa-37a8-4cbf-b323-6d34060fc046
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 56
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 52
+    - 53
+    - 54
+    tabsInScope: []
+  - id: NATIVE_FILTER-GROUP-1
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: "Nh\xF3m n\u1EC1n t\u1EA3ng"
+    filterType: filter_select
+    targets:
+    - column:
+        name: platform_group
+      datasetUuid: 6af709aa-37a8-4cbf-b323-6d34060fc046
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 56
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 52
+    - 53
+    - 54
+    tabsInScope: []
+  - id: NATIVE_FILTER-PLATFORM-1
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: "N\u1EC1n t\u1EA3ng"
+    filterType: filter_select
+    targets:
+    - column:
+        name: platform_name
+      datasetUuid: 6af709aa-37a8-4cbf-b323-6d34060fc046
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 56
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 52
+    - 53
+    - 54
+    tabsInScope: []
+  default_filters: '{}'
+version: 1.0.0
