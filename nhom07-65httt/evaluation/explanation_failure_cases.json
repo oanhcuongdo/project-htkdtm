@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "EMPTY_TEMPLATE",
+  "target_min_cases": 10,
+  "target_max_cases": 15,
+  "notes": "Chưa ghi nhận failure case thực tế. Chỉ thêm trường hợp sau khi đối chiếu trace Top-5 và dữ liệu nguồn; không tạo lỗi giả để đủ số lượng.",
+  "failure_cases": []
+}

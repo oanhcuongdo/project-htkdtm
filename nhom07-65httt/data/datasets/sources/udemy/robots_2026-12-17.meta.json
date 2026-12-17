@@ -1,0 +1,10 @@
+{
+  "url": "https://www.udemy.com/robots.txt",
+  "fetched_at": "2026-12-17T12:12:56+00:00",
+  "http_status": 200,
+  "content_type": "text/plain",
+  "bytes": 1747,
+  "sha256": "7234d638dc4cb3eb45acf51344e6403a591fbd6455c7ef8fae04fadb39cac803",
+  "user_agent": "PublicCourseResearch/1.0",
+  "note": "Bản chụp nguyên văn, tải một lần thủ công để kiểm kê nguồn. Robots.txt không phải giấy phép thu thập; xem datasets/sources.md."
+}

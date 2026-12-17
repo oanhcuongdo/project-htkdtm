@@ -1,0 +1,47 @@
+{
+  "sheet": "datasets/reports/verification/sheet.csv",
+  "created_at": "2026-12-17T12:41:33+00:00",
+  "seed": 20261217,
+  "sample_size": 30,
+  "allocation": {
+    "INTERNAL": 10,
+    "EXTERNAL_REFERENCE": 20
+  },
+  "rows": 170,
+  "staging_files": [
+    "datasets/staging/internal-20261217-124105/courses.jsonl",
+    "datasets/staging/legacy-20261217-124106/courses.jsonl"
+  ],
+  "course_ids": [
+    "udemy:aws-data-engineer-associate-dea-c01-practice-exams-y",
+    "udemy:practice-exams-google-cloud-associate-cloud-engineer-ace",
+    "udemy:gke-facile",
+    "udemy:isoiec-42001-foundation-6-tests-de-practica-240-preguntas",
+    "udemy:aimhigh-dreamhigh",
+    "udemy:excel-gyoumu-ai",
+    "udemy:iiba-cbap-ccba-ecba-business-analysis-certification-part-1",
+    "udemy:clientes-referidos",
+    "udemy:ai-900-practice-exams-ko",
+    "udemy:gh-300-practice-exams-github-copilot-certification",
+    "udemy:ai-for-creative-marketing",
+    "udemy:aprende-stm32-con-ia-parte-2-modbus-can-e-iot",
+    "udemy:huawei-hcip-cloud-computing-h13-527-practice-exams",
+    "udemy:ncp-aio-nvidia-certified-professional-ai-operations-exams",
+    "udemy:isc2-ai-security-practice-tests-2026-6-tests-960-questions",
+    "udemy:o-pai-nosso-explicado-um-curso-que-te-faz-entender-sua-fe",
+    "udemy:personliches-projektmanagement-ziele-strukturiert-erreichen",
+    "udemy:emotional-intelligence-mindfulness-meditation",
+    "udemy:ns0-154-data-ontap-80-7-mode-administrator-practice-exam",
+    "udemy:databricks-context-engineer-jp",
+    "internal:visual-design",
+    "internal:data-quality",
+    "internal:pandas-data-analysis",
+    "internal:prompt-safety",
+    "internal:business-planning",
+    "internal:investment-basics",
+    "internal:git-collaboration",
+    "internal:generative-ai",
+    "internal:english-communication",
+    "internal:python-foundations"
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0",
+  "intake_version": "2026.11.1",
+  "taxonomy_version": "2026.11.1",
+  "title": "SmartEdu Intake Test",
+  "description": "Bài kiểm tra đánh giá năng lực đầu vào (20 câu hỏi trắc nghiệm bao phủ 10 kỹ năng nền tảng trọng tâm thuộc 6 nhóm năng lực).",
+  "estimated_duration_minutes": 5,
+  "question_type": "single_choice",
+  "assessed_skill_ids": [
+    "problem-solving",
+    "programming-fundamentals",
+    "relational-databases",
+    "sql-fundamentals",
+    "http-fundamentals",
+    "javascript",
+    "python-programming",
+    "git-version-control",
+    "data-analysis",
+    "machine-learning-fundamentals"
+  ],
+  "questions": [
+    {
+      "question_id": "iq-ps-001",
+      "skill_id": "problem-solving",
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "difficulty": "BEGINNER",
+      "prompt": "Khi đối mặt với một bài toán phần mềm phức tạp, bước đầu tiên hợp lý nhất theo tư duy giải quyết vấn đề là gì?",
+      "options": [
+        "Viết ngay mã nguồn cho toàn bộ hệ thống rồi sửa lỗi sau",
+        "Xác định rõ đầu vào, đầu ra, ràng buộc và chia bài toán lớn thành các phần nhỏ hơn",
+        "Cài đặt tất cả thư viện phổ biến trước khi đọc yêu cầu",
+        "Sao chép giải pháp từ một bài toán khác mà không cần kiểm tra điều kiện"
+      ],
+      "correct_index": 1,
+      "explanation": "Phân tích đầu vào/đầu ra, ràng buộc và phân rã bài toán (decomposition) giúp hiểu đúng yêu cầu trước khi cài đặt.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-ps-002",
+      "skill_id": "problem-solving",
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "difficulty": "INTERMEDIATE",
+      "prompt": "Thuật toán tìm kiếm nhị phân (Binary Search) trên một mảng đã sắp xếp tăng dần gồm 1.024 phần tử cần tối đa khoảng bao nhiêu lần so sánh trong trường hợp xấu nhất?",
+      "options": [
+        "Khoảng 10 đến 11 lần",
+        "Khoảng 100 lần",
+        "512 lần",
+        "1.024 lần"
+      ],
+      "correct_index": 0,
+      "explanation": "Tìm kiếm nhị phân giảm một nửa không gian tìm kiếm sau mỗi bước nên có độ phức tạp O(log2 n), với log2(1024) = 10.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-pf-001",
+      "skill_id": "programming-fundamentals",
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "difficulty": "BEGINNER",
+      "prompt": "Trong lập trình căn bản, mục đích chính của việc tách một đoạn xử lý lặp lại nhiều lần thành hàm (function) là gì?",
+      "options": [
+        "Bắt buộc chương trình phải chạy trên nhiều máy chủ khác nhau",
+        "Tái sử dụng mã nguồn, giảm trùng lặp và dễ kiểm thử, bảo trì",
+        "Tự động lưu toàn bộ dữ liệu vào cơ sở dữ liệu",
+        "Loại bỏ hoàn toàn nhu cầu kiểm tra đầu vào"
+      ],
+      "correct_index": 1,
+      "explanation": "Đóng gói logic vào hàm giúp tái sử dụng, đặt tên rõ ý nghĩa và cô lập đơn vị để kiểm thử dễ dàng.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-pf-002",
+      "skill_id": "programming-fundamentals",
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "difficulty": "INTERMEDIATE",
+      "prompt": "Trong một vòng lặp có điều kiện dừng, lỗi phổ biến nhất khiến chương trình bị treo vô hạn (infinite loop) là gì?",
+      "options": [
+        "Khai báo tên biến quá dài",
+        "Biến điều kiện không được cập nhật về phía thỏa mãn điều kiện thoát vòng lặp",
+        "Sử dụng quá hai câu lệnh điều kiện bên trong hàm",
+        "Gọi hàm in kết quả ra màn hình sau khi vòng lặp kết thúc"
+      ],
+      "correct_index": 1,
+      "explanation": "Nếu biến kiểm soát điều kiện không thay đổi đúng hướng ở mỗi bước lặp, điều kiện lặp sẽ luôn đúng và gây lặp vô hạn.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-rdb-001",
+      "skill_id": "relational-databases",
+      "tracks": [
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "difficulty": "BEGINNER",
+      "prompt": "Trong cơ sở dữ liệu quan hệ, vai trò của khóa ngoại (Foreign Key) là gì?",
+      "options": [
+        "Sắp xếp tự động mọi dòng dữ liệu theo thứ tự bảng chữ cái",
+        "Liên kết bản ghi ở bảng hiện tại với khóa chính của bảng khác để đảm bảo toàn vẹn tham chiếu",
+        "Mã hóa mật khẩu người dùng trước khi lưu xuống đĩa",
+        "Thay thế hoàn toàn nhu cầu sử dụng khóa chính"
+      ],
+      "correct_index": 1,
+      "explanation": "Khóa ngoại thiết lập mối quan hệ giữa các bảng và ngăn việc tham chiếu tới bản ghi không tồn tại.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-rdb-002",
+      "skill_id": "relational-databases",
+      "tracks": [
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "difficulty": "INTERMEDIATE",
+      "prompt": "Khi đánh chỉ mục (Index) lên một cột thường xuyên dùng trong điều kiện tìm kiếm, tác động đánh đổi phổ biến nhất là gì?",
+      "options": [
+        "Tăng tốc độ đọc/truy vấn lọc nhưng tốn thêm dung lượng lưu trữ và làm chậm nhẹ thao tác ghi/cập nhật",
+        "Giảm kích thước bảng xuống còn một nửa và tăng tốc độ chèn dữ liệu",
+        "Xóa bỏ toàn bộ dữ liệu trùng lặp trong bảng mà không cần ràng buộc UNIQUE",
+        "Không cho phép thực hiện câu lệnh JOIN trên cột đó"
+      ],
+      "correct_index": 0,
+      "explanation": "Index giúp tìm kiếm nhanh hơn (ví dụ B-Tree), nhưng hệ quản trị phải lưu cấu trúc chỉ mục và cập nhật nó mỗi khi INSERT/UPDATE/DELETE.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-sql-001",
+      "skill_id": "sql-fundamentals",
+      "tracks": [
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "difficulty": "BEGINNER",
+      "prompt": "Trong SQL, mệnh đề nào được dùng để lọc các nhóm dữ liệu sau khi đã thực hiện GROUP BY?",
+      "options": [
+        "WHERE",
+        "ORDER BY",
+        "HAVING",
+        "DISTINCT"
+      ],
+      "correct_index": 2,
+      "explanation": "WHERE lọc từng dòng trước khi gom nhóm, còn HAVING lọc trên kết quả các nhóm sau GROUP BY.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-sql-002",
+      "skill_id": "sql-fundamentals",
+      "tracks": [
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "difficulty": "ADVANCED",
+      "prompt": "Khi thực hiện LEFT JOIN bảng `orders` vào bảng `customers`, vì sao tổng số dòng trả về có thể lớn hơn số dòng của bảng `customers`?",
+      "options": [
+        "Vì LEFT JOIN luôn nhân đôi mọi bản ghi của bảng bên trái",
+        "Vì một khách hàng có thể khớp với nhiều đơn hàng ở bảng `orders` (quan hệ 1-nhiều)",
+        "Vì LEFT JOIN tự động loại bỏ khóa chính và tạo thêm dòng NULL",
+        "Vì mệnh đề SELECT mặc định lặp lại mỗi nhóm 2 lần"
+      ],
+      "correct_index": 1,
+      "explanation": "Trong quan hệ 1-nhiều, mỗi dòng bên trái khớp với k dòng bên phải sẽ sinh ra k dòng ở kết quả nối.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-http-001",
+      "skill_id": "http-fundamentals",
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "devops-basics"
+      ],
+      "difficulty": "BEGINNER",
+      "prompt": "Mã trạng thái HTTP 403 Forbidden biểu thị ý nghĩa nào sau đây?",
+      "options": [
+        "Không tìm thấy đường dẫn tài nguyên yêu cầu",
+        "Máy chủ hiểu yêu cầu nhưng từ chối cấp quyền truy cập cho người gửi",
+        "Yêu cầu thành công và vừa tạo mới một bản ghi",
+        "Lỗi cú pháp JSON từ trình duyệt khiến máy chủ tự khởi động lại"
+      ],
+      "correct_index": 1,
+      "explanation": "401 thường chỉ chưa xác thực hợp lệ, còn 403 Forbidden nghĩa là máy chủ hiểu yêu cầu nhưng người dùng không có quyền thực hiện.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-http-002",
+      "skill_id": "http-fundamentals",
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "devops-basics"
+      ],
+      "difficulty": "INTERMEDIATE",
+      "prompt": "Trong giao thức HTTP, sự khác biệt chính giữa phương thức PUT và PATCH là gì?",
+      "options": [
+        "PUT dùng để đọc dữ liệu còn PATCH dùng để xóa dữ liệu",
+        "PUT thường thay thế toàn bộ biểu diễn tài nguyên đích, còn PATCH cập nhật một phần tài nguyên",
+        "PATCH chỉ chạy được qua giao thức FTP còn PUT chạy qua HTTP",
+        "PUT không gửi kèm body còn PATCH bắt buộc gửi dữ liệu qua URL"
+      ],
+      "correct_index": 1,
+      "explanation": "Theo đặc tả HTTP, PUT thay thế tài nguyên ở URI mục tiêu bằng payload gửi lên, còn PATCH áp dụng thay đổi từng phần.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-js-001",
+      "skill_id": "javascript",
+      "tracks": [
+        "frontend-developer",
+        "backend-developer"
+      ],
+      "difficulty": "BEGINNER",
+      "prompt": "Trong JavaScript hiện đại (ES6+), phép so sánh `===` khác với `==` ở điểm nào?",
+      "options": [
+        "`===` so sánh cả giá trị và kiểu dữ liệu mà không tự ép kiểu ngầm",
+        "`===` chỉ dùng cho chuỗi ký tự, không dùng cho số",
+        "`==` luôn nhanh gấp đôi `===` và kiểm tra cả kiểu dữ liệu",
+        "Không có sự khác biệt nào giữa hai toán tử"
+      ],
+      "correct_index": 0,
+      "explanation": "Toán tử === (strict equality) yêu cầu hai toán hạng cùng kiểu và cùng giá trị, tránh các lỗi ép kiểu ngầm của ==.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-js-002",
+      "skill_id": "javascript",
+      "tracks": [
+        "frontend-developer",
+        "backend-developer"
+      ],
+      "difficulty": "ADVANCED",
+      "prompt": "Trong vòng lặp sự kiện (Event Loop) của JavaScript, hàng đợi nào thường được ưu tiên xử lý ngay sau khi Call Stack rỗng trước tác vụ `setTimeout(..., 0)`?",
+      "options": [
+        "Microtask queue (ví dụ callback `.then()` của Promise)",
+        "Macrotask queue của bộ định thời trình duyệt",
+        "Hàng đợi tải ảnh CSS từ máy chủ",
+        "Luồng ghi đĩa đồng bộ"
+      ],
+      "correct_index": 0,
+      "explanation": "Sau mỗi tác vụ trên Call Stack, Event Loop rút hết Microtask queue (Promise callbacks, queueMicrotask) trước khi sang Macrotask kế tiếp như setTimeout.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-py-001",
+      "skill_id": "python-programming",
+      "tracks": [
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "difficulty": "BEGINNER",
+      "prompt": "Trong Python, cấu trúc dữ liệu tích hợp nào lưu trữ các cặp khóa–giá trị (key–value) để tra cứu nhanh theo khóa?",
+      "options": [
+        "list",
+        "tuple",
+        "dict",
+        "str"
+      ],
+      "correct_index": 2,
+      "explanation": "Kiểu dict (dictionary) ánh xạ mỗi khóa bất biến duy nhất tới một giá trị tương ứng.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-py-002",
+      "skill_id": "python-programming",
+      "tracks": [
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "difficulty": "ADVANCED",
+      "prompt": "Vì sao không nên đặt một đối tượng có thể thay đổi như `[]` làm giá trị tham số mặc định trực tiếp trong định nghĩa hàm `def add_item(x, items=[])` ở Python?",
+      "options": [
+        "Vì Python không cho phép hàm nhận kiểu list làm tham số",
+        "Vì đối tượng mặc định chỉ được tạo một lần khi định nghĩa hàm nên sẽ bị dùng chung qua nhiều lần gọi",
+        "Vì tham số mặc định sẽ tự động bị chuyển thành kiểu tuple chỉ đọc",
+        "Vì cú pháp đó gây lỗi biên dịch ngay khi nạp module"
+      ],
+      "correct_index": 1,
+      "explanation": "Giá trị mặc định trong Python được đánh giá một lần lúc định nghĩa hàm; thay đổi list mặc định sẽ lưu lại sang các lần gọi sau (nên dùng None rồi khởi tạo trong thân hàm).",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-git-001",
+      "skill_id": "git-version-control",
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "difficulty": "BEGINNER",
+      "prompt": "Trong quy trình làm việc nhóm với Git, vì sao cần tạo nhánh mới (branch) từ nhánh tích hợp thay vì sửa trực tiếp trên `main`?",
+      "options": [
+        "Vì Git không cho phép commit nếu không có ít nhất 10 nhánh",
+        "Để cô lập thay đổi của từng nhiệm vụ, dễ review qua Pull Request và không làm hỏng mã nguồn ổn định chung",
+        "Để tự động tăng tốc độ mạng khi chạy `git push`",
+        "Để bỏ qua hoàn toàn các tệp `.gitignore`"
+      ],
+      "correct_index": 1,
+      "explanation": "Tách nhánh riêng giúp cô lập công việc, chạy kiểm tra CI và review qua PR trước khi hợp nhất vào nhánh chung.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-git-002",
+      "skill_id": "git-version-control",
+      "tracks": [
+        "frontend-developer",
+        "backend-developer",
+        "data-analyst",
+        "ai-ml-engineer",
+        "devops-basics"
+      ],
+      "difficulty": "INTERMEDIATE",
+      "prompt": "Trong Git, sự khác biệt giữa vùng làm việc (Working Directory) và vùng chuẩn bị (Staging Area / Index) là gì?",
+      "options": [
+        "Staging Area là nơi chọn lọc chính xác những thay đổi sẽ được đưa vào commit kế tiếp",
+        "Working Directory nằm trên máy chủ GitHub còn Staging Area nằm trên ổ cứng cục bộ",
+        "Staging Area tự động đẩy code lên nhánh `main` sau mỗi 5 phút",
+        "Hai vùng này hoàn toàn giống nhau và không liên quan tới lệnh `git add`"
+      ],
+      "correct_index": 0,
+      "explanation": "Lệnh `git add` đưa các thay đổi mong muốn từ Working Directory vào Staging Area để đóng gói chính xác trong lần `git commit` tiếp theo.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-da-001",
+      "skill_id": "data-analysis",
+      "tracks": [
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "difficulty": "INTERMEDIATE",
+      "prompt": "Trong phân tích dữ liệu, khi một tập giá trị có một vài giá trị ngoại lệ (outliers) rất lớn kéo lệch phân phối, chỉ số nào thường phản ánh xu hướng trung tâm ít bị méo hơn?",
+      "options": [
+        "Trung vị (Median)",
+        "Trung bình cộng (Mean)",
+        "Khoảng biến thiên (Max - Min)",
+        "Tổng cộng (Sum)"
+      ],
+      "correct_index": 0,
+      "explanation": "Trung vị (điểm chia đôi tập dữ liệu đã sắp xếp) ổn định trước các giá trị cực đoan hơn so với trung bình cộng.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-da-002",
+      "skill_id": "data-analysis",
+      "tracks": [
+        "data-analyst",
+        "ai-ml-engineer"
+      ],
+      "difficulty": "ADVANCED",
+      "prompt": "Khi kiểm định dữ liệu trước khi phân tích, vì sao không được tự động thay thế giá trị thiếu (`null`) của cột giá bán khóa học bằng `0`?",
+      "options": [
+        "Vì `null` (chưa biết/không thu thập được) và `0` (khóa học miễn phí thực sự) mang hai ý nghĩa nghiệp vụ hoàn toàn khác nhau",
+        "Vì cơ sở dữ liệu SQL không lưu được số 0",
+        "Vì giá trị 0 luôn làm trình duyệt bị lỗi giao diện",
+        "Vì thay bằng 0 sẽ làm giảm kích thước tệp JSON xuống bằng không"
+      ],
+      "correct_index": 0,
+      "explanation": "Đồng nhất 'chưa biết' thành '0 đồng' làm sai lệch thống kê giá, bộ lọc ngân sách và tỷ lệ khóa miễn phí.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-ml-001",
+      "skill_id": "machine-learning-fundamentals",
+      "tracks": [
+        "ai-ml-engineer"
+      ],
+      "difficulty": "INTERMEDIATE",
+      "prompt": "Hiện tượng mô hình học máy đạt độ chính xác rất cao trên tập huấn luyện (train) nhưng suy giảm mạnh trên dữ liệu mới chưa từng gặp được gọi là gì?",
+      "options": [
+        "Overfitting",
+        "Underfitting",
+        "Tokenization",
+        "Normalization"
+      ],
+      "correct_index": 0,
+      "explanation": "Overfitting xảy ra khi mô hình học thuộc nhiễu của tập huấn luyện nên tổng quát hóa kém trên dữ liệu mới.",
+      "estimated_seconds": 15,
+      "is_active": true
+    },
+    {
+      "question_id": "iq-ml-002",
+      "skill_id": "machine-learning-fundamentals",
+      "tracks": [
+        "ai-ml-engineer"
+      ],
+      "difficulty": "ADVANCED",
+      "prompt": "Trong đánh giá mô hình gợi ý/học máy, vì sao tuyệt đối không được dùng tập kiểm thử cuối (`test`) để tinh chỉnh siêu tham số hay trọng số mô hình?",
+      "options": [
+        "Vì tập `test` chỉ chứa dữ liệu văn bản không đọc được bằng Python",
+        "Vì làm vậy gây rò rỉ dữ liệu đánh giá (data leakage), khiến kết quả đo trên `test` bị lạc quan giả tạo",
+        "Vì tập `test` chỉ dùng để huấn luyện lại từ đầu sau khi triển khai",
+        "Vì thư viện Scikit-learn chặn hoàn toàn việc tính độ chính xác trên tập `test`"
+      ],
+      "correct_index": 1,
+      "explanation": "Việc tinh chỉnh trọng số phải thực hiện trên tập `dev`/validation; tập `test` phải được giữ độc lập hoàn toàn để đo khả năng tổng quát hóa khách quan.",
+      "estimated_seconds": 15,
+      "is_active": true
+    }
+  ]
+}

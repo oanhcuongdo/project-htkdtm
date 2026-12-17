@@ -1,0 +1,44 @@
+project:
+  name: SmartEdu Course Dataset
+  schema_version: "1.1"
+  dataset_version: "0.1.0"
+  reviewer: null
+
+sources:
+  legacy_csv: "datasets/udemy_courses.csv"
+  udemy:
+    base_url: "https://www.udemy.com/"
+    robots_url: "https://www.udemy.com/robots.txt"
+    robots_snapshot: "datasets/sources/udemy/robots_2026-12-17.txt"
+    terms_url: "https://www.udemy.com/terms/terms-of-use/"
+    sitemap_url: "https://www.udemy.com/sitemap.xml"
+    authorized: false
+    authorization_reference: null
+  khoahocre:
+    base_url: "https://khoahocre.com/"
+    status: "not_assessed"
+
+paths:
+  raw: "datasets/raw"
+  staging: "datasets/staging"
+  approved: "datasets/approved"
+  releases: "datasets/releases"
+  reports: "datasets/reports"
+  internal_seed: "datasets/internal/courses.json"
+  taxonomy: "../taxonomy/skills.json"
+
+crawler:
+  enabled: false
+  max_pages: 1
+  max_courses: 0
+  request_delay: 2.0
+  timeout: 30
+  retries: 3
+  backoff_factor: 2
+  respect_robots: true
+  user_agent: "PublicCourseResearch/1.0"
+
+database:
+  adapter: "sqlite"
+  path: "datasets/db/smartedu_dataset.sqlite"
+  activate: true

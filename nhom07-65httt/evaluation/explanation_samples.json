@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "status": "EMPTY_TEMPLATE",
+  "target_sample_count": 30,
+  "target_match_rate": 0.9,
+  "match_rate_definition": "CORRECT / (CORRECT + PARTIALLY_CORRECT + INCORRECT); INSUFFICIENT_EVIDENCE is excluded.",
+  "notes": "Chưa có 30 explanation trace thực tế được thu thập và đối chiếu. Không thêm dữ liệu minh họa hoặc dữ liệu giả vào danh sách samples.",
+  "samples": []
+}

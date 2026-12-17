@@ -1,0 +1,11 @@
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+data/
+*.log
+superset/superset_home/
+superset/*.db
+superset/*.sqlite
+superset/*.sqlite3

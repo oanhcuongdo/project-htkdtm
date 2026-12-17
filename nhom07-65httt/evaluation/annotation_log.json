@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "dataset_version_id": "DEMO_ONLY_INTERNAL_PREVIEW_V0",
+  "log_status": "DEMO_ONLY_TEMPLATE",
+  "note": "Mẫu nhật ký gán nhãn chéo phục vụ kiểm định cấu trúc. Chưa có dữ liệu gán nhãn thực tế hay chỉ số đồng thuận Cohen's Kappa thật.",
+  "agreement_summary": {
+    "real_labeled_pair_count": 0,
+    "double_annotated_real_pair_count": 0,
+    "double_annotation_ratio": null,
+    "raw_agreement": null,
+    "cohens_kappa": null,
+    "note": "Chưa tính do chưa có dữ liệu gán nhãn thật từ hai người gán độc lập."
+  },
+  "annotations": [
+    {
+      "pair_id": "demo-only-learner-dev-001__internal:python-rest-api",
+      "learner_key": "demo-only-learner-dev-001",
+      "course_id": "internal:python-rest-api",
+      "annotator_id": "template_author_mai",
+      "label": 2,
+      "rationale": "DEMO_ONLY: Khóa học đúng mục tiêu backend-developer, khớp trình độ INTERMEDIATE và bao phủ kỹ năng còn thiếu rest-api-design.",
+      "evidence": {
+        "course_fields_checked": [
+          "title",
+          "level",
+          "skills",
+          "offer_type"
+        ],
+        "learner_fields_checked": [
+          "goals",
+          "target_level",
+          "current_skill_ids",
+          "target_skills"
+        ],
+        "prerequisite_check": "passed_demo_template",
+        "hard_filter_check": "passed_demo_template"
+      },
+      "annotation_status": "DEMO_ONLY",
+      "created_at": "2026-12-10T15:00:00Z",
+      "adjudication": null,
+      "final_label": 2
+    },
+    {
+      "pair_id": "demo-only-learner-dev-001__internal:sql-analytics",
+      "learner_key": "demo-only-learner-dev-001",
+      "course_id": "internal:sql-analytics",
+      "annotator_id": "template_author_mai",
+      "label": 1,
+      "rationale": "DEMO_ONLY: Bao phủ kỹ năng còn thiếu sql-fundamentals (trọng số 0.4) nhưng cấp độ khóa là Beginner so với target INTERMEDIATE.",
+      "evidence": {
+        "course_fields_checked": [
+          "title",
+          "level",
+          "skills",
+          "offer_type"
+        ],
+        "learner_fields_checked": [
+          "goals",
+          "target_level",
+          "current_skill_ids",
+          "target_skills"
+        ],
+        "prerequisite_check": "passed_demo_template",
+        "hard_filter_check": "passed_demo_template"
+      },
+      "annotation_status": "DEMO_ONLY",
+      "created_at": "2026-12-10T15:00:00Z",
+      "adjudication": null,
+      "final_label": 1
+    },
+    {
+      "pair_id": "demo-only-learner-dev-001__internal:python-foundations",
+      "learner_key": "demo-only-learner-dev-001",
+      "course_id": "internal:python-foundations",
+      "annotator_id": "template_author_mai",
+      "label": 0,
+      "rationale": "DEMO_ONLY: Khóa học chỉ dạy Python và lập trình căn bản ở mức Beginner, trùng với các kỹ năng đã có trong current_skill_ids.",
+      "evidence": {
+        "course_fields_checked": [
+          "title",
+          "level",
+          "skills"
+        ],
+        "learner_fields_checked": [
+          "current_skill_ids",
+          "target_level"
+        ],
+        "prerequisite_check": "not_applicable",
+        "hard_filter_check": "passed_demo_template"
+      },
+      "annotation_status": "DEMO_ONLY",
+      "created_at": "2026-12-10T15:00:00Z",
+      "adjudication": null,
+      "final_label": 0
+    },
+    {
+      "pair_id": "demo-only-learner-test-001__internal:sql-analytics",
+      "learner_key": "demo-only-learner-test-001",
+      "course_id": "internal:sql-analytics",
+      "annotator_id": "template_author_mai",
+      "label": 2,
+      "rationale": "DEMO_ONLY: Đúng mục tiêu data-analyst, đúng cấp độ BEGINNER và bao phủ trực tiếp SQL cùng phân tích dữ liệu.",
+      "evidence": {
+        "course_fields_checked": [
+          "title",
+          "level",
+          "skills",
+          "offer_type"
+        ],
+        "learner_fields_checked": [
+          "goals",
+          "target_level",
+          "current_skill_ids",
+          "target_skills"
+        ],
+        "prerequisite_check": "passed_demo_template",
+        "hard_filter_check": "passed_demo_template"
+      },
+      "annotation_status": "DEMO_ONLY",
+      "created_at": "2026-12-10T15:00:00Z",
+      "adjudication": null,
+      "final_label": 2
+    },
+    {
+      "pair_id": "demo-only-learner-test-001__internal:web-frontend",
+      "learner_key": "demo-only-learner-test-001",
+      "course_id": "internal:web-frontend",
+      "annotator_id": "template_author_mai",
+      "label": 0,
+      "rationale": "DEMO_ONLY: Khóa học thuộc mảng Frontend (HTML/CSS/JS), không liên quan mục tiêu data-analyst và target_skills.",
+      "evidence": {
+        "course_fields_checked": [
+          "title",
+          "skills"
+        ],
+        "learner_fields_checked": [
+          "goals",
+          "target_skills"
+        ],
+        "prerequisite_check": "not_applicable",
+        "hard_filter_check": "passed_demo_template"
+      },
+      "annotation_status": "DEMO_ONLY",
+      "created_at": "2026-12-10T15:00:00Z",
+      "adjudication": null,
+      "final_label": 0
+    }
+  ]
+}

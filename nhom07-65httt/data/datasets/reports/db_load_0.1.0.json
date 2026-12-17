@@ -1,0 +1,18 @@
+{
+  "status": "LOADED",
+  "adapter": "sqlite",
+  "database": "datasets/db/smartedu_dataset.sqlite",
+  "dataset_version": "0.1.0",
+  "records_validated": 24,
+  "records_written": 24,
+  "rows_inserted": 24,
+  "rows_updated": 0,
+  "row_counts": {
+    "courses": 24,
+    "lessons": 72,
+    "quiz_questions": 240,
+    "course_skills": 89
+  },
+  "reconciled": true,
+  "active_version": "0.1.0"
+}

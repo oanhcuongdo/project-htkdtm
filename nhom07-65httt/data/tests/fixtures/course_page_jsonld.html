@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Synthetic fixture written for tests. Structure mimics schema.org JSON-LD; content is invented. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Practical Data Cleaning with Python</title>
+  <meta property="og:image" content="https://img.example.test/fallback.jpg">
+  <meta name="description" content="Meta description that should lose to JSON-LD.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "BreadcrumbList", "itemListElement": []},
+      {
+        "@type": "Course",
+        "name": "Practical Data Cleaning with Python",
+        "description": "Clean messy CSV files, handle missing values &amp; duplicates, and document every decision.",
+        "productID": "9990001",
+        "inLanguage": "en-US",
+        "educationalLevel": "Intermediate Level",
+        "timeRequired": "PT6H30M",
+        "dateModified": "2026-10-01",
+        "image": ["https://img.example.test/course-480x270.jpg"],
+        "provider": {"@type": "Organization", "name": "Example Learning"},
+        "creator": [{"@type": "Person", "name": "Lan Nguyen"}, {"@type": "Person", "name": "Minh Tran"}],
+        "about": [{"@type": "DefinedTerm", "name": "Data cleaning"}, {"@type": "DefinedTerm", "name": "Pandas"}],
+        "teaches": ["Detect missing values", "Remove duplicate rows", "Write a data quality report"],
+        "coursePrerequisites": ["Basic Python syntax"],
+        "audience": {"@type": "Audience", "audienceType": ["Junior analysts", "Students"]},
+        "educationalCredentialAwarded": "Certificate of completion",
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": 4.6, "ratingCount": 1234},
+        "offers": [{"@type": "Offer", "price": "19.99", "priceCurrency": "USD", "category": "Paid"}]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav aria-label="breadcrumb"><a href="/courses/development/">Development</a><a href="/courses/development/data-science/">Data Science</a></nav>
+  <h1>Practical Data Cleaning with Python</h1>
+  <div data-purpose="lead-headline">Turn messy tables into trustworthy datasets</div>
+  <div data-purpose="curriculum-stats">8 sections • 52 lectures • 6h 30m total length</div>
+</body>
+</html>

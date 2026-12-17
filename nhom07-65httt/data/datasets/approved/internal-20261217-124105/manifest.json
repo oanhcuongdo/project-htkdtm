@@ -1,0 +1,37 @@
+{
+  "batch_id": "internal-20261217-124105",
+  "generated_at": "2026-12-17T12:41:06+00:00",
+  "records_in": 24,
+  "records_staged": 24,
+  "approved_candidates": 24,
+  "offer_type_counts": {
+    "INTERNAL": 24
+  },
+  "quality_status_counts": {
+    "approved_candidate": 24
+  },
+  "duplicate_status_counts": {
+    "unique": 24
+  },
+  "quality_flag_counts": {},
+  "near_duplicate_pair_count": 0,
+  "field_non_null_counts": {
+    "title": 24,
+    "description": 24,
+    "skills": 24,
+    "level": 24,
+    "language": 24,
+    "price_amount": 0,
+    "duration_minutes": 24,
+    "rating": 0,
+    "lecture_count": 24,
+    "lessons": 24,
+    "quiz": 24
+  },
+  "taxonomy_loaded": true,
+  "taxonomy_path": "../taxonomy/skills.json",
+  "taxonomy_version": "2026.12.1",
+  "records_with_skill_ids": 24,
+  "external_source_accuracy": null,
+  "note": "Độ chính xác so với nguồn được đo bằng kiểm chứng thủ công 30 mẫu (pipeline_cli.py verify-sample / verify-score)."
+}

@@ -1,0 +1,46 @@
+{
+  "dataset_version": "0.1.0",
+  "created_at": "2026-12-17T12:41:33+00:00",
+  "total_records": 24,
+  "approved_records": 24,
+  "offer_type_statistics": {
+    "INTERNAL": 24
+  },
+  "source_statistics": {
+    "smartedu_internal": 24
+  },
+  "quality_statistics": {
+    "approved_candidate": 24
+  },
+  "content_statistics": {
+    "lessons": 72,
+    "quiz_questions": 240,
+    "distinct_skill_ids": 69
+  },
+  "source_batches": [
+    {
+      "batch_id": "internal-20261217-124105",
+      "records": 24,
+      "courses_sha256": "932bf9d543c69e9deed5f75c99558a6fa1b4ce430a7244386f043c23c2bd0725"
+    },
+    {
+      "batch_id": "legacy-20261217-124106",
+      "records": 0,
+      "courses_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schema_version": "1.1",
+  "pipeline_version": "0.2.0",
+  "taxonomy_version": "2026.12.1",
+  "reviewer": null,
+  "files": {
+    "courses.jsonl": "8780d0fd336c70e61f82fce0590b3d19dafcb628f8fca212032479ec4a147ba1",
+    "courses.csv": "4be6d1eb2c2154630645b2697b4deb891130c9e355ca93e2791ba647fde175fe"
+  },
+  "collection_limitations": [
+    "Chỉ đưa các bản ghi ứng viên đã được duyệt (không còn cờ chất lượng) vào bản phát hành.",
+    "Không crawl thêm Udemy khi chưa có văn bản cho phép; bản ghi Udemy cũ thiếu mô tả/cấp độ nên còn ở trạng thái needs_review.",
+    "Khóa INTERNAL là nội dung SmartEdu tự biên soạn; giá chưa quyết định nên giữ null."
+  ],
+  "release_status": "RELEASED"
+}

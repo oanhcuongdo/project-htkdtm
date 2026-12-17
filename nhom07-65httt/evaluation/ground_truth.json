@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "split_strategy": "group_by_learner",
+  "dataset_version_id": "UNRELEASED_PENDING_APPROVED_CATALOG",
+  "data_status": "EMPTY_TEMPLATE",
+  "status_note": "Template rỗng tuân thủ schema load_ground_truth(). Hiện CHƯA có dữ liệu Ground Truth thật (0 hồ sơ học viên, 0 cặp nhãn, 0 khóa học approved). Chỉ bổ sung dữ liệu sau khi có catalog đạt chuẩn và thực hiện gán nhãn độc lập theo rubric.md.",
+  "profiles": []
+}

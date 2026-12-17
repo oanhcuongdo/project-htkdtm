@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "rules_version": "2026.11.1",
+  "configuration_status": "proposed_mvp_pending_team_approval",
+  "notes": "Cấu hình MVP đề xuất cho Intake Test + Level Conversion. Các trọng số, ngưỡng điểm và tham số confidence cần được nhóm xác nhận và hiệu chỉnh sau thực nghiệm.",
+  "source_labels": {
+    "intake_test": "intake_test",
+    "self_report": "self_report",
+    "verified": "verified"
+  },
+  "difficulty_weights": {
+    "BEGINNER": 1.0,
+    "INTERMEDIATE": 2.0,
+    "ADVANCED": 3.0
+  },
+  "proficiency_rounding_decimals": 4,
+  "untested_skill_policy": {
+    "proficiency": null,
+    "confidence": null,
+    "source": null,
+    "assessed_level": null,
+    "include_in_current_skill_ids": false,
+    "rule": "Kỹ năng không có câu hỏi nào trong lượt thi bắt buộc giữ giá trị null; không gán proficiency = 0."
+  },
+  "proficiency_thresholds": [
+    {
+      "level": "BEGINNER",
+      "label_vi": "Cơ bản",
+      "min_inclusive": 0.0,
+      "max_exclusive": 0.5
+    },
+    {
+      "level": "INTERMEDIATE",
+      "label_vi": "Trung cấp",
+      "min_inclusive": 0.5,
+      "max_exclusive": 0.8
+    },
+    {
+      "level": "ADVANCED",
+      "label_vi": "Nâng cao",
+      "min_inclusive": 0.8,
+      "max_inclusive": 1.0
+    }
+  ],
+  "overall_level_thresholds": [
+    {
+      "level": "BEGINNER",
+      "label_vi": "Cơ bản",
+      "min_inclusive": 0.0,
+      "max_exclusive": 0.5
+    },
+    {
+      "level": "INTERMEDIATE",
+      "label_vi": "Trung cấp",
+      "min_inclusive": 0.5,
+      "max_exclusive": 0.8
+    },
+    {
+      "level": "ADVANCED",
+      "label_vi": "Nâng cao",
+      "min_inclusive": 0.8,
+      "max_inclusive": 1.0
+    }
+  ],
+  "current_skill_ids_rule": {
+    "min_questions_assessed": 2,
+    "min_proficiency": 0.8,
+    "exclude_unassessed": true,
+    "description": "Chỉ đưa skill_id vào current_skill_ids cho M2 khi kỹ năng được đánh giá ít nhất 2 câu và đạt proficiency >= 0.8."
+  },
+  "confidence_rules": {
+    "method": "weighted_question_and_difficulty_coverage",
+    "reference_questions_per_skill": 3,
+    "total_difficulty_levels": 3,
+    "question_count_weight": 0.7,
+    "difficulty_coverage_weight": 0.3,
+    "max_confidence": 1.0,
+    "rounding_decimals": 4,
+    "is_calibrated_probability": false,
+    "interpretation_note": "Confidence phản ánh độ đầy đủ của phép đo theo số câu và độ phủ độ khó; đây không phải xác suất dự đoán hiệu suất đã hiệu chuẩn thực nghiệm."
+  },
+  "target_level_policy": {
+    "default_from_assessed_level": "equal_to_assessed_level",
+    "default_level_source": "intake_test",
+    "allow_learner_override": true,
+    "override_level_source": "self_report",
+    "allowed_levels": [
+      "BEGINNER",
+      "INTERMEDIATE",
+      "ADVANCED"
+    ],
+    "description": "assessed_level là trình độ đo được từ bài kiểm tra; target_level mặc định bằng assessed_level (level_source='intake_test') và chuyển sang level_source='self_report' nếu người học tự điều chỉnh."
+  }
+}

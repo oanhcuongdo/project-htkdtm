@@ -1,0 +1,19 @@
+{
+  "batch_id": "internal-20261217-124105",
+  "source_name": "smartedu_internal",
+  "started_at": "2026-12-17T12:41:05+00:00",
+  "finished_at": "2026-12-17T12:41:05+00:00",
+  "total_pages": null,
+  "total_records": 24,
+  "successful_records": 24,
+  "failed_records": 0,
+  "parser_errors": 0,
+  "network_errors": 0,
+  "status": "SUCCESS",
+  "ingestion_kind": "internal_seed",
+  "input_file": "datasets/internal/courses.json",
+  "input_sha256": "9613e8ab79144aee0c764f9a70276ae5c40df1cdb552d9886a9f3ef24723ef05",
+  "schema_version": "1.0",
+  "content_note": "Original SmartEdu demonstration content. Not copied from Udemy or another course platform.",
+  "raw_html_or_source_json_retained": true
+}

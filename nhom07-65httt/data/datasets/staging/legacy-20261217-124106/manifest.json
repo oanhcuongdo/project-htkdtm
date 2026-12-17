@@ -1,0 +1,44 @@
+{
+  "batch_id": "legacy-20261217-124106",
+  "generated_at": "2026-12-17T12:41:32+00:00",
+  "records_in": 3001,
+  "records_staged": 3001,
+  "approved_candidates": 0,
+  "offer_type_counts": {
+    "EXTERNAL_REFERENCE": 3001
+  },
+  "quality_status_counts": {
+    "needs_review": 3001
+  },
+  "duplicate_status_counts": {
+    "unique": 2794,
+    "near_duplicate": 207
+  },
+  "quality_flag_counts": {
+    "missing_description": 3001,
+    "missing_skills": 2580,
+    "missing_level": 3001,
+    "inferred_skills_review": 421,
+    "near_duplicate_review": 207
+  },
+  "near_duplicate_pair_count": 162,
+  "field_non_null_counts": {
+    "title": 3001,
+    "description": 0,
+    "skills": 421,
+    "level": 0,
+    "language": 0,
+    "price_amount": 0,
+    "duration_minutes": 2009,
+    "rating": 1623,
+    "lecture_count": 2009,
+    "lessons": 0,
+    "quiz": 0
+  },
+  "taxonomy_loaded": true,
+  "taxonomy_path": "../taxonomy/skills.json",
+  "taxonomy_version": "2026.12.1",
+  "records_with_skill_ids": 421,
+  "external_source_accuracy": null,
+  "note": "Độ chính xác so với nguồn được đo bằng kiểm chứng thủ công 30 mẫu (pipeline_cli.py verify-sample / verify-score)."
+}

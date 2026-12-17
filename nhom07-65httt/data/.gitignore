@@ -1,0 +1,23 @@
+config.udemy.yaml
+config.udemy.*.yaml
+!config.udemy.example.yaml
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp/
+tests/.test_tmp/
+.venv/
+logs/*.log
+
+# New crawl outputs (the legacy datasets/udemy_courses.csv stays tracked)
+datasets/udemy_courses_*.csv
+
+# Pipeline batches: keep manifest.json as evidence, ignore bulky records that
+# can be regenerated with `pipeline_cli.py ingest/transform`.
+datasets/raw/.*.tmp/
+datasets/raw/*/records.jsonl
+datasets/staging/*/courses.jsonl
+datasets/approved/*/courses.jsonl
+
+# Local SQLite database produced by `pipeline_cli.py db-load --write`
+datasets/db/
