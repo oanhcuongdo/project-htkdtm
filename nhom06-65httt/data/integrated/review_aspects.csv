@@ -1,0 +1,1819 @@
+aspect_id,review_id,aspect_category,aspect_sentiment,extracted_phrase
+1,1,Heat/Dishwasher,Positive,I hand wash the bowl since I do not run the dishwasher every day
+2,1,Price/Value,Positive,It is worth every penny
+3,2,Design & Color,Neutral,The food sometimes doesn’t fall into the bowl once eaten
+4,3,Glaze Durability,Neutral,Bowl quality is okay
+5,3,Packaging,Negative,I had a broken bowl and they were more than helpful with replacement
+6,4,Glaze Durability,Positive,"Good-looking bowl, good quality, used to hold rice, just the right size, eat with such a beautiful bowl, I feel that I will eat two bowls of rice"
+7,4,Design & Color,Positive,"Good-looking bowl, good quality, used to hold rice, just the right size, eat with such a beautiful bowl, I feel that I will eat two bowls of rice"
+8,5,Design & Color,Positive,Love the color
+9,6,Design & Color,Positive,I tried all designs of cat bed on the market
+10,7,Design & Color,Neutral,"If you have the bowl on the machine, the bowl handle doesn't allow the cover to come down over the back of machine completely"
+11,8,Design & Color,Negative,This is literally just a BOWL
+12,9,Design & Color,Negative,It did not fit the bowl
+13,10,Heat/Dishwasher,Negative,Following directions and the popcorn burnt first time using
+14,11,Design & Color,Positive,Bigger than I expected
+15,12,Design & Color,Negative,Beautiful bowl that unfortunately does not sing for long at all
+16,12,Price/Value,Negative,Purchased another bowl that rings/sings 3x as long as this one
+17,13,Heat/Dishwasher,Positive,They clean the bowl nicely while only leaving a mild fragrance behind that is not overwhelming like some toilet bowl cleaners have a tendency to be
+18,14,Glaze Durability,Positive,Nice bowl and very sturdy
+19,15,Design & Color,Neutral,Perfect for fish bowl
+20,16,Packaging,Negative,Twice this bowl arrived broken
+21,17,Design & Color,Positive,Love that the bottom of the bowl has skid resistant material so the bowl doesn’t move around while your dog is eating
+22,18,Heat/Dishwasher,Neutral,I was buying this product for the Microwavable Bowl to cook it in
+23,18,Glaze Durability,Negative,the plastic on the bowl and the lid is so thin and flimsy that the lid doesn't fit correctly
+24,18,Price/Value,Negative,00 which it is not worth
+25,19,Packaging,Negative,they ship it with the label attached to the bowl using bad double sided tape that needs to be scrubbed for 10 minutes before it's all gone
+26,20,Glaze Durability,Neutral,THE QUALITY IS FINE
+27,20,Design & Color,Negative,UNFORTUNATELY THE SIZE OF THE BOWL IS NOT DESCRIBED ON THE SITE
+28,20,Price/Value,Negative,I WILL NEVER BUY ANYTHING AGAIN UNLESS THAT DETAIL IS INCLUDED
+29,21,Design & Color,Positive,The bowl is beautiful
+30,21,Packaging,Negative,one of the tools came damaged
+31,22,Glaze Durability,Positive,"Nice sturdy bowl, just wish it was 2x larger"
+32,23,Design & Color,Neutral,doesn't sit on bowl very tightly
+33,24,Design & Color,Negative,too small for a cat
+34,25,Design & Color,Negative,Received after 4 days after super bowl
+35,26,Design & Color,Positive,Bowl was pretty enough
+36,26,Glaze Durability,Negative,The finish was a little rough and uneven
+37,27,Design & Color,Negative,Big enough to put ONE apple in lol
+38,28,Glaze Durability,Positive,"The original bowl I purchased in 2012 had a rubber base that was molded to the bowl, it is still indestructible"
+39,28,Price/Value,Positive,"The original bowl I purchased in 2012 had a rubber base that was molded to the bowl, it is still indestructible"
+40,28,Heat/Dishwasher,Positive,"I purchased a spare for travel in 2019 and now the rubber base is loose and removable, kind of a pain to clean"
+41,29,Design & Color,Positive,This is a great tasting Japanese noodle bowl
+42,30,Price/Value,Negative,I think it is ok for the money
+43,31,Design & Color,Negative,The mixer doesn't mix all the way to the bitten of bowl
+44,32,Design & Color,Negative,The bowl not smooth and wood stick out like splinter
+45,33,Price/Value,Positive,Id buy it again
+46,34,Packaging,Negative,received 2 coffee cups and 1 bowl broken
+47,35,Design & Color,Positive,"With the grab handle, the bowl is really helpful when microwaving"
+48,36,Price/Value,Negative,Save your money
+49,37,Design & Color,Neutral,The step toilet seat is good
+50,38,Design & Color,Negative,"My last breakfast bowl was large, because I add a fair amount of stuff to my oatmeal keep my LDL low"
+51,38,Packaging,Negative,"Unfortunately, it broke"
+52,38,Price/Value,Negative,I would not have purchased it if you gave the correct information
+53,39,Packaging,Neutral,mine came out of the box with some dings along the rim of the bowl
+54,39,Design & Color,Neutral,mine came out of the box with some dings along the rim of the bowl
+55,40,Glaze Durability,Negative,"It is better to use it in a metal bowl, as it scratches the plastic ones"
+56,40,Design & Color,Positive,No big deal
+57,41,Design & Color,Positive,"The base's lip is starting to detach from the bowl, otherwise good"
+58,42,Design & Color,Positive,this is a very large bowl
+59,43,Price/Value,Positive,"I'd buy a different wind, sorry I don't know what you call it"
+60,44,Design & Color,Positive,I liked all it ideas except for the plastic blue bowl
+61,45,Design & Color,Positive,Pretty
+62,46,Design & Color,Negative,it caused a BIG mess
+63,47,Design & Color,Neutral,Good bowl
+64,48,Price/Value,Negative,I needed to return it and find something else to slow his eating
+65,49,Packaging,Neutral,Gonna keep looking for a replacement to my plastic fountain
+66,50,Glaze Durability,Positive,"The old one I had was thin and narrow, so very hard to clean out, I'm hoping this one is easier since it's a bowl shape instead"
+67,50,Design & Color,Positive,"The old one I had was thin and narrow, so very hard to clean out, I'm hoping this one is easier since it's a bowl shape instead"
+68,50,Heat/Dishwasher,Positive,"The old one I had was thin and narrow, so very hard to clean out, I'm hoping this one is easier since it's a bowl shape instead"
+69,51,Glaze Durability,Positive,Good quality
+70,52,Design & Color,Positive,was not expecting it to be such a big bowl
+71,53,Design & Color,Positive,This is so much fun to make a waffle bowl on the weekends as a family event
+72,54,Design & Color,Positive,The bowl was great
+73,55,Design & Color,Negative,Rather have folding bowl for washing
+74,56,Price/Value,Negative,I am not sure if I will return them
+75,56,Design & Color,Neutral,The AutoZone one for $30 seem to look better
+76,57,Design & Color,Neutral,It's ok
+77,58,Design & Color,Neutral,Nice looking bowls
+78,59,Design & Color,Neutral,It only cut lettuce tried it with tomatoes and avocado in bowl cut nothing
+79,60,Design & Color,Negative,The main bowl is not sealed it allows liquid to leak out through the middle hole
+80,61,Design & Color,Neutral,This doesn’t fit the Kitchen Aid stand as well as the metal bowl that came with it
+81,62,Design & Color,Positive,The bowl works well for our Giant Schnauzer
+82,63,Heat/Dishwasher,Positive,"neat looking brush, helpful in maintaining our toilet bowl clean"
+83,63,Glaze Durability,Positive,sturdy and does its purpose well
+84,63,Design & Color,Positive,I was just shock that it was a little small compared to the usual bowl brushes
+85,64,Design & Color,Neutral,Received the puzzle bowl yesterday and been used twice
+86,65,Price/Value,Negative,I am not wasting my money again to return it until this company fixes the issue and sends me the right one and I can confirm its right
+87,66,Design & Color,Positive,LOVE these spatulas
+88,67,Design & Color,Negative,I gave this as a gift and just saw it yesterday and my brother told me it never did anything
+89,68,Heat/Dishwasher,Positive,I still had to clean the toilet bowl just as much as before
+90,68,Price/Value,Negative,Waste of money
+91,69,Heat/Dishwasher,Positive,Did not expect the cat bowl to stick to the floor when you clean it
+92,70,Design & Color,Negative,This is another misleading product description
+93,71,Design & Color,Negative,the bowl is huge and still too big for my little chihuahua
+94,72,Design & Color,Negative,I thought the entry said this bowl was 5 inches in diameter
+95,73,Design & Color,Neutral,It's good for home steaming
+96,74,Design & Color,Negative,This works if the temperature outside is not much lower than 28 f
+97,75,Design & Color,Neutral,Big bowls
+98,75,Glaze Durability,Negative,very thin
+99,76,Glaze Durability,Positive,"Beautiful set, had to return because it came shipped to me with a chip on the bowl"
+100,76,Packaging,Positive,"Beautiful set, had to return because it came shipped to me with a chip on the bowl"
+101,76,Design & Color,Positive,"Beautiful set, had to return because it came shipped to me with a chip on the bowl"
+102,76,Price/Value,Positive,"Beautiful set, had to return because it came shipped to me with a chip on the bowl"
+103,77,Design & Color,Positive,It works every bit as advertised
+104,78,Heat/Dishwasher,Positive,"Occasionally they will manage to get it tipped on it's side and while some of the water stays in, I still need to clean up puddles almost daily"
+105,79,Packaging,Negative,Only reason I didn't give it 5 stars is because the little tab that you detach it from the bowl with broke off after a very short time
+106,80,Glaze Durability,Negative,The bowl was cracked
+107,81,Design & Color,Positive,"Purchased this to take salads and fruit to work, worked wonderfully twice, handwashed 3rd use noticed a split down side of large bowl because of split next bowl wont fit without bending and making split worse"
+108,81,Price/Value,Positive,"Purchased this to take salads and fruit to work, worked wonderfully twice, handwashed 3rd use noticed a split down side of large bowl because of split next bowl wont fit without bending and making split worse"
+109,82,Packaging,Negative,Seller sent in poorly cushioned bubble envelope
+110,83,Design & Color,Positive,I’ve had this for about a month and it’s holding up pretty good
+111,84,Heat/Dishwasher,Positive,easy to clean
+112,85,Price/Value,Negative,I purchased this 2 pack so my mom could have one for her betta bowl and I could have one for my 20 gallon gold fish aquarium
+113,86,Design & Color,Positive,Exciting movement the whole way through
+114,87,Design & Color,Positive,Great strong paper bowl
+115,88,Design & Color,Neutral,I bought the medium size bowl and it is a decent size
+116,89,Design & Color,Positive,I had ants coming in to raid my cats food
+117,90,Price/Value,Negative,I needed to use this so I elected not to return
+118,91,Design & Color,Neutral,This would work better in a deep bowl
+119,92,Price/Value,Negative,The price was right
+120,93,Design & Color,Neutral,"Doesn't fit snuggly on our toilet bowl, son doesn't seen to feel secure while sitting"
+121,94,Design & Color,Neutral,"considering how small it is, just gonna use it for my cats"
+122,95,Glaze Durability,Positive,They never finish any other dry foods
+123,96,Design & Color,Positive,Love these slippers
+124,97,Design & Color,Negative,"It’s a cute design, just disappointed with it not sticking"
+125,98,Design & Color,Positive,Not much to say - is the size it's supposed to be and is white and matches my cabinets
+126,99,Packaging,Negative,The whole Product came damaged the bowl and the orbs
+127,99,Design & Color,Neutral,It looks like they knew it had a defect and they painted on it with black paint
+128,100,Price/Value,Neutral,There’s a fraud this is not the regular bowl gel pen it comes with the fine tube of refill they rip you off can I buy this product
+129,101,Heat/Dishwasher,Positive,It is hard to clean
+130,101,Price/Value,Negative,It always seems disgustingly dirty and is not worth the trouble to clean
+131,102,Design & Color,Neutral,"My dog knocks the bowl and fastener off of the crate easily, even when it’s in a corner"
+132,103,Glaze Durability,Positive,Nice quality bowls and sturdy design
+133,103,Design & Color,Positive,Nice quality bowls and sturdy design
+134,104,Design & Color,Positive,"I tested with items that I have weights for, and the scale was right each time"
+135,105,Design & Color,Positive,It's really big so for us it lasts about a week or so
+136,105,Heat/Dishwasher,Positive,its not too bad to clean
+137,106,Packaging,Neutral,I received the package on time just missing a piece
+138,107,Glaze Durability,Positive,"While the item was packaged in a nice box, the bowl had a very large crack in it"
+139,107,Packaging,Positive,"While the item was packaged in a nice box, the bowl had a very large crack in it"
+140,107,Design & Color,Positive,"While the item was packaged in a nice box, the bowl had a very large crack in it"
+141,107,Price/Value,Negative,I had to return the product and buy elsewhere
+142,108,Design & Color,Positive,The bowls stack nicely and look nice
+143,108,Packaging,Negative,"Sadly, the lid on the large bowl broke with its first use"
+144,108,Glaze Durability,Negative,Terrible quality
+145,109,Design & Color,Negative,"At first I thought it was a very good bowl and a good purchase, then within a week my dog chewed a hole in it so basically this is not a great deal"
+146,110,Price/Value,Positive,A higher priced item might have been worth the difference in price
+147,111,Glaze Durability,Negative,Product is low quality and one of the bowls was broken
+148,111,Packaging,Negative,Product is low quality and one of the bowls was broken
+149,111,Design & Color,Neutral,Not a way to get another bowl and only option looks like a refund
+150,111,Price/Value,Neutral,Not a way to get another bowl and only option looks like a refund
+151,112,Design & Color,Negative,Dog doesn’t seem to be enjoying this food as much as I was hoping
+152,113,Design & Color,Neutral,Great set
+153,114,Design & Color,Negative,It doesn't stay on the bottom on the bowl
+154,115,Packaging,Negative,My wife trashed box came in
+155,116,Design & Color,Positive,Slows my yorkie down enough so she does not gobble her food as fast
+156,117,Design & Color,Positive,Works well
+157,118,Design & Color,Positive,the opening is small so it is difficult for my cat to drink from this bowl
+158,119,Design & Color,Neutral,This definitely cleans the toilet bowl
+159,120,Glaze Durability,Negative,"While the overall quality of the product is very good, the design isn't"
+160,120,Design & Color,Negative,"While the overall quality of the product is very good, the design isn't"
+161,120,Packaging,Negative,It's also obviously much smaller than a litter box
+162,121,Packaging,Negative,"Much like others who received the cereal bowls, One of mine was broken (the orange one)"
+163,121,Price/Value,Negative,"if the seller would either ship me another bowl, or would refund a portion of the purchase price"
+164,122,Price/Value,Negative,It cost me to return it
+165,123,Glaze Durability,Positive,"My wife is excited about the quality of the product, The only negative thing for her is, every time it’s hard to clean a bowl after use, other then that it does pretty awesome job"
+166,123,Design & Color,Positive,"My wife is excited about the quality of the product, The only negative thing for her is, every time it’s hard to clean a bowl after use, other then that it does pretty awesome job"
+167,123,Heat/Dishwasher,Positive,"My wife is excited about the quality of the product, The only negative thing for her is, every time it’s hard to clean a bowl after use, other then that it does pretty awesome job"
+168,124,Design & Color,Negative,"I have a 6"" glass bowl and the kids were either too tiny or too big"
+169,125,Design & Color,Neutral,"Also, it’s not big enough to accommodate a small bowl"
+170,125,Glaze Durability,Negative,it’s fairly flimsy
+171,126,Design & Color,Positive,Perfect size and when my dog spilled water from his water bowl doesn’t get all over the place the mat absorbs the water and it’s washable
+172,127,Design & Color,Neutral,After just a day the inside of the jug STINKS
+173,128,Packaging,Negative,"ALSO, IT WAS BROKEN ON THE SIDE OF THE BOWL"
+174,129,Design & Color,Neutral,"Novel idea, nice to have a light at night without actually turning one on"
+175,130,Packaging,Negative,will get broken bowl replaced at Wal-Mart rather than contend with the seller who has limited communication skills with consumers
+176,131,Design & Color,Neutral,The bowl itself is awesome
+177,132,Heat/Dishwasher,Positive,So you'll constantly have to clean it out
+178,133,Design & Color,Negative,These robot fish do not work
+179,134,Design & Color,Negative,"Otherwise, the small bowl is not optimal"
+180,135,Design & Color,Neutral,I tried to suck water out of a small bowl and it barely did that
+181,136,Glaze Durability,Positive,This planter bowl is very nice quality for the price
+182,136,Price/Value,Positive,This planter bowl is very nice quality for the price
+183,137,Design & Color,Positive,"Yes, it is big and not a necessity"
+184,138,Design & Color,Neutral,Not enough space for large salad also without all the pieces you can’t close it
+185,139,Design & Color,Neutral,I bought this because my 8 month old kitten was eating too fast and would then throw up a few minutes after each feeding
+186,140,Price/Value,Positive,Toilet is fully functional and reasonably priced
+187,140,Glaze Durability,Negative,"I would have been better off paying $20 more for a different toilet, manufactured with better quality control"
+188,141,Design & Color,Positive,I love this design SO MUCH BETTER
+189,141,Heat/Dishwasher,Positive,And easy peasy to clean
+190,142,Design & Color,Positive,Lovely silhouette
+191,143,Design & Color,Positive,It smells a lot like fish food
+192,144,Price/Value,Negative,Hoping they honor money back guarantee since amazon won't let me return
+193,145,Design & Color,Positive,they're cute
+194,146,Glaze Durability,Negative,My salad spinner got a crack the first time I used it
+195,147,Glaze Durability,Negative,This fire pit is so flimsy that it might as well come with folding legs and be portable
+196,148,Glaze Durability,Positive,I love the quality of this bowl so far
+197,148,Design & Color,Negative,am very disappointed with the size
+198,149,Design & Color,Neutral,Many of the salt crystals are white
+199,150,Design & Color,Negative,I need the right color
+200,151,Design & Color,Positive,Love this things when I can find a bowl it will fit to cover it works great
+201,152,Design & Color,Positive,The large round bowl fell apart after 1 month (rubber seal and holding clip) The other pieces are excellent and I love how much faster my food cooks in the microwave
+202,152,Heat/Dishwasher,Positive,The large round bowl fell apart after 1 month (rubber seal and holding clip) The other pieces are excellent and I love how much faster my food cooks in the microwave
+203,152,Packaging,Negative,They didn't even offer a refund or replacement and negated to reply to my return email
+204,152,Price/Value,Negative,They didn't even offer a refund or replacement and negated to reply to my return email
+205,153,Design & Color,Negative,Niether of my cats care for this vitamin
+206,154,Design & Color,Positive,"Runs a little lean, will split back through the carb when opening throttle occasionally"
+207,155,Packaging,Positive,Used bowl for 22 inch fire table insert replacement
+208,156,Glaze Durability,Positive,Pro: product is good quality
+209,156,Packaging,Positive,Might have thrown the box out without realizing
+210,157,Heat/Dishwasher,Positive,I love the material and that is easy to carry and clean
+211,158,Design & Color,Positive,This made it so easy to make ranch dressing
+212,159,Heat/Dishwasher,Neutral,Survived a few drops and the dishwasher (top rack)
+213,159,Price/Value,Positive,Will buy more
+214,160,Design & Color,Negative,Over 50% of the cards contained unimportant or outdated info
+215,161,Design & Color,Negative,Returned because we couldn't even make anything with it
+216,162,Design & Color,Negative,I'm not convinced these really do anything
+217,163,Packaging,Negative,dropped it getting it out of the box and a big chunk of it broke off
+218,163,Design & Color,Negative,dropped it getting it out of the box and a big chunk of it broke off
+219,164,Design & Color,Neutral,Portion size is smaller too
+220,165,Price/Value,Negative,Do not buy these
+221,166,Packaging,Negative,I broke the lid on my coffee grinder and was looking for a comparable one
+222,166,Design & Color,Negative,it is awesome to have enough capacity to grind coffee for a full pot in the big 12 cup coffee maker (when company is over or something) without reloading
+223,167,Design & Color,Positive,It looks sleek and nice
+224,168,Glaze Durability,Positive,"I prefer my smoothies to be thick and have some texture, rather than be total liquified, and the Ninja prep is perfect for this"
+225,168,Packaging,Negative,So I began using my newest replacement bowl about 2 weeks ago
+226,169,Packaging,Positive,"Item arrived before given date and was exactly as described and fit s10 plus very well, would buy again"
+227,169,Price/Value,Positive,"Item arrived before given date and was exactly as described and fit s10 plus very well, would buy again"
+228,170,Heat/Dishwasher,Positive,"Other than that, these bowls are easy to clean and don't take up a lot of room"
+229,171,Design & Color,Positive,The height is good for my cat to eat The one problem is the metal bowl could be a bit mor shallow as it is hard for him to get way down to get his dry food out of the bottom
+230,172,Design & Color,Positive,I was hoping it would be a bit bigger as our dog will be large
+231,173,Design & Color,Negative,I am so disappointed- I was so excited about getting these lids- so far I have 1 soup bowl that a lid will fit- by the time I am through trying to get lids on other bowls- I need a beer and bed-- back to stick and seal for me- will be sending these b
+232,174,Design & Color,Negative,These bowls are very large
+233,174,Price/Value,Negative,The return policy is terrible as it will cost me almost the purchase price to return
+234,175,Design & Color,Negative,The water bowl spills over and leaks quite a bit
+235,176,Packaging,Negative,the product arrived with marks around the bowl and no internal wrapping
+236,177,Design & Color,Negative,THIS TANK KEPT ME UP ALL NIGHT BECAUSE IT IS SUPER LOUD
+237,178,Heat/Dishwasher,Positive,"The only issue is that the disc starts to separate and no matter how hard you clean it, mold starts to grow"
+238,179,Design & Color,Negative,It worked great for about a week and then I had to stop using it
+239,180,Design & Color,Negative,One month old and it is developing large cracks in boys body and in the bowl
+240,180,Glaze Durability,Negative,Water leaks out fast and the body is almost cracked all around body
+241,181,Heat/Dishwasher,Positive,Very clean and modern dog bowl holder
+242,181,Design & Color,Positive,Works best for small dogs or cats
+243,181,Price/Value,Negative,Wouldn’t buy until after puppies or cats go through their chewing faze because our puppies chewed up the sides
+244,182,Glaze Durability,Positive,Excellent quality lime leaves
+245,183,Design & Color,Positive,"Great idea, and one small thing that we can do to do our part"
+246,184,Design & Color,Negative,nice idea
+247,185,Packaging,Negative,"As with all the bad reviews, mine showed up broken"
+248,185,Glaze Durability,Negative,The largest bowl was shattered and 2 of the little ones were chipped
+249,186,Packaging,Negative,"They have a cat, so I went through the litter box to find something to chew on to get the bad taste out of my mouth"
+250,187,Design & Color,Negative,"Also, these are about the size of a nickel, not mini by any means"
+251,188,Glaze Durability,Negative,The so called bowl is too flimsy for my lab
+252,188,Design & Color,Negative,I think this is better for a small dog
+253,189,Design & Color,Positive,It’s cute
+254,189,Glaze Durability,Negative,Bowl was already cracked when I opened the package and it was too close to Christmas to exchange 😞 I would not purchase again
+255,189,Packaging,Negative,Bowl was already cracked when I opened the package and it was too close to Christmas to exchange 😞 I would not purchase again
+256,190,Design & Color,Negative,I love the idea
+257,191,Design & Color,Neutral,I'm disappointed in how this works
+258,192,Heat/Dishwasher,Positive,This product is easy to use and clean
+259,193,Price/Value,Positive,Great value on sale
+260,194,Design & Color,Positive,"I read previous reviews and it should be noted that this is not a large item, so please review size specifications"
+261,195,Packaging,Negative,my Mother broke her wax burner that my Brother bought her
+262,196,Design & Color,Negative,Bought for my dog's birthday
+263,197,Heat/Dishwasher,Positive,Absolutely doesn’t clean the bowl at all
+264,197,Price/Value,Negative,Uh not for that price
+265,198,Design & Color,Negative,Doesnt work
+266,199,Design & Color,Positive,It's pretty to look at
+267,199,Packaging,Negative,"I accidentally dropped the bowl and when it hit the tile floor, it shattered all over the place"
+268,200,Heat/Dishwasher,Positive,"I have done sausages, burgers, brats, hot dogs, deer, salmon, cheeses, chicken, salami, bologna, summer sausage"
+269,201,Packaging,Positive,This product was packed with chemicals
+270,202,Design & Color,Positive,it is not that big and your pet will more than likely need the capacity for a longer day out
+271,203,Design & Color,Positive,"The rug for in front of the toilet has an odd shape cutout that doesn’t match my toilet, otherwise I would give this 5 stars"
+272,203,Price/Value,Positive,I’d buy them again anyway
+273,204,Design & Color,Positive,Cute idea
+274,205,Heat/Dishwasher,Positive,"This shaving soap lasts a long, long time, provides a moisturizing, clean shave and has little to no scent"
+275,206,Design & Color,Positive,I am giving these bowls two stars only because they are pretty dog bowls
+276,206,Packaging,Negative,The issue with these bowls is the difficulty in getting a set that isn't damaged
+277,206,Glaze Durability,Negative,"As you can see in one of my pictures, you will be lucky to get a set of bowls that are not damaged since both sets I received were packed in a large box with a single layer of thin bubble wrap around each bowl and very little else"
+278,206,Price/Value,Negative,"Since the bowls are bought as a set, you have to return the full set in order to get a refund"
+279,207,Heat/Dishwasher,Positive,"for my 900W microwave, makes only about half a bowl of popped corn"
+280,208,Heat/Dishwasher,Positive,I did not see any difference in how often I had to clean my toilet
+281,209,Design & Color,Positive,Excellent construction and I've had these in the past
+282,210,Design & Color,Negative,The shampoo is great
+283,211,Design & Color,Negative,Was no impressed with the game
+284,212,Design & Color,Positive,Works great under big pet water bowl
+285,213,Price/Value,Neutral,"Easy to use, I wouldn’t buy it again for $15"
+286,214,Price/Value,Negative,Purchased this as refurbished
+287,214,Design & Color,Positive,The device is marked up pretty bad from who ever opened the case is the past
+288,215,Design & Color,Negative,"Also, if you squeeze the handle too much it pops out the holes"
+289,216,Heat/Dishwasher,Positive,"At this price, it’s a light weight material stainless steel containers easily bend, no 18/8 or any mark (like dishwasher safe or not symbol ) at the bottom of each bowl"
+290,216,Price/Value,Positive,"At this price, it’s a light weight material stainless steel containers easily bend, no 18/8 or any mark (like dishwasher safe or not symbol ) at the bottom of each bowl"
+291,217,Price/Value,Negative,Not worth my time and effort to return it
+292,218,Glaze Durability,Positive,They are about 10 inches tall and very sturdy
+293,219,Design & Color,Negative,Both same size
+294,219,Price/Value,Negative,good return policy
+295,220,Glaze Durability,Positive,it's sturdy
+296,220,Design & Color,Negative,Anything bigger would find the bowls to small
+297,221,Design & Color,Negative,Not impressed
+298,222,Design & Color,Negative,This product definitely has room for improvements
+299,223,Price/Value,Neutral,Next one I buy I will rate higher if completely brand new
+300,224,Glaze Durability,Positive,Very sturdy unlike the first one we bought
+301,224,Design & Color,Positive,Even holds a heavy bag on the handle without trying to tip over
+302,225,Price/Value,Negative,"I just recently purchased this Water Fountain Four Bowl Cascading and it has been a challenge, so far the fountain leaks allot of water to the point I have to add water every morning and I have try all kinds of things to eliminate this problem"
+303,226,Design & Color,Neutral,I bought this as a travel set- if you have a big dog (choc lab- 100 lbs) it may not work for you
+304,227,Design & Color,Neutral,"decent bowls for the price, bright colors and lightweight nesting design"
+305,227,Price/Value,Neutral,"decent bowls for the price, bright colors and lightweight nesting design"
+306,227,Glaze Durability,Negative,my problem is the plastic is so soft and thin that my hand mixer keeps taking chunks out of the bowl
+307,228,Design & Color,Positive,It’s a thermos for hot water and a big bowl to put the bottle in and pour hot water
+308,228,Heat/Dishwasher,Positive,It’s a thermos for hot water and a big bowl to put the bottle in and pour hot water
+309,229,Packaging,Negative,The slow feeder bowl I ordered never arrived
+310,229,Price/Value,Negative,To date I have not recieved a refund
+311,230,Design & Color,Positive,I got this to use on a Stokke Tripp Trapp tray
+312,231,Packaging,Negative,"I ordered 2 pack, 1 arrived damaged"
+313,232,Design & Color,Positive,I bought these because my dogs used to cover their water bowl with their blankets in the cage which made it super smelly very quickly
+314,233,Design & Color,Negative,"Very small, you need to cut veggies to size to fit and only enough for 1-2 salads"
+315,233,Heat/Dishwasher,Negative,"By the time you trim items to fit, slice, wash cutter bowl you could have just sliced everything by hand"
+316,233,Price/Value,Negative,Will probably return
+317,234,Heat/Dishwasher,Negative,The burnt smell will not wash out of the bowl or lid
+318,234,Price/Value,Negative,"The air popper works much better, does larger batches, and only cost $5 more"
+319,235,Glaze Durability,Positive,"Good quality, very sturdy and easy to clean"
+320,235,Heat/Dishwasher,Positive,"Good quality, very sturdy and easy to clean"
+321,236,Design & Color,Positive,it's got versatile compartments and an attractive design
+322,237,Packaging,Negative,returned two due to broken contents
+323,237,Glaze Durability,Negative,"First, it is a little too thin to hold any hot soup, Second, the foot of the bottom is too narrowly designed that the bowl can easily toppled with a slight push on a rough surface"
+324,237,Heat/Dishwasher,Negative,"First, it is a little too thin to hold any hot soup, Second, the foot of the bottom is too narrowly designed that the bowl can easily toppled with a slight push on a rough surface"
+325,237,Price/Value,Negative,I will not buy again
+326,238,Design & Color,Positive,"This pet fountain has a nice design, doesn't take up much space, and is large enough for multiple cats to use"
+327,239,Design & Color,Negative,This mixer is overly powerful
+328,240,Price/Value,Neutral,BUY THIS
+329,241,Price/Value,Neutral,I purchased these to decorate some fake pastries for a project
+330,241,Design & Color,Negative,If not they do have a small hole all the way through and i can pin them to my project
+331,242,Design & Color,Positive,This is a very cute & stylish sugar bowl and I loved the matching spoon
+332,243,Design & Color,Negative,I used to make apple sauce
+333,244,Packaging,Positive,Of course there are foods that don't list the nutrition content on the box or container so that is when we need to measure ourselves
+334,244,Design & Color,Positive,The scale is a nice size that I can just keep out on the counter or easily slide it in a cupboard
+335,245,Design & Color,Positive,"This is a really nice wax warmer, it works fast and melted all the wax to a nice consistency"
+336,246,Design & Color,Positive,The wood masher works well in our small batches when pressing our cabbage in the bowl and later when packing the cabbage in the mason jar
+337,247,Design & Color,Neutral,I found that I could double the time in which my dog inhales his food to two mins by simply putting an upturned small cup in his feeding bowl
+338,247,Heat/Dishwasher,Positive,I wish it was a greater challenge for the food seeking heat missile that is my dog
+339,248,Design & Color,Neutral,"The fork, knife, and large spoon are fine"
+340,249,Design & Color,Positive,I bought this for my small student apartment because I felt that I needed more decorations and I am overall happy with it
+341,250,Price/Value,Positive,I would not buy it again
+342,251,Design & Color,Neutral,The product looks as advertised
+343,251,Packaging,Negative,was delivered with the rubber coating already broken on the bowl
+344,252,Packaging,Negative,"Bought this to replace a broken, and often troublesome fuel filter on my Kubota Tractor"
+345,253,Design & Color,Negative,"It is a good concept, expect it can be frustrating to get it to work correctly"
+346,254,Glaze Durability,Negative,"The first one was cracked when arrived regular mail USPS and the second one USPS tossed the box in my front porch, shattering the entire bowl that was supposed to replace the first one that was cracked"
+347,254,Packaging,Negative,"The first one was cracked when arrived regular mail USPS and the second one USPS tossed the box in my front porch, shattering the entire bowl that was supposed to replace the first one that was cracked"
+348,254,Design & Color,Negative,It does not say to handle with care or this package contains fragile product
+349,254,Price/Value,Negative,Save your money and do not buy this product
+350,255,Glaze Durability,Positive,I most of his food in his bowl and then a half a cup in here to slow down his eating and give my older dog who is a slow eater time to finish his food
+351,255,Design & Color,Positive,My biggest issues with it are that it is difficult to clean after crumbs and such build up and it frequently gets stuck under furniture because of its small size
+352,255,Heat/Dishwasher,Positive,My biggest issues with it are that it is difficult to clean after crumbs and such build up and it frequently gets stuck under furniture because of its small size
+353,256,Design & Color,Positive,"she’s 40lbs, she doesn’t love the size of them"
+354,257,Design & Color,Positive,"It's pretty expensive, so feeding it to them every day wouldn't be affordable"
+355,257,Price/Value,Positive,"It's pretty expensive, so feeding it to them every day wouldn't be affordable"
+356,258,Heat/Dishwasher,Positive,"She, of course, was licking her bowl clean, licking off that coating"
+357,259,Heat/Dishwasher,Positive,"They are easy to clean, seal well, and hold the perfect amount of food"
+358,259,Glaze Durability,Neutral,"on the second day of using them, we noticed a crack had formed inside the glass wall of one of the bowls"
+359,259,Price/Value,Positive,It’s worth mentioning that we did not drop the bowls or even take them from freezer to microwave as it says you can
+360,260,Design & Color,Positive,The surface is large enough to place my 1
+361,260,Heat/Dishwasher,Positive,"Since the display window can be difficult to keep clean for it’s set below the weighing surface, I avoided cleaning the surface by placing a plastic wrap loosely on the scale before placing the food on the scale"
+362,261,Design & Color,Negative,"Purchased a number of these for our two cats, both in the cranberry color and in white"
+363,261,Price/Value,Negative,"Purchased a number of these for our two cats, both in the cranberry color and in white"
+364,261,Glaze Durability,Negative,the glazed finish is EXTREMELY thin and chips off at the slightest touch
+365,262,Price/Value,Negative,I tried to return it
+366,263,Heat/Dishwasher,Positive,"Clean up was simple, and easy cleanup with soap and water"
+367,263,Design & Color,Positive,They do not feel cheap and will look great in my kitchen
+368,263,Price/Value,Positive,They do not feel cheap and will look great in my kitchen
+369,264,Price/Value,Neutral,"At that price, I find it most unreasonable given its limited usability"
+370,264,Design & Color,Positive,"It worked pretty well, no better than the rigid pumice scrubbers"
+371,265,Design & Color,Neutral,I have no idea what these foods are supposed to look like
+372,266,Packaging,Neutral,It fits and works as a replacement
+373,266,Heat/Dishwasher,Positive,These ridges collect dirt and make it harder to clean as well
+374,267,Glaze Durability,Negative,It was a thin soup with a big clump of crystallized powder
+375,267,Design & Color,Negative,It was a thin soup with a big clump of crystallized powder
+376,268,Design & Color,Positive,My son likes to watch videos on YouTube of people playing with these color change cars so I got him a couple for Christmas (Mater and Ramon)
+377,268,Heat/Dishwasher,Positive,The water needs to be quite warm and quite cold (ice water) for the cars to change
+378,268,Price/Value,Positive,I plan to buy him a couple more of the characters for his birthday
+379,269,Price/Value,Positive,Buy knowing that this is not fool proof after all
+380,270,Heat/Dishwasher,Neutral,"I should have looked more closely as my previous hot air popper was about 6"" taller than this little fella"
+381,270,Design & Color,Neutral,it is a pretty little thing and can be easily stored away on a shelf the depth of that for glasses
+382,271,Design & Color,Neutral,My Frenchie had no problems with the green color
+383,272,Price/Value,Negative,DO NOT waste your money on these
+384,273,Price/Value,Negative,I purchased these Pyrex 2-cup containers to store foods
+385,273,Design & Color,Negative,The lid sealing design is extremely disappointing
+386,274,Heat/Dishwasher,Negative,I realized it wasn't going to work and I had to dump it all out and fill it with warm water to get all the frozen stuff out if it
+387,274,Price/Value,Negative,"Not worth it at all, returning it right now"
+388,275,Design & Color,Positive,"Easy to take apart, dishwasher safe and not too big to store"
+389,275,Heat/Dishwasher,Positive,"Easy to take apart, dishwasher safe and not too big to store"
+390,276,Design & Color,Positive,"I did not use this for monitoring outside temp/RH, thus, no rating for weatherproof"
+391,277,Price/Value,Negative,Do not waste your time or money
+392,278,Design & Color,Neutral,"I recently discovered that he will gobble down the whole bowl if I just put a little bit of wet food (the extra-wet kind that looks like ""human"" stew) on top"
+393,279,Heat/Dishwasher,Positive,"This caddy holds more, is easy to use and clean"
+394,279,Glaze Durability,Positive,"In the first photo you can see how low my sink is, so to clear it the caddy is mounted below the thick part of the frame on the cabinet"
+395,279,Design & Color,Neutral,My only wish would be to have a side handle or grip like a pitcher on the bucket itself so I could open my compost bin lid with one hand and dump the caddy with the other
+396,280,Price/Value,Positive,This is better than the seat covers I have purchased in the past
+397,281,Price/Value,Positive,the results are worth it
+398,281,Design & Color,Positive,The spoon is cute and useful if you're on the run as well as the lid it's attached to the underside of
+399,282,Packaging,Negative,"I have broken the pill into smaller pieces, changed bowl types, and feeding place"
+400,283,Design & Color,Positive,Very pleased with my purchase
+401,284,Design & Color,Positive,I was really sure I ordered the largest size and received a smaller one
+402,284,Packaging,Positive,I wanted the one in the picture that holds that cat liter box and I definitely didn’t get that size hahah
+403,285,Heat/Dishwasher,Positive,I've never really been a fan of the microwave popcorn found on store shelves
+404,286,Heat/Dishwasher,Positive,After purchasing my long awaited Subzero fridge I wanted to keep it sparkling clean and organized so these containers were the first things I purchased
+405,286,Price/Value,Positive,After purchasing my long awaited Subzero fridge I wanted to keep it sparkling clean and organized so these containers were the first things I purchased
+406,286,Design & Color,Positive,"They look great and most importantly because you can see what leftovers you have you use them before you forget what you have, therefore no more unpleasant surprises when you pull the plastic lid off the plastic bowl and say “oh my gosh, what is that"
+407,287,Design & Color,Positive,"No smell or taste, this is a pretty huge pro, and I love it"
+408,287,Price/Value,Negative,"Cheap, for the price you get a lot of coals"
+409,287,Heat/Dishwasher,Negative,"Cons: - They lose heat super fast, and my lotus bowl doesn't help at all"
+410,288,Heat/Dishwasher,Positive,"Not bulky to store, easy to wash off, and I find them convenient to grab and use then transfer ingredients to the pot or bowl"
+411,288,Design & Color,Positive,I can chop up about 2 whole peppers or a large onion and have room for all of it on the mat
+412,288,Glaze Durability,Positive,They will wear down & probably crack eventually
+413,288,Price/Value,Positive,I will repurchase as long as the price point remains low
+414,289,Price/Value,Neutral,"This year, I thought there's got to be some value provided by an automatic pet feeder, so we took the plunge and bought this PetSafe unit"
+415,290,Heat/Dishwasher,Neutral,I generally whip them in the SS pan they cooked in because it's still hot and melts the butter
+416,290,Design & Color,Positive,"Because there are just two of us, I only used a small pan (which I've always used with my old Sunbeam mixer) - it wasn't pretty"
+417,291,Design & Color,Neutral,"I like the color, the size, the shape"
+418,291,Glaze Durability,Neutral,"Makes me feel like the highest setting will burn up the motor with the stiff cookie doughs I am trying to mix, and I'm talking about basic Nestle Toll House chocolate chip cookies dough"
+419,291,Packaging,Negative,"I had nothing because my old hand mixer broke, so had to buy one in a hurry and this was the one I chose"
+420,291,Price/Value,Negative,"I had nothing because my old hand mixer broke, so had to buy one in a hurry and this was the one I chose"
+421,292,Design & Color,Negative,I have a Kitchen Aide stand mixer which as most people agree is the work horse of all mixers
+422,293,Price/Value,Neutral,) after 3 days of use (Amazon had me return it and sent me a new one)
+423,293,Heat/Dishwasher,Positive,) There is still pink mould on the inside bc it’s hard to clean the inside part of the tank
+424,294,Heat/Dishwasher,Neutral,The directions say most microwaves heat in 4 to 5 minutes
+425,295,Heat/Dishwasher,Positive,"a few days ago, 5 to be exact, I was boiling water in my microwave to make nectar for the hummingbirds as I have hundreds of times before, and the boiling water exploded right out of the purex bowl onto the backs of my hands"
+426,295,Design & Color,Positive,"Wow, I cannot believe the positive difference over these 5 days and the pad is a big part of the reason for the improvement"
+427,296,Glaze Durability,Positive,"Aicok is the Black and Decker of China and has many kinds of countertop products, mostly very good quality, so I expect this to outlast our last couple of lower priced american made mixers"
+428,296,Price/Value,Positive,"Aicok is the Black and Decker of China and has many kinds of countertop products, mostly very good quality, so I expect this to outlast our last couple of lower priced american made mixers"
+429,296,Design & Color,Positive,that's pretty common of hand mixers these days
+430,297,Price/Value,Negative,We Purchased two of these Air Fryers for work
+431,297,Design & Color,Negative,"despite the Size of the basket, one can't fill it to the mark"
+432,297,Glaze Durability,Negative,It was due to a small crack just above the handle (see photos)
+433,297,Packaging,Negative,they said they don't sell nor ship out parts
+434,298,Heat/Dishwasher,Positive,It's surprising that Amazon can sell stuff like this that could damage instead of clean your expensive equipment
+435,298,Price/Value,Positive,It's surprising that Amazon can sell stuff like this that could damage instead of clean your expensive equipment
+436,298,Design & Color,Positive,Perhaps these might be good to clean a toilet bowl rim or the inside of metal drain pipes
+437,298,Packaging,Negative,the bristles are so stiff and tightly packed with rough flat edges that it might as well be a stiff wire brush or a block of metal or wood
+438,299,Heat/Dishwasher,Positive,"It shows which food to introduce which day and all I had to do was check that schedule and then have what I needed for the next day in the fridge to defrost so that I could just grab a baggie, pour it into a bowl, and heat it up"
+439,300,Heat/Dishwasher,Positive,"I have a Bemis Solid wood seat which is ""easy clean"""
+440,300,Packaging,Negative,"I got these bumpers because the first Bemis toilet seat I got, broke (pictured)"
+441,301,Design & Color,Positive,Super cute
+442,302,Design & Color,Negative,Was black with bamboo handle
+443,303,Design & Color,Positive,"Very happy I did, they are beautiful together"
+444,304,Design & Color,Positive,"Teapot is nice, handle is loose and I'm not able to completely tighten"
+445,305,Design & Color,Neutral,"I received this item with the outer plastic ripped making it hard to give as a gift, it looks discounted"
+446,306,Heat/Dishwasher,Neutral,I would rate it higher if it held in heat better
+447,307,Price/Value,Positive,This teapot is good for what it is - basically a stylish inexpensive teapot that should last long enough for you to get your money's worth out of it
+448,307,Heat/Dishwasher,Positive,) handles heat up a bit when in use
+449,307,Design & Color,Positive,It's pretty light which is nice when pouring
+450,308,Heat/Dishwasher,Positive,I use it every day and it is easy to use and clean
+451,309,Design & Color,Positive,I think it is very cute
+452,310,Design & Color,Negative,This teapot is bery small
+453,310,Heat/Dishwasher,Negative,If placed on a small burner the handle is over the burner and will get extremely hot
+454,311,Design & Color,Negative,No matter how much water I put in it
+455,312,Design & Color,Positive,I looks so elegant
+456,312,Packaging,Positive,"when I opened the box (in which it is protectively packaged), I was so very pleased"
+457,312,Price/Value,Positive,"That's why I gave five stars already for cleaning, use and, of course, value"
+458,313,Glaze Durability,Negative,"As other mentioned, the glass is extremely thin and feels like it will crack at any point"
+459,314,Price/Value,Negative,I was replacing one that I had and thought it would just be easier to buy from amazon since it ships so quickly
+460,314,Design & Color,Negative,"It was a big mistake, not only is it more expensive here"
+461,315,Packaging,Positive,"I researched quite a bit to find a nice one, and liked the looks of this, the included trivet, the warming sleeve, as well as the reviews"
+462,315,Design & Color,Positive,"I researched quite a bit to find a nice one, and liked the looks of this, the included trivet, the warming sleeve, as well as the reviews"
+463,315,Heat/Dishwasher,Neutral,"The tea did not stay hot, as advertised, and consequently, he needed to warm it in the microwave (the cup of tea, not the entire pot)"
+464,316,Heat/Dishwasher,Negative,He has washed well in the dishwasher
+465,317,Design & Color,Positive,Beautiful colors
+466,317,Price/Value,Positive,The price is ridiculously high
+467,318,Design & Color,Neutral,"Came incomplete, theres a missing round plate in the left arm"
+468,319,Packaging,Negative,One plate was broken
+469,320,Glaze Durability,Negative,One plate was cracked
+470,321,Design & Color,Negative,These things were too small
+471,322,Design & Color,Negative,"If your looking for a cheep r/t black license plate then this is ur best bet, all they did was put a red r/t sticker on a black plate"
+472,323,Design & Color,Positive,Fits nice with the plate
+473,324,Price/Value,Negative,it was way too expensive considering how little it is
+474,325,Design & Color,Negative,This collar came without a center plate
+475,326,Packaging,Positive,Ordered this as a replacement plate cover for our family vehicle
+476,326,Glaze Durability,Positive,"While unpackaging, I was pleased that this is a sturdy-feeling plate cover"
+477,326,Price/Value,Positive,"This feels like it is constructed of a metal, not like it was made from some cheap ""chrome"" painted plastic"
+478,326,Design & Color,Positive,"If the plate holder tabs were large enough to more easily accomodate my state's plate design, I would definitely rate 5 out of 5"
+479,327,Design & Color,Positive,My customized plate was just what I ordered
+480,328,Design & Color,Negative,The plate I received did not fit my a7
+481,329,Design & Color,Negative,The upper plate cannot be removed for cleaning
+482,330,Design & Color,Positive,"heavy, good home plate"
+483,331,Design & Color,Neutral,Phone has to be just right on plate or it doesn't charge
+484,332,Design & Color,Neutral,Doesn't fit the rear license plate on a 3rd Generation Tacoma
+485,333,Design & Color,Negative,Plate is really nice until you have to put it on
+486,334,Design & Color,Negative,The face plate started leaking after about a month
+487,335,Price/Value,Positive,Purchased for the faucet I purchased that came without a base plate
+488,336,Design & Color,Negative,The plate was way too small
+489,337,Design & Color,Negative,I really liked this plate until my daughter pulled on it while eating and the base just came right off
+490,338,Packaging,Neutral,The car plate frame arrived in a plain mildly cushioned USPS envelope
+491,338,Design & Color,Neutral,Too bad because I like the look
+492,339,Design & Color,Negative,Veryyyy small words and the plate it’s on is really tiny don’t recommend you buy if u want long term
+493,339,Price/Value,Negative,Veryyyy small words and the plate it’s on is really tiny don’t recommend you buy if u want long term
+494,340,Design & Color,Positive,I use this product to light a glass sculpture
+495,341,Design & Color,Neutral,So far it feels good
+496,342,Heat/Dishwasher,Positive,Gives a nice and clean white light on your plate
+497,342,Design & Color,Negative,No more dull yellow bulbs to light up the plate
+498,343,Design & Color,Negative,The plate is not deep enough and the switch prevents the cover from being flush
+499,344,Design & Color,Positive,I’m keeping it
+500,345,Price/Value,Negative,save your money
+501,345,Design & Color,Negative,too small to hold an average plate
+502,346,Design & Color,Neutral,Good looking plate
+503,347,Design & Color,Positive,Bought these to go with the license plate holder
+504,348,Design & Color,Positive,Name plate is very cute
+505,348,Glaze Durability,Negative,Chain attached is very flimsy
+506,349,Design & Color,Positive,We like this plate
+507,350,Price/Value,Neutral,the picture show's it to be the same and cost's more $$$
+508,351,Design & Color,Positive,The item came as described
+509,352,Glaze Durability,Positive,"While the items themselves were plenty sturdy enough to survive my 2 yo son the imagery on the plate,bowl, and even the utensils all started to come off"
+510,353,Design & Color,Negative,"By the time I got a cup with a small enough base to fit, the unit quit working altogether"
+511,354,Heat/Dishwasher,Negative,This would not power my 12 volt hot plate
+512,355,Packaging,Negative,1 plate arrived broken when it arrived in the mail
+513,355,Design & Color,Positive,the are perfect for desert size servings
+514,356,Price/Value,Negative,Buy something else
+515,357,Design & Color,Positive,Very good plate hanger
+516,358,Price/Value,Neutral,I will have to buy a different book for workouts
+517,359,Design & Color,Positive,I like the vibrant color of the license plate border
+518,360,Design & Color,Positive,easy to install
+519,361,Design & Color,Neutral,It looks and is a personalized license plate
+520,362,Design & Color,Positive,Cute wax melter
+521,363,Packaging,Positive,It would have been nice to know ahead of time to save on shipping
+522,364,Glaze Durability,Positive,"Good quality, just unfortunate that I can’t use it"
+523,365,Design & Color,Negative,Too small it doesn't fit regular size license plate
+524,366,Packaging,Neutral,"Returned it, the plate was missing Box looked like it had been opened"
+525,367,Design & Color,Negative,Disappointed by the wrapping --negates the purpose of the paper plate purchase
+526,368,Price/Value,Positive,I would definitely buy again
+527,369,Price/Value,Negative,Don't buy
+528,370,Design & Color,Positive,I like that it fits in a corner of my cabinet and I have 1 hand free when picking up a plate
+529,371,Design & Color,Negative,Why 2 stars
+530,372,Packaging,Positive,The cutesy email and packaging from the vendor don’t make the frame itself any nicer
+531,373,Design & Color,Positive,I used these on my GMC Sierra
+532,374,Packaging,Negative,it came in shattered
+533,375,Price/Value,Negative,1 for the price of 6
+534,376,Design & Color,Neutral,This case did not hold up at all
+535,377,Packaging,Neutral,box was opened and seat showed some dirt
+536,378,Design & Color,Neutral,Had to use the old back plate as the new one would not allow the battery to make good contact
+537,379,Price/Value,Negative,I missed the return date :((
+538,380,Design & Color,Negative,The ring holder is so large it's the size of a desert plate and a ring can only get 1/2 down the holder
+539,381,Design & Color,Negative,Not what i expected
+540,382,Packaging,Neutral,Mounted with foam tape
+541,383,Design & Color,Positive,I like it
+542,384,Design & Color,Negative,the side facing outwards from the plate are not deep enough and as a result the usb plugs keep falling out or have bad connections
+543,385,Design & Color,Neutral,It looks OK once installed
+544,386,Glaze Durability,Negative,unfortunately my rear cam capture the accident and the quality is really bad
+545,387,Design & Color,Neutral,It is okay
+546,388,Design & Color,Positive,Plate is very well made and light
+547,389,Design & Color,Positive,Good plate except that the balance bumps are too high so it doesn’t fit the circle correctly
+548,390,Packaging,Positive,Arrived promptly in good condition
+549,390,Design & Color,Positive,"A nice wall plate, and looks good in the room"
+550,391,Packaging,Positive,"The PLA comes well packed, melts and adheres well to the plate"
+551,391,Price/Value,Positive,Will buy again
+552,392,Design & Color,Negative,License plate was missing the “A” when I received it
+553,393,Design & Color,Positive,the case itself is cute
+554,394,Glaze Durability,Neutral,The video quality from the center to the right always looks blurred
+555,394,Design & Color,Neutral,The video quality from the center to the right always looks blurred
+556,395,Packaging,Neutral,Wish I had a replacement
+557,396,Packaging,Positive,The plates came packed very secure
+558,396,Design & Color,Positive,you can still see the pretty design on the bottom
+559,397,Packaging,Negative,When I opened up the box containing the faucet I found it did not contain a base plate
+560,397,Price/Value,Negative,"This version of faucet has undergone 100% inspection and the material costs much, so the price could not afford an optional deck plate"
+561,397,Design & Color,Neutral,Now I must face the hassle and cost of returning this faucet and ordering or more likely buying from a box store so I can actually look at what I'm buying
+562,398,Design & Color,Neutral,It still works great for flush mounting the suppressor and looks much better than anything else you would do as far as installing in drywall
+563,399,Glaze Durability,Neutral,"overall picture quality is not very good, cannot tell plate 5m when you are driving"
+564,400,Design & Color,Positive,It flops around if you put it on a mountain bike
+565,401,Glaze Durability,Positive,"Good looking plate, easy to put on and good quality"
+566,402,Heat/Dishwasher,Negative,"I was under the impression these would prevent heat marks on wood, they do not"
+567,403,Price/Value,Neutral,Would not buy again from this seller
+568,404,Design & Color,Negative,Worked okay for a couple of months
+569,405,Design & Color,Neutral,The product does not come with 1 kg of PLA as shown in the description
+570,406,Design & Color,Negative,Cant really tell when you hit the brake
+571,407,Design & Color,Positive,I had to modify the words MARINE'S
+572,408,Design & Color,Negative,This is not an authentic Lutron wall plate
+573,409,Price/Value,Positive,4 stars the filter part fell off the metal back plate other than that works great what do you expect for this cheap
+574,410,Design & Color,Positive,did exactly what was needed
+575,411,Design & Color,Positive,This license plate holder is great
+576,412,Packaging,Negative,Just plate floating in large amazon box
+577,412,Design & Color,Negative,Just plate floating in large amazon box
+578,413,Price/Value,Negative,"has problems to stick to the plate and makes the machine jump at the entrance is also not well rolled, my opinion is not very good for the price"
+579,414,Design & Color,Positive,"These shoes are pretty comfortable, they fit good"
+580,415,Glaze Durability,Negative,Glass plate for screen was cracked on the bottom when I opened the package
+581,415,Packaging,Negative,Glass plate for screen was cracked on the bottom when I opened the package
+582,416,Design & Color,Negative,Size tolerances are all over so the screw caps all fit differently
+583,416,Glaze Durability,Negative,quality and install leaves a lot to be desired
+584,417,Packaging,Negative,"It stayed in place, she couldn't pull it off and the dividers on the plate helped her see the difference in the food choices so she can feed herself"
+585,417,Heat/Dishwasher,Positive,It is easy to clean and has held up well in the dishwasher
+586,418,Glaze Durability,Positive,"This is easy to use, durable and dishwasher safe"
+587,418,Heat/Dishwasher,Positive,"This is easy to use, durable and dishwasher safe"
+588,419,Glaze Durability,Positive,The glossy surface of the finish makes it harder to see the plate and the numbers under certain lighting conditions
+589,420,Design & Color,Negative,The plate that holds the phone is poorly made and does not stay in the holder My phone keeps falling off the top holder Would not recommend
+590,421,Design & Color,Positive,"The base plate on these is actually rubber, so hopefully, they don't fall apart from sun exposure like the oem units"
+591,422,Design & Color,Negative,opening too small to see the entire license plate and starting to pit & loose black color details after only a few months
+592,423,Design & Color,Negative,The refurbishment wasn't done
+593,424,Design & Color,Positive,"I like that these are significantly brighter than other LED candles I own, and the remote works well"
+594,425,Design & Color,Neutral,This 10 in version was actually too big for the 10 in
+595,426,Heat/Dishwasher,Negative,"like other reviewers have mentioned, regardless of how we're washing it (hand washing w/minimal soap or running it through the dishwasher) it retains an overwhelming smell of soap that departs the taste on anything placed on the plate"
+596,427,Design & Color,Neutral,This unit is a monster in size
+597,427,Price/Value,Neutral,Note: After this review the seller contacted me and offered to address the situation including a refund
+598,428,Glaze Durability,Neutral,I just wish it had better quality
+599,428,Packaging,Negative,The little plate for the switch came off and broke after the first time I turned it on
+600,429,Glaze Durability,Positive,Not very sturdy
+601,430,Design & Color,Neutral,"Fibers that you put the oil on stuck to the inside, because it is plastic and some oils will devolve plastic"
+602,431,Heat/Dishwasher,Positive,I purchased this hot plate to use while my kitchen is being renovated and it works perfectly
+603,431,Price/Value,Positive,I purchased this hot plate to use while my kitchen is being renovated and it works perfectly
+604,432,Design & Color,Positive,Easy to install and set up with limited effort
+605,433,Design & Color,Positive,The product fits tightly against the bumper
+606,434,Glaze Durability,Positive,"Great quality and has a face plate, unlike the Otterbox which had no face protection for this phone model"
+607,435,Design & Color,Positive,The product came sooner than expected and worked perfectly
+608,436,Design & Color,Positive,I’ve not used this winch
+609,437,Price/Value,Positive,worth everything else
+610,438,Glaze Durability,Negative,This plastic on this product cracked and rendered the mill totally useless within 2 months (1 stick of butter was grated)
+611,438,Design & Color,Negative,"The point of fault was the plastic rim surrounding the grating plate, when twisting the piece back on, it cracked along one of the anchor tabs meant to hold the plate in place"
+612,439,Packaging,Negative,"Ordered one building plate, arrived with cracks"
+613,439,Glaze Durability,Negative,This seems to be a seller just selling a pile of cracked rejects
+614,440,Design & Color,Negative,There were too many parts to put together
+615,441,Packaging,Negative,"I only received one, package was open and I had to search for the loose metal plate hiding amping the other items"
+616,442,Design & Color,Positive,"I used to use a standard square gate before I got this, and my inputs have been much more consistent as a result of the switch"
+617,443,Design & Color,Negative,We ordered two of these
+618,444,Heat/Dishwasher,Positive,The plate sticks to his tray and is dishwasher safe
+619,445,Packaging,Negative,this is the reason my back plate of my switch broke
+620,445,Price/Value,Negative,Do not buy it i do not recommend this to anyone it will break your switch
+621,446,Packaging,Negative,"Disappointed that I lost 1 bowl and 1 small plate, shattered in box"
+622,446,Design & Color,Negative,"Disappointed that I lost 1 bowl and 1 small plate, shattered in box"
+623,447,Price/Value,Negative,These lights are a waste of money
+624,447,Packaging,Negative,They either fail out of the box or start flickering after a few days
+625,447,Glaze Durability,Negative,Poor quality unless you want your license plate to have strobe lights
+626,448,Design & Color,Positive,Goes with my plates and looks great with my kitchen cabinets
+627,449,Price/Value,Positive,2 for the price of 1 with this company
+628,450,Price/Value,Positive,Excellent product for the price
+629,450,Design & Color,Positive,"Does the handle bar slide left and right, because it didn’t for me (maybe I should have tried harder)"
+630,450,Glaze Durability,Positive,"All and all, this is a good quality tool for at home or even shop use, time will tell as I use it more"
+631,451,Design & Color,Negative,To start it looked good
+632,452,Design & Color,Negative,"the problem we are having is that the 2 purchased in December vs the 2 we purchased in January, are different in appearance and SIZE"
+633,452,Price/Value,Negative,"the problem we are having is that the 2 purchased in December vs the 2 we purchased in January, are different in appearance and SIZE"
+634,452,Packaging,Negative,We are trying to put 3 in a box
+635,453,Heat/Dishwasher,Negative,I wash everything by hand and I make sure to rinse it well
+636,453,Packaging,Negative,I'm really disappointed that I'll have to go out an get a replacement one smh
+637,454,Design & Color,Negative,funny plates I did not think you were going to be teeny tiny plates I did not want itty-bitty plate I thought these were normal size plates I should have paid more attention and then when it was time to send them back I had to pay $16 to send back th
+638,454,Price/Value,Negative,funny plates I did not think you were going to be teeny tiny plates I did not want itty-bitty plate I thought these were normal size plates I should have paid more attention and then when it was time to send them back I had to pay $16 to send back th
+639,455,Price/Value,Positive,Very annoying considering the cost and the fact that you need to purchase the type that snaps into place
+640,455,Design & Color,Positive,Pretty ridiculous
+641,456,Design & Color,Positive,I searched for a very long time for my kitchen hardware
+642,457,Glaze Durability,Positive,"So far so good, pretty sturdy"
+643,457,Design & Color,Positive,"So far so good, pretty sturdy"
+644,457,Packaging,Neutral,it did not come with an extra quick release plate and the fluid head was assembled slightly crooked which threw the bubble level off
+645,458,Design & Color,Positive,Laptop overall was a good deal
+646,459,Design & Color,Positive,2 reasons for 4 star first is it's too white
+647,460,Price/Value,Negative,"Cheap light weight plastic, Don't think it is reflective"
+648,460,Design & Color,Neutral,It looks ok in daylight with my black license plate
+649,461,Price/Value,Negative,The screws are cheap and strip too easy
+650,462,Design & Color,Neutral,I looked at the dimensions and knew it would be small
+651,463,Packaging,Negative,Unbelievable packaging
+652,464,Design & Color,Neutral,My rear camera image is upside down
+653,465,Heat/Dishwasher,Negative,I have used this heat press for 9 months
+654,465,Design & Color,Negative,The handle is warped
+655,465,Price/Value,Positive,I'm not happy because now it looks like I will have to buy a new heat press
+656,466,Glaze Durability,Positive,Added bib and hydro pack and I love it Very durable
+657,467,Heat/Dishwasher,Negative,My biggest concern and complaint about this hot plate is that the temperature control and on/off knobs get VERY hot to touch
+658,467,Design & Color,Negative,"That being said, water that I had in a small pot did not even reach a simmer when I attempted to boil it"
+659,468,Price/Value,Neutral,I wish I would have used it before my return window closed
+660,468,Packaging,Negative,Tack life sent me a replacement
+661,469,Heat/Dishwasher,Negative,My 1800W production oven boils one quart of water within 4 minutes or so (cold water temp vary)
+662,470,Design & Color,Positive,Nice color for license plate bulbs
+663,470,Price/Value,Positive,Kind of more expensive
+664,471,Packaging,Positive,"(double checked the package and did not find it) ,is it an opt"
+665,472,Glaze Durability,Negative,So now theres half moon scratches on both sides of the charm
+666,473,Packaging,Positive,They arrived in perfect condition and were the perfect size for the plates I wanted to display
+667,473,Design & Color,Positive,They arrived in perfect condition and were the perfect size for the plates I wanted to display
+668,474,Design & Color,Positive,This is a great sectioned plate for toddlers
+669,475,Design & Color,Negative,"Made poorly, battery died within a month of purchase"
+670,476,Design & Color,Negative,The plate with the nut does not stay in place inside
+671,477,Design & Color,Neutral,Over all they’re not bad they do what they are intended and that is light my motorcycle license plate up
+672,478,Design & Color,Neutral,Great set
+673,479,Packaging,Negative,Stop charging wiring inside broke off
+674,480,Design & Color,Negative,Hands down worst stir plate I've used for a yeast starter
+675,481,Packaging,Negative,I like the plates because of the individuals dividers
+676,481,Design & Color,Negative,"And have to be handwash, due to it losing its color"
+677,482,Design & Color,Positive,"This is a bright LED light fixture for small closet applications, the motion sensor works great and it's easy to install"
+678,483,Design & Color,Negative,"It is the old style wall plate, my household has the newer one piece plug, and does not fit properly"
+679,484,Design & Color,Negative,"Poorly designed, hard to fill"
+680,485,Packaging,Positive,"Very happy with the mail box itself, it's made beautifully"
+681,485,Price/Value,Positive,For the cost of this there should be some kind of mounting plate that comes with it
+682,486,Glaze Durability,Negative,The paper thin metal back plate that is screwed with tiny screws fell apart
+683,486,Packaging,Negative,"It came apart, fell to the floor and the fall broke pieces of the bears"
+684,487,Design & Color,Neutral,The license plate frame has lost its shine / bling in less than two months
+685,488,Glaze Durability,Positive,The whole unit is metal and seems very durable
+686,489,Design & Color,Neutral,The bends in mine were no sufficient to the angle of the door
+687,490,Packaging,Negative,was very disappointed that these were not packed as well as my other dishes from Dowan
+688,490,Design & Color,Neutral,"They are not replacing it, which is what I wanted, instead they offer a small credit/refund for one plate"
+689,490,Price/Value,Neutral,"They are not replacing it, which is what I wanted, instead they offer a small credit/refund for one plate"
+690,491,Glaze Durability,Negative,"the wall mount brackets are cheap, flimsy, and could not get the top and bottom buttons to engage with the two brackets on the phone"
+691,491,Price/Value,Negative,"the wall mount brackets are cheap, flimsy, and could not get the top and bottom buttons to engage with the two brackets on the phone"
+692,492,Design & Color,Neutral,Backing plate/ battery cover does not stay firmly attached small bumps will knock the plate off
+693,492,Glaze Durability,Negative,One of them I just left off and then put a thin strip of duct tape across the back of the batteries to keep them from falling out
+694,493,Design & Color,Positive,"Good size, big enough for a plate and glass"
+695,494,Price/Value,Positive,They work great I have diabetes and my right ankle is messed up have 1 plate and 11 screws holding it together has swelling everyday since I switched to these socks my swelling has reduced through Amazon I get 3 pair for what it would cost me to get 
+696,495,Price/Value,Positive,Once that was resolved I found it to be just as nice as far more expensive heads I've owned
+697,496,Design & Color,Positive,This smoke detector was so easy to install
+698,497,Packaging,Negative,"Despite being damaged, this item still worked as expected"
+699,498,Design & Color,Negative,Not what I was expecting
+700,499,Design & Color,Negative,Super bummed and pretty disappointed
+701,500,Packaging,Negative,"Also, the packaging is horrible"
+702,501,Heat/Dishwasher,Negative,The plate almost fell on my foot and I had to jump away quickly now the machine will not heat up without making this annoying constant beeping sound
+703,502,Packaging,Negative,"luckily I was replacing an old fixture and was able to use the existing plate which was a faded bronze color, otherwise I would have had to go out and purchase one at the local big box or hardware store defeating the purpose of trying to save time an"
+704,502,Design & Color,Negative,"luckily I was replacing an old fixture and was able to use the existing plate which was a faded bronze color, otherwise I would have had to go out and purchase one at the local big box or hardware store defeating the purpose of trying to save time an"
+705,502,Heat/Dishwasher,Negative,"luckily I was replacing an old fixture and was able to use the existing plate which was a faded bronze color, otherwise I would have had to go out and purchase one at the local big box or hardware store defeating the purpose of trying to save time an"
+706,502,Price/Value,Negative,"luckily I was replacing an old fixture and was able to use the existing plate which was a faded bronze color, otherwise I would have had to go out and purchase one at the local big box or hardware store defeating the purpose of trying to save time an"
+707,503,Glaze Durability,Positive,The piece is of good quality brass and works well so far
+708,504,Glaze Durability,Negative,I noticed the paint is chipped a little bit on the bottom plate
+709,504,Design & Color,Positive,it was very easy to put together and is sturdy (as long as you tighten the screw at the bottom well) and very pretty
+710,505,Glaze Durability,Positive,It's is not too thick for having a plate hidden it
+711,505,Design & Color,Positive,It looks nice and has a good grip
+712,506,Design & Color,Negative,I wanted to love this plate
+713,507,Design & Color,Neutral,Had an issue where I couldn't adjust angle of camera e-mailed company never got a response had to change mounting position t lower plate to make it work
+714,508,Design & Color,Neutral,The bottom plate fit very hard into the housing and wouldn't fit in the slots on the bottom of that piece
+715,509,Design & Color,Negative,It lasted 4 weeks before the metal plate in the card holder started to break open
+716,510,Glaze Durability,Negative,multiple areas of chipping of black paint over top of silver metal
+717,510,Packaging,Positive,"pretty well packed, still had lots of damage"
+718,510,Design & Color,Positive,"pretty well packed, still had lots of damage"
+719,511,Packaging,Neutral,inside the box was the email address and phone number I plan on calling tomorrow and asking for two more white screw covers
+720,512,Design & Color,Positive,"Well made, confidence inspiring case for iPhone X"
+721,513,Heat/Dishwasher,Positive,I used to warm each tortilla on a griddle pan and then place on a plate covered with foil
+722,514,Design & Color,Positive,"No big deal, still a great case"
+723,515,Glaze Durability,Positive,"everything got put together and is very sturdy, pretty comfortable also"
+724,515,Design & Color,Positive,"everything got put together and is very sturdy, pretty comfortable also"
+725,515,Price/Value,Neutral,"Worth the $20, I think"
+726,516,Heat/Dishwasher,Negative,"The heating plate doesnt heat up and, nothing happens"
+727,516,Price/Value,Negative,Very frusterating when you pay this kind of money and it doesnt even last a year
+728,517,Glaze Durability,Negative,"When we were finished eating, we peeled off the placemat and it destroyed the finish on the table"
+729,517,Price/Value,Neutral,Wish I never wasted my money on these
+730,518,Glaze Durability,Positive,the quality isn't that good for that
+731,519,Design & Color,Positive,Heavy and functions well
+732,520,Glaze Durability,Negative,the quality is definitely lacking
+733,521,Design & Color,Negative,This plate doesn't quite fit the RRS lever clamp
+734,522,Packaging,Negative,I went to return the item and the seller wanted me to pay for the shipping which was just about the amount of the plate set
+735,522,Price/Value,Negative,I went to return the item and the seller wanted me to pay for the shipping which was just about the amount of the plate set
+736,523,Design & Color,Negative,Well this is exactly that
+737,524,Glaze Durability,Negative,I've noticed that the material is getting thin in an area toward my chest plate and shoulders after about 3-4 months
+738,525,Price/Value,Negative,I buy Dixie brand because I think they are the best
+739,525,Glaze Durability,Positive,The half that were done correctly were the great quality I'm used to
+740,526,Design & Color,Positive,"If you want a brighter vibrant look, than this will work"
+741,526,Glaze Durability,Negative,the plate cover is very thin metal that came bent
+742,527,Design & Color,Positive,Pretty from a distance
+743,527,Packaging,Negative,It came in a Walmart box instead of an Amazon one which got me to thinking I should've looked there first
+744,528,Glaze Durability,Negative,Flimsy plastic setup
+745,528,Design & Color,Negative,Look for something better
+746,529,Design & Color,Negative,"Novice glass turntable buyers be aware that even if it ""fits"" from the 'specs' perspective - the little widget that the plate sits on top of could be too tall, wide, have 3 or 4 'prongs', etc"
+747,530,Design & Color,Positive,I love the look and durability of the enameled cast iron
+748,530,Heat/Dishwasher,Positive,The Dutch Baby I made went from stove to oven easily
+749,531,Glaze Durability,Positive,I'm not to happy with video quality
+750,532,Design & Color,Neutral,"Love the style, and it's function"
+751,533,Design & Color,Negative,Bolt holes didn't line up to accommodate the seat adjuster
+752,534,Design & Color,Positive,The cut of the camera is a tiny bit asymmetrical
+753,534,Packaging,Positive,It seems like adhesive was used to keep them from opening during shipping
+754,535,Glaze Durability,Positive,The border on this is quite thick
+755,535,Design & Color,Neutral,"The color isn't very bright or eye-catching, slightly washed out looking"
+756,536,Price/Value,Positive,"Amazing accessory X-mount, i do not need buy other more"
+757,537,Glaze Durability,Negative,"This thing is so flimsy when putting it together, the material pulls right out when screwing in the screws or the lock nuts"
+758,537,Price/Value,Negative,"This cabinet is not worth what I paid for, not even 25 cents"
+759,538,Glaze Durability,Positive,"Cooking surface is sturdy and easy to clean, ut the wattage or heat elements to vegetables 30 minutes to stir fry with giving element 10 minutes to warm at full temp setting"
+760,538,Heat/Dishwasher,Positive,"Cooking surface is sturdy and easy to clean, ut the wattage or heat elements to vegetables 30 minutes to stir fry with giving element 10 minutes to warm at full temp setting"
+761,538,Design & Color,Neutral,"No real opinion on what to look for when buying a grill, after this failure we have gone back to firing up outside grill when grilling is desired"
+762,539,Design & Color,Negative,Won’t work in my license plate light socket
+763,540,Design & Color,Positive,Elegant design
+764,540,Price/Value,Positive,Adaptors and hose extensions were expensive
+765,541,Heat/Dishwasher,Negative,This product does not reliably turn on and the dial does not have an indicator on how high you are trying to heat your bottle
+766,542,Price/Value,Negative,I'll just eat the cost and continue using my wedding band
+767,543,Design & Color,Negative,no big deal
+768,544,Design & Color,Positive,I love these size platters/plates
+769,545,Heat/Dishwasher,Neutral,"Dislike: Bad odor, soft pad makes my hand sweat and not comfortable for indoor and summer use, it makes my hand hot"
+770,546,Price/Value,Positive,For the price you can't beat it
+771,546,Glaze Durability,Positive,Only issue is that the padding in the straps are a little thick
+772,547,Design & Color,Positive,and the overall design is pretty good
+773,548,Glaze Durability,Positive,I bought a spool back in may and I've been very happy with the quality of the prints coming off the plate
+774,548,Design & Color,Neutral,if your an intermittent printer than maybe look for another brand
+775,549,Price/Value,Negative,Consider this product isn't available anymore leads me to believe this was an intentional dump of cheap junk on the vast Amazon market
+776,550,Glaze Durability,Negative,The problem with this plate is the thick bottom border
+777,551,Price/Value,Negative,These aren't an expensive set to buy
+778,552,Glaze Durability,Negative,the enhancements of the latest firmware based on their website is (improve image quality)
+779,553,Design & Color,Positive,These large strike plates have saved my butt a couple times
+780,554,Glaze Durability,Positive,The plate is well made of good quality material
+781,554,Design & Color,Positive,It is a great size for most high chair trays
+782,555,Price/Value,Positive,i guess the price will be increased
+783,556,Design & Color,Positive,"I have a taco party with 8 people, hard and soft shells and these were really cute and useful"
+784,556,Heat/Dishwasher,Positive,the are easy to clean and stack for storage
+785,557,Design & Color,Negative,The bits are too soft
+786,558,Design & Color,Positive,"Well, all in all, it looks pretty awesome"
+787,559,Heat/Dishwasher,Negative,I guess I will go back to a glass pot with hot plate on coffee maker
+788,559,Design & Color,Negative,I like the simple way of its design
+789,560,Design & Color,Negative,Every time I turn it on it reads seven inches plus (you have to reset it by taking the battery out) and the scale only goes 0-3 inches
+790,561,Design & Color,Positive,The overall look and light are great
+791,561,Heat/Dishwasher,Neutral,The problem is the inside bottom melted from a hot coal
+792,562,Heat/Dishwasher,Negative,The surface of our pan discoloured after only a couple of uses due to it being placed on a high temperature stove hot plate
+793,563,Packaging,Negative,"I know why they give you extra gems in a bag, Even before I opened the box two of the screw caps had gems missing on them"
+794,564,Design & Color,Negative,"The metal plate that had the word “coffee” is off to the side so when you have the handle sideways, the word isn’t facing you, it’s at a weird angle"
+795,564,Packaging,Negative,my husband already put the box in the recycling
+796,564,Price/Value,Positive,It wasn’t worth all the trouble for me to return it since I’m only using it for display above my kitchen cabinets and no one will be looking really close at it
+797,564,Glaze Durability,Negative,I was disappointed in the quality
+798,565,Design & Color,Negative,Bought this back in fall of 2018
+799,566,Design & Color,Negative,The only reason I gave it 2 stars is because the customer service person was nice
+800,567,Price/Value,Positive,"it’s a genuine subaru part, which can be (expensive)"
+801,567,Glaze Durability,Positive,"It’s sturdy, the glossy emblem looks great and comes with all the hardware"
+802,567,Design & Color,Positive,"It’s sturdy, the glossy emblem looks great and comes with all the hardware"
+803,568,Design & Color,Positive,Have had it for 2 days
+804,569,Design & Color,Positive,I bought this to mount the front plate on my 370z
+805,570,Price/Value,Positive,"My mom wants me to buy her two, because she was so impressed"
+806,571,Design & Color,Positive,Great case
+807,572,Packaging,Negative,I ordered an open box item and received a defective item
+808,572,Price/Value,Negative,So now I have no stands and was never issued a refund
+809,573,Design & Color,Negative,Did not withstand daily use
+810,574,Packaging,Negative,the plastic screw that tightens the face plate broke and now my phone limps around like a wet fish
+811,575,Design & Color,Neutral,It looks and functions well
+812,576,Design & Color,Negative,Issues with base plate being too small and wires quite bulky
+813,576,Price/Value,Neutral,Looked a little cheap
+814,577,Design & Color,Neutral,There is a piece of plastic sticking out of the plate that prevents the two pieces from fitting together like they are supposed to
+815,578,Price/Value,Negative,Am returning this ASAP and will buy something else
+816,579,Packaging,Negative,Just removing the mounting plate from the housing was very difficult and one of the tabs broke off
+817,579,Price/Value,Neutral,I wouldn’t buy another one
+818,580,Design & Color,Neutral,The skull looks very cool untill it starts to melt
+819,580,Price/Value,Negative,Not worth the effort for what the overall result is
+820,581,Design & Color,Negative,"I have a saying: ""engineers do not use what they design"
+821,581,Glaze Durability,Negative,I had one wire come lose before I even finish assembly of the plug
+822,582,Design & Color,Neutral,I used this product once to make a lasagna in my pressure cooker and the non-stick coating on the rim of the inner plate started peeling
+823,583,Price/Value,Negative,"I bought this container because the cheap one I bought at Walmart leaked and got olive oil all over my counter top, and cabinet"
+824,584,Glaze Durability,Negative,"If they would have thought to install a thin metal plate inside of that curved material, and perhaps have said curved material pop out into a kickstand, this case would be awesome"
+825,585,Packaging,Positive,You can simply attach the silver plate to the junction box
+826,585,Price/Value,Neutral,Wish they didn't supplied them and knocked $15-$20 off the price
+827,586,Price/Value,Positive,I purchased this product and find it to be as good as the higher price product that the gym has
+828,587,Glaze Durability,Positive,Overall quality seems good
+829,588,Price/Value,Negative,"Also extremely heavy, and controls are stiff and cheap feeling"
+830,588,Design & Color,Neutral,I bought it because I didn't like the irons that look like spaceships
+831,589,Packaging,Negative,The cold in my area SHATTERED THE BACK PLATE
+832,589,Price/Value,Negative,And too boot the price drops to $175
+833,590,Design & Color,Positive,"It was a cute case, lightweight, convenient to use ring both to hold and as an easel"
+834,590,Packaging,Negative,the plastic ring broke after about a month
+835,591,Price/Value,Negative,I purchased in June and hired an HVAC professional to install
+836,592,Design & Color,Neutral,"Even with the reviews about the iwatch magnet issue, I still ordered"
+837,593,Glaze Durability,Positive,Picture quality is good for an inexpensive camera
+838,594,Design & Color,Positive,This device gets the job done well
+839,595,Packaging,Positive,"I love the fan, they shipped it to me without the glass plate, and the light feature does not work"
+840,596,Design & Color,Positive,I bought this because I had an older coleman set that has held up pretty well
+841,597,Design & Color,Negative,A coincidence
+842,598,Price/Value,Negative,The screws are made of some kind of cheap non magnetic alloy and break easily
+843,598,Design & Color,Negative,The metal plate is too small for the magnets and since the screws are non magnetic they actually get in the way of the metal place and the magnetic attraction is too weak to hold the door
+844,598,Glaze Durability,Negative,I think it's ridiculous when we buy something that we can't get a quality product - regardless of how much it costs
+845,599,Design & Color,Neutral,I first ordered Ringo Mini back in mid-May and it was great when I started using it
+846,600,Packaging,Neutral,The case wasn't packed fully
+847,601,Packaging,Negative,Second the part of the case where you plug the charger into broke right off
+848,601,Price/Value,Negative,99 it's still money I spent
+849,602,Design & Color,Positive,Looks great and the install is relatively simple
+850,603,Design & Color,Neutral,Be sure to check the orientation of the adhesive surface and the build surface as the magnetic pattern is linear
+851,603,Price/Value,Neutral,"I eventually threw this away and got the Glass plate, don’t waste your money on this unless you only print with material that doesn’t warp"
+852,604,Glaze Durability,Neutral,I took the time to chip away the old glass and adhesive from the mirror bracket
+853,604,Design & Color,Neutral,that I wasted my time because this mirror is too large to fit back into the bracket that clips into the mirror housing
+854,604,Packaging,Neutral,It just should not be advertised as replacement glass because that implies that it should fit directly into the bracket to replace the original glass
+855,605,Price/Value,Negative,I purchased this item to replace a cosmetically similar toilet paper roller that was showing signs of age
+856,605,Glaze Durability,Negative,"When I went to install it, I was shocked at the poor quality of the new holder (pictured on the left) compared to the older one (pictured on the right)"
+857,605,Design & Color,Negative,"Overall, pretty disappointing"
+858,606,Design & Color,Positive,The bumper looks great and solid
+859,606,Glaze Durability,Positive,The build quality is pretty good
+860,606,Price/Value,Positive,The price is good and I recommend it
+861,607,Packaging,Negative,Item arrived timely and was as described
+862,607,Price/Value,Negative,"Seller took 50% of price (including tax) as a restock fee and claimed the item damaged due to the screw marks left on plate and a scratched ""L"" to which I disagreed"
+863,607,Design & Color,Positive,"Update: the seller ""Driver Mods"" kindly sent me a screen print of a pretty basic and non-helpful return policy"
+864,608,Price/Value,Positive,Works well for the price
+865,609,Glaze Durability,Neutral,) Seems like a quality product otherwise
+866,610,Design & Color,Negative,The big thing that irked me a bit was the power cord
+867,610,Price/Value,Neutral,I'll have to buy a bit longer one later
+868,611,Price/Value,Negative,I called customer support and was told that I should not expect any drill press in this price range to be square
+869,612,Packaging,Neutral,"This kitchen set arrived as described (navy blue) with four cooking utensils, one plate, and two wooden pots"
+870,612,Design & Color,Positive,I love how simple the design is
+871,612,Glaze Durability,Positive,It’s not as sturdy as we expected
+872,613,Packaging,Negative,"So, on the box it says to microwave for 3 minutes and let it sit for 3"
+873,613,Heat/Dishwasher,Negative,"So, on the box it says to microwave for 3 minutes and let it sit for 3"
+874,613,Design & Color,Negative,It didn't steam at all - my son was very disappointed that it didn't look like an angry mama in the microwave
+875,613,Price/Value,Neutral,Will probably give to goodwill since I took too long to use it and now I can't return it
+876,614,Packaging,Neutral,I purchased this system and when the package came couldn't believe all the stuff you get for the money
+877,614,Price/Value,Neutral,I purchased this system and when the package came couldn't believe all the stuff you get for the money
+878,614,Glaze Durability,Neutral,If I was to do it over again might pay a bit more to try to find better quality
+879,615,Packaging,Negative,"First off, when I received it, the packaging was very plain in a brown box"
+880,615,Price/Value,Negative,No problem here as I know it's about the value and packaging is going to be thrown away anyway
+881,615,Design & Color,Neutral,When I place my phone on the charger I look at my screen to see if it's actually charging
+882,616,Design & Color,Neutral,The caterer for our wedding recommended we order these forks to go with the balsa wood plate's we're using
+883,617,Design & Color,Positive,I use it as a safety strap when I carry my DSLR with a large lens
+884,618,Heat/Dishwasher,Positive,"It doesn't pop off the lid when there's too much steam, doesn't melt, and is easy to clean in the dishwasher"
+885,619,Design & Color,Neutral,Pros: Decent radio
+886,620,Glaze Durability,Negative,"I believe that if they ran the same diameter bolt completely up through the formed mounting pins and placed a thin washer with a locking nut, they will increase the strength of the mount amply enough for an old vet to play on with out breaking it"
+887,620,Design & Color,Neutral,all they have to do is drill through the flat plate section right under the yoke and they will see that a small cap-nut will fit there tucked nicely under the chrome ring
+888,621,Design & Color,Positive,"First of all, the magnetic installation is a brilliant design"
+889,621,Price/Value,Positive,"For such a ""cheap"" product, I had expected them to be at least slightly closer together or farther apart than the switch plate screws"
+890,622,Packaging,Negative,"Now the bad, the desk arrived with significant damage, as illustrated by the attached pictures"
+891,622,Glaze Durability,Positive,""" If so, that's some pretty poor quality control"
+892,622,Design & Color,Positive,""" If so, that's some pretty poor quality control"
+893,623,Glaze Durability,Negative,My wife has a slim tpu case and it's flimsy and I hate it
+894,623,Design & Color,Positive,In fact the glossy parts are small enough that you can't tell if there's any smudging from fingers
+895,624,Design & Color,Negative,As others have mentioned the button placement on the handle is less than ideal
+896,624,Price/Value,Negative,It's not a super cheap blow dryer so i continue to use it
+897,625,Packaging,Positive,I used this kit to install replacement feet on my loveseat after the originals were lost in a long distance move
+898,625,Glaze Durability,Positive,The plates are fine - sturdy and made well
+899,626,Packaging,Negative,"I opened my package and already fresh out the bag, the first pair are falling apart at the microphone piece of the buds so I try you put it back together and is temporary, I started listening to music only to have the plastic of the ear buds which is"
+900,626,Price/Value,Negative,Idk if I can get a refund
+901,626,Glaze Durability,Negative,I'll find out after I finish this
+902,627,Heat/Dishwasher,Positive,parked in hot sun beware heat buildup
+903,627,Design & Color,Positive,(Fixed it with a small steel plate on the bike that shields the bag) Clever method to keep them firmly on the bike with adjustable tabs on the back of the bag that grab the rack
+904,628,Glaze Durability,Negative,"The plastic construction is very flimsy, and the camera was mounted slightly askew on it, resulting in a slightly tilted image"
+905,629,Price/Value,Positive,The sound is very good for its price
+906,629,Glaze Durability,Positive,"Later, I taped another very thick piece of black paper"
+907,629,Design & Color,Positive,There should be a small white dot on the volume control button to indicate how big the current volume is
+908,630,Design & Color,Positive,How did they not vet this out before they finalized the design
+909,630,Price/Value,Positive,"If they come out with an upgraded version with modifications applied from my two con items above, I'd probably buy it again"
+910,631,Design & Color,Neutral,They look better than the cheaper knob-based thermostats
+911,631,Heat/Dishwasher,Negative,The units generate enough heat to cause the thermostat to have false readings and the room temp fluctuates in a range of about 10 degrees over a 30 minute period
+912,632,Price/Value,Negative,I would caution anyone from purchasing this item which does not qualify for a return even if defective
+913,632,Packaging,Negative,Buyer beware that the Lifetime Warranty as offered on the box is not a warranty as it appears
+914,633,Design & Color,Positive,Install is pretty straightforward as I have installed 2 of these without a major problem (see negatives below for minor problem)
+915,634,Design & Color,Negative,"I'm 6'3"" and weigh about 215, so it may feel better for others that aren't as big"
+916,634,Glaze Durability,Negative,"Having gone through several chairs in my time, I know the padding on these wears thin after sitting on them for 6-8 hours a day, 5 days a week"
+917,634,Price/Value,Positive,Amazon was very quick to help me with the return and provided great customer service regarding the matter
+918,635,Price/Value,Negative,ALL THE 5-STAR REVIEWS ARE FAKE REVIEWS PURCHASED BY THE MANUFACTURER
+919,636,Packaging,Negative,Update: product broke after only a couple months of use after a particularly sunny day
+920,637,Glaze Durability,Neutral,"They look decent, very low profile and good quality material"
+921,637,Design & Color,Neutral,"They look decent, very low profile and good quality material"
+922,637,Price/Value,Neutral,All in all a good buy
+923,638,Glaze Durability,Negative,"The door had a little play in it when closed, a thin foam tape fixed that"
+924,638,Packaging,Negative,"The door had a little play in it when closed, a thin foam tape fixed that"
+925,638,Design & Color,Positive,I intend to mount this inside a large gun safe so the fact that it is not fireproof is less of an issue to me otherwise that would be the only downside
+926,639,Price/Value,Neutral,There's no denying you get a lot for your money with this set
+927,639,Glaze Durability,Negative,"the plates themselves are not etched very deeply, so some designs don't pick up well or end up being somewhat sheer due to the very thin layer of polish"
+928,639,Packaging,Positive,"The edges of the plates and etching are also pretty sharp, I cut myself once removing the blue film and again trying to get a plate out of the carrying case sleeve, and the etching tears at cotton pads when I clean them"
+929,639,Design & Color,Positive,"The edges of the plates and etching are also pretty sharp, I cut myself once removing the blue film and again trying to get a plate out of the carrying case sleeve, and the etching tears at cotton pads when I clean them"
+930,639,Heat/Dishwasher,Positive,"The edges of the plates and etching are also pretty sharp, I cut myself once removing the blue film and again trying to get a plate out of the carrying case sleeve, and the etching tears at cotton pads when I clean them"
+931,640,Glaze Durability,Negative,Front camera has superb quality as when viewed through the mirror display
+932,640,Design & Color,Positive,the viewing angle is definitely more than wide enough which is a big plus for backup cam
+933,641,Design & Color,Positive,Bend the rod pretty close to where you want it before bolting it down
+934,641,Packaging,Negative,The comments you read on here that the ends of the item broke are because they bolted the thing down and then tried to force the rod into position
+935,641,Glaze Durability,Negative,It's plastic and probably a little flimsy
+936,641,Price/Value,Positive,"If you can't secure it close to the top as well as on the floor I wouldn't buy it, I think It'd be way too wobbly, at least for my purposes"
+937,642,Glaze Durability,Negative,"First of all, the build quality"
+938,642,Design & Color,Negative,Not a very good design
+939,642,Price/Value,Negative,I would have let this chair slide for its price had it not been for it's build quality
+940,643,Design & Color,Positive,Simple design and easy to use
+941,643,Price/Value,Positive,"Overall, I really like this switch and it makes a great addition to my other Oittm devices at a reasonable price"
+942,644,Glaze Durability,Positive,Sturdy dinnerware
+943,645,Glaze Durability,Positive,The quality is higher than I expected from a modestly priced dinnerware set
+944,645,Price/Value,Positive,The quality is higher than I expected from a modestly priced dinnerware set
+945,646,Glaze Durability,Negative,The banner is a waste - It's extremely short AND it comes in in pieces that you have to string together with a really flimsy piece of yarn - like string they toss in as an afterthought
+946,646,Design & Color,Negative,"Also, the paper banner triangles are super flimsy and the pre-cut holes aren't large enough or punched through"
+947,647,Design & Color,Negative,"Really shallow dish, can't hold very much in there"
+948,648,Design & Color,Positive,Used to cook potatoes dish
+949,649,Design & Color,Positive,works well with the dish drainer
+950,650,Design & Color,Positive,We use it for our home dish washing
+951,651,Design & Color,Negative,Might as well use a dish washing glove
+952,652,Packaging,Negative,One of the soap dish was broken
+953,653,Design & Color,Negative,Not dish washer safe
+954,654,Design & Color,Positive,So far so good
+955,655,Design & Color,Positive,Very easy to use and refill
+956,656,Packaging,Positive,Arrived as expected
+957,657,Design & Color,Negative,Is not compatible with dish & Samsung 4K TVs
+958,658,Design & Color,Positive,Beautiful 10 inch dish
+959,659,Design & Color,Positive,nice if you a small dish rack for the bar
+960,660,Design & Color,Neutral,i just dont like the taste of this taste like dish soap
+961,661,Design & Color,Negative,Tastes like play- do flavored dish water
+962,662,Design & Color,Neutral,Moisturizes
+963,663,Design & Color,Negative,These work best when your dish and the lid is dry
+964,664,Packaging,Negative,The plastic dish arrived in the box broken
+965,664,Glaze Durability,Negative,Not impressed with the quality if the item is broken before it is removed from the box
+966,665,Price/Value,Negative,"And when you make a dish rack with very cheap metal, you get rust"
+967,665,Heat/Dishwasher,Positive,"And when your dish rack rusts, then you're going to get rust on your clean dishes"
+968,665,Design & Color,Positive,It's a nice design
+969,666,Design & Color,Positive,Very pretty they look very nice and a dish in the bathroom They do not have scent
+970,667,Design & Color,Negative,Might work for dog dish
+971,668,Design & Color,Negative,Cosmetic damage to a ball
+972,669,Heat/Dishwasher,Neutral,"for me too spicy, and the cheese turns the dish from too hot to lukewarm"
+973,670,Design & Color,Positive,"Delicious on meats, poultry, seafood, gumbo and just about any dish"
+974,671,Design & Color,Positive,So far have used for a shrimp dish and it added great flavor to the seafood
+975,672,Design & Color,Positive,It's a dog dish
+976,673,Design & Color,Positive,I am using this to repel slugs from my cats outside food dish
+977,674,Design & Color,Negative,Ordered a Digital TV signal meter to help aim a directional antenna
+978,675,Design & Color,Neutral,Nice dish
+979,676,Design & Color,Positive,It is pretty
+980,677,Design & Color,Neutral,Better for looks
+981,678,Design & Color,Negative,the food is way too deep in the dish and my Queensland Heeler cannot even get close to it
+982,679,Design & Color,Negative,A stick of butter BARELY fits in this butter dish
+983,680,Design & Color,Positive,The dish is working as hoped for
+984,681,Design & Color,Positive,"cute, too large for butter almost looked like Tupperware size dish"
+985,682,Design & Color,Negative,"In my opinion, too small for pasta"
+986,683,Packaging,Negative,takes a long time to be shipped
+987,684,Design & Color,Negative,The large dish storage did not come with a way to un zip it
+988,685,Glaze Durability,Neutral,This item is a quality countertop convection oven and seems like a good value for the money
+989,685,Heat/Dishwasher,Neutral,This item is a quality countertop convection oven and seems like a good value for the money
+990,685,Price/Value,Neutral,This item is a quality countertop convection oven and seems like a good value for the money
+991,686,Price/Value,Positive,My main complaint is that the food dish has a smaller base than the water dish and doesn't sit securely in the trays that you can also buy
+992,687,Design & Color,Positive,Perfect product and tastes very good in my African spinach and chicken dish
+993,688,Design & Color,Neutral,It needs more umph to get the water up to the top of the cat's water dish
+994,689,Glaze Durability,Negative,The scroll came wrinkled and cracked
+995,690,Design & Color,Positive,Matches perfectly with other accessories in the brand
+996,691,Heat/Dishwasher,Positive,The food and water dish are easy to clean
+997,692,Price/Value,Positive,Who would of that a purchase of less than $15 would of save us money on dish liquid soap
+998,693,Design & Color,Negative,I am not a great fan of this product
+999,694,Design & Color,Negative,Didn't work well
+1000,695,Design & Color,Negative,I had to return this item because the dish is way too small to fit a meal on
+1001,695,Price/Value,Negative,I had to return this item because the dish is way too small to fit a meal on
+1002,696,Price/Value,Neutral,I had purchased a different one
+1003,696,Design & Color,Neutral,it was too large
+1004,696,Glaze Durability,Negative,"Ordered this one, and the metal is so thin it bends every time you ou a dish on it"
+1005,697,Design & Color,Negative,"That satellite finder is not useful, just by connecting it to the disk and the receiver already emits a sound without even addressing the dish"
+1006,698,Design & Color,Negative,You have to subscribe to a paid TV networking i
+1007,699,Design & Color,Negative,Too small for larger cats
+1008,699,Price/Value,Negative,buy the large size dish if your cat is over 10lbs
+1009,700,Design & Color,Neutral,I kind of like these
+1010,701,Design & Color,Negative,TThis is a large satellite dish compared to the small domes
+1011,702,Packaging,Negative,1 dish and cup were completely broken
+1012,702,Glaze Durability,Negative,"Since I had ordered 2 boxes, I was able to unpack and exam the quality of this dish set"
+1013,702,Design & Color,Positive,Overall the pattern and color are nice
+1014,703,Glaze Durability,Positive,Good quality works perfectly for my 5 week old litter of 6 everyone has room on just 1 dish for now
+1015,704,Packaging,Negative,What can I say - it's a glass pie dish which showed up unbroken -- even tho it was only in a shipping box with paper padding
+1016,705,Design & Color,Positive,they could have made a small dish to reset the sand in the same radius that the pendent swings on
+1017,706,Glaze Durability,Positive,"Unique design, great quality, and I love that the dish comes out if the stainless steel frame for washing"
+1018,706,Design & Color,Positive,"Unique design, great quality, and I love that the dish comes out if the stainless steel frame for washing"
+1019,707,Price/Value,Negative,i had to buy another one for my son in law since it was his
+1020,708,Design & Color,Neutral,These towels are not as absorbent as I had hoped
+1021,709,Packaging,Negative,Broke after one use
+1022,710,Design & Color,Positive,Good size
+1023,710,Glaze Durability,Negative,item arrived chipped/broken
+1024,710,Packaging,Negative,item arrived chipped/broken
+1025,711,Packaging,Positive,They arrived quickly and look beautiful
+1026,711,Design & Color,Positive,They arrived quickly and look beautiful
+1027,711,Glaze Durability,Negative,I was disappointed that they are not as heavyweight/thick as the kind we had when I was a child in the 1960's
+1028,712,Design & Color,Positive,"They also have beautiful coloring and look great, really upped the styled look of my bland kitchen"
+1029,712,Heat/Dishwasher,Positive,"Awesome value, 4 dish towels for the price, enough to have some in the wash and others out"
+1030,712,Price/Value,Positive,"Awesome value, 4 dish towels for the price, enough to have some in the wash and others out"
+1031,713,Packaging,Negative,I suspect the lid might get broken quite easily if someone's fingers are very dry
+1032,713,Design & Color,Positive,That part is a shame because it really is a beautiful little dish appropriate for candy or nuts
+1033,714,Design & Color,Negative,the meats in this product seemed overly dehydrated
+1034,715,Design & Color,Positive,Dish soap was leaking just a little bit
+1035,716,Design & Color,Positive,Fun mystery with side dish of supernatural and romance
+1036,717,Glaze Durability,Positive,It’s Rubbermaid so good quality
+1037,717,Design & Color,Neutral,**be aware the value is not as good as it looks unless you want 75% of the small and very small side dish and sauce containers***
+1038,717,Price/Value,Neutral,**be aware the value is not as good as it looks unless you want 75% of the small and very small side dish and sauce containers***
+1039,718,Packaging,Negative,I requested a RMA and return shipping label from supplier
+1040,718,Price/Value,Negative,I requested a RMA and return shipping label from supplier
+1041,719,Design & Color,Negative,This dish is a piece of junk
+1042,720,Packaging,Negative,Product arrived missing command strip making the soap dish useless
+1043,721,Design & Color,Negative,"Just received this, I won't be buying this again"
+1044,722,Glaze Durability,Positive,Really good quality and the little spoon holder that comes with it is a nice little plus
+1045,723,Design & Color,Positive,I love Dawn in any form or scent
+1046,724,Price/Value,Positive,I purchased it for my baby sulcata tortoises
+1047,724,Design & Color,Positive,The bottle isn't big
+1048,725,Price/Value,Negative,I purchased 2 packages (1 dozen each) of these kitchen dish towels after reading all of the details and reviews
+1049,725,Packaging,Negative,"The second package is still unopened, unwashed, unused"
+1050,726,Design & Color,Negative,the labels are large and heavily glued the inside-bottom of the dish
+1051,727,Price/Value,Negative,"the material is cheap and feels like a dish cloth, see through and paper-like"
+1052,727,Design & Color,Negative,disappointed as the style is cute
+1053,728,Design & Color,Positive,This feeder is the perfect size for cats
+1054,729,Design & Color,Neutral,"When painting there is always some paint that dries on the brush up near the handle and metal flange, I expected it to also remove and take it out in the bristles there"
+1055,730,Design & Color,Negative,It does some devices partially
+1056,731,Design & Color,Positive,Nice idea and clever design
+1057,732,Design & Color,Positive,Exactly as the name says - perfect space saving bottle drying rack
+1058,733,Heat/Dishwasher,Negative,I feel like the dishes would’ve been more clean if I used nothing
+1059,734,Design & Color,Positive,Low cal high protein plant-based option
+1060,735,Design & Color,Neutral,These are not great for dish cleaning- you have to reapply soap after almost each item and they make it difficult to manage the dishes while you are wearing them
+1061,736,Packaging,Positive,"My bunny loves this hay, she will even go into the box and pull it out"
+1062,737,Heat/Dishwasher,Positive,I find if I place a paper under her food dish she will get down on the floor of her cage and clean up the scraps
+1063,737,Design & Color,Positive,These have been a big win here
+1064,738,Heat/Dishwasher,Positive,Having the paper towels so handy makes for quick clean up
+1065,739,Design & Color,Positive,This will be perfect for cleaning large batches of vegetables
+1066,740,Design & Color,Neutral,I'm not crazy about the grey color
+1067,740,Heat/Dishwasher,Negative,"Because it's very thin, I would hesitate to use it under a baking dish that comes straight from the oven"
+1068,740,Glaze Durability,Negative,"Because it's very thin, I would hesitate to use it under a baking dish that comes straight from the oven"
+1069,741,Glaze Durability,Positive,"They are oversized, durable, highly absorbent, and brightly colored while remaining neutral for virtually kitchen decor"
+1070,741,Price/Value,Positive,Absolutely worth the price
+1071,742,Design & Color,Positive,It works great and looks elegant on the wall
+1072,743,Glaze Durability,Positive,Sturdy heavy silicone lids
+1073,744,Glaze Durability,Positive,Some of the utensils are sturdy
+1074,744,Design & Color,Positive,They fell off the wooden handle pretty quickly and had to be glued
+1075,744,Heat/Dishwasher,Neutral,You can't wash these in the dish washer and you can't leave them soaking in a pan
+1076,745,Design & Color,Positive,It's very pretty
+1077,746,Design & Color,Positive,I used the sprayer to put down castor oil and dish soap for voles
+1078,747,Design & Color,Negative,I really liked the design
+1079,748,Design & Color,Positive,It looks great and I love it
+1080,749,Packaging,Negative,I am a wedding planner and bought this along with a bubble machine for a bubble send off
+1081,750,Heat/Dishwasher,Positive,I have a mess to clean up
+1082,751,Design & Color,Positive,"it is really cute, I love the color"
+1083,752,Glaze Durability,Positive,"He says a little definitely goes a long way (and he has very thick whisker growth), it lathers up very well and leaves his face feeling very smooth and soft afterwards"
+1084,752,Price/Value,Positive,"When he runs out, I may buy the gift set they offer just so he has a new brush and dish"
+1085,753,Price/Value,Neutral,Okay for the money
+1086,753,Glaze Durability,Positive,Pretty durable and certainly fits a lot of utensils
+1087,753,Design & Color,Positive,Pretty durable and certainly fits a lot of utensils
+1088,754,Price/Value,Positive,Made 4 times the amount for the same price
+1089,755,Design & Color,Positive,"they taste good, just don't look great in a candy dish"
+1090,756,Design & Color,Positive,These dishes were very pretty
+1091,756,Glaze Durability,Negative,the quality of the glazing was very poor
+1092,757,Heat/Dishwasher,Neutral,"sometimes when I wash bottles that has breast milk instead of formula, I feel like there is still a little bit of residue"
+1093,758,Design & Color,Positive,This dispenser looks great and is very easy to install
+1094,759,Price/Value,Negative,"Unless you are very close to your transmission source, I would buy something else"
+1095,760,Design & Color,Positive,"Good product heats up fast , just deceiving because not as deep as it looks , great for stir fry , one or two pieces of meat , hotdogs , not a casserole dish"
+1096,761,Design & Color,Positive,These gloves run relatively small
+1097,761,Price/Value,Negative,If I could return them I would
+1098,762,Design & Color,Negative,Received this cookbook and jumped right into reading it
+1099,763,Packaging,Positive,it was just placed in a box as you would find it in a store with no protective packing around it
+1100,763,Price/Value,Negative,Now I have to return a box of broken glass
+1101,764,Design & Color,Negative,I like these dishes except it did not take long before at least one of the sides not to stay clamped shut on the lid
+1102,765,Design & Color,Neutral,too big for my hands (I have small hands)
+1103,766,Design & Color,Neutral,It has enough room for a single dish/meal and small snack
+1104,767,Glaze Durability,Positive,I thought these were so very pretty and durable
+1105,767,Design & Color,Positive,I thought these were so very pretty and durable
+1106,768,Packaging,Positive,So far this is the only sugar replacement that I’ve found that does not give me severe headaches and/or nausea
+1107,769,Glaze Durability,Positive,It's sturdy and the perfect size
+1108,769,Design & Color,Positive,It's sturdy and the perfect size
+1109,770,Packaging,Negative,The package did not appear damaged
+1110,770,Glaze Durability,Positive,"it was too much so I bought the same rack at bed bath and beyond, which is much sturdy better put together"
+1111,771,Design & Color,Neutral,In general they look attractive
+1112,772,Design & Color,Positive,) I have a fairly big sink so that may not be an issue for other people
+1113,773,Design & Color,Positive,The collapsible water dish is cute
+1114,774,Design & Color,Negative,the self draining soap dish is a different design from the 2-pack dishes
+1115,775,Design & Color,Neutral,I ordered this for my daughter’s dog
+1116,776,Glaze Durability,Negative,"after only 3 times using it, the large dinner plate cracked after I put a piece of chicken on it and cut it"
+1117,776,Design & Color,Negative,"after only 3 times using it, the large dinner plate cracked after I put a piece of chicken on it and cut it"
+1118,776,Heat/Dishwasher,Negative,It was in the dishwasher before so I don’t think heat was an issue
+1119,777,Glaze Durability,Positive,"To me, these are quite quality with lots of variety"
+1120,777,Design & Color,Neutral,its so small they all look the same
+1121,778,Design & Color,Positive,I keep 1 color to do just pots and pans
+1122,779,Packaging,Negative,So when we went to return it the seller didn't provide a paid return shipping label
+1123,779,Price/Value,Negative,So when we went to return it the seller didn't provide a paid return shipping label
+1124,780,Design & Color,Negative,Little hole the size of a toothpick in each dish
+1125,780,Price/Value,Negative,Don't buy
+1126,781,Packaging,Positive,the seller has contacted me and offered a replacement
+1127,782,Heat/Dishwasher,Positive,It is sooooo easy to use & clean
+1128,783,Heat/Dishwasher,Positive,Use a splatter guard the first time you try it so you can test out what works for your microwave
+1129,783,Glaze Durability,Negative,First time I used it I just cracked an egg and did 40 seconds
+1130,784,Heat/Dishwasher,Negative,"It also smells/tastes strongly of dish soap, which does not fade after you put it on"
+1131,784,Design & Color,Negative,The color also clings to any dry spots on your lips and emphasizes lines
+1132,785,Glaze Durability,Negative,developed a crack within a month and its continued to get worse
+1133,786,Packaging,Neutral,it does not explain how to hook up to you wish OR cable box what ever service you have
+1134,787,Price/Value,Negative,I purchased this several months ago and used part of it about 3/4 bottle
+1135,787,Heat/Dishwasher,Positive,I know the cup was clean just removed from dish washer
+1136,788,Glaze Durability,Positive,The gloves are durable
+1137,789,Design & Color,Negative,We hosted a large group and served Asian Chicken breasts cold
+1138,789,Glaze Durability,Positive,they aren't very sturdy
+1139,789,Heat/Dishwasher,Neutral,Maybe a hot dish would work OK since the food is softer
+1140,790,Heat/Dishwasher,Positive,It did clean the screens without removing
+1141,791,Price/Value,Positive,I would buy this antenna again
+1142,792,Design & Color,Positive,This dish is so cute and exactly what I was looking for
+1143,792,Price/Value,Positive,The only reason I’m rating less is because of price
+1144,793,Heat/Dishwasher,Positive,"I give her this after dinner (and take away her water dish, so she can't wash it all down) and it's made a huge difference in her breath"
+1145,794,Design & Color,Positive,I'm giving this caddie style points only--it looks great
+1146,795,Heat/Dishwasher,Positive,We purchased it because of its high rating and it was dishwasher safe
+1147,795,Price/Value,Positive,We purchased it because of its high rating and it was dishwasher safe
+1148,795,Design & Color,Negative,the matte black color we paid extra for was a wrap that began to come off after a few weeks of regular use
+1149,796,Price/Value,Negative,I have found this water bowl very difficult to use since I purchased it
+1150,796,Heat/Dishwasher,Positive,Very difficult to clean and visibly see if the much has been cleaned
+1151,797,Heat/Dishwasher,Positive,"We make them last even longer by drizzling one side with dish soap (any anti bacterial brand) and soak it in hot water, every night for about 30mins to an hour"
+1152,797,Packaging,Positive,"After 14 days of continual usage and nightly soaks, the filter looks just as clean as it did the day out of the package"
+1153,797,Design & Color,Positive,"After 14 days of continual usage and nightly soaks, the filter looks just as clean as it did the day out of the package"
+1154,798,Design & Color,Positive,My biggest complaints about this are the size and how hard it can be to clean (which also has to do with the size)
+1155,798,Heat/Dishwasher,Positive,My biggest complaints about this are the size and how hard it can be to clean (which also has to do with the size)
+1156,799,Glaze Durability,Neutral,I mean the material is definitely a cheaper quality than other practice mutes I’ve seen
+1157,799,Price/Value,Negative,Also smells kind of cheap/rubbery so I washed it with dish soap and it smells less terrible
+1158,799,Packaging,Neutral,"I didn’t want to pay shipping on an actual company’s website, so I guess it’s on me"
+1159,800,Heat/Dishwasher,Negative,I was hesitant to buy these b/c someone said they smell and I think I read NOT to wash them in the washing machine
+1160,800,Price/Value,Negative,I was hesitant to buy these b/c someone said they smell and I think I read NOT to wash them in the washing machine
+1161,801,Heat/Dishwasher,Positive,When done I could not clean any of the blacked soot off of the sheet
+1162,802,Design & Color,Neutral,I had a feeder previous that held 20 lb
+1163,803,Glaze Durability,Positive,The steamer/colander is very sturdy
+1164,803,Heat/Dishwasher,Negative,No more burning my fingers taking things out of the microwave
+1165,803,Design & Color,Neutral,the magnets will be a big help for an instapot newbie
+1166,804,Design & Color,Negative,"I also found that if I got a small plastic dish with water and dipped my finger tips into the water repeatedly, my fingers worked much better than this brush at getting hair out"
+1167,805,Design & Color,Neutral,I really hated using dish towels to dry things on the counter
+1168,806,Price/Value,Positive,This mannequin & kit is a great value
+1169,806,Heat/Dishwasher,Positive,So far it has cleaned up nicely with dish soap and warm water
+1170,807,Heat/Dishwasher,Positive,I use silicone cups to make the dish deeper and easier to clean
+1171,807,Price/Value,Negative,Will definitely buy again and the only draw back I see is that the smell is a little light
+1172,808,Price/Value,Negative,"If I wasn’t outside my return window at this point, I’d 100% send it back"
+1173,809,Packaging,Neutral,Packaging was good except it came in multiple pieces with no directions
+1174,809,Glaze Durability,Negative,it is very flimsy and cheaply made
+1175,809,Design & Color,Neutral,Good for much smaller food if you have a very small animal
+1176,810,Design & Color,Positive,These were SO cute and I had planned on putting them in gift bags for my classmates in nursing school for Christmas
+1177,810,Heat/Dishwasher,Negative,I soaked them in hot water and Dawn dish soap and then thoroughly cleaned each and every one of them
+1178,811,Packaging,Negative,"First off, if you want to get the total calories advertised on the packaging you need to add two of these HUGE scoops of powder into your bottle"
+1179,811,Glaze Durability,Negative,I have the largest bottle BlenderBottle makes and the mixture is still disgustingly thick leaving you bloated and nauseous post-drinking
+1180,811,Design & Color,Neutral,Maybe look for a product that does not require a metric ton of powder to get the job done or be prepared to bring two bottles with one scoop in each
+1181,811,Heat/Dishwasher,Negative,"Secondly, the vanilla flavor bubbles up like dish soap when mixed and tastes like luke warm milk"
+1182,812,Design & Color,Negative,"The color is dull too, not bright like it looks in the photo"
+1183,812,Price/Value,Negative,Similar price
+1184,812,Glaze Durability,Negative,much better quality
+1185,813,Price/Value,Positive,Wanted to buy one of the new fancy dish drainers
+1186,813,Design & Color,Positive,I had never thought of my sink as small
+1187,814,Design & Color,Neutral,I loved this product until it stopped working
+1188,815,Design & Color,Negative,I tested the little size over my cover cup and not a drop got through when I turned it over
+1189,816,Heat/Dishwasher,Positive,Rinsed in hot water and it's perfectly white
+1190,817,Packaging,Neutral,Over all the Parkland Pet Foldable Playpen is good and the size is large enough to let our cat have enough room to have her litter box and bed and toys in when we went to visit our son when we helped him move
+1191,817,Design & Color,Neutral,Over all the Parkland Pet Foldable Playpen is good and the size is large enough to let our cat have enough room to have her litter box and bed and toys in when we went to visit our son when we helped him move
+1192,818,Design & Color,Negative,I wanted something fancy to add some metallic (I bought the gold) to my coffee bar without cheapening the look
+1193,818,Heat/Dishwasher,Positive,"I do not dish wash them, I always hand wash and then immediately dry them to prolong their life"
+1194,819,Design & Color,Neutral,Meh
+1195,820,Heat/Dishwasher,Positive,I like that it’s a stainless steel bowl and gallon sized so it’s easy to clean and we are not having to constantly refill the bowl
+1196,821,Price/Value,Negative,"It fits, which is more than I can say about another case I purchased, and the cover stays in place thanks to strong magnets"
+1197,822,Price/Value,Negative,I purchased these lids as replacements for the original lids that came with my Pyrex containers
+1198,822,Packaging,Negative,"The seal of the replacement lids was not as tight-fitting as the ""old"" lids that I need to replace"
+1199,823,Packaging,Positive,We bought ours as a direct replacement
+1200,823,Design & Color,Positive,Color matches the mat that goes under
+1201,823,Glaze Durability,Positive,) before the coating began to chip and flake
+1202,824,Glaze Durability,Positive,The magnets could have been better quality and chrome plated to make them more durable and not get the fluid stuck to the tiny grooves
+1203,824,Price/Value,Positive,you’ll want to buy more as they’ll get covered with fluid when it comes to cleanup time
+1204,825,Design & Color,Neutral,He definitely looks happier
+1205,826,Design & Color,Negative,"It's not the shape pictured in the listing, as you can see"
+1206,826,Packaging,Negative,"All that came in the box was the lamp, a glass dish to set in the top, a leaky bottle of lavender oil, and a USB converter, so you can either plug it into a USB socket or a two pronged outlet"
+1207,826,Heat/Dishwasher,Negative,"I turned it on for about three hours, and it didn’t get hot enough to make the oil drops I put in the cup disperse"
+1208,826,Price/Value,Negative,"If you want a salt lamp, try one of the more expensive ones"
+1209,827,Design & Color,Negative,The product is extremely messy
+1210,828,Heat/Dishwasher,Positive,"Having always used a sponge to wash dishes, these gloves took some getting used to"
+1211,828,Glaze Durability,Positive,The pros: - They seem to be very durable and are comfortable to wear (
+1212,828,Design & Color,Positive,they were a bit large on my wife's hands) - I was able to get into some areas to clean that are difficult with a sponge - They clean up easily after use - They are nice and long so that you don't end up with water inside (versus some other dish glove
+1213,828,Price/Value,Positive,they were a bit large on my wife's hands) - I was able to get into some areas to clean that are difficult with a sponge - They clean up easily after use - They are nice and long so that you don't end up with water inside (versus some other dish glove
+1214,829,Glaze Durability,Positive,it durable because it has withstood all of that
+1215,830,Heat/Dishwasher,Negative,"I spent the last 40 minutes scrubbing it by hand with hot water and dish soap, and it still stinks"
+1216,830,Price/Value,Negative,"If you need a screen protector and a case, and don't mind scrubbing and de-stinking your product, buy this I guess"
+1217,831,Glaze Durability,Positive,"Good size, roomy, and sturdy for local farm market purchases"
+1218,831,Design & Color,Positive,"Good size, roomy, and sturdy for local farm market purchases"
+1219,831,Heat/Dishwasher,Positive,I line the basket with a dish towel to keep it clean and not have to wipe it clean after each use
+1220,831,Packaging,Negative,I left it out in the garage to air initially when it arrived thinking the scent just needed to dissipate
+1221,832,Price/Value,Positive,"compared to the Swell bottles, which keep ice solid for 10+ hours this bottle isnt worth it"
+1222,832,Design & Color,Positive,"aesthetically, the bottle looks and feels great"
+1223,833,Design & Color,Positive,this book you will find many easy and delicious recipes which will help you to lose your weight and keep you fit
+1224,834,Design & Color,Negative,"While it had some dirt to dish, nothing you haven’t already heard on TV or read on Twitter"
+1225,835,Packaging,Negative,Shipping was super slow on this
+1226,835,Heat/Dishwasher,Negative,It did not put a dent in my manic panic vampire red and it bleached my virgin growth completely blonde so I now have blonde roots for 2 inches and the rest is varying intensities of faded red
+1227,835,Design & Color,Negative,My color was applied 6 months ago and had been faded with the olive oil and dish soap method so I really hoped to get the last out
+1228,835,Price/Value,Negative,Also I have shoulder length hair and would have needed 3 packets so the price is way off for a bleach product just go to Sally’s
+1229,836,Packaging,Negative,There is no thickness to the product and is like the bubble mixture you make for kids to blow bubbles with dish soap
+1230,836,Heat/Dishwasher,Negative,I did a load of laundry and spilled way too much detergent into the wash because of consistency
+1231,836,Price/Value,Negative,I would spend way too much money on something that smells good and lasts
+1232,837,Packaging,Neutral,So while I may not have had the best experience and there may be tricks for solving one or both of my issues I just got fed up with it and its now in my box of old stereo wire and RCA cables
+1233,838,Design & Color,Negative,I had to trim it to fit on a 1/4 sheet cake because it was too big
+1234,838,Glaze Durability,Negative,"Put it on and when it was time to cut the cake and dish it, not many wanted to finish their small piece"
+1235,839,Packaging,Negative,"The products packaging has an open front and, I'm assuming from sitting in a warehouse, the mat was gross"
+1236,839,Heat/Dishwasher,Positive,The rubber coated plastic neck support piece was clean due to being in the lower sealed part of the packaging
+1237,839,Glaze Durability,Negative,"My initial impression, once the mat was clean and dry, is it is extremely thin"
+1238,839,Price/Value,Negative,It's constructed from the same material as those cheap foam tiles you put down in a kid's playroom only much thinner
+1239,840,Price/Value,Positive,Update: the company contacted me and offered me a full refund based on my review
+1240,840,Heat/Dishwasher,Positive,"It's loud, it's a pain to clean, the filter does absolutely nothing to keep the water clean"
+1241,840,Design & Color,Positive,"Also, unless your cat likes to drink where the water spouts out, they won't use it because the dish is not large enough for a cat's head to comfortably fit without bumping into the piece that covers the pump"
+1242,841,Heat/Dishwasher,Positive,These domes make for a small oven of sorts and when using a griddle are a must
+1243,841,Design & Color,Positive,These domes make for a small oven of sorts and when using a griddle are a must
+1244,842,Design & Color,Positive,"It is a beautiful genuine mason jar design, there was a cute family-owned company tag tied on with a jute type ribbon"
+1245,842,Packaging,Positive,The packaging was
+1246,842,Price/Value,Positive,"It is a beautiful genuine mason jar design, there was a cute family-owned company tag tied on with a jute type ribbon"
+1247,842,Glaze Durability,Positive,Thank you to whoever finally came up with something cute and sturdy that doesn't rust
+1248,843,Glaze Durability,Neutral,"it is very heavy and thick, and large"
+1249,843,Design & Color,Neutral,"it is very heavy and thick, and large"
+1250,843,Heat/Dishwasher,Negative,"If you wash it in warm water with dish soap, it sort of helps eliminate a little of the smell"
+1251,843,Price/Value,Neutral,"It's not an expensive toy and no doubt some people might want it just because it's a really cool, big Gumby figure"
+1252,844,Glaze Durability,Negative,As a butcher I need SHARP knives and this sharpener just is not delivering the quality edge I have been able to get in the past
+1253,844,Packaging,Neutral,"I watched all of the available videos before I ordered the sharpening system, when it arrived I read the manual a couple of times while looking at the system and then I watched all of the videos again as I set the sharpening system up"
+1254,844,Design & Color,Neutral,I attempted to sharpen 6 Victorinox knives that are HC stainless and one carbon knife the carbon knife stained the stone so bad it no longer looks white it is red
+1255,844,Heat/Dishwasher,Positive,I DID put dish soap in the lube water to make clean ip easier
+1256,844,Price/Value,Negative,The money would have been better spent on a set of Norton Tri Hone Stones and holder
+1257,845,Design & Color,Negative,"I’ve had a few spills when this hasn’t been done right They are an awkward top heavy shape, so they tip over easily"
+1258,845,Heat/Dishwasher,Positive,They’re easy to clean
+1259,846,Price/Value,Negative,"I was expecting vase to be included for these money, not just flowers"
+1260,847,Design & Color,Negative,These would work fine as a vase where you don't need to see what is inside
+1261,848,Design & Color,Positive,They look lovely in a tall vase in our new office
+1262,849,Design & Color,Neutral,very very very small
+1263,850,Design & Color,Positive,"Good for pudding, drinks and even as a bud vase"
+1264,851,Design & Color,Positive,Product is as pretty in person as it is in the picture
+1265,852,Design & Color,Positive,I bought these for my mom who did not read the instructions and put the whole container of beads in a vase that holds maybe a gallon
+1266,853,Design & Color,Positive,It works pretty well
+1267,854,Design & Color,Positive,I loved these
+1268,855,Design & Color,Negative,"if you want to put your kitchen utensils in it, it is too small"
+1269,856,Design & Color,Positive,look great once you train them to be where you want them
+1270,857,Design & Color,Negative,Way too Small and very fragile
+1271,857,Price/Value,Negative,Definately not with the cost
+1272,858,Packaging,Positive,the vase was wrapped in bubble wrap so there was no damages
+1273,858,Design & Color,Positive,I just followed the instructions and it's beautiful
+1274,859,Design & Color,Neutral,The hole for flowers is quite small (about 1 inch diameter and 6 inches deep)
+1275,860,Glaze Durability,Negative,"To get any light yard waste into, you have to cut so much you should just finish up with shears"
+1276,861,Price/Value,Negative,It’s a chore to unwrap and super disappointing after all that to find it isn’t even the advertised item I purchased
+1277,862,Design & Color,Positive,"I bought these artificial plant together with my artificial flowers, I put those in my vase, lovely, these plant are excellent, I cut down individual branch, so much better"
+1278,863,Design & Color,Positive,Pretty good one
+1279,864,Design & Color,Positive,Mine is really beautiful
+1280,864,Glaze Durability,Neutral,Glass is very thick
+1281,865,Design & Color,Positive,The vase is super cute
+1282,865,Packaging,Negative,it arrived broken
+1283,866,Design & Color,Positive,Very Cute
+1284,867,Packaging,Negative,the glass on my phone shattered
+1285,868,Glaze Durability,Negative,The vase arived with scratches and crumbles and a big crack
+1286,868,Design & Color,Negative,The vase arived with scratches and crumbles and a big crack
+1287,868,Packaging,Negative,While the package said there were a heating light bulb and a spare the only light bulb that arrived was burned out
+1288,868,Price/Value,Negative,Now I need to buy a new light bulb
+1289,869,Packaging,Negative,The attached picture is 3 days after delivery
+1290,870,Design & Color,Positive,still very pretty
+1291,871,Design & Color,Positive,"Not a big deal since I’m an emergency the point is to get the pack n take it to where u need it and this will do that, just that afterwards you have to reattach the Velcro vase"
+1292,872,Design & Color,Positive,they are so pretty I may recycle them afterwards to put in a vase or something for a decoration
+1293,873,Design & Color,Positive,"I love farmhouse modern design, and such design style focuses on using neutral, natural materials to make practical decorations for the home"
+1294,874,Design & Color,Negative,I BOUGHT THIS SLOW COOKER
+1295,875,Packaging,Positive,I liked the soft padded dividers for the mugs
+1296,876,Packaging,Negative,Returned because arrived handles broken off due to no bubble wrap only loose paper stuffed in a box 6 times the size of red stoneware
+1297,876,Design & Color,Negative,Returned because arrived handles broken off due to no bubble wrap only loose paper stuffed in a box 6 times the size of red stoneware
+1298,877,Design & Color,Positive,"Most sets have shallow or small bowls included, and when you have children they can quickly break your good set"
+1299,877,Glaze Durability,Positive,"My only complaint is they are a bit low quality (I know, they are plastic)"
+1300,878,Heat/Dishwasher,Positive,Easy to rinse/clean
+1301,878,Design & Color,Positive,"This pot has an excellent (very fine pore) infuser, would be nice if it had a little handle to extract"
+1302,878,Price/Value,Neutral,"over the years, and this was the most reasonable price and turned out to be much better than expected"
+1303,879,Glaze Durability,Negative,the ceramic coating must be super thin because it is easily scratched to expose whatever metal is underneath
+1304,880,Design & Color,Positive,I really liked this ceramic mug
+1305,881,Design & Color,Negative,They sent me the wrong color and it has little spikes coming from the ceramic
+1306,882,Design & Color,Positive,how easy they glide over rocks and on glass and ceramic tiles
+1307,883,Design & Color,Positive,Hand made ceramic sand dollar and love it
+1308,884,Design & Color,Negative,Tried to stand it on my ceramic counter
+1309,885,Design & Color,Neutral,I would love for the iron to have a ceramic plate that replaces the natural oils in my hair
+1310,886,Packaging,Negative,I haven't broken it
+1311,886,Heat/Dishwasher,Positive,not too much - enough that the cup isn't too hot to hold after adding a drink
+1312,886,Design & Color,Positive,This fits the bill and is cute
+1313,887,Packaging,Negative,Worked for a single day before the ceramic tip broke rendering the tool useless
+1314,888,Glaze Durability,Negative,"After 2nd or 3rd time using it, it cracked when we put some cold meat in it"
+1315,888,Heat/Dishwasher,Negative,The ceramic was not that hot (you could touch it with your hand)
+1316,889,Glaze Durability,Positive,Good quality non stick ceramic coated pan
+1317,889,Heat/Dishwasher,Positive,Very easy to clean and is great value for the price
+1318,889,Price/Value,Positive,Very easy to clean and is great value for the price
+1319,890,Price/Value,Negative,"Purchased August 2018, it failed March 2019"
+1320,891,Packaging,Negative,When I got these one of them was already scratched from another pan in the box
+1321,891,Glaze Durability,Negative,"If the lid slips while you are cooking, its going to scratch"
+1322,891,Heat/Dishwasher,Neutral,"on the positive side, very easy clean up and nothing sticks to them"
+1323,892,Packaging,Positive,Only problem is one of the ceramic inserts arrived with an indent on it that doesn't belong
+1324,892,Price/Value,Positive,Not going to return because too much hassle
+1325,892,Design & Color,Positive,They're really cute and look as expected
+1326,893,Design & Color,Positive,I had a doubt that the coaster may be slightly heavy as it’s ceramic
+1327,894,Packaging,Negative,The ceramic broke off when I put a plastic water bottle in
+1328,895,Price/Value,Neutral,I did return it
+1329,896,Design & Color,Negative,The large size is quite small and 2 of the larges ones were missing the ceramic eye
+1330,897,Packaging,Negative,Arrived with powder in the box and damage to the ceramic coating on a corner
+1331,897,Heat/Dishwasher,Negative,"After exactly 1 use and a clean, it has started to rust near where the coating is damaged"
+1332,898,Packaging,Negative,Head broke off trying to drill in ceramic tile
+1333,898,Price/Value,Negative,Waste of money
+1334,899,Design & Color,Positive,It is beautiful
+1335,899,Glaze Durability,Negative,Bad bad bad quality
+1336,900,Design & Color,Positive,Spills easily
+1337,901,Design & Color,Positive,The carbide sharpeners work well and it is great to have the ability to use the correct blade angle for the knife
+1338,902,Design & Color,Neutral,I have
+1339,903,Packaging,Negative,Came completely shattered bc the company didn’t put any packing protection in with a CERAMIC bowl
+1340,904,Price/Value,Positive,Purchased these and works great
+1341,905,Design & Color,Positive,Very cute plants
+1342,906,Design & Color,Positive,This product was beautiful to look at
+1343,907,Design & Color,Negative,Not exactly what I was looking for for a out of tub bath mat
+1344,908,Packaging,Positive,"It didn’t really work, the smoke didn’t pour like it was supposed to and the cones it came with didn’t smell all that good, beautiful ceramic tho, and came in a nice box"
+1345,908,Design & Color,Positive,"It didn’t really work, the smoke didn’t pour like it was supposed to and the cones it came with didn’t smell all that good, beautiful ceramic tho, and came in a nice box"
+1346,909,Packaging,Negative,"Doesn’t work for hard water spots and damaged my ceramic coating, causing swirl marks while using"
+1347,909,Price/Value,Negative,Not worth it
+1348,909,Heat/Dishwasher,Negative,Just use a waterless wash to protest your coating
+1349,910,Glaze Durability,Negative,I have one bowl and seven dinner plates with significant flaws in the glazing
+1350,911,Design & Color,Neutral,I found it very comfortable for walking
+1351,912,Packaging,Negative,the ceramic casserole was wrapped in a thin bubble wrap which is not sufficient to protecting it
+1352,912,Glaze Durability,Negative,the ceramic casserole was wrapped in a thin bubble wrap which is not sufficient to protecting it
+1353,913,Glaze Durability,Negative,"It's thin, contributing to its weight, obviously"
+1354,913,Heat/Dishwasher,Negative,"In terms of palming your mug, if you typically do that, remember this is a thin, steel cup, so you'll feel the heat on freshly poured coffee"
+1355,913,Design & Color,Neutral,Not a problem if holding by the handle
+1356,914,Design & Color,Positive,The honing rod is great
+1357,915,Price/Value,Negative,IT COSTS $6 TO RETURN IT
+1358,915,Heat/Dishwasher,Positive,"I ORDERED AN ""OSTER"" BRAND WITH A SECURED CERAMIC HOT PLATE ON IT"
+1359,916,Design & Color,Positive,I have mobility issues and need a very secure bath mat
+1360,917,Glaze Durability,Positive,"After the first use, the ceramic chipped (I used the Nylon brush to clean it)"
+1361,917,Heat/Dishwasher,Positive,"After the first use, the ceramic chipped (I used the Nylon brush to clean it)"
+1362,918,Glaze Durability,Neutral,Not the best quality
+1363,918,Packaging,Neutral,Arrived today and bottom part already doesn't have tiny parts of paint and even ceramic
+1364,918,Design & Color,Neutral,"it's hand-painted, not difficult to understand"
+1365,919,Design & Color,Positive,They cute ceramic plates
+1366,920,Design & Color,Positive,I love this shower razor holder
+1367,921,Packaging,Positive,They looked stunning out of the box
+1368,921,Glaze Durability,Negative,I’ve used them once and washed them once in the dishwasher - there are chips all over the finish and discoloration on the bottom - after ONE use
+1369,921,Heat/Dishwasher,Negative,I’ve used them once and washed them once in the dishwasher - there are chips all over the finish and discoloration on the bottom - after ONE use
+1370,921,Price/Value,Negative,I won’t buy ceramic again or from this company
+1371,922,Design & Color,Negative,I got most of my bumper blasted with it
+1372,923,Heat/Dishwasher,Positive,It's so easy to clean the wax out of the silicone bowl
+1373,923,Glaze Durability,Negative,The quality is not so good
+1374,924,Glaze Durability,Neutral,The quality and outcome of the meal when prepared with a ceramic smoker and grill is unique
+1375,925,Design & Color,Negative,Big mistake
+1376,925,Price/Value,Negative,When I finally had time for my project it was too late to return it
+1377,925,Glaze Durability,Negative,It chipped all my glass bottles
+1378,926,Glaze Durability,Negative,Blades are not thick enough not to bend under normal slicing
+1379,927,Design & Color,Neutral,These bits don't handle tiles like they should
+1380,928,Packaging,Neutral,Replacement bins do the same
+1381,929,Glaze Durability,Positive,The runners are nice match kitchen perfectly They are thin with thin rubber backing so I would be careful washing them
+1382,929,Price/Value,Positive,Non slip on my ceramic floor They vacuum nicely They are perfect for the price
+1383,930,Design & Color,Negative,it wasn't until getting to the beach that I noticed the tip was bent out of shape and didn't have the ceramic guide
+1384,930,Packaging,Negative,"When I opened the box, there was a single piece of paper to pack the rod in place and protect it, so clearly the rod just rattled around in transit and broke"
+1385,931,Glaze Durability,Positive,not sure how durable it will be - I tried to press plantain chips in it and it's been a little loose ever since
+1386,932,Glaze Durability,Positive,i was amazed how sturdy the structure it
+1387,932,Design & Color,Positive,I liked it so much i bought another tall size and a medium size for the rest of my plants
+1388,933,Design & Color,Positive,I like the size so I don't have anymore spills
+1389,933,Heat/Dishwasher,Positive,Also it works as a heat protector so your cup doesn't feel hot
+1390,934,Glaze Durability,Negative,"After chopping up cabbage, I realized a piece of the knife was chipped off and lost somewhere in my cabbage slaw"
+1391,934,Design & Color,Negative,"Instead, it was so dull that it took chunks off of the fruit"
+1392,935,Glaze Durability,Positive,Bench is easy to assemble and sturdy for use
+1393,935,Price/Value,Positive,I has been in our shower room since purchased and has resisted water very well
+1394,936,Glaze Durability,Negative,"First ceramic mug shipped in a bag and unsurprisingly arrived broken in half, requested a replacement which arrived chipped, amazon doesn’t have an option to request another replacement, only to have a refund"
+1395,936,Packaging,Negative,"First ceramic mug shipped in a bag and unsurprisingly arrived broken in half, requested a replacement which arrived chipped, amazon doesn’t have an option to request another replacement, only to have a refund"
+1396,936,Price/Value,Negative,"First ceramic mug shipped in a bag and unsurprisingly arrived broken in half, requested a replacement which arrived chipped, amazon doesn’t have an option to request another replacement, only to have a refund"
+1397,937,Price/Value,Negative,Purchased this for a bird bath
+1398,938,Heat/Dishwasher,Positive,"Easy to clean, heavy enough to be useful"
+1399,939,Design & Color,Negative,Nice piece of glass
+1400,940,Design & Color,Positive,"loved the sharpener, nice handle made it easy to hang on too, was great for my husbands hunting knives"
+1401,940,Price/Value,Positive,kitchen knife sharpener is an excellent value for the money
+1402,941,Design & Color,Positive,"I really like the color , the long cord and the hanging loop"
+1403,942,Design & Color,Negative,"Wood is not completely smooth, can feel several areas of roughness and splintering"
+1404,943,Price/Value,Negative,Have you seen the price of regular old flowerpots lately
+1405,943,Design & Color,Positive,"This is a set of 3 cute little pots, ceramic"
+1406,943,Packaging,Negative,Amazon shipped a replacement (thank you Amazon) and hopefully it won't be a repeat issue
+1407,944,Heat/Dishwasher,Positive,410 is not hot enough for some hair
+1408,945,Glaze Durability,Negative,Our cubicles have a thin layer of glue and fabric over the metal so I need something better than a fridge magnet to hold things up
+1409,946,Packaging,Negative,The package that arrived was completely smashed and scattered ceramic shards all over my floor when opened
+1410,946,Design & Color,Negative,"the box that enclosed the planters had foam padding, the larger box it was placed within was too big, had no padding and contained another heavy item"
+1411,947,Glaze Durability,Negative,The quality is low
+1412,947,Packaging,Negative,So I have to find a new bulb and the ceramic base itself is also broken
+1413,947,Price/Value,Negative,Worse part is I didn't use it in the first month and the return window is closed
+1414,948,Glaze Durability,Negative,I am truly shocked that All-Clad has put their name on this product as their pots and pans are of excellent quality
+1415,948,Heat/Dishwasher,Neutral,The lids do not properly match the ceramic inserts which allows for heat to escape during the cooking process
+1416,948,Packaging,Negative,This situation occurred with the original order and also replacement order
+1417,949,Heat/Dishwasher,Positive,There is a nylon strain relief with a very pointy screw piercing the insulation of the black/hot wire
+1418,949,Price/Value,Positive,I'll return the one that shorted out
+1419,949,Glaze Durability,Negative,They are really bright and thin
+1420,949,Packaging,Positive,I'll update this when I get replacement
+1421,950,Design & Color,Positive,This product has great design features from the way it can be held while sharpening a knife on a counter to it's non slip pad
+1422,951,Packaging,Negative,about half of the grates were broken and fell apart when removing them
+1423,951,Price/Value,Negative,I could have ordered an identical set made in China for a cheaper price (set of 30)
+1424,952,Design & Color,Positive,The cup is beautiful with a really classy design
+1425,952,Glaze Durability,Negative,I was very disappointed to find when opening the package the cup was broken (not just cracked
+1426,952,Packaging,Negative,I was very disappointed to find when opening the package the cup was broken (not just cracked
+1427,953,Heat/Dishwasher,Positive,I researched online to clean reusable stainless coffee filters and came across instructions on soaking the filter in vinegar/ water mixture
+1428,954,Glaze Durability,Negative,"Unfortunately it was one of the corners that hit the ceramic tile floor, LCD facing down, and the LCD cracked (see pictures)"
+1429,954,Design & Color,Neutral,"I liked the looks of it, it provided some level of protection, I never thought that I'll drop my phone from anywhere, any height, ever, until I did"
+1430,955,Design & Color,Negative,I am really disappointed and hope the other ones didn't look like this
+1431,955,Price/Value,Neutral,I already replanted it in a expensive ceramic larger pot and it looks aweful
+1432,956,Packaging,Positive,"The planter arrived in perfect condition, secure and with protective packaging"
+1433,956,Design & Color,Positive,the perfect size for my already potted terra-cotta pots/plants
+1434,957,Design & Color,Negative,and the sharpening steel slot is too small for my mac ceramic (so i keep my scissors in it)
+1435,957,Price/Value,Neutral,updating to 3 stars because i did use paypal to process a return and the new one i got did not have defects
+1436,958,Glaze Durability,Positive,"I already have the larger #4 flat filter size, which has developed a crack over the years, and was trying to replace it"
+1437,958,Design & Color,Positive,"I already have the larger #4 flat filter size, which has developed a crack over the years, and was trying to replace it"
+1438,958,Heat/Dishwasher,Positive,I hope that in time I won't get some kind of clay residue dissolving from contact with boiling water
+1439,959,Packaging,Negative,"Even ordering through Amazon, my package was delivered the very next day"
+1440,959,Design & Color,Positive,I chose a small area of my vehicle to try this on
+1441,960,Design & Color,Neutral,"The Hue Lily is a convenient size, and allows good directional control"
+1442,961,Price/Value,Positive,i do not believe that the better performance for 75 miles is worth the tradeoff from long lasting steel
+1443,962,Heat/Dishwasher,Positive,Thermal ability to hold coffee hot is very good
+1444,963,Glaze Durability,Positive,"I had a problem, not the item, in fact the finish is great,,small metal inserts for screws decent quality and value"
+1445,963,Design & Color,Positive,"I had a problem, not the item, in fact the finish is great,,small metal inserts for screws decent quality and value"
+1446,963,Price/Value,Positive,"I had a problem, not the item, in fact the finish is great,,small metal inserts for screws decent quality and value"
+1447,964,Glaze Durability,Negative,The crack in this picture resulted after the travel mug tipped over on my counter top
+1448,964,Packaging,Negative,I had the mug for only two months before it broke
+1449,965,Design & Color,Negative,"I would give this case 4 stars or maybe 5, except for one problem"
+1450,966,Glaze Durability,Neutral,"don't blame the Chinese, blame the cheap company making them there and not training proper machining methods, or cheaping out on it because they don't care about quality"
+1451,966,Price/Value,Neutral,"don't blame the Chinese, blame the cheap company making them there and not training proper machining methods, or cheaping out on it because they don't care about quality"
+1452,966,Packaging,Negative,"Also, this came from CA to OH in its original packaging, nothing else, which I don't think was built for that kind of travel/shipping"
+1453,966,Design & Color,Neutral,"The styrofoam packaging is pretty thin, and there was damage to the ceramic around the bulb mounting point"
+1454,966,Heat/Dishwasher,Neutral,Hopefully it holds up to the heat of the lamp
+1455,967,Design & Color,Positive,I love the shape and size of these bowls and the fact that they can go into the dish washer for extra sanitation
+1456,968,Packaging,Positive,The knife arrived earlier than anticipated and in perfect condition
+1457,968,Glaze Durability,Positive,The sheath seems to be decent quality and has excellent retention with no rattle so I’m really happy about that
+1458,968,Design & Color,Positive,The knife Is definitely mini in size
+1459,969,Design & Color,Neutral,"For our infrequent waffle making (I've only used it 3 or 4 times in the last 2 months) it is a decent fit for our needs, especially the size"
+1460,969,Heat/Dishwasher,Positive,Best I can do it let it pre-heat on 'Max' temp and get nice and hot and also make sure the Liege dough is fully at room temp (and not any colder)
+1461,969,Glaze Durability,Negative,"A few months in, no issues with flaking of the ceramic coating"
+1462,970,Design & Color,Positive,All the parts fit well together and the design appears to have been well thought out
+1463,970,Heat/Dishwasher,Positive,"Even if it's arbitrary, if I know I want it set for, say, a ""5"" then after I take it apart to clean everything I could reset it for a ""5"""
+1464,971,Design & Color,Positive,"its my favorite mug, cause size is perfect for me"
+1465,971,Heat/Dishwasher,Positive,This mug really good for warm coffee and for cold too
+1466,972,Price/Value,Negative,They did refund my money
+1467,973,Design & Color,Positive,The coffee maker mug looks great
+1468,973,Glaze Durability,Negative,Kind of disappointed with this mug because of the crack
+1469,974,Design & Color,Positive,This's such a nice mug
+1470,975,Price/Value,Negative,I have purchased this mug before and its a good mug
+1471,976,Design & Color,Positive,I liked the saying on it very much
+1472,977,Design & Color,Positive,My go to coffee mug
+1473,978,Design & Color,Negative,This is definitely NOT the mug I ordered
+1474,979,Price/Value,Positive,"I need to use two packets to make a mug of coffee, so that increases the cost per cup (mug)"
+1475,980,Design & Color,Positive,Pretty much a one time use mug
+1476,981,Glaze Durability,Positive,I was willing to pay a little more to get a great quality travel mug
+1477,981,Price/Value,Neutral,I will never know if the mug itself was a good value
+1478,981,Design & Color,Negative,The chip in the color (a thin film surrounding the mug
+1479,982,Design & Color,Neutral,Bought two ramblers from this dealer and the first one was great
+1480,983,Design & Color,Positive,I love Gilmore Girls & the mug is very cute & well made
+1481,984,Design & Color,Negative,Too small for my coffee mug
+1482,985,Design & Color,Negative,Received the wrong mug
+1483,986,Design & Color,Negative,To many tea leaves in my mug
+1484,987,Design & Color,Negative,Did not fit the mug I ordered to go with it
+1485,988,Glaze Durability,Negative,"My Pastor liked it, too, until she poured her coffee into it and it cracked and dumped hot coffee on her"
+1486,988,Heat/Dishwasher,Negative,"My Pastor liked it, too, until she poured her coffee into it and it cracked and dumped hot coffee on her"
+1487,988,Price/Value,Neutral,"I returned it and will buy another one, to see if it was just that one mug that had a defect"
+1488,989,Price/Value,Negative,Go ahead and buy it it you want a plain black mug
+1489,990,Packaging,Negative,"I washed this mug before I used it and when I when to use it for the first time this morning, the whole lip/top section of the mug broke away from the body and shattered on the floor"
+1490,991,Heat/Dishwasher,Negative,This mug is not dishwasher safe
+1491,992,Glaze Durability,Negative,the mug cracked as I poured hot water into it
+1492,992,Heat/Dishwasher,Negative,the mug cracked as I poured hot water into it
+1493,993,Design & Color,Positive,"Cute mug, got it for my sister"
+1494,994,Design & Color,Positive,This is a great mug and diffuser set
+1495,995,Design & Color,Positive,Excellent product
+1496,996,Design & Color,Positive,If you love large mugs this is the mug for you
+1497,997,Glaze Durability,Positive,Good quality
+1498,998,Packaging,Negative,They sent me the wrong mug and it came broken besides
+1499,999,Glaze Durability,Negative,"I am disappointed not only because it is not made of stainless steel, the water tank has a crack, and the base which is for the mug is a little too small for a big mug"
+1500,999,Design & Color,Negative,"I am disappointed not only because it is not made of stainless steel, the water tank has a crack, and the base which is for the mug is a little too small for a big mug"
+1501,999,Price/Value,Negative,I would not recommend anyone to buy
+1502,1000,Packaging,Negative,The plastic flip piece that seals the mug broke off already
+1503,1001,Design & Color,Negative,This lid did not fit my mug
+1504,1002,Packaging,Negative,Mug arrived broken returned never received a new one
+1505,1003,Design & Color,Neutral,Like the mug
+1506,1004,Design & Color,Positive,Really cute mug
+1507,1005,Design & Color,Positive,My husband thinks this is perfect size mug
+1508,1006,Glaze Durability,Positive,Mug is tough and durable and the graphics have
+1509,1007,Design & Color,Neutral,My only wish is that it came in a bigger size
+1510,1007,Price/Value,Positive,"Plus the image on the mug is very nice, and I know it won't wear off like other mugs I've purchased"
+1511,1008,Price/Value,Positive,I initially purchased this mug as a gift
+1512,1008,Packaging,Positive,"once it arrived, I decided to keep it for myself and purchase a second one for the gift"
+1513,1008,Design & Color,Positive,I really like the color too
+1514,1009,Design & Color,Negative,So upset right now
+1515,1010,Design & Color,Negative,The writing on the mug in places was worn off and difficult to read
+1516,1011,Design & Color,Negative,Product came with just the cat mug
+1517,1012,Design & Color,Positive,Average size
+1518,1013,Packaging,Negative,At first I thought this mug was not double walled because my previous mug (I broke) had a plug in the bottom
+1519,1013,Heat/Dishwasher,Positive,I was concerned about heat transfer
+1520,1013,Design & Color,Positive,I've been using it for a few weeks now and I like its size and design
+1521,1014,Design & Color,Positive,They style of this is cute and fun
+1522,1014,Glaze Durability,Positive,Good quality
+1523,1015,Packaging,Negative,"This Yeti mug was shipped without the use of any protective packaging, and when it finally arrived to my address, the mug had several dents and was damaged"
+1524,1015,Design & Color,Negative,"The box used was too large for the product, so the mug bounced around during shipment and received several dents"
+1525,1016,Packaging,Negative,"When I received the first item it was damaged, then exchanged for another"
+1526,1016,Glaze Durability,Negative,"For shipping the mug is wrapped in a thin layer of bubble wrap, in a thin box that has a cut out window and then placed in a mailing envelope"
+1527,1017,Design & Color,Positive,Very strong material
+1528,1018,Design & Color,Negative,One thing to know is that it is supper small
+1529,1018,Packaging,Positive,"Take it from me, the order is completely random and you get whatever they ship to you"
+1530,1019,Packaging,Negative,Sent in the correct box
+1531,1020,Packaging,Negative,Love the mug unfortunately arrived broken and without the gift card
+1532,1021,Glaze Durability,Negative,These taste like just like thin mints and you don't even have to mug a Girl Scout to get them
+1533,1022,Design & Color,Positive,A bit large mug for drinking lot of coffee/tea :D
+1534,1023,Design & Color,Positive,Fun mug
+1535,1024,Design & Color,Positive,Very good
+1536,1025,Design & Color,Neutral,The size of this mug is a lot smaller than the one I purchased last year from the same seller
+1537,1025,Price/Value,Neutral,The size of this mug is a lot smaller than the one I purchased last year from the same seller
+1538,1026,Packaging,Positive,It didn't come in the original packaging
+1539,1027,Packaging,Negative,Item arrived in a damaged box
+1540,1027,Glaze Durability,Negative,the mug was cracked and then glued back together
+1541,1027,Price/Value,Negative,Amazon's replacement/return process was easy
+1542,1028,Design & Color,Positive,"Really love this coffee mug, I wish they had more themed coffee cups with this level of detail"
+1543,1029,Design & Color,Positive,Good day to day commuter coffee mug which does it job pretty well
+1544,1030,Design & Color,Neutral,Everyone complaints on how cool it looks plus it holds my coffee
+1545,1031,Heat/Dishwasher,Positive,"No leaks, easy to clean, keeps coffee hot for hours"
+1546,1032,Packaging,Negative,"Hi, I wanted to let you know that one of my mug handle is broken and I don't want to send the other 3 back to get just one replace, what should I do,,Thank you"
+1547,1032,Design & Color,Negative,"Hi, I wanted to let you know that one of my mug handle is broken and I don't want to send the other 3 back to get just one replace, what should I do,,Thank you"
+1548,1033,Design & Color,Positive,Super cute mug just a little small tho
+1549,1034,Design & Color,Negative,out all 4 of them the inside mug kept it copper sheen one did not completely discolored like a gray copper
+1550,1035,Glaze Durability,Negative,This mug was sent with no protection and in a thin mailer
+1551,1035,Packaging,Negative,This mug was sent with no protection and in a thin mailer
+1552,1036,Design & Color,Neutral,Wish they had smaller size
+1553,1037,Packaging,Negative,"Less than 6 weeks after the mug arrived, I had to return it"
+1554,1037,Price/Value,Negative,"Less than 6 weeks after the mug arrived, I had to return it"
+1555,1037,Glaze Durability,Negative,Hairline cracks formed on the inside and outside
+1556,1038,Design & Color,Positive,My Dad needed a coffee mug he could not spill/tip over easily
+1557,1039,Packaging,Neutral,Right out of the packaging the words on the mug were rubbed off in places and the entire image was placed crooked
+1558,1039,Design & Color,Negative,I'm disappointed because I love the humorous design
+1559,1039,Glaze Durability,Negative,I am too embarrassed by the quality to give it
+1560,1039,Price/Value,Negative,I wouldn't recommend this mug or buy from this company again
+1561,1040,Design & Color,Positive,This mug looks super cute in the pictures
+1562,1040,Packaging,Negative,I ordered one as a Christmas gift and the product arrived in a few days
+1563,1040,Heat/Dishwasher,Negative,After the gift was opened she tried it out by hand washing and then filling with Hot Chocolate
+1564,1040,Price/Value,Negative,I filled out a return and then ordered a replacement mug
+1565,1041,Design & Color,Positive,The 2 mugs are beautiful
+1566,1042,Heat/Dishwasher,Positive,The mug keeps liquid hot on its own very well
+1567,1043,Design & Color,Positive,This is the gift to give a very wealth in law that doesn’t need anything
+1568,1044,Design & Color,Positive,The mug is cute as a gift
+1569,1045,Glaze Durability,Positive,Mug seems to be of nice quality and is easy on the eyes
+1570,1046,Glaze Durability,Negative,When I received my mug it was poorly packaged and the letters were chipped off
+1571,1047,Design & Color,Neutral,My Dad loves NCIS
+1572,1048,Packaging,Negative,Down to Earth refunded me half-price (set of two) to cover the broken coffee mug
+1573,1048,Price/Value,Negative,Down to Earth refunded me half-price (set of two) to cover the broken coffee mug
+1574,1049,Packaging,Negative,"This company stuck the contigo mug in the box and did not have any bubble wrap, just the mug inside the box"
+1575,1050,Heat/Dishwasher,Positive,"Grind a few beans, put a #2 filter in, heat water on the stove and pour"
+1576,1050,Price/Value,Positive,"Pro tip, only heat one mug worth of water"
+1577,1051,Design & Color,Positive,It’s pretty just ok for me
+1578,1051,Price/Value,Negative,don’t waste your money
+1579,1052,Design & Color,Positive,"Best travel mug I've found, and I've looked far and wide"
+1580,1053,Design & Color,Positive,Big oversized mug for lots of coffee
+1581,1054,Design & Color,Positive,Nice design and size
+1582,1055,Design & Color,Positive,Cute concept
+1583,1055,Glaze Durability,Neutral,Quality control dropped the ball on this one
+1584,1056,Design & Color,Positive,The mug looks very stylish and nice
+1585,1057,Glaze Durability,Neutral,Not sure about the quality
+1586,1058,Packaging,Negative,The Mugs are really heavy to hold and the handle of one of the mug already broke without dropping
+1587,1058,Design & Color,Negative,The Mugs are really heavy to hold and the handle of one of the mug already broke without dropping
+1588,1059,Design & Color,Neutral,It was just too large
+1589,1060,Design & Color,Neutral,the mug didn't work for me because the handle slips too easily for my situation
+1590,1061,Glaze Durability,Positive,"Nice quality glass mug, was a great Father’s Day gift"
+1591,1062,Design & Color,Positive,This thing is beautiful
+1592,1063,Price/Value,Positive,Saw these and figured worth a shot
+1593,1064,Packaging,Negative,This was a birthday gift and it came broken in pieces
+1594,1064,Design & Color,Negative,Otherwise I think it would hav been a very cute mug
+1595,1065,Design & Color,Positive,Love the design of these mugs and capacity as well
+1596,1065,Glaze Durability,Negative,The mugs I received were packed two to a box with only a thin wrap of styrofoam around each mug
+1597,1065,Packaging,Negative,The mugs I received were packed two to a box with only a thin wrap of styrofoam around each mug
+1598,1066,Price/Value,Negative,"First of all, this mug is wayyy over priced"
+1599,1067,Design & Color,Positive,This mug is a present for my son-in-law
+1600,1068,Design & Color,Negative,Part of the front of the mug was all blurred out including part of his face
+1601,1069,Design & Color,Negative,"I bought two of these mugs, and idk why this black mug sounds like it has sand inside it"
+1602,1070,Packaging,Negative,"I purchased this as a gift, and after only a month of use the lid broke and I had to buy another coffee mug"
+1603,1070,Price/Value,Negative,"I purchased this as a gift, and after only a month of use the lid broke and I had to buy another coffee mug"
+1604,1070,Glaze Durability,Negative,Not the quality you would expect from Contigo
+1605,1071,Glaze Durability,Negative,My boyfriend absolutely loved it unfortunately the mug cracked along the edges as soon as he poured a beverage into it (which was water)
+1606,1072,Design & Color,Positive,I have a Tervis mug that I love -- and most I've seen are very pretty/cute
+1607,1073,Packaging,Negative,The top broke within a few months
+1608,1073,Price/Value,Negative,Replacement tops cost almost as much as buying a new mug
+1609,1074,Packaging,Negative,over a month waiting on shipping from China(
+1610,1074,Glaze Durability,Negative,")and one of 2 ordered was cracked, don't know where I can't see the crack"
+1611,1075,Design & Color,Negative,I have had the mug 3 1/2 months and have enjoyed using it
+1612,1076,Price/Value,Negative,It was a gift and this made it a weird gift and now my 70 year old mother is supposed to figure out how to return it
+1613,1077,Design & Color,Positive,I love the way it looks
+1614,1078,Design & Color,Positive,Product it really pretty
+1615,1078,Glaze Durability,Negative,it arrived cracked because whoever packed it didn't realize this mug was made out of glass
+1616,1078,Packaging,Negative,it arrived cracked because whoever packed it didn't realize this mug was made out of glass
+1617,1079,Design & Color,Positive,You see it and it's beautiful
+1618,1079,Price/Value,Positive,"Beautiful and expensive, don't want to destroy it"
+1619,1080,Heat/Dishwasher,Negative,NOT DISHWASHER SAFE
+1620,1081,Heat/Dishwasher,Positive,This cup is nice that now I can drink tea without worry about eating tea leaves and this come with a lid to keep it hot longer
+1621,1082,Price/Value,Positive,"Considering the price, it was a great deal"
+1622,1083,Packaging,Negative,"Our original order arrived with multiple broken arms, so we ordered a replacement"
+1623,1084,Packaging,Negative,"Nice mug, the reason for the review it’s because when I open the package one of them was broken, if you buy something fragile they should put more protection or maybe a note in the box that says it’s fragile"
+1624,1084,Price/Value,Negative,"Nice mug, the reason for the review it’s because when I open the package one of them was broken, if you buy something fragile they should put more protection or maybe a note in the box that says it’s fragile"
+1625,1085,Design & Color,Neutral,The negative-its small for a coffee mug
+1626,1086,Price/Value,Neutral,We purchased this espresso machine because we can use the normal coffee mug instead of the tiny espresso cup like other models
+1627,1087,Price/Value,Positive,I bought it as a gift and it totally worth it
+1628,1087,Design & Color,Positive,"Made to last, looks great, solid and quite large"
+1629,1088,Design & Color,Positive,People complained about the handle breaking off
+1630,1088,Glaze Durability,Positive,it's certainly not as sturdy as other coffee mugs we have
+1631,1089,Glaze Durability,Positive,"The cup is smooth, big and looks very durable"
+1632,1089,Design & Color,Positive,"The cup is smooth, big and looks very durable"
+1633,1090,Design & Color,Negative,Already the handle is coming loose
+1634,1091,Design & Color,Neutral,"Due to the depth and width of this mug, I cannot put my hand down to give it a proper cleaning"
+1635,1092,Design & Color,Negative,It leaks
+1636,1093,Design & Color,Positive,This is the first steel coffee mug I've bought that doesn't have that horrible metallic taste
+1637,1094,Design & Color,Positive,I loved that it came with a lid and how cute it was that you can see through it
+1638,1094,Glaze Durability,Negative,it cracked at the handle after about 3 uses
+1639,1095,Heat/Dishwasher,Positive,"It's attractive, nearly impossible to spill, and easy to clean"
+1640,1096,Glaze Durability,Positive,"A good quality, attractive mug that was a perfect gift"
+1641,1096,Price/Value,Positive,I purchased this as a gift for my mother who had recently finished radiation and chemotherapy for breast cancer and she loved it
+1642,1097,Design & Color,Positive,It looks pretty
+1643,1097,Heat/Dishwasher,Positive,the mug is hot after putting hot coffee
+1644,1098,Design & Color,Positive,It is taller than traditional china mugs and the larger strainer was really not all that much larger than this size
+1645,1098,Heat/Dishwasher,Positive,"Just put in the loose tea, set in your mug, pour boiling water into the strainer, wait 5 minutes and take out strainer for perfect tea"
+1646,1099,Heat/Dishwasher,Positive,I was looking for a new coffee mug and picked it for the flip top lid because I find the other styles too hard to keep clean
+1647,1100,Design & Color,Neutral,Cup is nice and light weight
+1648,1101,Design & Color,Negative,Very dull
+1649,1101,Glaze Durability,Positive,"Other than that, The cup itself is durable and great quality"
+1650,1102,Glaze Durability,Positive,Sturdy and the small size was plenty big did his portion
+1651,1102,Design & Color,Positive,Sturdy and the small size was plenty big did his portion
+1652,1103,Design & Color,Positive,Great product
+1653,1104,Heat/Dishwasher,Positive,These seal's not only work on my stainless steel hot/cold cup
+1654,1104,Design & Color,Positive,are an excellent fit for my husbands big bubba mug
+1655,1104,Glaze Durability,Positive,Great quality and they stand up to what is advertised
+1656,1105,Design & Color,Negative,Very poor design for the lids
+1657,1105,Packaging,Negative,The Thermos water bottle which is fairly similar in design has never broken once
+1658,1106,Design & Color,Positive,They’re pretty large and make the mug less appealing
+1659,1106,Price/Value,Positive,"Overall for the price, they’re not a bag option"
+1660,1107,Design & Color,Neutral,Pay attention to measurements because the mugs are tiny
+1661,1108,Packaging,Negative,The pod has new packaging which causes coffee grounds to fall out into the coffee mug and all over the Keurig
+1662,1109,Price/Value,Neutral,Had to return first one
+1663,1109,Packaging,Neutral,Received the replacement today
+1664,1110,Price/Value,Negative,Not worth it
+1665,1111,Design & Color,Positive,"Love the color, shape, and size of this mug and it keeps my tea nice an warm while I'm at work"
+1666,1111,Heat/Dishwasher,Positive,"Love the color, shape, and size of this mug and it keeps my tea nice an warm while I'm at work"
+1667,1111,Glaze Durability,Negative,the lid has developed a crack all the way through the middle with minimal use
+1668,1112,Price/Value,Positive,Reasonably priced per cup/pod
+1669,1113,Heat/Dishwasher,Positive,"I bought these hoping to not burn my lips on hot stainless steel camp coffee mug - they work great - good fit on mug lip, stays where you put it, somewhat affordable, and makes camping a little more enjoyable The con is that after my purchase, I boug"
+1670,1114,Heat/Dishwasher,Negative,"It would keep drinks warm for about two hours, set to a specific temperature"
+1671,1114,Packaging,Negative,"Then, the lid broke"
+1672,1114,Glaze Durability,Negative,Not the level of quality I would presume to get from such an expensive luxury product
+1673,1114,Price/Value,Negative,Not the level of quality I would presume to get from such an expensive luxury product
+1674,1115,Packaging,Negative,"I received the first mug broken so I asked to exchange it and luckily it was exchanged, I received the second one fine"
+1675,1115,Design & Color,Negative,"after 4 days of using it, while I was washing it the handle just broke off"
+1676,1115,Heat/Dishwasher,Positive,"It was nice while it lasted, and kept my drink warm"
+1677,1116,Design & Color,Neutral,I bought these for me Hawaiian Birthday Party to make shave ice
+1678,1117,Design & Color,Positive,I bought this because I needed a long strap during winter
+1679,1118,Price/Value,Positive,While I'm sure the cup is great do not buy from this seller
+1680,1119,Heat/Dishwasher,Negative,"I was leary about the plastic lid, as I wasn't sure if it would keep the contents as warm or be leakproof"
+1681,1120,Packaging,Positive,Very hard to clean and the replacement lid is almost the cost of a new mug
+1682,1120,Heat/Dishwasher,Positive,Very hard to clean and the replacement lid is almost the cost of a new mug
+1683,1120,Price/Value,Positive,Very hard to clean and the replacement lid is almost the cost of a new mug
+1684,1121,Glaze Durability,Negative,"After using only a few times, the bottom part of the handle that connects to the mug cracked on the inside"
+1685,1121,Design & Color,Negative,"After using only a few times, the bottom part of the handle that connects to the mug cracked on the inside"
+1686,1121,Price/Value,Negative,the cheap plastic could not hold up to every day wear
+1687,1122,Heat/Dishwasher,Negative,"It gets really hot to the touch, which makes me wonder how it possibly could keep coffee hot inside"
+1688,1122,Design & Color,Positive,It's cute
+1689,1123,Design & Color,Positive,I use it in my car where the USB is right next to and at the bottom of my big cup holder in the center console
+1690,1124,Price/Value,Positive,A bit expensive for a coffee mug
+1691,1125,Design & Color,Positive,"I have the 40 oz size, which is the size of a large industrial thermos"
+1692,1125,Price/Value,Positive,"I usually leave it behind in the car on walks/runs/hikes, so I have nice cold water on my return"
+1693,1126,Design & Color,Positive,I had carefully read the dimensions and thought I could fit a standard size coffee mug in it nicely
+1694,1127,Design & Color,Neutral,I enjoy the coffee when the pods work right
+1695,1128,Glaze Durability,Positive,Good quality mug
+1696,1128,Packaging,Negative,Both came wrapped in thin cheap bubble wrap and thrown in a box with other items
+1697,1128,Price/Value,Negative,Both came wrapped in thin cheap bubble wrap and thrown in a box with other items
+1698,1129,Design & Color,Positive,I've been letting it steep in a large mug or 16 oz travel mug for 5-10 min instead of brewing 2 different cups
+1699,1129,Price/Value,Positive,"Hoping it helps with labor,since it's so expensive"
+1700,1129,Heat/Dishwasher,Positive,"at the very least, its keeping me warm sipping on this during winter time without adding additional sugars to the diet"
+1701,1130,Glaze Durability,Positive,The plastic is sturdy and it works perfectly with the pods I have as well as with the Chulux basket/filter I also bought to use with fresh grounds
+1702,1130,Design & Color,Negative,the orange color is not like the pics
+1703,1131,Heat/Dishwasher,Positive,It keeps my coffee hot for hours
+1704,1131,Price/Value,Positive,They’re cheap and easy enough to order
+1705,1132,Design & Color,Positive,Its a cute mug - i love collecting mugs
+1706,1132,Heat/Dishwasher,Negative,this one bugs me tho because it doesnt keep things very hot and then i can't microwave it either because of the metal
+1707,1133,Design & Color,Positive,There are some small parts in the cap that are not so easy to clean - some silicone pieces inside that function with the trigger
+1708,1133,Heat/Dishwasher,Positive,The other selling point was the easy to clean claim
+1709,1134,Design & Color,Positive,This cup has a surprisingly big volume for lots of coffee
+1710,1134,Heat/Dishwasher,Positive,"With the lid on, it keeps the coffee hot all morning long"
+1711,1135,Design & Color,Positive,I wouldn't complain except you can pull the rubber away from the cup near the handle bringing doubts of long term life to this product
+1712,1136,Packaging,Negative,The seller was very gracious and replaced my mug when my first one arrived damaged
+1713,1136,Design & Color,Positive,"Also sent me multiple pictures of other mugs to choose from, as I was dissatisfied with the color of my first"
+1714,1137,Design & Color,Neutral,You will need to use two packs in a large coffee mug to feel satisfied
+1715,1137,Packaging,Neutral,That means there are 10 servings in the box
+1716,1137,Price/Value,Neutral,"Given the price point, I'd prefer to buy a canned product"
+1717,1138,Design & Color,Neutral,My main issue is the mixability of this product
+1718,1139,Design & Color,Neutral,These coasters definitely have the look
+1719,1139,Heat/Dishwasher,Neutral,"one of the apparent uses, as suggested by the product photos, is as a coaster for hot beverages"
+1720,1140,Price/Value,Neutral,A casual search turned these up as the least expensive way to acquire an otherwise commodity product
+1721,1140,Packaging,Neutral,"The best box was about 50% crumbs, and the worst was closer to 80-85% crumbs"
+1722,1141,Packaging,Positive,Well packed
+1723,1141,Design & Color,Positive,Look great in my home coffee bar
+1724,1142,Price/Value,Negative,"I wouldn't buy it again, simply because I got it for her so she could have it to take her morning tea in with her and she can't because it's nothing I'd risk wearing work clothes into for her band class"
+1725,1143,Glaze Durability,Positive,The wood finish is nice
+1726,1143,Design & Color,Positive,It's the perfect size to hold a standard shaving soap puck
+1727,1143,Price/Value,Positive,"In the mean time, I'm satisfied with this bowl considering it's reasonable price and the fact that it's handmade"
+1728,1144,Design & Color,Negative,the writing on the mug is so small that it's barely readable unless you are very close to it
+1729,1144,Packaging,Positive,Also the nice box it arrived in reeked of patchouli and went straight into the garbage
+1730,1145,Design & Color,Positive,"The silo mechanism works perfectly, the heft and size is just right, and (at least in my opinion) the closeness adjustment is perfect"
+1731,1145,Glaze Durability,Positive,Paired with good blades (I use Derby) and a quality glycerin soap (I use Mug) you can't go wrong
+1732,1146,Design & Color,Positive,"I give it three because while it worked, it worked perfectly, is a great color and I like the larger size, grip area and that it fits in my car cup holder"
+1733,1147,Design & Color,Negative,"It does say not suitable for children 3 and under, I assumed that was because of small pieces or something"
+1734,1147,Price/Value,Positive,"I just purchased this as a cute little birthday gift for my daughter who is turning 6, they do not even come close to fitting her"
+1735,1148,Design & Color,Positive,"It's the perfect size, and easily fits in the cup-holder in the car"
+1736,1148,Heat/Dishwasher,Positive,It keeps my coffee warm for about 2-3 hours which is great
+1737,1149,Packaging,Negative,4 stars because both reusable storage cases were broken
+1738,1149,Heat/Dishwasher,Positive,I am using them in a lidded thermal mug for iced tea and they stay frozen and cold for hours
+1739,1149,Design & Color,Positive,"After use and washing, I put the unfrozen ones in a small freezer bag inside the larger freezer bag"
+1740,1150,Heat/Dishwasher,Positive,This is an overall great buy if you are looking for a carry mug for your hot or cold beverages
+1741,1150,Price/Value,Positive,This is an overall great buy if you are looking for a carry mug for your hot or cold beverages
+1742,1150,Glaze Durability,Positive,The elegant stainless steel design is combined with an excellent build quality which feels premium and is very sturdy
+1743,1150,Design & Color,Positive,The elegant stainless steel design is combined with an excellent build quality which feels premium and is very sturdy
+1744,1151,Price/Value,Neutral,I purchased my first one in December
+1745,1151,Heat/Dishwasher,Positive,I clean by putting boiling hot water & a drop of soap and letting it stir the soap around
+1746,1151,Design & Color,Neutral,"The I wipe down the inside & rim with a paper towel, rinse, and dry"
+1747,1152,Heat/Dishwasher,Positive,Coffee stays HOT
+1748,1152,Glaze Durability,Positive,It feels very sturdy
+1749,1153,Heat/Dishwasher,Positive,The milk frother is easy to operate and clean
+1750,1153,Design & Color,Negative,The large travel mug is useful for brewing two cups of coffee
+1751,1153,Price/Value,Negative,And the price is very reasonable
+1752,1153,Glaze Durability,Negative,"After less than 12 months of use, the water container cracked, the drip stop leaks, the clean light turns on weekly, and a significant amount of liquid remains in the filter after the machine beeps"
+1753,1154,Heat/Dishwasher,Negative,It smells wonderful with all the warm spices you expect
+1754,1155,Design & Color,Positive,They work well for small detail cutting
+1755,1156,Glaze Durability,Neutral,if it was mine I would look for a higher quality made one
+1756,1156,Design & Color,Neutral,if it was mine I would look for a higher quality made one
+1757,1157,Design & Color,Positive,"I DO LOVE the small tablets, I doodle and figure out what it is that I want to enlarge later for pottery or whatever , these are great for that"
+1758,1158,Design & Color,Negative,only 3 of the 4 corks would fit my jugs :( Majority of the variety was on the small size
+1759,1159,Packaging,Negative,We have used this maybe 10 times and it’s already broken
+1760,1159,Glaze Durability,Positive,"We have a really nice, thick rug from pottery barn and it caused the fibers to fray"
+1761,1159,Design & Color,Negative,"Also, it’s big and bulky and cumbersome"
+1762,1159,Price/Value,Negative,Save the money and wait until you can go with a dyson cordless
+1763,1160,Packaging,Negative,I purchased this product and when it arrived I only received I bird and the beak was broken off -Plus the size of the birds r not what i expected
+1764,1160,Design & Color,Negative,I purchased this product and when it arrived I only received I bird and the beak was broken off -Plus the size of the birds r not what i expected
+1765,1160,Price/Value,Negative,I purchased this product and when it arrived I only received I bird and the beak was broken off -Plus the size of the birds r not what i expected
+1766,1161,Glaze Durability,Negative,Very poor quality
+1767,1161,Packaging,Negative,There were at least ten parts that came damaged or broken
+1768,1161,Price/Value,Negative,Given that it’s so cheaply made the price is actually quite expensive
+1769,1162,Design & Color,Negative,It is not porcelain as described
+1770,1163,Design & Color,Negative,Does not work on porcelain
+1771,1164,Design & Color,Positive,I love how it feels
+1772,1165,Heat/Dishwasher,Positive,"Looked great, could wash and reuse several times with care"
+1773,1166,Design & Color,Negative,"This stuff is whiter than any porcelain surface you will encounter, making it stick out like a sore thumb"
+1774,1167,Design & Color,Positive,The EDWIN JAGGER Ivory Porcelain Shaving Soap Bowl With Handle is very nice
+1775,1167,Heat/Dishwasher,Positive,It is easy to rinse clean after use
+1776,1167,Glaze Durability,Positive,"most of all, I like this bowl's pleasant appearance since it is made of porcelain and has a shiny finish"
+1777,1168,Design & Color,Positive,This is really beautiful with nice details
+1778,1168,Price/Value,Neutral,I read porcelain in the reviews altho the description indicated resin I took a chance hoping that it wasn’t going to look cheap and it wasn’t it’s porcelain
+1779,1169,Glaze Durability,Negative,Can’t believe how flimsy these feel and how much flex they have
+1780,1169,Design & Color,Neutral,Also there’s not a lot of jaw movement for the amount of handle articulation required
+1781,1170,Design & Color,Neutral,I guess its okay paint
+1782,1171,Design & Color,Positive,I got this platter as a wedding shower gift for my niece along with the champagne mini
+1783,1172,Price/Value,Neutral,I bought the saw in advance of using it and so now I’m past the 30 day return period
+1784,1172,Design & Color,Neutral,"For small jobs and small tile, this may be fine"
+1785,1173,Price/Value,Positive,These are buy far the best floating shelves I've ever purchased
+1786,1173,Design & Color,Positive,Beautiful wood
+1787,1174,Packaging,Negative,Super small and shallow making it horrible for soup and 2 of them came shattered into pieces
+1788,1174,Design & Color,Negative,Super small and shallow making it horrible for soup and 2 of them came shattered into pieces
+1789,1175,Packaging,Negative,the lid is broken and apparently my only option is to return it for a refund
+1790,1175,Price/Value,Negative,the lid is broken and apparently my only option is to return it for a refund
+1791,1176,Glaze Durability,Negative,Mine arrived chipped and the seller does not accept returns or refunds for some reason
+1792,1176,Packaging,Negative,Mine arrived chipped and the seller does not accept returns or refunds for some reason
+1793,1176,Design & Color,Positive,"Having said that, the Darice porcelain palette is usually quite nice and very convenient in its smaller size"
+1794,1177,Design & Color,Positive,The large ball keeps the dog from gulping all the food too quickly
+1795,1177,Packaging,Negative,I've broken a couple
+1796,1178,Price/Value,Neutral,Well I ordered a fine porcelain casserole dish and received a cheap plastic-like baking pan
+1797,1178,Packaging,Negative,I didn’t even bother to open bubble wrap
+1798,1178,Glaze Durability,Positive,Either way unhappy with the purchase and quality of item shipped
+1799,1179,Design & Color,Positive,This is a beautiful lamp
+1800,1179,Price/Value,Positive,Would definitely buy again
+1801,1179,Glaze Durability,Positive,Quality is good and light out put is low to medium as I only use cfl bulbs for energy saving
+1802,1180,Design & Color,Positive,Very pretty and strong enough not to worry about outside use
+1803,1180,Glaze Durability,Negative,The spoons are thin and cheap
+1804,1180,Price/Value,Negative,The spoons are thin and cheap
+1805,1181,Design & Color,Positive,The rack looks nice
+1806,1181,Glaze Durability,Negative,"Since the porcelain material that it is made of is also not the best quality (which is expected by the price), you will end up breaking it easily, like I just did on the third use"
+1807,1181,Price/Value,Negative,"Since the porcelain material that it is made of is also not the best quality (which is expected by the price), you will end up breaking it easily, like I just did on the third use"
+1808,1182,Glaze Durability,Negative,I’m afraid I’ll scratch the porcelain with the handle
+1809,1182,Design & Color,Negative,I’m afraid I’ll scratch the porcelain with the handle
+1810,1182,Price/Value,Neutral,am not sure I’d buy again
+1811,1183,Heat/Dishwasher,Positive,The metal pot is a lot lighter than the porcelain pots commonly used making it easier to carry a pot loaded with food especially since I use it outdoors under my covered patio when it is hot here in the Phoenix area
+1812,1184,Packaging,Positive,it is in a different package
+1813,1185,Packaging,Negative,I was repairing broken porcelain tea cups and used a tiny paint brush to apply and it was too tacky to apply in small amounts
+1814,1185,Design & Color,Negative,I was repairing broken porcelain tea cups and used a tiny paint brush to apply and it was too tacky to apply in small amounts
+1815,1185,Glaze Durability,Positive,it is not a clean finish
+1816,1185,Heat/Dishwasher,Positive,it is not a clean finish
+1817,1186,Design & Color,Positive,The color is more of a beige which works better with the colors in my house
+1818,1186,Glaze Durability,Positive,"The handle makes it easy to lift the lid, and the dish is fairly thick porcelain"

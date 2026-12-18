@@ -1,0 +1,232 @@
+country_code,country_name,attribute_group,attribute_value,product_count,attribute_share_pct,avg_market_price_usd,avg_rating_score,total_reviews
+AUS,Australia,category,Ly cốc sứ,75,37.31,34.11,4.37,3663
+AUS,Australia,category,Bộ ấm chén,55,27.36,27.59,4.2,1011
+AUS,Australia,category,Lọ hoa mỹ nghệ,50,24.88,32.19,4.07,1234
+AUS,Australia,category,Bát đĩa bàn ăn,21,10.45,38.6,4.63,793
+AUS,Australia,color,White,70,34.83,24.9,4.31,3783
+AUS,Australia,color,Celadon Green,22,10.95,23.52,4.42,337
+AUS,Australia,color,Red,21,10.45,42.78,4.15,667
+AUS,Australia,color,Natural Beige,16,7.96,30.24,4.24,228
+AUS,Australia,color,Brown,16,7.96,23.07,3.89,107
+AUS,Australia,color,Pink,12,5.97,24.4,4.69,209
+AUS,Australia,color,Cobalt Blue,12,5.97,27.72,4.28,122
+AUS,Australia,color,Black,11,5.47,42.95,4.44,495
+AUS,Australia,color,Multicolor,8,3.98,23.15,3.68,162
+AUS,Australia,color,Gray,7,3.48,117.7,4.34,106
+AUS,Australia,color,Yellow,6,2.99,62.82,4.23,485
+AUS,Australia,material,Porcelain,190,94.53,32.61,4.25,6621
+AUS,Australia,material,Earthenware,8,3.98,22.8,4.85,68
+AUS,Australia,material,Stoneware,2,1.0,37.02,,0
+AUS,Australia,material,Crackle Glaze,1,0.5,42.99,4.5,12
+AUS,Australia,price_segment,Budget (<$20),102,50.75,14.62,4.33,1525
+AUS,Australia,price_segment,Mid-range ($20-$60),82,40.8,31.6,4.23,4981
+AUS,Australia,price_segment,Premium (>$60),17,8.46,141.96,4.08,195
+AUS,Australia,shape,Round,171,85.07,33.26,4.28,5900
+AUS,Australia,shape,Organic Artistic,19,9.45,21.5,4.39,468
+AUS,Australia,shape,Square,8,3.98,39.56,4.14,177
+AUS,Australia,shape,Oval,3,1.49,27.68,3.85,156
+AUS,Australia,style,Modern,142,70.65,30.25,4.2,5962
+AUS,Australia,style,Handmade Rustic,39,19.4,36.12,4.53,287
+AUS,Australia,style,Traditional,12,5.97,42.45,4.54,302
+AUS,Australia,style,Minimalist,8,3.98,35.19,4.38,150
+CAN,Canada,category,Bộ ấm chén,85,44.97,18.15,4.27,1424
+CAN,Canada,category,Ly cốc sứ,76,40.21,25.09,4.63,852
+CAN,Canada,category,Lọ hoa mỹ nghệ,17,8.99,24.79,4.41,365
+CAN,Canada,category,Bát đĩa bàn ăn,11,5.82,38.53,4.17,107
+CAN,Canada,color,Natural Beige,78,41.27,7.95,4.74,139
+CAN,Canada,color,White,44,23.28,31.54,4.37,792
+CAN,Canada,color,Cobalt Blue,16,8.47,24.26,3.56,537
+CAN,Canada,color,Black,13,6.88,51.96,4.4,775
+CAN,Canada,color,Celadon Green,11,5.82,19.16,4.63,124
+CAN,Canada,color,Red,10,5.29,58.29,4.31,175
+CAN,Canada,color,Brown,5,2.65,20.81,5.0,3
+CAN,Canada,color,Multicolor,5,2.65,26.19,4.65,114
+CAN,Canada,color,Yellow,3,1.59,33.92,4.25,19
+CAN,Canada,color,Pink,2,1.06,23.99,4.6,33
+CAN,Canada,color,Gray,2,1.06,21.99,4.2,37
+CAN,Canada,material,Porcelain,181,95.77,22.29,4.49,2710
+CAN,Canada,material,Stoneware,6,3.17,34.04,3.35,26
+CAN,Canada,material,Earthenware,2,1.06,27.88,4.8,12
+CAN,Canada,price_segment,Budget (<$20),124,65.61,8.64,4.52,1767
+CAN,Canada,price_segment,Mid-range ($20-$60),59,31.22,33.13,4.36,942
+CAN,Canada,price_segment,Premium (>$60),6,3.17,211.32,4.73,39
+CAN,Canada,shape,Round,100,52.91,29.94,4.27,2559
+CAN,Canada,shape,Organic Artistic,84,44.44,9.75,4.78,153
+CAN,Canada,shape,Square,3,1.59,147.99,,0
+CAN,Canada,shape,Oval,2,1.06,18.84,4.95,36
+CAN,Canada,style,Handmade Rustic,86,45.5,14.26,4.79,155
+CAN,Canada,style,Modern,82,43.39,31.22,4.27,1747
+CAN,Canada,style,Minimalist,15,7.94,26.14,4.34,826
+CAN,Canada,style,Traditional,6,3.17,19.16,4.15,20
+DEU,Germany,category,Ly cốc sứ,62,35.43,21.81,4.27,1191
+DEU,Germany,category,Bộ ấm chén,53,30.29,20.73,4.36,2316
+DEU,Germany,category,Lọ hoa mỹ nghệ,33,18.86,39.9,4.32,463
+DEU,Germany,category,Bát đĩa bàn ăn,27,15.43,31.15,4.29,820
+DEU,Germany,color,White,65,37.14,20.69,4.28,948
+DEU,Germany,color,Natural Beige,17,9.71,29.27,4.06,217
+DEU,Germany,color,Cobalt Blue,16,9.14,25.01,4.22,521
+DEU,Germany,color,Red,15,8.57,22.94,4.39,217
+DEU,Germany,color,Celadon Green,14,8.0,22.91,4.59,933
+DEU,Germany,color,Yellow,12,6.86,74.47,4.07,130
+DEU,Germany,color,Black,11,6.29,23.34,4.62,142
+DEU,Germany,color,Brown,10,5.71,19.54,4.4,1495
+DEU,Germany,color,Pink,8,4.57,28.26,4.22,92
+DEU,Germany,color,Multicolor,7,4.0,18.36,4.72,95
+DEU,Germany,material,Porcelain,165,94.29,26.69,4.31,4703
+DEU,Germany,material,Earthenware,6,3.43,16.43,5.0,18
+DEU,Germany,material,Stoneware,4,2.29,26.34,4.4,69
+DEU,Germany,price_segment,Budget (<$20),91,52.0,12.97,4.33,3745
+DEU,Germany,price_segment,Mid-range ($20-$60),74,42.29,31.74,4.33,1018
+DEU,Germany,price_segment,Premium (>$60),10,5.71,107.97,4.01,27
+DEU,Germany,shape,Round,161,92.0,26.24,4.33,4720
+DEU,Germany,shape,Organic Artistic,10,5.71,27.15,3.92,44
+DEU,Germany,shape,Square,4,2.29,28.23,4.33,26
+DEU,Germany,style,Modern,129,73.71,24.39,4.32,4287
+DEU,Germany,style,Handmade Rustic,23,13.14,30.09,3.83,68
+DEU,Germany,style,Traditional,13,7.43,30.34,4.44,223
+DEU,Germany,style,Minimalist,10,5.71,37.61,4.41,212
+FRA,France,category,Ly cốc sứ,68,38.86,34.89,4.2,1388
+FRA,France,category,Bộ ấm chén,53,30.29,31.61,3.9,938
+FRA,France,category,Lọ hoa mỹ nghệ,33,18.86,35.7,3.94,162
+FRA,France,category,Bát đĩa bàn ăn,21,12.0,51.53,4.44,12622
+FRA,France,color,White,66,37.71,30.83,3.98,1332
+FRA,France,color,Red,16,9.14,36.5,4.39,481
+FRA,France,color,Brown,15,8.57,20.82,3.9,227
+FRA,France,color,Black,14,8.0,32.09,4.41,12295
+FRA,France,color,Multicolor,14,8.0,29.55,4.23,30
+FRA,France,color,Celadon Green,13,7.43,23.59,4.31,188
+FRA,France,color,Cobalt Blue,12,6.86,70.94,4.16,160
+FRA,France,color,Natural Beige,9,5.14,45.54,3.43,129
+FRA,France,color,Yellow,8,4.57,96.35,3.8,188
+FRA,France,color,Pink,7,4.0,23.18,4.6,80
+FRA,France,color,Gray,1,0.57,13.49,,0
+FRA,France,material,Porcelain,167,95.43,36.56,4.09,14748
+FRA,France,material,Earthenware,6,3.43,21.69,4.18,361
+FRA,France,material,Stoneware,2,1.14,36.72,5.0,1
+FRA,France,price_segment,Budget (<$20),86,49.14,13.25,4.15,1346
+FRA,France,price_segment,Mid-range ($20-$60),67,38.29,31.67,3.99,12977
+FRA,France,price_segment,Premium (>$60),22,12.57,138.5,4.28,787
+FRA,France,shape,Round,160,91.43,36.09,4.09,15018
+FRA,France,shape,Organic Artistic,10,5.71,39.78,4.4,19
+FRA,France,shape,Square,4,2.29,23.94,4.05,26
+FRA,France,shape,Oval,1,0.57,40.98,4.1,47
+FRA,France,style,Modern,118,67.43,26.43,4.05,1994
+FRA,France,style,Handmade Rustic,37,21.14,73.82,4.14,748
+FRA,France,style,Traditional,14,8.0,22.56,4.36,12304
+FRA,France,style,Minimalist,6,3.43,23.82,3.98,64
+GBR,United Kingdom,category,Ly cốc sứ,76,40.0,24.94,4.27,655
+GBR,United Kingdom,category,Bộ ấm chén,66,34.74,25.41,4.24,1166
+GBR,United Kingdom,category,Lọ hoa mỹ nghệ,25,13.16,30.25,4.25,1361
+GBR,United Kingdom,category,Bát đĩa bàn ăn,23,12.11,128.49,4.47,331
+GBR,United Kingdom,color,White,80,42.11,49.67,4.15,656
+GBR,United Kingdom,color,Brown,21,11.05,20.46,4.49,244
+GBR,United Kingdom,color,Black,19,10.0,41.32,4.63,287
+GBR,United Kingdom,color,Natural Beige,15,7.89,31.44,3.81,83
+GBR,United Kingdom,color,Cobalt Blue,13,6.84,31.27,4.31,700
+GBR,United Kingdom,color,Pink,12,6.32,17.12,4.29,232
+GBR,United Kingdom,color,Red,10,5.26,21.95,4.46,1210
+GBR,United Kingdom,color,Yellow,8,4.21,47.34,4.42,20
+GBR,United Kingdom,color,Multicolor,5,2.63,32.64,4.43,21
+GBR,United Kingdom,color,Celadon Green,4,2.11,12.85,4.78,41
+GBR,United Kingdom,color,Gray,3,1.58,66.66,4.55,19
+GBR,United Kingdom,material,Porcelain,175,92.11,37.08,4.32,2819
+GBR,United Kingdom,material,Bone China,5,2.63,82.99,4.55,602
+GBR,United Kingdom,material,Stoneware,5,2.63,60.47,4.12,91
+GBR,United Kingdom,material,Earthenware,5,2.63,15.75,1.0,1
+GBR,United Kingdom,price_segment,Budget (<$20),111,58.42,13.98,4.19,2357
+GBR,United Kingdom,price_segment,Mid-range ($20-$60),62,32.63,31.61,4.54,987
+GBR,United Kingdom,price_segment,Premium (>$60),17,8.95,221.91,4.19,169
+GBR,United Kingdom,shape,Round,176,92.63,37.87,4.28,3355
+GBR,United Kingdom,shape,Organic Artistic,10,5.26,51.4,4.83,108
+GBR,United Kingdom,shape,Oval,2,1.05,29.99,4.7,47
+GBR,United Kingdom,shape,Square,2,1.05,22.94,3.6,3
+GBR,United Kingdom,style,Modern,139,73.16,40.53,4.23,3206
+GBR,United Kingdom,style,Handmade Rustic,24,12.63,39.2,4.7,153
+GBR,United Kingdom,style,Traditional,22,11.58,27.73,4.45,126
+GBR,United Kingdom,style,Minimalist,5,2.63,19.99,4.85,28
+JPN,Japan,category,Ly cốc sứ,92,34.33,23.4,4.29,1323
+JPN,Japan,category,Bộ ấm chén,70,26.12,24.5,4.49,1923
+JPN,Japan,category,Lọ hoa mỹ nghệ,55,20.52,33.24,4.59,506
+JPN,Japan,category,Bát đĩa bàn ăn,51,19.03,32.89,4.46,3664
+JPN,Japan,color,White,100,37.31,21.23,4.43,2485
+JPN,Japan,color,Brown,29,10.82,33.61,4.33,716
+JPN,Japan,color,Black,26,9.7,27.69,4.5,333
+JPN,Japan,color,Cobalt Blue,25,9.33,26.67,4.36,837
+JPN,Japan,color,Red,23,8.58,41.84,4.59,105
+JPN,Japan,color,Natural Beige,22,8.21,36.3,4.37,2688
+JPN,Japan,color,Celadon Green,16,5.97,33.87,4.56,110
+JPN,Japan,color,Multicolor,14,5.22,25.18,4.56,56
+JPN,Japan,color,Gray,5,1.87,11.54,4.7,28
+JPN,Japan,color,Pink,5,1.87,23.29,3.77,33
+JPN,Japan,color,Yellow,3,1.12,19.63,4.8,25
+JPN,Japan,material,Porcelain,260,97.01,27.27,4.43,7378
+JPN,Japan,material,Earthenware,5,1.87,29.95,,0
+JPN,Japan,material,Stoneware,3,1.12,44.53,4.5,38
+JPN,Japan,price_segment,Budget (<$20),147,54.85,14.86,4.42,2280
+JPN,Japan,price_segment,Mid-range ($20-$60),111,41.42,33.55,4.45,2673
+JPN,Japan,price_segment,Premium (>$60),10,3.73,146.48,4.55,2463
+JPN,Japan,shape,Round,239,89.18,26.96,4.41,6840
+JPN,Japan,shape,Organic Artistic,25,9.33,28.39,4.62,555
+JPN,Japan,shape,Square,2,0.75,93.47,4.95,21
+JPN,Japan,shape,Oval,2,0.75,16.49,,0
+JPN,Japan,style,Modern,185,69.03,26.32,4.38,6282
+JPN,Japan,style,Handmade Rustic,52,19.4,33.05,4.64,803
+JPN,Japan,style,Traditional,16,5.97,24.13,4.7,219
+JPN,Japan,style,Minimalist,15,5.6,26.59,4.41,112
+KOR,South Korea,category,Ly cốc sứ,51,41.46,25.67,3.98,1015
+KOR,South Korea,category,Bộ ấm chén,35,28.46,30.07,4.0,5807
+KOR,South Korea,category,Lọ hoa mỹ nghệ,23,18.7,27.99,4.05,575
+KOR,South Korea,category,Bát đĩa bàn ăn,14,11.38,70.09,3.57,59
+KOR,South Korea,color,White,53,43.09,28.99,3.81,5862
+KOR,South Korea,color,Red,15,12.2,31.93,4.12,328
+KOR,South Korea,color,Celadon Green,10,8.13,22.49,4.13,107
+KOR,South Korea,color,Cobalt Blue,9,7.32,107.04,4.15,547
+KOR,South Korea,color,Natural Beige,9,7.32,20.42,3.97,95
+KOR,South Korea,color,Brown,8,6.5,23.59,4.16,66
+KOR,South Korea,color,Black,8,6.5,23.65,3.72,282
+KOR,South Korea,color,Yellow,3,2.44,32.99,5.0,8
+KOR,South Korea,color,Multicolor,3,2.44,17.69,3.87,18
+KOR,South Korea,color,Gray,3,2.44,11.88,3.27,141
+KOR,South Korea,color,Pink,2,1.63,16.89,5.0,2
+KOR,South Korea,material,Porcelain,116,94.31,32.93,3.97,7402
+KOR,South Korea,material,Earthenware,5,4.07,21.58,2.85,27
+KOR,South Korea,material,Stoneware,2,1.63,29.32,4.3,27
+KOR,South Korea,price_segment,Budget (<$20),70,56.91,14.42,3.86,1503
+KOR,South Korea,price_segment,Mid-range ($20-$60),46,37.4,34.2,4.04,5942
+KOR,South Korea,price_segment,Premium (>$60),7,5.69,200.57,4.26,11
+KOR,South Korea,shape,Round,110,89.43,33.47,3.98,7395
+KOR,South Korea,shape,Organic Artistic,12,9.76,21.0,3.36,31
+KOR,South Korea,shape,Square,1,0.81,52.76,4.8,30
+KOR,South Korea,style,Modern,95,77.24,29.28,3.89,1813
+KOR,South Korea,style,Handmade Rustic,15,12.2,60.35,2.95,28
+KOR,South Korea,style,Minimalist,7,5.69,18.19,4.59,5537
+KOR,South Korea,style,Traditional,6,4.88,28.81,4.73,78
+USA,United States,category,Ly cốc sứ,152,40.86,38.87,4.38,5704
+USA,United States,category,Bộ ấm chén,120,32.26,28.9,4.12,2493
+USA,United States,category,Lọ hoa mỹ nghệ,56,15.05,25.19,3.94,544
+USA,United States,category,Bát đĩa bàn ăn,44,11.83,35.58,3.99,833
+USA,United States,color,White,152,40.86,29.83,4.26,4296
+USA,United States,color,Cobalt Blue,42,11.29,38.4,4.17,2534
+USA,United States,color,Black,36,9.68,35.6,4.46,987
+USA,United States,color,Red,28,7.53,35.54,3.88,436
+USA,United States,color,Natural Beige,26,6.99,31.9,4.05,199
+USA,United States,color,Brown,26,6.99,21.12,3.79,111
+USA,United States,color,Celadon Green,22,5.91,24.03,4.04,283
+USA,United States,color,Yellow,18,4.84,63.06,4.12,287
+USA,United States,color,Pink,10,2.69,18.97,4.67,139
+USA,United States,color,Multicolor,8,2.15,19.32,4.15,95
+USA,United States,color,Gray,4,1.08,135.48,4.5,207
+USA,United States,material,Porcelain,352,94.62,32.99,4.19,9485
+USA,United States,material,Earthenware,15,4.03,23.55,4.18,89
+USA,United States,material,Stoneware,5,1.34,77.01,,0
+USA,United States,price_segment,Budget (<$20),191,51.34,14.15,4.24,3379
+USA,United States,price_segment,Mid-range ($20-$60),146,39.25,31.07,4.12,3064
+USA,United States,price_segment,Premium (>$60),35,9.41,146.08,4.17,3131
+USA,United States,shape,Round,343,92.2,33.39,4.17,9302
+USA,United States,shape,Organic Artistic,21,5.65,28.53,4.53,184
+USA,United States,shape,Square,4,1.08,41.72,4.83,64
+USA,United States,shape,Oval,4,1.08,32.88,4.4,24
+USA,United States,style,Modern,276,74.19,31.59,4.19,8433
+USA,United States,style,Handmade Rustic,62,16.67,39.95,4.23,278
+USA,United States,style,Traditional,21,5.65,33.93,4.29,794
+USA,United States,style,Minimalist,13,3.49,34.09,3.99,69

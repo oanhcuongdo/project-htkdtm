@@ -1,0 +1,25 @@
+country_id,country_code,country_name,category_id,category_code,category_name_vi,search_term,avg_interest_score,max_interest_score,min_interest_score,peak_week_number,trend_slope_per_week,h2_vs_h1_change_pct,trend_direction
+10,IND,India,3,DINNERWARE,Bát đĩa bàn ăn,ceramic,28.37,100,21,7,0.0586,32.18,Strong Uptrend
+1,USA,United States,3,DINNERWARE,Bát đĩa bàn ăn,ceramic,23.79,100,16,15,0.0757,48.91,Strong Uptrend
+2,JPN,Japan,3,DINNERWARE,Bát đĩa bàn ăn,ceramic,20.1,100,6,14,0.164,195.98,Strong Uptrend
+1,USA,United States,4,VASE_DECOR,Lọ hoa mỹ nghệ,ceramics,18.4,61,2,15,0.0022,2.32,Seasonal Stable
+4,FRA,France,3,DINNERWARE,Bát đĩa bàn ăn,ceramic,13.87,100,7,7,0.0609,78.95,Strong Uptrend
+3,DEU,Germany,3,DINNERWARE,Bát đĩa bàn ăn,ceramic,12.14,100,6,35,0.074,108.17,Strong Uptrend
+2,JPN,Japan,4,VASE_DECOR,Lọ hoa mỹ nghệ,ceramics,10.31,39,0,14,0.0291,106.78,Strong Uptrend
+11,VNM,Viet Nam,3,DINNERWARE,Bát đĩa bàn ăn,ceramic,10.0,100,4,7,0.0322,51.74,Strong Uptrend
+10,IND,India,4,VASE_DECOR,Lọ hoa mỹ nghệ,ceramics,8.07,24,5,7,0.0036,13.37,Strong Uptrend
+2,JPN,Japan,1,TEA_SET,Bộ ấm chén,porcelain,7.88,29,2,7,0.045,112.74,Strong Uptrend
+1,USA,United States,1,TEA_SET,Bộ ấm chén,porcelain,7.73,26,6,15,0.0116,18.8,Strong Uptrend
+10,IND,India,1,TEA_SET,Bộ ấm chén,porcelain,3.9,23,3,7,0.0055,21.82,Strong Uptrend
+4,FRA,France,4,VASE_DECOR,Lọ hoa mỹ nghệ,ceramics,3.72,26,2,6,0.0064,55.66,Strong Uptrend
+3,DEU,Germany,4,VASE_DECOR,Lọ hoa mỹ nghệ,ceramics,3.7,18,1,7,0.0075,63.22,Strong Uptrend
+4,FRA,France,1,TEA_SET,Bộ ấm chén,porcelain,3.42,27,1,7,0.016,85.71,Strong Uptrend
+3,DEU,Germany,1,TEA_SET,Bộ ấm chén,porcelain,3.37,22,2,35,0.0202,111.54,Strong Uptrend
+11,VNM,Viet Nam,1,TEA_SET,Bộ ấm chén,porcelain,2.56,29,1,7,0.0111,80.05,Strong Uptrend
+11,VNM,Viet Nam,4,VASE_DECOR,Lọ hoa mỹ nghệ,ceramics,2.36,26,0,7,0.0044,59.49,Strong Uptrend
+1,USA,United States,2,MUG_CUP,Ly cốc sứ,stoneware,1.34,5,1,14,0.0036,37.98,Strong Uptrend
+3,DEU,Germany,2,MUG_CUP,Ly cốc sứ,stoneware,0.67,7,0,35,0.0054,202.33,Strong Uptrend
+2,JPN,Japan,2,MUG_CUP,Ly cốc sứ,stoneware,0.27,5,0,7,0.0031,441.29,Strong Uptrend
+4,FRA,France,2,MUG_CUP,Ly cốc sứ,stoneware,0.2,6,0,7,0.0024,552.13,Strong Uptrend
+10,IND,India,2,MUG_CUP,Ly cốc sứ,stoneware,0.11,5,0,7,0.0016,2678.63,Strong Uptrend
+11,VNM,Viet Nam,2,MUG_CUP,Ly cốc sứ,stoneware,0.08,6,0,7,0.0012,0.0,Seasonal Stable

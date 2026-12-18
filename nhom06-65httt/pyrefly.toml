@@ -1,0 +1,9 @@
+preset = "basic"
+search-path = [".", "src"]
+python-interpreter-path = "C:/Users/Ngoc Anh/AppData/Local/Programs/Python/Python314/python.exe"
+python-version = "3.14"
+python-platform = "win32"
+site-packages-path = [
+    "C:/Users/Ngoc Anh/AppData/Local/Programs/Python/Python314/Lib/site-packages"
+]
+replace-untyped-imports-with-any = ["psycopg2", "psycopg2.*"]

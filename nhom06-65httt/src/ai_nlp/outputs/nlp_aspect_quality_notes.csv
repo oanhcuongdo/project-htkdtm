@@ -1,0 +1,148 @@
+country_code,country_name,category_code,category_name_vi,aspect_category,mention_count,positive_count,neutral_count,negative_count,avg_rating_stars,positive_rate_pct,complaint_rate_pct,recommended_action,priority_level
+CAN,Canada,MUG_CUP,Ly cốc sứ,Packaging,6,0,0,6,2.0,0.0,100.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+KOR,South Korea,VASE_DECOR,Lọ hoa mỹ nghệ,Price/Value,4,0,0,4,1.25,0.0,100.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+CAN,Canada,VASE_DECOR,Lọ hoa mỹ nghệ,Price/Value,3,0,0,3,1.67,0.0,100.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+KOR,South Korea,DINNERWARE,Bát đĩa bàn ăn,Packaging,3,0,0,3,2.33,0.0,100.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+CAN,Canada,DINNERWARE,Bát đĩa bàn ăn,Packaging,2,0,0,2,2.5,0.0,100.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+GBR,United Kingdom,DINNERWARE,Bát đĩa bàn ăn,Packaging,2,0,0,2,1.5,0.0,100.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+KOR,South Korea,DINNERWARE,Bát đĩa bàn ăn,Glaze Durability,2,0,0,2,2.0,0.0,100.0,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+KOR,South Korea,MUG_CUP,Ly cốc sứ,Packaging,1,0,0,1,2.0,0.0,100.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+KOR,South Korea,TEA_SET,Bộ ấm chén,Price/Value,1,0,0,1,1.0,0.0,100.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+FRA,France,TEA_SET,Bộ ấm chén,Packaging,7,0,1,6,2.0,0.0,85.71,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+AUS,Australia,MUG_CUP,Ly cốc sứ,Packaging,6,0,1,5,2.0,0.0,83.33,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+DEU,Germany,DINNERWARE,Bát đĩa bàn ăn,Packaging,6,0,1,5,2.17,0.0,83.33,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+KOR,South Korea,VASE_DECOR,Lọ hoa mỹ nghệ,Packaging,6,0,1,5,2.83,0.0,83.33,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+AUS,Australia,VASE_DECOR,Lọ hoa mỹ nghệ,Packaging,5,1,0,4,2.4,20.0,80.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+DEU,Germany,VASE_DECOR,Lọ hoa mỹ nghệ,Price/Value,9,2,0,7,2.56,22.22,77.78,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+USA,United States,DINNERWARE,Bát đĩa bàn ăn,Packaging,9,0,2,7,2.56,0.0,77.78,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+CAN,Canada,TEA_SET,Bộ ấm chén,Packaging,25,5,1,19,2.68,20.0,76.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+USA,United States,MUG_CUP,Ly cốc sứ,Packaging,20,4,1,15,2.3,20.0,75.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+GBR,United Kingdom,MUG_CUP,Ly cốc sứ,Packaging,16,2,2,12,1.75,12.5,75.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+FRA,France,MUG_CUP,Ly cốc sứ,Packaging,8,2,0,6,2.75,25.0,75.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+KOR,South Korea,TEA_SET,Bộ ấm chén,Packaging,4,1,0,3,3.25,25.0,75.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+JPN,Japan,DINNERWARE,Bát đĩa bàn ăn,Glaze Durability,7,2,0,5,2.86,28.57,71.43,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+GBR,United Kingdom,VASE_DECOR,Lọ hoa mỹ nghệ,Packaging,10,2,1,7,2.6,20.0,70.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+GBR,United Kingdom,TEA_SET,Bộ ấm chén,Glaze Durability,13,4,0,9,3.15,30.77,69.23,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+JPN,Japan,TEA_SET,Bộ ấm chén,Packaging,9,1,2,6,2.44,11.11,66.67,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+AUS,Australia,DINNERWARE,Bát đĩa bàn ăn,Packaging,6,0,2,4,2.5,0.0,66.67,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+AUS,Australia,TEA_SET,Bộ ấm chén,Packaging,6,1,1,4,2.33,16.67,66.67,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+DEU,Germany,TEA_SET,Bộ ấm chén,Packaging,6,1,1,4,2.33,16.67,66.67,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+FRA,France,VASE_DECOR,Lọ hoa mỹ nghệ,Packaging,6,1,1,4,2.17,16.67,66.67,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+GBR,United Kingdom,DINNERWARE,Bát đĩa bàn ăn,Price/Value,6,1,1,4,2.17,16.67,66.67,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+AUS,Australia,DINNERWARE,Bát đĩa bàn ăn,Glaze Durability,3,1,0,2,4.0,33.33,66.67,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+AUS,Australia,TEA_SET,Bộ ấm chén,Glaze Durability,3,1,0,2,2.67,33.33,66.67,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+GBR,United Kingdom,DINNERWARE,Bát đĩa bàn ăn,Glaze Durability,3,0,1,2,1.67,0.0,66.67,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+KOR,South Korea,VASE_DECOR,Lọ hoa mỹ nghệ,Glaze Durability,3,1,0,2,3.0,33.33,66.67,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+DEU,Germany,MUG_CUP,Ly cốc sứ,Price/Value,11,2,2,7,1.91,18.18,63.64,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+DEU,Germany,DINNERWARE,Bát đĩa bàn ăn,Price/Value,8,2,1,5,2.75,25.0,62.5,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+JPN,Japan,VASE_DECOR,Lọ hoa mỹ nghệ,Packaging,8,2,1,5,2.62,25.0,62.5,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+FRA,France,TEA_SET,Bộ ấm chén,Price/Value,10,2,2,6,2.4,20.0,60.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+GBR,United Kingdom,VASE_DECOR,Lọ hoa mỹ nghệ,Price/Value,10,3,1,6,2.5,30.0,60.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+DEU,Germany,MUG_CUP,Ly cốc sứ,Packaging,5,1,1,3,2.4,20.0,60.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+JPN,Japan,TEA_SET,Bộ ấm chén,Glaze Durability,5,0,2,3,2.0,0.0,60.0,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+USA,United States,VASE_DECOR,Lọ hoa mỹ nghệ,Packaging,5,1,1,3,2.8,20.0,60.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+GBR,United Kingdom,MUG_CUP,Ly cốc sứ,Price/Value,22,7,2,13,2.59,31.82,59.09,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+JPN,Japan,MUG_CUP,Ly cốc sứ,Packaging,21,8,1,12,3.14,38.1,57.14,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+JPN,Japan,VASE_DECOR,Lọ hoa mỹ nghệ,Glaze Durability,7,2,1,4,3.43,28.57,57.14,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+KOR,South Korea,DINNERWARE,Bát đĩa bàn ăn,Design & Color,7,1,2,4,2.86,14.29,57.14,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,High
+KOR,South Korea,MUG_CUP,Ly cốc sứ,Price/Value,7,1,2,4,2.0,14.29,57.14,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+AUS,Australia,MUG_CUP,Ly cốc sứ,Glaze Durability,9,1,3,5,3.0,11.11,55.56,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+FRA,France,TEA_SET,Bộ ấm chén,Glaze Durability,9,4,0,5,2.11,44.44,55.56,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+GBR,United Kingdom,TEA_SET,Bộ ấm chén,Packaging,9,2,2,5,2.78,22.22,55.56,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+JPN,Japan,DINNERWARE,Bát đĩa bàn ăn,Price/Value,9,3,1,5,2.22,33.33,55.56,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+AUS,Australia,MUG_CUP,Ly cốc sứ,Price/Value,11,2,3,6,2.27,18.18,54.55,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+USA,United States,VASE_DECOR,Lọ hoa mỹ nghệ,Glaze Durability,11,5,0,6,3.27,45.45,54.55,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+JPN,Japan,VASE_DECOR,Lọ hoa mỹ nghệ,Price/Value,13,5,1,7,2.77,38.46,53.85,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+FRA,France,MUG_CUP,Ly cốc sứ,Glaze Durability,15,7,0,8,2.93,46.67,53.33,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+USA,United States,MUG_CUP,Ly cốc sứ,Glaze Durability,27,12,1,14,2.96,44.44,51.85,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+CAN,Canada,TEA_SET,Bộ ấm chén,Price/Value,29,8,6,15,2.59,27.59,51.72,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+DEU,Germany,TEA_SET,Bộ ấm chén,Design & Color,22,7,4,11,2.77,31.82,50.0,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,High
+USA,United States,TEA_SET,Bộ ấm chén,Glaze Durability,20,8,2,10,3.15,40.0,50.0,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+FRA,France,VASE_DECOR,Lọ hoa mỹ nghệ,Price/Value,12,4,2,6,2.75,33.33,50.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+KOR,South Korea,VASE_DECOR,Lọ hoa mỹ nghệ,Design & Color,10,5,0,5,2.6,50.0,50.0,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,High
+CAN,Canada,MUG_CUP,Ly cốc sứ,Price/Value,8,2,2,4,3.12,25.0,50.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+JPN,Japan,TEA_SET,Bộ ấm chén,Price/Value,8,2,2,4,2.12,25.0,50.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+USA,United States,VASE_DECOR,Lọ hoa mỹ nghệ,Price/Value,8,4,0,4,2.5,50.0,50.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+KOR,South Korea,MUG_CUP,Ly cốc sứ,Glaze Durability,6,3,0,3,2.33,50.0,50.0,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+AUS,Australia,VASE_DECOR,Lọ hoa mỹ nghệ,Glaze Durability,4,2,0,2,3.5,50.0,50.0,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+CAN,Canada,VASE_DECOR,Lọ hoa mỹ nghệ,Glaze Durability,4,2,0,2,3.25,50.0,50.0,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+GBR,United Kingdom,DINNERWARE,Bát đĩa bàn ăn,Design & Color,4,2,0,2,3.0,50.0,50.0,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,High
+JPN,Japan,TEA_SET,Bộ ấm chén,Heat/Dishwasher,4,1,1,2,2.25,25.0,50.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,High
+KOR,South Korea,DINNERWARE,Bát đĩa bàn ăn,Price/Value,4,1,1,2,1.75,25.0,50.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+CAN,Canada,DINNERWARE,Bát đĩa bàn ăn,Price/Value,2,1,0,1,3.0,50.0,50.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+CAN,Canada,VASE_DECOR,Lọ hoa mỹ nghệ,Heat/Dishwasher,2,1,0,1,2.5,50.0,50.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,High
+DEU,Germany,MUG_CUP,Ly cốc sứ,Heat/Dishwasher,2,1,0,1,1.0,50.0,50.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,High
+KOR,South Korea,DINNERWARE,Bát đĩa bàn ăn,Heat/Dishwasher,2,1,0,1,2.5,50.0,50.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,High
+KOR,South Korea,TEA_SET,Bộ ấm chén,Glaze Durability,2,1,0,1,2.0,50.0,50.0,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+GBR,United Kingdom,MUG_CUP,Ly cốc sứ,Glaze Durability,15,7,1,7,2.47,46.67,46.67,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+USA,United States,TEA_SET,Bộ ấm chén,Packaging,15,7,1,7,2.4,46.67,46.67,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+DEU,Germany,DINNERWARE,Bát đĩa bàn ăn,Design & Color,11,5,1,5,2.36,45.45,45.45,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,High
+DEU,Germany,MUG_CUP,Ly cốc sứ,Glaze Durability,9,4,1,4,1.89,44.44,44.44,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+CAN,Canada,TEA_SET,Bộ ấm chén,Glaze Durability,21,8,4,9,2.95,38.1,42.86,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+USA,United States,MUG_CUP,Ly cốc sứ,Price/Value,21,9,3,9,3.0,42.86,42.86,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+FRA,France,VASE_DECOR,Lọ hoa mỹ nghệ,Glaze Durability,7,4,0,3,2.86,57.14,42.86,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+FRA,France,TEA_SET,Bộ ấm chén,Design & Color,19,8,3,8,3.0,42.11,42.11,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,High
+USA,United States,MUG_CUP,Ly cốc sứ,Design & Color,63,27,10,26,2.95,42.86,41.27,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,High
+JPN,Japan,TEA_SET,Bộ ấm chén,Design & Color,20,7,5,8,3.15,35.0,40.0,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,High
+GBR,United Kingdom,VASE_DECOR,Lọ hoa mỹ nghệ,Glaze Durability,10,5,1,4,3.2,50.0,40.0,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+DEU,Germany,DINNERWARE,Bát đĩa bàn ăn,Glaze Durability,5,3,0,2,3.0,60.0,40.0,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+DEU,Germany,VASE_DECOR,Lọ hoa mỹ nghệ,Packaging,5,2,1,2,2.2,40.0,40.0,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,High
+FRA,France,MUG_CUP,Ly cốc sứ,Heat/Dishwasher,5,3,0,2,3.4,60.0,40.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,High
+USA,United States,TEA_SET,Bộ ấm chén,Price/Value,26,13,3,10,3.15,50.0,38.46,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+USA,United States,DINNERWARE,Bát đĩa bàn ăn,Price/Value,13,7,1,5,3.0,53.85,38.46,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+JPN,Japan,MUG_CUP,Ly cốc sứ,Heat/Dishwasher,16,7,3,6,3.06,43.75,37.5,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,High
+GBR,United Kingdom,TEA_SET,Bộ ấm chén,Price/Value,8,4,1,3,3.12,50.0,37.5,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,High
+JPN,Japan,DINNERWARE,Bát đĩa bàn ăn,Heat/Dishwasher,8,5,0,3,3.25,62.5,37.5,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,High
+JPN,Japan,VASE_DECOR,Lọ hoa mỹ nghệ,Design & Color,44,16,12,16,2.84,36.36,36.36,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,High
+JPN,Japan,MUG_CUP,Ly cốc sứ,Glaze Durability,14,9,0,5,3.21,64.29,35.71,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",High
+GBR,United Kingdom,TEA_SET,Bộ ấm chén,Design & Color,29,16,3,10,3.07,55.17,34.48,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+GBR,United Kingdom,MUG_CUP,Ly cốc sứ,Design & Color,50,22,11,17,2.86,44.0,34.0,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+CAN,Canada,TEA_SET,Bộ ấm chén,Design & Color,71,28,19,24,2.93,39.44,33.8,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+JPN,Japan,MUG_CUP,Ly cốc sứ,Price/Value,12,4,4,4,3.08,33.33,33.33,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,Medium
+FRA,France,VASE_DECOR,Lọ hoa mỹ nghệ,Heat/Dishwasher,9,5,1,3,2.89,55.56,33.33,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+USA,United States,DINNERWARE,Bát đĩa bàn ăn,Glaze Durability,9,3,3,3,3.67,33.33,33.33,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",Medium
+AUS,Australia,TEA_SET,Bộ ấm chén,Price/Value,6,4,0,2,3.83,66.67,33.33,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,Medium
+CAN,Canada,MUG_CUP,Ly cốc sứ,Glaze Durability,6,4,0,2,3.5,66.67,33.33,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",Medium
+FRA,France,DINNERWARE,Bát đĩa bàn ăn,Design & Color,6,2,2,2,2.33,33.33,33.33,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+CAN,Canada,VASE_DECOR,Lọ hoa mỹ nghệ,Packaging,3,2,0,1,3.33,66.67,33.33,Gia co hop carton 2 lop va xop dinh hinh chong soc cho tung san pham.,Medium
+DEU,Germany,DINNERWARE,Bát đĩa bàn ăn,Heat/Dishwasher,3,1,1,1,2.67,33.33,33.33,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+KOR,South Korea,VASE_DECOR,Lọ hoa mỹ nghệ,Heat/Dishwasher,3,2,0,1,2.67,66.67,33.33,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+JPN,Japan,MUG_CUP,Ly cốc sứ,Design & Color,43,17,12,14,3.02,39.53,32.56,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+AUS,Australia,TEA_SET,Bộ ấm chén,Design & Color,16,8,3,5,2.94,50.0,31.25,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+FRA,France,MUG_CUP,Ly cốc sứ,Design & Color,29,16,4,9,3.28,55.17,31.03,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+USA,United States,VASE_DECOR,Lọ hoa mỹ nghệ,Design & Color,39,19,8,12,2.95,48.72,30.77,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+GBR,United Kingdom,VASE_DECOR,Lọ hoa mỹ nghệ,Design & Color,20,11,3,6,3.4,55.0,30.0,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+DEU,Germany,TEA_SET,Bộ ấm chén,Price/Value,10,4,3,3,2.4,40.0,30.0,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,Medium
+GBR,United Kingdom,MUG_CUP,Ly cốc sứ,Heat/Dishwasher,10,7,0,3,3.4,70.0,30.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+USA,United States,TEA_SET,Bộ ấm chén,Heat/Dishwasher,10,7,0,3,3.6,70.0,30.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+FRA,France,VASE_DECOR,Lọ hoa mỹ nghệ,Design & Color,17,6,6,5,3.24,35.29,29.41,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+AUS,Australia,DINNERWARE,Bát đĩa bàn ăn,Design & Color,7,5,0,2,3.29,71.43,28.57,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+AUS,Australia,MUG_CUP,Ly cốc sứ,Design & Color,39,18,10,11,3.26,46.15,28.21,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+AUS,Australia,VASE_DECOR,Lọ hoa mỹ nghệ,Price/Value,11,5,3,3,2.82,45.45,27.27,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,Medium
+GBR,United Kingdom,VASE_DECOR,Lọ hoa mỹ nghệ,Heat/Dishwasher,11,7,1,3,3.27,63.64,27.27,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+USA,United States,MUG_CUP,Ly cốc sứ,Heat/Dishwasher,11,7,1,3,3.36,63.64,27.27,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+KOR,South Korea,MUG_CUP,Ly cốc sứ,Design & Color,15,8,3,4,2.93,53.33,26.67,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+DEU,Germany,VASE_DECOR,Lọ hoa mỹ nghệ,Design & Color,19,12,2,5,2.89,63.16,26.32,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+JPN,Japan,VASE_DECOR,Lọ hoa mỹ nghệ,Heat/Dishwasher,12,9,0,3,3.08,75.0,25.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+FRA,France,TEA_SET,Bộ ấm chén,Heat/Dishwasher,8,5,1,2,3.62,62.5,25.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+AUS,Australia,VASE_DECOR,Lọ hoa mỹ nghệ,Heat/Dishwasher,4,3,0,1,4.0,75.0,25.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+CAN,Canada,TEA_SET,Bộ ấm chén,Heat/Dishwasher,17,12,1,4,3.12,70.59,23.53,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+CAN,Canada,VASE_DECOR,Lọ hoa mỹ nghệ,Design & Color,13,8,2,3,3.23,61.54,23.08,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+JPN,Japan,DINNERWARE,Bát đĩa bàn ăn,Design & Color,31,16,8,7,3.16,51.61,22.58,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+AUS,Australia,VASE_DECOR,Lọ hoa mỹ nghệ,Design & Color,18,11,3,4,3.39,61.11,22.22,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+DEU,Germany,TEA_SET,Bộ ấm chén,Glaze Durability,9,6,1,2,3.67,66.67,22.22,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",Medium
+DEU,Germany,MUG_CUP,Ly cốc sứ,Design & Color,24,15,4,5,3.17,62.5,20.83,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Medium
+DEU,Germany,TEA_SET,Bộ ấm chén,Heat/Dishwasher,10,7,1,2,3.2,70.0,20.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Medium
+CAN,Canada,MUG_CUP,Ly cốc sứ,Design & Color,21,12,5,4,3.05,57.14,19.05,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Low
+CAN,Canada,DINNERWARE,Bát đĩa bàn ăn,Design & Color,6,4,1,1,3.83,66.67,16.67,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Low
+DEU,Germany,VASE_DECOR,Lọ hoa mỹ nghệ,Glaze Durability,6,5,0,1,3.33,83.33,16.67,"Kiem soat nhiet do nung va do day lop men chong xuoc, chong ran men.",Low
+DEU,Germany,VASE_DECOR,Lọ hoa mỹ nghệ,Heat/Dishwasher,6,4,1,1,2.5,66.67,16.67,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Low
+USA,United States,DINNERWARE,Bát đĩa bàn ăn,Heat/Dishwasher,6,4,1,1,4.0,66.67,16.67,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Low
+USA,United States,TEA_SET,Bộ ấm chén,Design & Color,49,35,6,8,3.49,71.43,16.33,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Low
+AUS,Australia,MUG_CUP,Ly cốc sứ,Heat/Dishwasher,7,6,0,1,3.0,85.71,14.29,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Low
+AUS,Australia,TEA_SET,Bộ ấm chén,Heat/Dishwasher,7,3,3,1,2.86,42.86,14.29,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Low
+FRA,France,MUG_CUP,Ly cốc sứ,Price/Value,7,5,1,1,3.71,71.43,14.29,Toi uu quy cach dong bo (set) va bao bi cao cap tuong xung gia ban.,Low
+USA,United States,DINNERWARE,Bát đĩa bàn ăn,Design & Color,26,18,5,3,3.65,69.23,11.54,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Low
+GBR,United Kingdom,TEA_SET,Bộ ấm chén,Heat/Dishwasher,9,7,1,1,3.56,77.78,11.11,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Low
+KOR,South Korea,TEA_SET,Bộ ấm chén,Design & Color,9,8,0,1,4.0,88.89,11.11,Ra soat dong nhat mau men va ty le tay cam/mieng san pham theo mau chuan.,Low
+USA,United States,VASE_DECOR,Lọ hoa mỹ nghệ,Heat/Dishwasher,10,9,0,1,3.0,90.0,10.0,Dam bao tieu chuan an toan may rua bat va thu soc nhiet lo vi song.,Low

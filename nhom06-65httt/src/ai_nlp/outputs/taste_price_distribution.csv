@@ -1,0 +1,33 @@
+country_code,country_name,category_code,category_name_vi,product_count,min_price_usd,p25_price_usd,median_price_usd,mean_price_usd,p75_price_usd,max_price_usd
+AUS,Australia,DINNERWARE,Bát đĩa bàn ăn,21,11.99,16.95,23.99,38.6,35.99,200.83
+AUS,Australia,MUG_CUP,Ly cốc sứ,75,4.99,14.98,19.99,34.11,27.99,599.95
+AUS,Australia,VASE_DECOR,Lọ hoa mỹ nghệ,50,6.88,15.99,22.99,32.19,34.99,238.99
+AUS,Australia,TEA_SET,Bộ ấm chén,55,5.95,12.99,19.99,27.59,28.94,132.66
+CAN,Canada,DINNERWARE,Bát đĩa bàn ăn,11,9.99,21.49,34.99,38.53,49.99,94.98
+CAN,Canada,MUG_CUP,Ly cốc sứ,76,3.99,4.59,10.99,25.09,23.48,379.99
+CAN,Canada,VASE_DECOR,Lọ hoa mỹ nghệ,17,9.99,14.99,20.9,24.79,26.9,65.0
+CAN,Canada,TEA_SET,Bộ ấm chén,85,3.99,4.59,11.65,18.15,24.99,259.99
+DEU,Germany,VASE_DECOR,Lọ hoa mỹ nghệ,33,5.99,17.99,24.99,39.9,41.65,199.99
+DEU,Germany,DINNERWARE,Bát đĩa bàn ăn,27,0.29,12.49,22.99,31.15,34.16,209.99
+DEU,Germany,MUG_CUP,Ly cốc sứ,62,5.65,10.96,17.44,21.81,25.99,99.76
+DEU,Germany,TEA_SET,Bộ ấm chén,53,5.29,13.89,15.99,20.73,21.99,63.99
+FRA,France,DINNERWARE,Bát đĩa bàn ăn,21,0.29,9.99,24.99,51.53,40.98,528.0
+FRA,France,VASE_DECOR,Lọ hoa mỹ nghệ,33,7.99,15.99,25.66,35.7,49.0,153.95
+FRA,France,MUG_CUP,Ly cốc sứ,68,0.99,13.8,21.67,34.89,26.94,570.0
+FRA,France,TEA_SET,Bộ ấm chén,53,6.99,14.49,19.9,31.61,34.99,184.99
+GBR,United Kingdom,DINNERWARE,Bát đĩa bàn ăn,23,7.99,12.99,24.99,128.49,40.3,1999.0
+GBR,United Kingdom,VASE_DECOR,Lọ hoa mỹ nghệ,25,8.8,13.99,16.99,30.25,31.99,110.0
+GBR,United Kingdom,TEA_SET,Bộ ấm chén,66,2.8,12.99,18.95,25.41,23.0,129.99
+GBR,United Kingdom,MUG_CUP,Ly cốc sứ,76,6.99,13.0,17.98,24.94,26.68,151.42
+JPN,Japan,VASE_DECOR,Lọ hoa mỹ nghệ,55,5.99,19.99,25.99,33.24,42.5,149.99
+JPN,Japan,DINNERWARE,Bát đĩa bàn ăn,51,6.99,14.99,19.99,32.89,35.49,249.99
+JPN,Japan,TEA_SET,Bộ ấm chén,70,4.29,13.99,19.79,24.5,27.74,221.95
+JPN,Japan,MUG_CUP,Ly cốc sứ,92,7.99,13.91,16.99,23.4,24.62,229.95
+KOR,South Korea,DINNERWARE,Bát đĩa bàn ăn,14,6.5,10.84,16.38,70.09,34.5,528.0
+KOR,South Korea,TEA_SET,Bộ ấm chén,35,7.99,14.99,17.99,30.07,24.99,272.0
+KOR,South Korea,VASE_DECOR,Lọ hoa mỹ nghệ,23,9.99,16.99,20.99,27.99,30.49,96.99
+KOR,South Korea,MUG_CUP,Ly cốc sứ,51,7.39,14.04,18.99,25.67,31.49,127.99
+USA,United States,MUG_CUP,Ly cốc sứ,152,4.99,14.95,19.99,38.87,27.21,671.55
+USA,United States,DINNERWARE,Bát đĩa bàn ăn,44,6.98,14.21,23.89,35.58,46.71,149.95
+USA,United States,TEA_SET,Bộ ấm chén,120,3.25,12.99,19.99,28.9,29.99,287.0
+USA,United States,VASE_DECOR,Lọ hoa mỹ nghệ,56,4.39,15.99,20.74,25.19,29.99,78.99

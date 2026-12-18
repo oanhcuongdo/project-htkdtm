@@ -1,0 +1,1187 @@
+review_id,market_product_id,rating_stars,review_title,review_date,sentiment_label,sentiment_score
+1,1436,5,My cats really like this premium raised cat bowl. I got the,2024-03-19,Positive,0.9612
+2,1437,3,The food sometimes doesn’t fall into the bowl once eaten. I,2024-03-20,Neutral,0.9791
+3,1438,4,Bowl quality is okay. Company is amazing. I had a broken bow,2024-03-20,Positive,0.9935
+4,1439,5,"Good-looking bowl, good quality, used to hold rice, just the",2024-03-21,Positive,0.9929
+5,1440,5,Love the color! Bowl is deep and big. Great for an extra wat,2024-03-21,Positive,0.9963
+6,1441,5,"I tried all designs of cat bed on the market, but so far thi",2024-03-22,Positive,0.9943
+7,1442,3,"If you have the bowl on the machine, the bowl handle doesn't",2024-03-22,Neutral,0.9335
+8,1443,1,This is literally just a BOWL. Nothing else.,2024-03-23,Negative,0.9973
+9,1444,1,It did not fit the bowl.,2024-03-23,Negative,0.9987
+10,1445,1,Following directions and the popcorn burnt first time using.,2024-03-24,Negative,0.9955
+11,1446,4,Bigger than I expected but does the job. Even though my dog,2024-03-24,Positive,0.9766
+12,1447,1,Beautiful bowl that unfortunately does not sing for long at,2024-03-25,Negative,0.9917
+13,1448,4,What's to say. They clean the bowl nicely while only leaving,2024-03-25,Positive,0.9895
+14,1449,3,Nice bowl and very sturdy.,2024-03-26,Neutral,0.9981
+15,1450,3,Perfect for fish bowl,2024-03-26,Neutral,0.9988
+16,1451,1,Twice this bowl arrived broken.,2024-03-27,Negative,0.9991
+17,1452,4,Love that the bottom of the bowl has skid resistant material,2024-03-27,Positive,0.9889
+18,1453,2,"The Maruchan Ramen is good, as always, but I was buying this",2024-03-28,Negative,0.9815
+19,1454,2,There is nothing structurally wrong with the bowl. However t,2024-03-28,Negative,0.965
+20,1455,1,"THE QUALITY IS FINE, BUT UNFORTUNATELY THE SIZE OF THE BOWL",2024-03-29,Negative,0.9915
+21,1456,3,"The bowl is beautiful, but one of the tools came damaged.",2024-03-29,Neutral,0.9931
+22,1457,3,"Nice sturdy bowl, just wish it was 2x larger.",2024-03-30,Neutral,0.9968
+23,1458,3,doesn't sit on bowl very tightly,2024-03-30,Neutral,0.9965
+24,1459,3,"Fine bowl, but too small for a cat",2024-03-31,Neutral,0.9988
+25,1460,1,Received after 4 days after super bowl,2024-03-31,Negative,0.9979
+26,1461,3,"Bowl was pretty enough, but had a strong smell (maybe the va",2024-04-01,Neutral,0.6889
+27,1462,1,"This, ""Fruit bowl"" as it is listed, is about 5"" across by 4""",2024-04-01,Negative,0.9736
+28,1463,1,The original bowl I purchased in 2012 had a rubber base that,2024-04-02,Negative,0.9914
+29,1464,5,This is a great tasting Japanese noodle bowl!,2024-04-02,Positive,0.9997
+30,1465,4,I think it is ok for the money. The clip comes out easily an,2024-04-03,Positive,0.9932
+31,1466,2,The mixer doesn't mix all the way to the bitten of bowl.,2024-04-03,Negative,0.9918
+32,1467,1,The bowl not smooth and wood stick out like splinter,2024-04-04,Negative,0.9962
+33,1468,4,Very nice bowl. Came packaged very well. Id buy it again.,2024-04-04,Positive,0.9934
+34,1469,4,received 2 coffee cups and 1 bowl broken.,2024-04-05,Positive,0.9967
+35,1470,4,"With the grab handle, the bowl is really helpful when microw",2024-04-05,Positive,0.9959
+36,1471,2,"Not a fan of this product, the bowl mildews very quickly (ev",2024-04-06,Negative,0.9864
+37,1472,3,"The step toilet seat is good, but depending on the type of b",2024-04-06,Neutral,0.9866
+38,1473,1,"I received this bowl this morning and I am very, very disapp",2024-04-07,Negative,0.9828
+39,1474,3,It was great but mine came out of the box with some dings al,2024-04-07,Neutral,0.9925
+40,1475,5,"It is better to use it in a metal bowl, as it scratches the",2024-04-08,Positive,0.9915
+41,1476,4,"The base's lip is starting to detach from the bowl, otherwis",2024-04-08,Positive,0.9968
+42,1477,4,"Well made, but this is a very large bowl. it would be for a",2024-04-09,Positive,0.9971
+43,1478,4,"I'd buy a different wind, sorry I don't know what you call i",2024-04-09,Positive,0.9878
+44,1479,4,I liked all it ideas except for the plastic blue bowl. My so,2024-04-10,Positive,0.9875
+45,1480,3,Pretty but tiny... Gave as a gift because it was too small f,2024-04-10,Neutral,0.9977
+46,1481,1,". . . it caused a BIG mess. We didn't like this bowl, so we",2024-04-11,Negative,0.9949
+47,1482,3,Good bowl but doesn’t slow down my dog while eating.,2024-04-11,Neutral,0.9962
+48,1483,3,I have a 75 lbs lab and this bowl says it holds 2 cups. Ther,2024-04-12,Neutral,0.9884
+49,1484,2,"The water cascading into the bowl is very, very loud. My cat",2024-04-12,Negative,0.9962
+50,1485,4,Attracted quite a few hummingbirds after a few days. The old,2024-04-13,Positive,0.9778
+51,1486,4,Good quality. Easy install. Only issue is bowl fit too tight,2024-04-13,Positive,0.9951
+52,1487,5,"was not expecting it to be such a big bowl! nevertheless, it",2024-04-14,Positive,0.9875
+53,1488,4,This is so much fun to make a waffle bowl on the weekends as,2024-04-14,Positive,0.9947
+54,1489,5,The bowl was great! The spiny toy made the moment complete.,2024-04-15,Positive,0.9959
+55,1490,2,Rather have folding bowl for washing. This one collapsed whe,2024-04-15,Negative,0.9919
+56,1491,2,They are ok the corner bowl up and it's not 100% fit. I am n,2024-04-16,Negative,0.9722
+57,1492,3,It's ok.... would've been better if I could've tightened the,2024-04-16,Neutral,0.9955
+58,1493,3,Nice looking bowls but they ended up being smaller than I ex,2024-04-17,Neutral,0.9928
+59,1494,3,It only cut lettuce tried it with tomatoes and avocado in bo,2024-04-17,Neutral,0.9946
+60,1495,1,The main bowl is not sealed it allows liquid to leak out thr,2024-04-18,Negative,0.9953
+61,1281,3,This doesn’t fit the Kitchen Aid stand as well as the metal,2024-04-18,Neutral,0.9903
+62,1282,4,The bowl works well for our Giant Schnauzer. Her beard gets,2024-04-19,Positive,0.9842
+63,1283,4,"neat looking brush, helpful in maintaining our toilet bowl c",2024-04-19,Positive,0.9845
+64,1284,3,Received the puzzle bowl yesterday and been used twice. It h,2024-04-20,Neutral,0.9608
+65,1285,1,This is the SECOND set i've ordered in two days and BOTH tim,2024-04-20,Negative,0.9839
+66,1286,5,LOVE these spatulas. They will get every last bit of food ou,2024-04-21,Positive,0.9971
+67,1287,1,I gave this as a gift and just saw it yesterday and my broth,2024-04-21,Negative,0.9911
+68,1288,2,This was useless! Smells awful! I still had to clean the toi,2024-04-22,Negative,0.9959
+69,1289,3,Product very sticky. Did not expect the cat bowl to stick to,2024-04-22,Neutral,0.9855
+70,1290,1,This is another misleading product description. Bowl is some,2024-04-23,Negative,0.9901
+71,1291,2,I liked that this makes feeding more fun for my dog but the,2024-04-23,Negative,0.9786
+72,1292,2,I thought the entry said this bowl was 5 inches in diameter.,2024-04-24,Negative,0.9969
+73,1293,3,It's good for home steaming!!I wish the bowl was deeper so I,2024-04-24,Neutral,0.9968
+74,1159,2,This works if the temperature outside is not much lower than,2024-04-25,Negative,0.9849
+75,1294,3,Cat still scatters food outside of bowl area. Big bowls but,2024-04-25,Neutral,0.9971
+76,1295,3,"Beautiful set, had to return because it came shipped to me w",2024-04-26,Neutral,0.971
+77,1296,4,It works every bit as advertised... I just wish It came with,2024-04-26,Positive,0.9932
+78,1297,3,"The bowl does prevent massive spills, but I feel like it wou",2024-04-27,Neutral,0.846
+79,1298,4,This is the ONLY thing that's helped me cut my dog's gulping,2024-04-27,Positive,0.9927
+80,1299,2,I love Mud Pie products. I bought this bowl as a Xmas gift f,2024-04-28,Negative,0.9911
+81,1300,1,"Purchased this to take salads and fruit to work, worked wond",2024-04-28,Negative,0.9945
+82,1301,2,Seller sent in poorly cushioned bubble envelope. The concret,2024-04-29,Negative,0.9943
+83,1302,4,I’ve had this for about a month and it’s holding up pretty g,2024-04-29,Positive,0.9883
+84,1303,2,"We bought this specifically for the bowl, was glad to see ad",2024-04-30,Negative,0.9915
+85,1304,1,I purchased this 2 pack so my mom could have one for her bet,2024-04-30,Negative,0.992
+86,1305,4,Exciting movement the whole way through. Great spectrum of c,2024-05-01,Positive,0.991
+87,1306,5,"Great strong paper bowl.. Great product for home. camping,ar",2024-05-01,Positive,0.9946
+88,1307,4,I bought the medium size bowl and it is a decent size. Overa,2024-05-02,Positive,0.9846
+89,1308,5,I had ants coming in to raid my cats food; this bowl has bee,2024-05-02,Positive,0.9914
+90,1309,1,Item is not all stainless steel although the bowl was. I fel,2024-05-03,Negative,0.9763
+91,1310,3,This would work better in a deep bowl. My bird bath is rathe,2024-05-03,Neutral,0.9851
+92,1311,2,"The price was right, but our cats didn’t care for it. They a",2024-05-04,Negative,0.9887
+93,1312,3,"Doesn't fit snuggly on our toilet bowl, son doesn't seen to",2024-05-04,Neutral,0.9919
+94,1313,3,It's a great bowl . Smaller than expected . I was gonna use,2024-05-05,Neutral,0.9939
+95,1314,5,"My 2 cats love the pro plans dry foods. They eat it all, whe",2024-05-05,Positive,0.9914
+96,1315,5,Love these slippers! Comfortable and practical. I use them t,2024-05-06,Positive,0.9936
+97,1316,2,I was really looking forward to our 15m old not being able t,2024-05-06,Negative,0.9825
+98,1317,5,Not much to say - is the size it's supposed to be and is whi,2024-05-07,Positive,0.9904
+99,1318,1,Don’t as I expected! The whole Product came damaged the bowl,2024-05-07,Negative,0.9913
+100,1319,1,There’s a fraud this is not the regular bowl gel pen it come,2024-05-08,Negative,0.9949
+101,1320,1,It is hard to clean! It always seems disgustingly dirty and,2024-05-08,Negative,0.9893
+102,1321,3,"My dog knocks the bowl and fastener off of the crate easily,",2024-05-09,Neutral,0.9893
+103,1322,4,Nice quality bowls and sturdy design. The bottom two bowls o,2024-05-09,Positive,0.9893
+104,1323,5,"I tested with items that I have weights for, and the scale w",2024-05-10,Positive,0.993
+105,1324,4,This water bowl for pets is great. It's really big so for us,2024-05-10,Positive,0.9915
+106,1325,3,The needle that shuts off fuel when bowl is full is missing,2024-05-11,Neutral,0.9948
+107,1326,1,"While the item was packaged in a nice box, the bowl had a ve",2024-05-11,Negative,0.9982
+108,1327,1,"The bowls stack nicely and look nice. Sadly, the lid on the",2024-05-12,Negative,0.997
+109,1328,1,At first I thought it was a very good bowl and a good purcha,2024-05-12,Negative,0.8602
+110,1329,2,The actual seat is smaller than the bowl and fits very awkwa,2024-05-13,Negative,0.9889
+111,1330,2,Product is low quality and one of the bowls was broken. Not,2024-05-13,Negative,0.9971
+112,1331,2,Dog doesn’t seem to be enjoying this food as much as I was h,2024-05-14,Negative,0.9411
+113,1332,3,Great set. One of the parts came off of a bowl. I contacted,2024-05-14,Neutral,0.9914
+114,1333,1,It doesn't stay on the bottom on the bowl. My dog ended up t,2024-05-15,Negative,0.9923
+115,1334,1,Bottom won't attach to glass bowl... Tried Teflon tape no go,2024-05-15,Negative,0.9923
+116,1335,5,Slows my yorkie down enough so she does not gobble her food,2024-05-16,Positive,0.9902
+117,1336,4,Works well but the rubber stoppers that go on the toilet sea,2024-05-16,Positive,0.987
+118,1337,4,"This is a nice product ans simple to use, but the opening is",2024-05-17,Positive,0.9929
+119,1338,3,"This definitely cleans the toilet bowl, but for me the smell",2024-05-17,Neutral,0.9898
+120,1339,2,"While the overall quality of the product is very good, the d",2024-05-18,Negative,0.9472
+121,1340,2,"Much like others who received the cereal bowls, One of mine",2024-05-18,Negative,0.9821
+122,1341,1,The food processor was not usable. I tried to attach the bow,2024-05-19,Negative,0.9816
+123,1342,5,"My wife is excited about the quality of the product, The onl",2024-05-19,Positive,0.9924
+124,1343,2,"These are not versatile for anything, tried fitting a lid an",2024-05-20,Negative,0.9804
+125,1344,3,This gets the job done but is not stable. I’m constantly hav,2024-05-20,Neutral,0.9895
+126,1345,4,Perfect size and when my dog spilled water from his water bo,2024-05-21,Positive,0.9928
+127,1346,3,After just a day the inside of the jug STINKS. It’s kind of,2024-05-21,Neutral,0.9379
+128,1347,2,THE ITEM I RECEIVED WAS NOT THE ITEM I ORDERED. THE ONE I RE,2024-05-22,Negative,0.9968
+129,1348,3,"Novel idea, nice to have a light at night without actually t",2024-05-22,Neutral,0.9612
+130,1349,4,Nice product. But will get broken bowl replaced at Wal-Mart,2024-05-23,Positive,0.9913
+131,1350,3,The bowl itself is awesome. I've been wanting one for a long,2024-05-23,Neutral,0.6851
+132,1351,2,"This is a great idea, however the water will leak/spill out",2024-05-24,Negative,0.9015
+133,1352,1,These robot fish do not work! They will float along the top,2024-05-24,Negative,0.9873
+134,1353,2,"If you only have ten minutes for a quick smoke, this pipe is",2024-05-25,Negative,0.974
+135,1496,3,This product sucks and I mean no pun intended. It doesn't ha,2024-05-25,Neutral,0.972
+136,1497,5,This planter bowl is very nice quality for the price. This s,2024-05-26,Positive,0.9897
+137,1498,4,"I am so happy I got this bowl and chopper. Yes, it is big an",2024-05-26,Positive,0.9861
+138,1499,3,Not enough space for large salad also without all the pieces,2024-05-27,Neutral,0.9751
+139,1500,3,I bought this because my 8 month old kitten was eating too f,2024-05-27,Neutral,0.9755
+140,1501,2,I’m disappointed. Toilet is fully functional and reasonably,2024-05-28,Negative,0.9708
+141,1502,3,I had one of these EXACT spinners and I sold it in a garage,2024-05-28,Neutral,0.539
+142,1503,4,Lovely silhouette. I use with diffuser oils and the oils hav,2024-05-29,Positive,0.993
+143,1504,4,"It smells a lot like fish food, but my dog seems to enjoy it",2024-05-29,Positive,0.9905
+144,1505,1,Gave me bad gas pain & multiple trips to the bowl. Hoping th,2024-05-30,Negative,0.9976
+145,1506,2,They do NOT suction... they're cute. The idea is cute. And y,2024-05-30,Negative,0.9915
+146,1507,2,My salad spinner got a crack the first time I used it. I do,2024-05-31,Negative,0.9875
+147,1508,2,I guess I should have known better because sometimes you rea,2024-05-31,Negative,0.9794
+148,1509,3,"I love the quality of this bowl so far, but am very disappoi",2024-06-01,Neutral,0.992
+149,1510,3,Many of the salt crystals are white. I had hoped to receive,2024-06-01,Neutral,0.9896
+150,1511,1,I ordered a brown changing table and it came in White. I am,2024-06-02,Negative,0.9933
+151,1512,4,Love this things when I can find a bowl it will fit to cover,2024-06-02,Positive,0.9851
+152,1513,2,The large round bowl fell apart after 1 month (rubber seal a,2024-06-03,Negative,0.9497
+153,1514,2,Niether of my cats care for this vitamin..I even tried mixin,2024-06-03,Negative,0.9895
+154,1515,4,"Runs a little lean, will split back through the carb when op",2024-06-04,Positive,0.9824
+155,1516,4,Used bowl for 22 inch fire table insert replacement. Drilled,2024-06-04,Positive,0.9901
+156,1517,4,Pro: product is good quality; seems to slow down dog's eatin,2024-06-05,Positive,0.9687
+157,1518,5,This placemat and bowl is amazing. It stays in place and it,2024-06-05,Positive,0.9907
+158,1519,5,This made it so easy to make ranch dressing. Didn't have to,2024-06-06,Positive,0.9923
+159,1520,5,Really helps my two year olds with table training. Instead o,2024-06-06,Positive,0.9872
+160,1521,2,Over 50% of the cards contained unimportant or outdated info,2024-06-07,Negative,0.9869
+161,1522,1,Returned because we couldn't even make anything with it! It,2024-06-07,Negative,0.995
+162,1523,2,I'm not convinced these really do anything. The water from m,2024-06-08,Negative,0.9827
+163,1524,3,"Love the concept of the bowl, but dropped it getting it out",2024-06-08,Neutral,0.9678
+164,1525,3,Works good but prefer my silicone bowl based on more kernels,2024-06-09,Neutral,0.9929
+165,1526,1,Do not buy these! Leaves a blue stain on the inside of the b,2024-06-09,Negative,0.9874
+166,1527,5,I broke the lid on my coffee grinder and was looking for a c,2024-06-10,Positive,0.989
+167,1528,4,At first I was really excited about this find. It looks slee,2024-06-10,Positive,0.9349
+168,1529,2,"I love Ninjas master prep blenders, and I use my 40 oz. bowl",2024-06-11,Negative,0.9415
+169,1530,5,Item arrived before given date and was exactly as described,2024-06-11,Positive,0.978
+170,1531,4,"If you have cats that are messy eaters, consider getting a m",2024-06-12,Positive,0.9921
+171,1532,4,The height is good for my cat to eat The one problem is the,2024-06-12,Positive,0.9897
+172,1533,4,I was hoping it would be a bit bigger as our dog will be lar,2024-06-13,Positive,0.9829
+173,1534,2,I am so disappointed- I was so excited about getting these l,2024-06-13,Negative,0.9962
+174,1535,1,These bowls are very large! I was looking for a puzzle bowl,2024-06-14,Negative,0.9932
+175,1536,2,The water bowl spills over and leaks quite a bit. My floor i,2024-06-14,Negative,0.9918
+176,1537,2,"I ordered this as a new product, but the product arrived wit",2024-06-15,Negative,0.9949
+177,1538,1,THIS TANK KEPT ME UP ALL NIGHT BECAUSE IT IS SUPER LOUD! SUP,2024-06-15,Negative,0.9751
+178,1539,3,It is a great bowl for our dog that doesn't know when to sto,2024-06-16,Neutral,0.9901
+179,1540,1,It worked great for about a week and then I had to stop usin,2024-06-16,Negative,0.978
+180,1541,1,One month old and it is developing large cracks in boys body,2024-06-17,Negative,0.9387
+181,1542,4,Very clean and modern dog bowl holder. Works best for small,2024-06-17,Positive,0.9859
+182,1543,5,Excellent quality lime leaves. My husband and I love a good,2024-06-18,Positive,0.9921
+183,1544,4,These are very cool. They really stick and keep leftovers fr,2024-06-18,Positive,0.9806
+184,1545,2,nice idea however with the bowl having a ridge in the bottom,2024-06-19,Negative,0.9883
+185,1546,1,"As with all the bad reviews, mine showed up broken. The larg",2024-06-19,Negative,0.995
+186,1547,1,"This stuff tastes really bad. After one bowl in my pipe, I h",2024-06-20,Negative,0.9931
+187,1548,1,How will I ever know if it works for my dog if I can't even,2024-06-20,Negative,0.9773
+188,1549,2,Better off just letting my dog drink from bottle. The so cal,2024-06-21,Negative,0.9869
+189,1550,3,It’s cute but not very well made. Bowl was already cracked w,2024-06-21,Neutral,0.8833
+190,1551,2,I love the idea but this particular item does not work well.,2024-06-22,Negative,0.988
+191,1552,3,I'm disappointed in how this works. You have to use a lever,2024-06-22,Neutral,0.836
+192,1553,5,This product is easy to use and clean. When done you can fol,2024-06-23,Positive,0.9915
+193,1554,4,"I aim my pee at the gel, which keeps my pee in the toilet an",2024-06-23,Positive,0.9913
+194,1555,4,I bought this for my niece's birthday. She really likes hors,2024-06-24,Positive,0.9929
+195,1556,5,Truth be had.....my Mother broke her wax burner that my Brot,2024-06-24,Positive,0.985
+196,1557,1,Bought for my dog's birthday. She promptly grabbed the revol,2024-06-25,Negative,0.9819
+197,1558,1,Absolutely doesn’t clean the bowl at all. Instructions state,2024-06-25,Negative,0.9902
+198,1559,2,Doesnt work. In fact I think the bags make the potatoes spro,2024-06-26,Negative,0.984
+199,1560,3,It's pretty to look at... the wax melts a little slower than,2024-06-26,Neutral,0.9834
+200,1561,5,"love this for all items I smoke. I have done sausages, burge",2024-06-27,Positive,0.9859
+201,1562,4,This product was packed with chemicals. Food grade dog treat,2024-06-27,Positive,0.9918
+202,1563,5,This is everything you need to carry and serve water to your,2024-06-28,Positive,0.9318
+203,1564,4,The rugs are great and the lid cover fits my elongated bowl.,2024-06-28,Positive,0.9886
+204,1565,2,My Morkie is about 3-1/2 lbs and within a day or so figured,2024-06-29,Negative,0.8035
+205,1566,3,". This shaving soap lasts a long, long time, provides a mois",2024-06-29,Neutral,0.9877
+206,1567,2,I am giving these bowls two stars only because they are pret,2024-06-30,Negative,0.9649
+207,1568,4,"Well made product, but for my 900W microwave, makes only abo",2024-06-30,Positive,0.9829
+208,1569,2,These smell like an old lady's house and they do not work ve,2024-07-01,Negative,0.9854
+209,1570,4,Excellent construction and I've had these in the past. They,2024-07-01,Positive,0.9713
+210,1571,2,The shampoo is great... BUT! These are samples bottles that,2024-07-02,Negative,0.9868
+211,1572,2,Was no impressed with the game. I don't use the motion featu,2024-07-02,Negative,0.9845
+212,1573,5,Works great under big pet water bowl. Addition of a scrap of,2024-07-03,Positive,0.9948
+213,1574,3,"Easy to use, I wouldn’t buy it again for $15 though. If the",2024-07-03,Neutral,0.9845
+214,1575,1,Purchased this as refurbished. It was not clearly disclosed,2024-07-04,Negative,0.9804
+215,1576,2,You'll have to use some muscle to shove that retainer all th,2024-07-04,Negative,0.987
+216,1577,2,"At this price, it’s a light weight material stainless steel",2024-07-05,Negative,0.9923
+217,1578,1,Pour the cat food in and get disappointed immediately. The f,2024-07-05,Negative,0.9895
+218,1579,5,Great set of flags for Super Bowl or for a football party fo,2024-07-06,Positive,0.9898
+219,1580,1,"I got it for Christmas and was psyched! To test it out, I pu",2024-07-06,Negative,0.9815
+220,1581,3,I had to sit on this to put in the last screws because it's,2024-07-07,Neutral,0.9806
+221,1582,2,Not impressed. a) Smaller than I thought it'd be; b) The pic,2024-07-07,Negative,0.9539
+222,1583,2,This product definitely has room for improvements. The handl,2024-07-08,Negative,0.9568
+223,1584,3,"Definitely a great product, works great. The only thing is t",2024-07-08,Neutral,0.9857
+224,1585,5,This is very nice! Roomy enough for 2 - 20 pounders!! Very s,2024-07-09,Positive,0.9874
+225,1586,2,I just recently purchased this Water Fountain Four Bowl Casc,2024-07-09,Negative,0.9923
+226,1587,3,I bought this as a travel set- if you have a big dog (choc l,2024-07-10,Neutral,0.9739
+227,1588,3,"decent bowls for the price, bright colors and lightweight ne",2024-07-10,Neutral,0.989
+228,1589,5,Who thinks of these things? Product is so simple and so geni,2024-07-11,Positive,0.9864
+229,1590,1,The slow feeder bowl I ordered never arrived. I reached out,2024-07-11,Negative,0.9925
+230,1591,4,I got this to use on a Stokke Tripp Trapp tray. This does su,2024-07-12,Positive,0.9565
+231,1592,5,"Great fun light. Works great, though I ordered 2 pack, 1 arr",2024-07-12,Positive,0.9892
+232,1593,4,I bought these because my dogs used to cover their water bow,2024-07-13,Positive,0.992
+233,1594,2,"Very small, you need to cut veggies to size to fit and only",2024-07-13,Negative,0.9811
+234,1595,1,Burns popcorn every time regardless of settings or amount po,2024-07-14,Negative,0.9901
+235,1596,5,Our puppies would eat their food in a mili second (just joki,2024-07-14,Positive,0.9785
+236,1597,4,Now I don't have to search all over the house for my keys. A,2024-07-15,Positive,0.9674
+237,1598,2,Bought six boxes but returned two due to broken contents. I,2024-07-15,Negative,0.982
+238,1599,4,"This pet fountain has a nice design, doesn't take up much sp",2024-07-16,Positive,0.9781
+239,1600,1,This mixer is overly powerful. I've only used the LOWEST SET,2024-07-16,Negative,0.9312
+240,1601,3,When you first give this to your dog they may not drink wate,2024-07-17,Neutral,0.9533
+241,1602,3,I purchased these to decorate some fake pastries for a proje,2024-07-17,Neutral,0.9544
+242,1603,2,This is a very cute & stylish sugar bowl and I loved the mat,2024-07-18,Negative,0.885
+243,1604,1,I used to make apple sauce. Felt like wooden pestle did not,2024-07-18,Negative,0.9727
+244,1605,5,Great scale. I've been looking for a scale to measure out fo,2024-07-19,Positive,0.9807
+245,1606,4,"This is a really nice wax warmer, it works fast and melted a",2024-07-19,Positive,0.9631
+246,1607,5,If you are interested in making fermented vegetables this is,2024-07-20,Positive,0.9676
+247,1608,3,I found that I could double the time in which my dog inhales,2024-07-20,Neutral,0.9912
+248,1131,3,"The fork, knife, and large spoon are fine but the small spoo",2024-07-21,Neutral,0.983
+249,1132,4,I bought this for my small student apartment because I felt,2024-07-21,Positive,0.9843
+250,1133,4,Everyone's reviews are accurate and valid. This is nothing s,2024-07-22,Positive,0.9762
+251,1134,2,The product looks as advertised but was delivered with the r,2024-07-22,Negative,0.9872
+252,1135,5,"Bought this to replace a broken, and often troublesome fuel",2024-07-23,Positive,0.9737
+253,1136,2,"It is a good concept, expect it can be frustrating to get it",2024-07-23,Negative,0.973
+254,1137,1,Be careful when buying this product. I bought two. The first,2024-07-24,Negative,0.9794
+255,1138,4,I like to give this to my larger younger dog who is food obs,2024-07-24,Positive,0.9912
+256,1139,4,The very only kibble my allergy dog can have. I cook for her,2024-07-25,Positive,0.9841
+257,1140,5,This is the best way to give our cats raw food. It's dehydra,2024-07-25,Positive,0.9872
+258,1141,1,"We received this product on June 6th. Just after a month, ou",2024-07-26,Negative,0.7642
+259,1142,3,"We really like these bowls. They are easy to clean, seal wel",2024-07-26,Neutral,0.961
+260,1143,5,This is a very good kitchen scale with all the functions I n,2024-07-27,Positive,0.946
+261,1144,1,"Purchased a number of these for our two cats, both in the cr",2024-07-27,Negative,0.988
+262,1145,1,I tried to return it but I missed the return window by 1! Da,2024-07-28,Negative,0.9633
+263,1146,5,I had the opportunity to test these brushes today with some,2024-07-28,Positive,0.9762
+264,1147,3,"This little scrubbing pad set me back $10, which wouldn't be",2024-07-29,Neutral,0.954
+265,1148,2,Very few pictures. What kind of recipe book has no pictures?,2024-07-29,Negative,0.9772
+266,1149,3,It fits and works as a replacement. But whereas my original,2024-07-30,Neutral,0.9844
+267,1150,4,"I rated this a 4 because it may well work, preparing it was",2024-07-30,Positive,0.9787
+268,1151,5,My son likes to watch videos on YouTube of people playing wi,2024-07-31,Positive,0.9672
+269,1152,5,I installed one of these in my houseboat and it is amazing.,2024-07-31,Positive,0.9496
+270,1153,3,I should have looked more closely as my previous hot air pop,2024-08-01,Neutral,0.9653
+271,1154,3,My Frenchie had no problems with the green color. He can har,2024-08-01,Neutral,0.9748
+272,1155,1,DO NOT waste your money on these. I have a cat rescue with c,2024-08-02,Negative,0.9912
+273,1156,2,I purchased these Pyrex 2-cup containers to store foods. The,2024-08-02,Negative,0.995
+274,1157,1,If I could give this thing zero stars I would. The bin needs,2024-08-03,Negative,0.9069
+275,1158,4,I hate grating cheese but don't want to use/eat the pre-shre,2024-08-03,Positive,0.9833
+276,1159,4,"I did not use this for monitoring outside temp/RH, thus, no",2024-08-04,Positive,0.9575
+277,1160,1,It worked wonderfully for mabey 2 weeks or so and now the bu,2024-08-04,Negative,0.9804
+278,1161,4,I have an Aussie mix who will have stomach issues with somet,2024-08-05,Positive,0.9724
+279,1162,5,"Finally the bowl is off the counter. This caddy holds more,",2024-08-05,Positive,0.9595
+280,1163,4,This is better than the seat covers I have purchased in the,2024-08-06,Positive,0.9498
+281,1164,5,I've had 3 of the 4 bowls in this pack so far and every one,2024-08-06,Positive,0.8848
+282,1165,3,I am giving this 3 stars because the product is exactly as d,2024-08-07,Neutral,0.9615
+283,1166,4,Very pleased with my purchase. The only not con: the special,2024-08-07,Positive,0.9831
+284,1167,4,This thing is great! BUT I was really sure I ordered the lar,2024-08-08,Positive,0.9718
+285,1168,4,I've never really been a fan of the microwave popcorn found,2024-08-08,Positive,0.9609
+286,1169,4,After purchasing my long awaited Subzero fridge I wanted to,2024-08-09,Positive,0.9832
+287,1170,2,Ill just write this off in a pros & cons list: Pros: - Light,2024-08-09,Negative,0.966
+288,1171,4,"Not bulky to store, easy to wash off, and I find them conven",2024-08-10,Positive,0.9556
+289,1172,5,We spend a couple weeks on vacation every year. In past year,2024-08-10,Positive,0.8998
+290,1173,3,Very Powerful! I was looking for a mixer to replace our deca,2024-08-11,Neutral,0.7042
+291,1174,3,"I like the color, the size, the shape, but I do not like the",2024-08-11,Neutral,0.9109
+292,1175,2,I have a Kitchen Aide stand mixer which as most people agree,2024-08-12,Negative,0.7245
+293,1176,3,I really hated cleaning this thing! My first one grew black,2024-08-12,Neutral,0.9117
+294,1177,3,The directions say most microwaves heat in 4 to 5 minutes. M,2024-08-13,Neutral,0.9702
+295,1178,5,I bought these a couple of years ago when my husband had sur,2024-08-13,Positive,0.9045
+296,1179,4,"I'd give it the final star if it lasts a year, but this has",2024-08-14,Positive,0.9379
+297,1180,2,We Purchased two of these Air Fryers for work. We're a small,2024-08-14,Negative,0.9576
+298,1181,1,It's surprising that Amazon can sell stuff like this that co,2024-08-15,Negative,0.9216
+299,1182,5,This is one of my top three things I recommend to all new mo,2024-08-15,Positive,0.9683
+300,1183,3,I bought a toilet seat that was recommended by the lux bidet,2024-08-16,Neutral,0.775
+301,1255,3,"Super cute, but while the teapot is amazing, the cups are ha",2023-03-07,Neutral,0.635
+302,1256,1,NOT as pictured ! Was sent a different teapot. Was black wit,2023-03-07,Negative,0.9902
+303,1257,5,I bought this to go with the matching teapot. Very happy I d,2023-03-08,Positive,0.9946
+304,1258,3,"Teapot is nice, handle is loose and I'm not able to complete",2023-03-08,Neutral,0.9908
+305,1259,3,I received this item with the outer plastic ripped making it,2023-03-09,Neutral,0.9262
+306,1260,3,This teapot is nice and has the perfect capacity. I would ra,2023-03-09,Neutral,0.9874
+307,1261,4,This teapot is good for what it is - basically a stylish ine,2023-03-10,Positive,0.9561
+308,1262,5,I love this crisp white teapot for making a smaller amount o,2023-03-10,Positive,0.9898
+309,1263,4,I think it is very cute. I like that there are holes at the,2023-03-11,Positive,0.9842
+310,1264,2,This teapot is bery small. If placed on a small burner the h,2023-03-11,Negative,0.9896
+311,1265,1,No matter how much water I put in it..little bit or 3/4 full,2023-03-12,Negative,0.9721
+312,1266,5,"My granddaughter is into tea parties over the last year, so",2023-03-12,Positive,0.9616
+313,1267,1,I order hundreds of items from amazon every year and usually,2023-03-13,Negative,0.8716
+314,1268,1,This is not authentic! I was replacing one that I had and th,2023-03-13,Negative,0.9858
+315,1269,3,"Disappointing! My husband is a tea drinker, and has been wan",2023-03-14,Neutral,0.9558
+316,1598,2,I’ve been very disappointed with this plate. I’ve been using,2023-10-07,Negative,0.9901
+317,1599,4,Beautiful colors. Solid plate. The price is ridiculously hig,2023-10-08,Positive,0.9939
+318,1600,3,"Came incomplete, theres a missing round plate in the left ar",2023-10-08,Neutral,0.9918
+319,1601,2,One plate was broken,2023-10-09,Negative,0.9995
+320,1602,3,One plate was cracked.,2023-10-09,Neutral,0.996
+321,1603,1,Terrible. These things were too small. The largest one is pr,2023-10-10,Negative,0.9916
+322,1604,2,If your looking for a cheep r/t black license plate then thi,2023-10-10,Negative,0.9944
+323,1605,5,Fits nice with the plate.,2023-10-11,Positive,0.9999
+324,1606,2,Nice plate but it was way too expensive considering how litt,2023-10-11,Negative,0.9955
+325,1607,1,This collar came without a center plate.,2023-10-12,Negative,0.9972
+326,1608,4,Ordered this as a replacement plate cover for our family veh,2023-10-12,Positive,0.96
+327,1131,5,My customized plate was just what I ordered. I am very happy,2023-10-13,Positive,0.995
+328,1132,1,The plate I received did not fit my a7. I believe I was sent,2023-10-13,Negative,0.994
+329,1133,2,The upper plate cannot be removed for cleaning.,2023-10-14,Negative,0.9781
+330,1134,4,"heavy, good home plate",2023-10-14,Positive,0.9997
+331,1135,3,Phone has to be just right on plate or it doesn't charge,2023-10-15,Neutral,0.9633
+332,1136,3,Doesn't fit the rear license plate on a 3rd Generation Tacom,2023-10-15,Neutral,0.9949
+333,1137,1,Plate is really nice until you have to put it on. When I put,2023-10-16,Negative,0.994
+334,1138,1,The face plate started leaking after about a month.,2023-10-16,Negative,0.9914
+335,1139,5,Purchased for the faucet I purchased that came without a bas,2023-10-17,Positive,0.9116
+336,1140,2,The plate was way too small. The chalice was crooked. I woul,2023-10-17,Negative,0.994
+337,1141,1,I really liked this plate until my daughter pulled on it whi,2023-10-18,Negative,0.9936
+338,1142,3,The car plate frame arrived in a plain mildly cushioned USPS,2023-10-18,Neutral,0.9841
+339,1143,2,Veryyyy small words and the plate it’s on is really tiny don,2023-10-19,Negative,0.9907
+340,1144,5,I use this product to light a glass sculpture. The sculpture,2023-10-19,Positive,0.9575
+341,1145,3,"So far it feels good, however, the picture and Gunnar offici",2023-10-20,Neutral,0.9872
+342,1146,5,Wow these are great lights! Plug and play and are super brig,2023-10-20,Positive,0.9929
+343,1147,2,The plate is not deep enough and the switch prevents the cov,2023-10-21,Negative,0.993
+344,1148,4,I’m keeping it but very difficult to open plate to install b,2023-10-21,Positive,0.9933
+345,1149,1,save your money. too small to hold an average plate.,2023-10-22,Negative,0.9955
+346,1150,3,Good looking plate however suction doesn’t work anywhere was,2023-10-22,Neutral,0.9895
+347,1151,4,Bought these to go with the license plate holder. Kind of sh,2023-10-23,Positive,0.9963
+348,1152,4,Name plate is very cute. Chain attached is very flimsy. Look,2023-10-23,Positive,0.9767
+349,1153,5,We like this plate. Our one-year-old can get it up easily th,2023-10-24,Positive,0.9972
+350,1154,3,Not Machined the same as the Top Plate although the picture,2023-10-24,Neutral,0.9726
+351,1155,5,The item came as described. I like that it came with (non-ru,2023-10-25,Positive,0.985
+352,1156,3,While the items themselves were plenty sturdy enough to surv,2023-10-25,Neutral,0.9715
+353,1157,1,The warming plate has a raised edge that prevents most cups,2023-10-26,Negative,0.9716
+354,1158,2,"This would not power my 12 volt hot plate. Before using, the",2023-10-26,Negative,0.9886
+355,1159,1,1 plate arrived broken when it arrived in the mail. I was to,2023-10-27,Negative,0.9885
+356,1160,1,"Unit is attractive, but... Top plate is rusty after just 6 m",2023-10-27,Negative,0.9948
+357,1161,5,Very good plate hanger. Fits good and hangs nicely.,2023-10-28,Positive,0.9986
+358,1162,2,Not enough explanation on the possible workouts with the vib,2023-10-28,Negative,0.9886
+359,1163,4,I like the vibrant color of the license plate border. The fo,2023-10-29,Positive,0.9975
+360,1164,4,easy to install but found out it's illegal on the front plat,2023-10-29,Positive,0.9948
+361,1165,5,This is exactly as described. It looks and is a personalized,2023-10-30,Positive,0.9935
+362,1166,5,Cute wax melter. The only downside is that the top is not yo,2023-10-30,Positive,0.9931
+363,1167,3,This is only one plate. There was nothing in the description,2023-10-31,Neutral,0.9887
+364,1168,2,"Covers the sticker on my lisence plate. Good quality, just u",2023-10-31,Negative,0.9916
+365,1169,1,Too small it doesn't fit regular size license plate,2023-11-01,Negative,0.9907
+366,1170,2,"Returned it, the plate was missing Box looked like it had be",2023-11-01,Negative,0.9942
+367,1171,2,Disappointed by the wrapping --negates the purpose of the pa,2023-11-02,Negative,0.9956
+368,1172,5,These plate covers are nice. Was super easy to install. I wo,2023-11-02,Positive,0.9948
+369,1173,1,Causes the x button to get stuck at least when in use with a,2023-11-03,Negative,0.9967
+370,1174,5,I like that it fits in a corner of my cabinet and I have 1 h,2023-11-03,Positive,0.9939
+371,1175,2,Why 2 stars? Came with screws. But no plate to screw them in,2023-11-04,Negative,0.9922
+372,1176,1,"It’s rare that I write reviews, but I do when circumstances",2023-11-04,Negative,0.975
+373,1177,5,I used these on my GMC Sierra. Cops can definitely not say t,2023-11-05,Positive,0.9947
+374,1178,2,Smells great! But it came in shattered. I didn't want to go,2023-11-05,Negative,0.9941
+375,1179,1,1 for the price of 6. Frustrating as I didn't notice it was,2023-11-06,Negative,0.9949
+376,1180,3,This case did not hold up at all. The outer ring quickly sep,2023-11-06,Neutral,0.9807
+377,1181,3,"Did come with plate, but box was opened and seat showed some",2023-11-07,Neutral,0.8271
+378,1182,3,Had to use the old back plate as the new one would not allow,2023-11-07,Neutral,0.9958
+379,1183,1,Just about 3 mm smaller and won't fit my plate. I missed the,2023-11-08,Negative,0.9979
+380,1184,1,The ring holder is so large it's the size of a desert plate,2023-11-08,Negative,0.9848
+381,1185,2,Not what i expected. It is an actual license plate..i must n,2023-11-09,Negative,0.9932
+382,1186,3,Product was missing base plate to use with screws. Mounted w,2023-11-09,Neutral,0.9936
+383,1187,4,"I like it, but don’t over stuff it or the back plate can fal",2023-11-10,Positive,0.9819
+384,1188,2,Brought these for my keystone wall plate. One side of the pl,2023-11-10,Negative,0.9898
+385,1189,2,Plate was difficult to install................ I had to file,2023-11-11,Negative,0.9792
+386,1190,1,I think the dash cam works fine. I had a hit-and-run and das,2023-11-11,Negative,0.9884
+387,1191,3,"It is okay, but would be better if there was a way to secure",2023-11-12,Neutral,0.9923
+388,1192,4,Plate is very well made and light. Only thing was that the s,2023-11-12,Positive,0.9954
+389,1193,4,Good plate except that the balance bumps are too high so it,2023-11-13,Positive,0.9928
+390,1194,5,"Arrived promptly in good condition. A nice wall plate, and l",2023-11-13,Positive,0.9978
+391,1195,5,Worked as expected I have no complaints. The PLA comes well,2023-11-14,Positive,0.9914
+392,1196,2,License plate was missing the “A” when I received it. Name w,2023-11-14,Negative,0.9902
+393,1197,2,"If you are looking for a case with a magnetic plate, this is",2023-11-15,Negative,0.9872
+394,1198,1,The video quality from the center to the right always looks,2023-11-15,Negative,0.9762
+395,1199,1,The plate stopped working in a year. It seems like the plug-,2023-11-16,Negative,0.9741
+396,1200,4,The plates came packed very secure. There was a pesky label,2023-11-16,Positive,0.9615
+397,1201,1,I looked at the pictures of the faucet and read some of the,2023-11-17,Negative,0.9787
+398,1202,4,First off this is a well made mounting kit but a bit on the,2023-11-17,Positive,0.9581
+399,1203,3,"It works fine as a dashcam. However, overall picture quality",2023-11-18,Neutral,0.9942
+400,1204,4,It flops around if you put it on a mountain bike but I screw,2023-11-18,Positive,0.9902
+401,1205,4,"Good looking plate, easy to put on and good quality. Kinda p",2023-11-19,Positive,0.998
+402,1206,1,I was under the impression these would prevent heat marks on,2023-11-19,Negative,0.992
+403,1207,3,would have been a nice plate but mine came bent. seller stat,2023-11-20,Neutral,0.9935
+404,1208,1,Worked okay for a couple of months but now the front plate o,2023-11-20,Negative,0.9759
+405,1209,3,The product does not come with 1 kg of PLA as shown in the d,2023-11-21,Neutral,0.9938
+406,1210,1,Cant really tell when you hit the brake. And the light melts,2023-11-21,Negative,0.9909
+407,1211,4,I had to modify the words MARINE'S. I want it to represent m,2023-11-22,Positive,0.9907
+408,1212,1,This is not an authentic Lutron wall plate. It seems perfect,2023-11-22,Negative,0.977
+409,1213,4,4 stars the filter part fell off the metal back plate other,2023-11-23,Positive,0.9893
+410,1214,4,did exactly what was needed... and the metal backing plate s,2023-11-23,Positive,0.9911
+411,1215,5,This license plate holder is great!! I thought it would be m,2023-11-24,Positive,0.9933
+412,1216,1,This did no come boxed. Just plate floating in large amazon,2023-11-24,Negative,0.993
+413,1217,1,has problems to stick to the plate and makes the machine jum,2023-11-25,Negative,0.9879
+414,1218,3,"These shoes are pretty comfortable, they fit good. Would've",2023-11-25,Neutral,0.9967
+415,1219,3,The case fits great on the phone. Glass plate for screen was,2023-11-26,Neutral,0.9652
+416,1220,1,Materials are cheaper than expected since they brag on how g,2023-11-26,Negative,0.6198
+417,1221,3,This product worked amazing the first time I used it with my,2023-11-27,Negative,0.6547
+418,1222,5,My daughter loves it because now she can make macaroni or ra,2023-11-27,Positive,0.9968
+419,1223,4,The glossy surface of the finish makes it harder to see the,2023-11-28,Positive,0.9878
+420,1224,2,The plate that holds the phone is poorly made and does not s,2023-11-28,Negative,0.9818
+421,1225,4,"The base plate on these is actually rubber, so hopefully, th",2023-11-29,Positive,0.9591
+422,1226,3,opening too small to see the entire license plate and starti,2023-11-29,Neutral,0.9726
+423,1227,1,The refurbishment wasn't done. Couldn't get the face plate o,2023-11-30,Negative,0.9939
+424,1228,4,I like that these are significantly brighter than other LED,2023-11-30,Positive,0.6934
+425,1229,3,This 10 in version was actually too big for the 10 in. plate,2023-12-01,Neutral,0.989
+426,1230,1,this plate works great though for a very limited time - we'v,2023-12-01,Negative,0.9807
+427,1231,3,This unit is a monster in size. Covers the whole state and m,2023-12-02,Neutral,0.9869
+428,1232,2,It actually works well. I just wish it had better quality. T,2023-12-02,Negative,0.9948
+429,1233,3,This really wasn’t what I was expecting. Not very sturdy. It,2023-12-03,Neutral,0.9893
+430,1234,3,"Fibers that you put the oil on stuck to the inside, because",2023-12-03,Neutral,0.9824
+431,1235,4,I purchased this hot plate to use while my kitchen is being,2023-12-04,Positive,0.9896
+432,1236,4,Easy to install and set up with limited effort. Note the arr,2023-12-04,Positive,0.9895
+433,1237,4,The product fits tightly against the bumper but there is onl,2023-12-05,Positive,0.991
+434,1238,4,"Great quality and has a face plate, unlike the Otterbox whic",2023-12-05,Positive,0.9926
+435,1239,5,The product came sooner than expected and worked perfectly.,2023-12-06,Positive,0.9955
+436,1240,4,I’ve not used this winch yet but I’m certain I will. It does,2023-12-06,Positive,0.9868
+437,1241,4,I really like this cup and plate. I think the paper and the,2023-12-07,Positive,0.989
+438,1242,2,This plastic on this product cracked and rendered the mill t,2023-12-07,Negative,0.9665
+439,1243,1,"Ordered one building plate, arrived with cracks. Returned. O",2023-12-08,Negative,0.9967
+440,1244,2,There were too many parts to put together. I was expecting i,2023-12-08,Negative,0.9861
+441,1245,2,Item was supposed to contain 2 metal plates. I only received,2023-12-09,Negative,0.9901
+442,1246,4,"I used to use a standard square gate before I got this, and",2023-12-09,Positive,0.9952
+443,1247,2,We ordered two of these... 1 worked and the other didn't. I,2023-12-10,Negative,0.9936
+444,1248,5,These are great for my 11 month old. He’s always dropping fo,2023-12-10,Positive,0.9885
+445,1249,1,This thing is great. But this is the reason my back plate of,2023-12-11,Negative,0.9949
+446,1250,1,"Disappointed that I lost 1 bowl and 1 small plate, shattered",2023-12-11,Negative,0.995
+447,1251,1,These lights are a waste of money. They either fail out of t,2023-12-12,Negative,0.9963
+448,1252,4,Goes with my plates and looks great with my kitchen cabinets,2023-12-12,Positive,0.9913
+449,1253,4,Saw this at a friend's. Had to get one for myself to replace,2023-12-13,Positive,0.9914
+450,1254,4,Excellent product for the price. I wish I had a good work be,2023-12-13,Positive,0.9131
+451,1255,1,To start it looked good! Install of the base is fine. HOWEVE,2023-12-14,Negative,0.945
+452,1256,2,"We found that these work just fine with Google home, and hav",2023-12-14,Negative,0.9881
+453,1257,3,I bought this back in March of this year (2019). While I did,2023-12-15,Neutral,0.7355
+454,1258,1,funny plates I did not think you were going to be teeny tiny,2023-12-15,Negative,0.9802
+455,1259,4,Works well and can be programmed easily however be forewarne,2023-12-16,Positive,0.9923
+456,1260,5,I searched for a very long time for my kitchen hardware. Thi,2023-12-16,Positive,0.9895
+457,1261,4,"So far so good, pretty sturdy. However it did not come with",2023-12-17,Positive,0.9881
+458,1262,4,Laptop overall was a good deal; only issue was the metal pla,2023-12-17,Positive,0.992
+459,1263,4,2 reasons for 4 star first is it's too white. That might sou,2023-12-18,Positive,0.9676
+460,1264,3,"Cheap light weight plastic, Don't think it is reflective . I",2023-12-18,Neutral,0.9826
+461,1265,2,. The screws that come with it to connect the steel plate at,2023-12-19,Negative,0.9924
+462,1266,3,I looked at the dimensions and knew it would be small. The p,2023-12-19,Neutral,0.982
+463,1267,1,Unbelievable packaging. The product is missing the bottom pl,2023-12-20,Negative,0.9468
+464,1268,3,My rear camera image is upside down. The camera is installed,2023-12-20,Neutral,0.974
+465,1269,1,I have used this heat press for 9 months. The handle is warp,2023-12-21,Negative,0.9623
+466,1270,5,Added bib and hydro pack and I love it Very durable. Of cour,2023-12-21,Positive,0.9935
+467,1271,2,I bought this for my tiny apartment as I do not have a range,2023-12-22,Negative,0.979
+468,1272,2,The laser is WAY off. The bottom plate has a stripped screw,2023-12-22,Negative,0.9893
+469,1273,1,My 1800W production oven boils one quart of water within 4 m,2023-12-23,Negative,0.9925
+470,1274,4,"Nice color for license plate bulbs, but not as bright as oth",2023-12-23,Positive,0.9869
+471,1275,4,"I like the ease of setting up the clock and senser , but the",2023-12-24,Positive,0.9516
+472,1276,4,"The only issue I had, was that the gem scratched the plate s",2023-12-24,Positive,0.9821
+473,1277,5,These display stands are perfect for showing off plate colle,2023-12-25,Positive,0.9936
+474,1278,4,This is a great sectioned plate for toddlers. They stick wel,2023-12-25,Positive,0.9915
+475,1279,2,"Made poorly, battery died within a month of purchase. The pl",2023-12-26,Negative,0.9924
+476,1280,1,The plate with the nut does not stay in place inside. It nee,2023-12-26,Negative,0.987
+477,1609,3,Over all they’re not bad they do what they are intended and,2023-12-27,Neutral,0.9741
+478,1610,3,Great set but Gk has weak teeth and the spinning plate on re,2023-12-27,Neutral,0.7449
+479,1611,2,It was good for a while. Stop charging wiring inside broke o,2023-12-28,Negative,0.9884
+480,1612,1,Hands down worst stir plate I've used for a yeast starter. T,2023-12-28,Negative,0.9904
+481,1613,2,"I like the plates because of the individuals dividers, howev",2023-12-29,Negative,0.914
+482,1614,3,This is a bright LED light fixture for small closet applicat,2023-12-29,Neutral,0.9886
+483,1615,2,"It is the old style wall plate, my household has the newer o",2023-12-30,Negative,0.9933
+484,1616,2,"Poorly designed, hard to fill. Carafe does not slip on and o",2023-12-30,Negative,0.9871
+485,1617,4,"Very happy with the mail box itself, it's made beautifully b",2023-12-31,Positive,0.9915
+486,1618,2,The paper thin metal back plate that is screwed with tiny sc,2023-12-31,Negative,0.9775
+487,1619,3,The license plate frame has lost its shine / bling in less t,2024-01-01,Neutral,0.9579
+488,1620,2,"The magnet is not very strong, compared to a WizGear mount.",2024-01-01,Negative,0.9546
+489,1621,3,The bends in mine were no sufficient to the angle of the doo,2024-01-02,Neutral,0.9918
+490,1622,3,"I love them, but was very disappointed that these were not p",2024-01-02,Neutral,0.9829
+491,1623,2,"Phone is good but the wall mount brackets are cheap, flimsy,",2024-01-03,Negative,0.8897
+492,1624,3,I gave it 3-star for craftsmanship. Brightness is all right.,2024-01-03,Neutral,0.9675
+493,1625,4,"Very convenient folding side tables, I use them both inside",2024-01-04,Positive,0.9896
+494,1626,5,They work great I have diabetes and my right ankle is messed,2024-01-04,Positive,0.9801
+495,1627,4,When I first installed this thing I was a bit bothered by th,2024-01-05,Positive,0.9911
+496,1628,5,This smoke detector was so easy to install. It comes with a,2024-01-05,Positive,0.9917
+497,1629,3,"Despite being damaged, this item still worked as expected. T",2024-01-06,Neutral,0.9766
+498,1630,2,Not what I was expecting. All it is is a matte black decal p,2024-01-06,Negative,0.9661
+499,1631,1,I was super excited to receive this and start using it asap,2024-01-07,Negative,0.9919
+500,1632,2,Feels very heavy duty but the bearing mounting plate doesn't,2024-01-07,Negative,0.9922
+501,1633,1,The machine was working well until it literally fell apart w,2024-01-08,Negative,0.9936
+502,1634,3,It is a decent product. It can be found cheaper. Even on the,2024-01-08,Neutral,0.9839
+503,1635,3,"The piece is of good quality brass and works well so far, bu",2024-01-09,Neutral,0.9601
+504,1636,4,"I love this, but I noticed the paint is chipped a little bit",2024-01-09,Positive,0.9864
+505,1637,5,This is a perfect case if you have a magnetic car holder. It,2024-01-10,Positive,0.9906
+506,1638,2,I wanted to love this plate. I've tried placing it on the hi,2024-01-10,Negative,0.9566
+507,1639,3,Had an issue where I couldn't adjust angle of camera e-maile,2024-01-11,Neutral,0.9863
+508,1640,3,The bottom plate fit very hard into the housing and wouldn't,2024-01-11,Neutral,0.9691
+509,1641,2,It lasted 4 weeks before the metal plate in the card holder,2024-01-12,Negative,0.981
+510,1642,1,When it came...multiple areas of chipping of black paint ove,2024-01-12,Negative,0.9631
+511,1643,3,I love the light. It is 3 way which is perfect by my bed. pu,2024-01-13,Neutral,0.7681
+512,1644,4,"Well made, confidence inspiring case for iPhone X. I like th",2024-01-13,Positive,0.9914
+513,1645,5,It did exactly what it said it would. I used to warm each to,2024-01-14,Positive,0.9709
+514,1646,3,"Good product, wish it was more universal. I have a dash moun",2024-01-14,Neutral,0.6699
+515,1647,3,"To start with, the chair came with missing pieces (4 washers",2024-01-15,Neutral,0.6787
+516,1648,1,"I bought this machine about 9 months ago, and the drip coffe",2024-01-15,Negative,0.9911
+517,1649,1,We went out for breakfast at a diner I used to work at and I,2024-01-16,Negative,0.9925
+518,1650,4,Easy to install camera. The quality is ok. I can't read the,2024-01-16,Positive,0.9882
+519,1651,4,Heavy and functions well. The only thing I don’t like is the,2024-01-17,Positive,0.9479
+520,1652,1,Very good concept but the quality is definitely lacking. The,2024-01-17,Negative,0.9775
+521,1653,2,This plate doesn't quite fit the RRS lever clamp. I can stil,2024-01-18,Negative,0.9706
+522,1654,2,I was expecting the banners to be bigger. I went to return t,2024-01-18,Negative,0.9688
+523,1655,1,Well this is exactly that...crap. You don't have to make the,2024-01-19,Negative,0.9822
+524,1656,3,"At first, I was very pleased. The robe is thick, comfortable",2024-01-19,Neutral,0.9782
+525,1657,2,I buy Dixie brand because I think they are the best. This ti,2024-01-20,Negative,0.9204
+526,1658,3,"I know looks can be deceiving, however the photo on line is",2024-01-20,Neutral,0.9881
+527,1659,3,Pretty from a distance. There are several bubbles in the gla,2024-01-21,Neutral,0.9921
+528,1660,3,Nothing to get excited about.Flimsy plastic setup. Dangles b,2024-01-21,Neutral,0.9081
+529,1661,2,"Novice glass turntable buyers be aware that even if it ""fits",2024-01-22,Negative,0.9697
+530,1662,5,I love the look and durability of the enameled cast iron. Th,2024-01-22,Positive,0.9813
+531,1663,3,I'm not to happy with video quality. I've owned it 1 year. D,2024-01-23,Neutral,0.968
+532,1664,3,"Love the style, and it's function, however there is a lot of",2024-01-23,Neutral,0.9765
+533,1665,2,Bolt holes didn't line up to accommodate the seat adjuster b,2024-01-24,Negative,0.9839
+534,1666,4,"Case fits well, the material is nice to feel, the metal plat",2024-01-24,Positive,0.9864
+535,1667,4,"The border on this is quite thick, but you can still read th",2024-01-25,Positive,0.9757
+536,1668,5,Installation is my worry. If you have the structure to suppo,2024-01-25,Positive,0.989
+537,1669,1,"This thing is so flimsy when putting it together, the materi",2024-01-26,Negative,0.9302
+538,1670,3,"Cooking surface is sturdy and easy to clean, ut the wattage",2024-01-26,Neutral,0.6664
+539,1671,1,Won’t work in my license plate light socket. When I opened t,2024-01-27,Negative,0.9745
+540,1672,4,Elegant design. Easy to assemble. I did not use the base pla,2024-01-27,Positive,0.9727
+541,1673,1,This product does not reliably turn on and the dial does not,2024-01-28,Negative,0.9933
+542,1674,2,"Cool idea, but like most here. Be prepared to spill beer all",2024-01-28,Negative,0.9831
+543,1675,2,You may have to take your case off like I did but no big dea,2024-01-29,Negative,0.899
+544,1676,5,I love these size platters/plates! They are the perfect size,2024-01-29,Positive,0.9758
+545,1677,3,"Like: Soft pad, ability to use tripod without removing this",2024-01-30,Neutral,0.9673
+546,1678,4,"Great heavy duty construction, ive had an older model in od",2024-01-30,Positive,0.9933
+547,1679,3,"It drops seeds spaced right to the plate, but don't expect i",2024-01-31,Neutral,0.911
+548,1680,3,I bought a spool back in may and I've been very happy with t,2024-01-31,Neutral,0.9775
+549,1681,1,Consider this product isn't available anymore leads me to be,2024-02-01,Negative,0.9903
+550,1682,2,The problem with this plate is the thick bottom border. It c,2024-02-01,Negative,0.9703
+551,1683,2,"These aren't an expensive set to buy, but they are VERY expe",2024-02-02,Negative,0.9789
+552,1684,1,Not able to read the license plate number even on the highes,2024-02-02,Negative,0.9563
+553,1685,5,These large strike plates have saved my butt a couple times.,2024-02-03,Positive,0.9906
+554,1686,4,The plate is well made of good quality material. I gave it 4,2024-02-03,Positive,0.9881
+555,1687,4,I wanted tight fit cover and this us the one tight fit to my,2024-02-04,Positive,0.9865
+556,1688,4,"I have a taco party with 8 people, hard and soft shells and",2024-02-04,Positive,0.9792
+557,1689,2,The bits are too soft. I used the P5 screwdriver to open up,2024-02-05,Negative,0.9903
+558,1690,3,"Well, all in all, it looks pretty awesome however the Americ",2024-02-05,Neutral,0.8146
+559,1691,2,"The coffee maker makes very tasty coffee, but the coffee bec",2024-02-06,Negative,0.985
+560,1692,1,Every time I turn it on it reads seven inches plus (you have,2024-02-06,Negative,0.9915
+561,1693,3,The overall look and light are great. The problem is the ins,2024-02-07,Neutral,0.9854
+562,1354,2,Apparently this pan should not be exposed to high temperatur,2024-02-07,Negative,0.9692
+563,1355,1,"I know why they give you extra gems in a bag, Even before I",2024-02-08,Negative,0.992
+564,1356,2,The metal plate that had the word “coffee” is off to the sid,2024-02-08,Negative,0.9855
+565,1357,2,Bought this back in fall of 2018. Worked good for a while an,2024-02-09,Negative,0.9778
+566,1358,2,The only reason I gave it 2 stars is because the customer se,2024-02-09,Negative,0.9746
+567,1359,4,"But it’s a genuine subaru part, which can be (expensive). Mu",2024-02-10,Positive,0.9879
+568,1360,4,Have had it for 2 days. So far so good. Only thing I do not,2024-02-10,Positive,0.9749
+569,1361,5,I bought this to mount the front plate on my 370z. I did NOT,2024-02-11,Positive,0.94
+570,1362,5,This is so easy to use. I used to have a pencil sharpener ty,2024-02-11,Positive,0.9936
+571,1363,4,"Great case; the gravel has a nice, non-slippery feel to it.",2024-02-12,Positive,0.9357
+572,1364,1,I ordered an open box item and received a defective item. Th,2024-02-12,Negative,0.9959
+573,1365,1,Did not withstand daily use. The mount kept getting progress,2024-02-13,Negative,0.9555
+574,1366,3,I bought this because I needed a way to hold my phone in my,2024-02-13,Neutral,0.9756
+575,1367,3,"The product is fine. It looks and functions well. However, I",2024-02-14,Neutral,0.8613
+576,1368,3,"Great idea, fairly complicated installation. Issues with bas",2024-02-14,Neutral,0.9771
+577,1369,3,There is a piece of plastic sticking out of the plate that p,2024-02-15,Neutral,0.9743
+578,1370,2,"I bought this so I could bring breakfast up to my mom, who i",2024-02-15,Negative,0.9678
+579,1371,3,The electronics portion of this product works fine. The lase,2024-02-16,Neutral,0.9893
+580,1372,2,This product is hard to use correctly. The top tray lifts up,2024-02-16,Negative,0.9892
+581,1373,2,"I had high hopes for this item. I have a saying: ""engineers",2024-02-17,Negative,0.9851
+582,1374,1,I used this product once to make a lasagna in my pressure co,2024-02-17,Negative,0.9884
+583,1375,2,I bought this container because the cheap one I bought at Wa,2024-02-18,Negative,0.9862
+584,1376,4,This case is great! Only thing I dislike is my magnetic moun,2024-02-18,Positive,0.9873
+585,1377,4,"First, you don't need to attach the ceiling as the instructi",2024-02-19,Positive,0.975
+586,1378,5,I have been using a similar product and the gym over the pas,2024-02-19,Positive,0.9793
+587,1379,5,"So far, so good! Bought for use on a plasma table and have b",2024-02-20,Positive,0.9905
+588,1380,1,Pay attention to all the reviews about the rough plate. Scra,2024-02-20,Negative,0.9528
+589,1381,1,I paid 300$ for this a little more than a year ago. The cold,2024-02-21,Negative,0.9882
+590,1382,4,"It was a cute case, lightweight, convenient to use ring both",2024-02-21,Positive,0.974
+591,1383,1,I purchased in June and hired an HVAC professional to instal,2024-02-22,Negative,0.992
+592,1384,3,"Even with the reviews about the iwatch magnet issue, I still",2024-02-22,Neutral,0.9295
+593,1385,4,This system works well and was easy to install. Picture qual,2024-02-23,Positive,0.9703
+594,1386,4,"This device gets the job done well, but after you babysit it",2024-02-23,Positive,0.9517
+595,1387,3,**UPDATE- Westinghouse Lighting ended up trying to make it r,2024-02-24,Neutral,0.972
+596,1388,2,I bought this because I had an older coleman set that has he,2024-02-24,Negative,0.9219
+597,1389,1,A coincidence? About 1 week after plugging these devices int,2024-02-25,Negative,0.9819
+598,1390,1,The screws are made of some kind of cheap non magnetic alloy,2024-02-25,Negative,0.9463
+599,1391,3,I first ordered Ringo Mini back in mid-May and it was great,2024-02-26,Neutral,0.8791
+600,1392,3,Nice case. However I feel that it needs to be a tad bit deep,2024-02-26,Neutral,0.9877
+601,1393,2,The case seemed nice when I got it. It was a little hard sna,2024-02-27,Negative,0.932
+602,1394,2,Looks great and the install is relatively simple. I started,2024-02-27,Negative,0.9645
+603,1395,3,The magnets do not have as strong of a hold as the original,2024-02-28,Neutral,0.8312
+604,1396,3,1995 Mustang GT. I took the time to chip away the old glass,2024-02-28,Neutral,0.9686
+605,1397,2,I purchased this item to replace a cosmetically similar toil,2024-02-29,Negative,0.9727
+606,1398,4,The bumper looks great and solid. There are a few issues tho,2024-02-29,Positive,0.9557
+607,1399,2,Item arrived timely and was as described. Immediately after,2024-03-01,Negative,0.9887
+608,1400,4,Works well for the price. WiFi sender is about 15 inches fro,2024-03-01,Positive,0.9322
+609,1401,3,My order did not come with all of the parts pictured. There,2024-03-02,Neutral,0.9746
+610,1402,3,Only a couple minor things keep this from being 5 starts at,2024-03-02,Neutral,0.9832
+611,1403,2,"This drill press has a lot of potential. Its quiet, plenty p",2024-03-03,Negative,0.9405
+612,1404,4,This kitchen set arrived as described (navy blue) with four,2024-03-03,Positive,0.957
+613,1405,2,"So, on the box it says to microwave for 3 minutes and let it",2024-03-04,Negative,0.8572
+614,1406,3,I purchased this system and when the package came couldn't b,2024-03-04,Neutral,0.8269
+615,1407,2,I had high expectations about this charger. I already have f,2024-03-05,Negative,0.9749
+616,1408,3,The caterer for our wedding recommended we order these forks,2024-03-05,Neutral,0.9608
+617,1409,4,I love this strap. I use it as a safety strap when I carry m,2024-03-06,Positive,0.9481
+618,1410,5,I was microwaving foods with clear plastic wrap and it start,2024-03-06,Positive,0.9796
+619,1411,3,Pros: Decent radio. GPS is great. DVD player is flawless. 32,2024-03-07,Neutral,0.9714
+620,1412,4,this is my third joy stick due to the fact that I am rough w,2024-03-07,Positive,0.9546
+621,1413,5,"First of all, the magnetic installation is a brilliant desig",2024-03-08,Positive,0.9599
+622,1414,2,"First the good, the space-saving feature of this disk is ver",2024-03-08,Negative,0.9766
+623,1415,4,I can't believe I'm giving 4 stars to a $4 case but here I a,2024-03-09,Positive,0.894
+624,1416,2,As others have mentioned the button placement on the handle,2024-03-09,Negative,0.9788
+625,1417,3,I used this kit to install replacement feet on my loveseat a,2024-03-10,Neutral,0.9613
+626,1418,1,"I opened my package and already fresh out the bag, the first",2024-03-10,Negative,0.9867
+627,1419,4,Really awesome storage space. The watertight method is aweso,2024-03-11,Positive,0.9033
+628,1420,4,"The most important thing is that the camera actually works,",2024-03-11,Positive,0.926
+629,1421,4,This is a good product. The sound is very good for its price,2024-03-12,Positive,0.9286
+630,1422,4,So I had this same case for a Pixel and it was awesome. This,2024-03-12,Positive,0.8714
+631,1423,2,these are not good thermostats. I have three of these and al,2024-03-13,Negative,0.8261
+632,1424,1,I would caution anyone from purchasing this item which does,2024-03-13,Negative,0.9941
+633,1425,4,Installed on 2008 HHR. Positives: with adequate light the pi,2024-03-14,Positive,0.965
+634,1426,2,This chair had decent lumbar adjustment (in terms of more/le,2024-03-14,Negative,0.8983
+635,1427,1,ALL THE 5-STAR REVIEWS ARE FAKE REVIEWS PURCHASED BY THE MAN,2024-03-15,Negative,0.9787
+636,1428,1,Update: product broke after only a couple months of use afte,2024-03-15,Negative,0.8332
+637,1429,3,"They look decent, very low profile and good quality material",2024-03-16,Neutral,0.9741
+638,1430,5,I was skeptical of this safe because of some bad reviews. Ho,2024-03-16,Positive,0.9682
+639,1431,3,There's no denying you get a lot for your money with this se,2024-03-17,Neutral,0.7267
+640,1432,4,I selected this product mainly for it's wide front screen an,2024-03-17,Positive,0.6469
+641,1433,4,"After a lot of looking, measuring and figuring, I bought thi",2024-03-18,Positive,0.7896
+642,1434,2,"Honestly, I had high hopes for this chair, but almost everyt",2024-03-18,Negative,0.9567
+643,1435,5,Ok. So I finally got around to installing my Oittm Dimmer sw,2024-03-19,Positive,0.9658
+644,1270,5,Sturdy dinnerware. I’ve ordered the wooden ones and they wer,2023-03-14,Positive,0.9935
+645,1271,5,Was exactly as pictured and came VERY well packaged. Corruga,2023-03-15,Positive,0.986
+646,1272,3,"Plates, napkins and cutlery were all good, fairly heavy duty",2023-03-15,Neutral,0.8927
+647,1473,2,"Really shallow dish, can't hold very much in there.",2023-06-30,Negative,0.99
+648,1474,5,Used to cook potatoes dish.,2023-06-30,Positive,0.9984
+649,1475,5,works well with the dish drainer,2023-07-01,Positive,0.9987
+650,1476,5,We use it for our home dish washing........,2023-07-01,Positive,0.9986
+651,1477,1,Might as well use a dish washing glove.,2023-07-02,Negative,0.991
+652,1478,1,One of the soap dish was broken,2023-07-02,Negative,0.9992
+653,1479,2,Not dish washer safe.,2023-07-03,Negative,0.9988
+654,1480,4,So far so good. Much better than my messy butter dish,2023-07-03,Positive,0.9983
+655,1481,5,Very easy to use and refill! I also use it for dish soap.,2023-07-04,Positive,0.9982
+656,1482,5,Arrived as expected. A darling little dish.,2023-07-04,Positive,0.9984
+657,1483,1,Is not compatible with dish & Samsung 4K TVs,2023-07-05,Negative,0.9998
+658,1484,3,Beautiful 10 inch dish. I didn't read spec correctly and thr,2023-07-05,Neutral,0.9832
+659,1485,4,nice if you a small dish rack for the bar,2023-07-06,Positive,0.999
+660,1486,3,"i just dont like the taste of this taste like dish soap,",2023-07-06,Neutral,0.8887
+661,1487,1,Tastes like play- do flavored dish water,2023-07-07,Negative,0.9972
+662,1488,3,"Moisturizes, but it smells terrible, like dish soap.",2023-07-07,Neutral,0.978
+663,1489,2,These work best when your dish and the lid is dry. I can't s,2023-07-08,Negative,0.9755
+664,1490,1,The plastic dish arrived in the box broken. Not impressed wi,2023-07-08,Negative,0.9958
+665,1491,2,The main thing about a dish rack is that it comes in contact,2023-07-09,Negative,0.9723
+666,1492,3,Very pretty they look very nice and a dish in the bathroom T,2023-07-09,Neutral,0.9903
+667,1493,1,Might work for dog dish ?? (or poultry) not 5 gal buckets.,2023-07-10,Negative,0.9953
+668,1494,2,Cosmetic damage to a ball. Not as nice as matching dish,2023-07-10,Negative,0.9953
+669,1495,3,"It was ok, but for me too spicy, and the cheese turns the di",2023-07-11,Neutral,0.9849
+670,1281,5,"Delicious on meats, poultry, seafood, gumbo and just about a",2023-07-11,Positive,0.9961
+671,1282,5,So far have used for a shrimp dish and it added great flavor,2023-07-12,Positive,0.9964
+672,1283,4,It's a dog dish. Have used these in the past and assume it w,2023-07-12,Positive,0.9897
+673,1284,4,I am using this to repel slugs from my cats outside food dis,2023-07-13,Positive,0.996
+674,1285,2,Ordered a Digital TV signal meter to help aim a directional,2023-07-13,Negative,0.9941
+675,1286,3,"Nice dish, but I didn't find that it kept the butter any lon",2023-07-14,Neutral,0.9878
+676,1287,2,It is pretty. It would also be extremely hard to use due to,2023-07-14,Negative,0.9933
+677,1288,1,The soap dish spout does not work. You get an extra one but,2023-07-15,Negative,0.9933
+678,1289,2,Maybe I missed it but the food is way too deep in the dish a,2023-07-15,Negative,0.9852
+679,1290,2,A stick of butter BARELY fits in this butter dish. Just a he,2023-07-16,Negative,0.9932
+680,1291,4,The dish is working as hoped for. Making the dog slow her ea,2023-07-16,Positive,0.9941
+681,1292,3,"cute, too large for butter almost looked like Tupperware siz",2023-07-17,Neutral,0.9866
+682,1293,3,They are OK if you are looking for a shallow dish. In my opi,2023-07-17,Neutral,0.9917
+683,177,2,Missing the dish and lid. takes a long time to be shipped.,2023-07-18,Negative,0.9909
+684,1294,1,The large dish storage did not come with a way to un zip it.,2023-07-18,Negative,0.9905
+685,1295,3,This item is a quality countertop convection oven and seems,2023-07-19,Neutral,0.9845
+686,1296,4,"I really like this set and manufacturer, I own 6 of their pi",2023-07-19,Positive,0.9883
+687,1297,5,Perfect product and tastes very good in my African spinach a,2023-07-20,Positive,0.996
+688,1298,3,It needs more umph to get the water up to the top of the cat,2023-07-20,Neutral,0.9737
+689,1299,1,I needed this for a project. The scroll came wrinkled and cr,2023-07-21,Negative,0.9976
+690,1300,5,Matches perfectly with other accessories in the brand. Solid,2023-07-21,Positive,0.9931
+691,1301,5,The food and water dish are easy to clean. Great for multipl,2023-07-22,Positive,0.9966
+692,1302,5,Who would of that a purchase of less than $15 would of save,2023-07-22,Positive,0.9594
+693,1303,2,I am not a great fan of this product. It does not keep the d,2023-07-23,Negative,0.9933
+694,1304,2,"Didn't work well... found vinegar, baking soda & a little di",2023-07-23,Negative,0.9887
+695,1305,1,I had to return this item because the dish is way too small,2023-07-24,Negative,0.995
+696,1306,3,I had purchased a different one but it was too large. Ordere,2023-07-24,Neutral,0.8621
+697,1307,1,"That satellite finder is not useful, just by connecting it t",2023-07-25,Negative,0.9966
+698,1308,1,You have to subscribe to a paid TV networking i.e. DirecTV d,2023-07-25,Negative,0.9965
+699,1309,2,Too small for larger cats... buy the large size dish if your,2023-07-26,Negative,0.9919
+700,1310,3,I kind of like these.... I brought them because I wanted to,2023-07-26,Neutral,0.9863
+701,1311,2,TThis is a large satellite dish compared to the small domes.,2023-07-27,Negative,0.987
+702,1312,2,Upon receiving the item all but 1 dish and cup were complete,2023-07-27,Negative,0.9869
+703,1313,5,Good quality works perfectly for my 5 week old litter of 6 e,2023-07-28,Positive,0.9976
+704,1314,4,What can I say - it's a glass pie dish which showed up unbro,2023-07-28,Positive,0.9894
+705,1315,4,Fun and cool but they could have made a small dish to reset,2023-07-29,Positive,0.9917
+706,1316,5,"Unique design, great quality, and I love that the dish comes",2023-07-29,Positive,0.9948
+707,1317,2,Do not place it in the dish washer by mistake! It will ruin,2023-07-30,Negative,0.9854
+708,1318,3,These towels are not as absorbent as I had hoped. I received,2023-07-30,Neutral,0.977
+709,1319,1,Broke after one use. We returned it. The back piece broke of,2023-07-31,Negative,0.9951
+710,1320,4,Good size but item arrived chipped/broken. There were bits o,2023-07-31,Positive,0.9893
+711,1321,4,They arrived quickly and look beautiful. I was disappointed,2023-08-01,Positive,0.9662
+712,1322,5,"Love these dish towels, they are a great weight, absorbent a",2023-08-01,Positive,0.99
+713,1323,4,This is a lovely little dish that I will enjoy using. It wou,2023-08-02,Positive,0.9922
+714,1324,2,the meats in this product seemed overly dehydrated. Dogs did,2023-08-02,Negative,0.9859
+715,1325,4,Dish soap was leaking just a little bit! But love this stuff,2023-08-03,Positive,0.9893
+716,1326,4,Fun mystery with side dish of supernatural and romance. Also,2023-08-03,Positive,0.9913
+717,1327,3,It’s Rubbermaid so good quality. **be aware the value is not,2023-08-04,Neutral,0.9857
+718,1328,1,I ordered this product based on the product description that,2023-08-04,Negative,0.945
+719,1329,1,This dish is a piece of junk! It is not all stainless. Under,2023-08-05,Negative,0.9864
+720,1330,1,Product arrived missing command strip making the soap dish u,2023-08-05,Negative,0.9928
+721,1331,2,"Just received this, I won't be buying this again. The shampo",2023-08-06,Negative,0.9976
+722,1332,5,Very good as a drying mat or as a water catcher under a dish,2023-08-06,Positive,0.997
+723,1333,5,I love Dawn in any form or scent. Why not go for Ultra? One,2023-08-07,Positive,0.9919
+724,1334,4,It is what it is. A decent water dish. I purchased it for my,2023-08-07,Positive,0.9485
+725,1335,1,I purchased 2 packages (1 dozen each) of these kitchen dish,2023-08-08,Negative,0.9712
+726,1336,2,They seem fine but the labels are large and heavily glued th,2023-08-08,Negative,0.9253
+727,1337,1,"this dress is awful, I immediately returned. the material is",2023-08-09,Negative,0.9969
+728,1338,3,"This feeder is the perfect size for cats. However, the food",2023-08-09,Neutral,0.9895
+729,1339,3,"The real question is, Does it work? Well about as good as di",2023-08-10,Neutral,0.9798
+730,1340,2,"It does some devices partially, but not a lot. Examples are",2023-08-10,Negative,0.9913
+731,1341,4,Nice idea and clever design however the dish I got was poorl,2023-08-11,Positive,0.9563
+732,1342,5,Exactly as the name says - perfect space saving bottle dryin,2023-08-11,Positive,0.9938
+733,1343,1,So bad. I feel like the dishes would’ve been more clean if I,2023-08-12,Negative,0.9818
+734,1344,5,Low cal high protein plant-based option. Great to add to a p,2023-08-12,Positive,0.9944
+735,1345,3,These are not great for dish cleaning- you have to reapply s,2023-08-13,Neutral,0.9878
+736,1346,4,"My bunny loves this hay, she will even go into the box and p",2023-08-13,Positive,0.9429
+737,1347,5,My African grey would not touch them at first. A month went,2023-08-14,Positive,0.9573
+738,1348,5,We have a table on the side of our fridge that has the coffe,2023-08-14,Positive,0.9929
+739,1349,5,"I know this is supposed to be a dish drying rack, but I can’",2023-08-15,Positive,0.9817
+740,1350,3,I'm not crazy about the grey color. I use it as a trivet und,2023-08-15,Neutral,0.9909
+741,1351,5,These are definitely the best dish towels I have ever owned.,2023-08-16,Positive,0.9881
+742,1352,5,Love this soap dispenser! I bought it for my office because,2023-08-16,Positive,0.9947
+743,1353,5,Sturdy heavy silicone lids. Hang over the sides a bit more t,2023-08-17,Positive,0.9952
+744,1496,3,Some of the utensils are sturdy but some came a little wobbl,2023-08-17,Neutral,0.7045
+745,1497,2,It's very pretty but the dish lid is not tall enough for a s,2023-08-18,Negative,0.9919
+746,1498,4,I used the sprayer to put down castor oil and dish soap for,2023-08-18,Positive,0.9841
+747,1499,2,I really liked the design. But functionality is horrible. Th,2023-08-19,Negative,0.9819
+748,1500,5,I needed to replace my 30+ year old dish drainer. I looked a,2023-08-19,Positive,0.9899
+749,1501,1,Embarrassing. I am a wedding planner and bought this along w,2023-08-20,Negative,0.9915
+750,1502,1,This cover is a piece of garbage that after only three days,2023-08-20,Negative,0.9896
+751,1503,4,It's a butter dish so it's not like there are a lot of bells,2023-08-21,Positive,0.9658
+752,1504,5,I have bought several products from this brand because I rea,2023-08-21,Positive,0.9852
+753,1505,3,Okay for the money. Pretty durable and certainly fits a lot,2023-08-22,Neutral,0.8208
+754,1506,4,I made my own after going thru it fairly quickly. Bought a g,2023-08-22,Positive,0.9923
+755,1507,3,I thought they would be the big pieces of ribbon candy that,2023-08-23,Neutral,0.9908
+756,1508,2,"These dishes were very pretty. But, the quality of the glazi",2023-08-23,Negative,0.9803
+757,1509,3,"The dish soap is okay. I'm not sure if ""foaming"" is an actua",2023-08-24,Neutral,0.9916
+758,1510,2,This dispenser looks great and is very easy to install. The,2023-08-24,Negative,0.9895
+759,1511,2,This antenna was installed on the side of my house where the,2023-08-25,Negative,0.9669
+760,1512,4,"Good product heats up fast , just deceiving because not as d",2023-08-25,Positive,0.9385
+761,1513,2,These gloves run relatively small. My biggest complaint is t,2023-08-26,Negative,0.9751
+762,1514,2,Received this cookbook and jumped right into reading it. Thi,2023-08-26,Negative,0.9918
+763,1515,1,I really wanted this trifle dish. However it was just placed,2023-08-27,Negative,0.9925
+764,1516,2,I like these dishes except it did not take long before at le,2023-08-27,Negative,0.9916
+765,1517,3,"Great towel, and nearly lint-free, but too big for my hands",2023-08-28,Neutral,0.977
+766,1518,3,"Because of the way the zipper is designed, I am unable to pu",2023-08-28,Neutral,0.9933
+767,1519,2,I thought these were so very pretty and durable. My sweet Da,2023-08-29,Positive,0.5017
+768,1520,5,So far this is the only sugar replacement that I’ve found th,2023-08-29,Positive,0.9831
+769,1521,5,Love this dish rack! It is so easy to fold and unfold. It's,2023-08-30,Positive,0.9923
+770,1522,1,Very disappointed with this purchase. The dish rack literall,2023-08-30,Negative,0.9951
+771,1523,3,"I've owned this a month or so. They are stainless steels, bu",2023-08-31,Neutral,0.9868
+772,1524,4,I really like this over the sink dish drying rack it works r,2023-08-31,Positive,0.9886
+773,1525,4,I love the retractable leash! It’s so much easier on my hand,2023-09-01,Positive,0.9936
+774,1526,2,As a pure soap dish this product is just fine. However I'm g,2023-09-01,Negative,0.9494
+775,1527,3,"I ordered this for my daughter’s dog. They live out of town,",2023-09-02,Neutral,0.9157
+776,1528,2,I loved my set when I received it. It matched perfectly in m,2023-09-02,Negative,0.9865
+777,1529,4,Great brushes. I've never been one to dish out $15 just for,2023-09-03,Positive,0.9865
+778,1530,5,I got these to try instead of sponges with on side a scrubby,2023-09-03,Positive,0.9145
+779,1531,2,We ordered this dish rack only to find that it didn't fit pr,2023-09-04,Negative,0.9929
+780,1532,1,"Bought 2, both leak from the same spot, dead center where th",2023-09-04,Negative,0.964
+781,1533,1,"Doesn't work. However, the seller has contacted me and offer",2023-09-05,Positive,0.4534
+782,1534,5,I own one of these and I bought my daughter (20) one for her,2023-09-05,Positive,0.9905
+783,1535,4,Use a splatter guard the first time you try it so you can te,2023-09-06,Positive,0.9771
+784,1536,2,I ordered this in Elf Light Rose and it is a lot more orange,2023-09-06,Negative,0.9912
+785,1537,3,I wanted so badly to love this butter dish! The base is soli,2023-09-07,Neutral,0.9275
+786,1538,3,Well once I got it to work ... it's fine but per the instruc,2023-09-07,Neutral,0.9555
+787,1539,2,I purchased this several months ago and used part of it abou,2023-09-08,Negative,0.9216
+788,1540,2,I think the idea has merit but lacked in performance for me.,2023-09-08,Negative,0.969
+789,1541,2,These look very good but they aren't very sturdy. We hosted,2023-09-09,Negative,0.7662
+790,1542,1,I am amazed at the positive reviews. I followed instructions,2023-09-09,Negative,0.9819
+791,1543,5,I now get all of our local channels for free (12) and they a,2023-09-10,Positive,0.9527
+792,1544,4,This dish is so cute and exactly what I was looking for! It,2023-09-10,Positive,0.9807
+793,1545,4,I've been using this for 6 months on my chihuahua/ pitbull r,2023-09-11,Positive,0.9568
+794,1546,2,"I'm giving this caddie style points only--it looks great, bu",2023-09-11,Negative,0.8884
+795,1547,2,This is a French press functions great. We purchased it beca,2023-09-12,Negative,0.8019
+796,1548,1,I have found this water bowl very difficult to use since I p,2023-09-12,Negative,0.86
+797,1549,5,I love these filters to use with our Vicks humidifier. After,2023-09-13,Positive,0.984
+798,1550,4,My biggest complaints about this are the size and how hard i,2023-09-13,Positive,0.9849
+799,1551,3,The thing that came in the mail is not what’s pictured. I me,2023-09-14,Neutral,0.8694
+800,1552,5,I was hesitant to buy these b/c someone said they smell and,2023-09-14,Positive,0.9335
+801,1553,1,First time used for grilling butterfly lamb. When done I cou,2023-09-15,Negative,0.7328
+802,1554,3,I had a feeder previous that held 20 lb. I left it when I mo,2023-09-15,Neutral,0.9632
+803,1555,3,Love the many different accessories. The steamer/colander is,2023-09-16,Neutral,0.6793
+804,1556,2,This brush pushes hair to one side where one can then vacuum,2023-09-16,Negative,0.9781
+805,1557,3,I really hated using dish towels to dry things on the counte,2023-09-17,Neutral,0.9794
+806,1558,5,This mannequin & kit is a great value. I purchased it to pra,2023-09-17,Positive,0.975
+807,1559,5,Product smells nice and comes in easy to grab bear sized pie,2023-09-18,Positive,0.9893
+808,1560,2,"This, in theory, is a great remote. When it works, it works",2023-09-18,Negative,0.9816
+809,1561,3,This feeding dish is very cheaply made. Packaging was good e,2023-09-19,Neutral,0.9083
+810,1562,1,These were SO cute and I had planned on putting them in gift,2023-09-19,Negative,0.9833
+811,1563,2,"First off, if you want to get the total calories advertised",2023-09-20,Negative,0.9837
+812,1564,1,"I washed these sheets before using them, and found that they",2023-09-20,Negative,0.7049
+813,1565,4,Wanted to buy one of the new fancy dish drainers. As if it w,2023-09-21,Positive,0.9439
+814,1566,3,I loved this product until it stopped working. It lasted abo,2023-09-21,Neutral,0.9193
+815,1567,3,I watched a demo video and thought this would be a good thin,2023-09-22,Neutral,0.9774
+816,1568,5,Just received these yesterday and put one to the test this m,2023-09-22,Positive,0.9514
+817,1569,3,Over all the Parkland Pet Foldable Playpen is good and the s,2023-09-23,Neutral,0.9677
+818,1570,5,I love love love these spoons! I wanted something fancy to a,2023-09-23,Positive,0.9452
+819,1571,3,"Meh. I used it in place of salt in grits with an egg on top,",2023-09-24,Neutral,0.9294
+820,1572,5,I am very thankful to have bought this product. Before purch,2023-09-24,Positive,0.9833
+821,1573,2,"It has a very strong chemical smell, but I assume it will ai",2023-09-25,Negative,0.9673
+822,1574,1,I purchased these lids as replacements for the original lids,2023-09-25,Negative,0.9851
+823,1575,4,I don't even bother going to a retail store to find classic,2023-09-26,Positive,0.6541
+824,1576,2,"First and foremost, this is extremely MESSY! The contents we",2023-09-26,Negative,0.8133
+825,1577,4,I have been using a Tupperware container with a hole cut in,2023-09-27,Positive,0.9792
+826,1578,1,This lamp is not at all orange- despite what the picture sho,2023-09-27,Negative,0.925
+827,1579,2,The product is extremely messy. Glue will get everywhere. On,2023-09-28,Negative,0.9849
+828,1580,4,"Having always used a sponge to wash dishes, these gloves too",2023-09-28,Positive,0.9733
+829,1581,1,This works exactly as it should. So why the bad review? I’ve,2023-09-29,Negative,0.9705
+830,1582,2,"The case itself is functional enough, but it smells like a c",2023-09-29,Negative,0.9521
+831,1583,4,"Good size, roomy, and sturdy for local farm market purchases",2023-09-30,Positive,0.9471
+832,1584,3,It gets the job done... and by that i mean it holds water..,2023-09-30,Neutral,0.776
+833,1585,5,this book you will find many easy and delicious recipes whic,2023-10-01,Positive,0.9857
+834,1586,2,"While it had some dirt to dish, nothing you haven’t already",2023-10-01,Negative,0.9818
+835,1587,2,Shipping was super slow on this; if you need it for an inter,2023-10-02,Negative,0.9756
+836,1588,1,I received this today and am new to the product. I ignored t,2023-10-02,Negative,0.9275
+837,1589,2,Does it work yes. But it has side effects. I used this produ,2023-10-03,Neutral,0.4605
+838,1590,2,i have bought many sugar cake topper images off amazon befor,2023-10-03,Negative,0.584
+839,1591,2,"The products packaging has an open front and, I'm assuming f",2023-10-04,Negative,0.9675
+840,1592,4,Update: the company contacted me and offered me a full refun,2023-10-04,Positive,0.9782
+841,1593,5,I have 2 Blackstone 12 inch domes but find that I almost alw,2023-10-05,Positive,0.9479
+842,1594,5,I waited a couple of weeks to write this because most other,2023-10-05,Positive,0.9648
+843,1595,3,"First things first, this is not for heavy chewers. But it is",2023-10-06,Neutral,0.8558
+844,1596,1,I am not terribly happy with the sharpener! It is OK but I h,2023-10-06,Negative,0.9557
+845,1597,1,I ordered a bunch of these to have to give my 3 month old gr,2023-10-07,Negative,0.4039
+846,1445,2,Doesn’t include vase. I was expecting vase to be included fo,2023-06-16,Negative,0.9924
+847,1446,2,These would work fine as a vase where you don't need to see,2023-06-16,Negative,0.7643
+848,1447,4,They look lovely in a tall vase in our new office.,2023-06-17,Positive,0.9974
+849,1448,3,very very very small. Didn't work in a vase. 100 is very few,2023-06-17,Neutral,0.9447
+850,1449,4,"Good for pudding, drinks and even as a bud vase",2023-06-18,Positive,0.9982
+851,1450,5,Product is as pretty in person as it is in the picture. Grea,2023-06-18,Positive,0.9927
+852,1451,5,I bought these for my mom who did not read the instructions,2023-06-19,Positive,0.9655
+853,1452,4,I used it for cutting bulb to create flower vase. It works p,2023-06-19,Positive,0.9919
+854,1453,4,I loved these but be aware there are not many stems. If you',2023-06-20,Positive,0.9935
+855,1454,3,Love this item but if you want to put your kitchen utensils,2023-06-20,Neutral,0.9954
+856,1455,4,I trimmed a few inches off the bottom so they's fit my vase.,2023-06-21,Positive,0.9928
+857,1456,2,Way too Small and very fragile. They're cute but not very no,2023-06-21,Negative,0.9713
+858,1457,5,This plant came packaged so nicely! the vase was wrapped in,2023-06-22,Positive,0.9712
+859,1458,3,The colors are not as they appear. More just medium blue wit,2023-06-22,Neutral,0.9804
+860,1459,1,Should have known how weak it would be but really. Good for,2023-06-23,Negative,0.9724
+861,1460,1,Maybe I might like this item if the company would stop sendi,2023-06-23,Negative,0.9926
+862,1461,5,I bought these artificial plant together with my artificial,2023-06-24,Positive,0.9953
+863,1462,4,Pretty good one. It's my wife's. She likes it. Could be slig,2023-06-24,Positive,0.9924
+864,1463,3,"Mine is really beautiful, but when they mean 9.5 inches, tha",2023-06-25,Neutral,0.9766
+865,1464,1,"The vase is super cute, but it arrived broken.it was in bubb",2023-06-25,Negative,0.9837
+866,1465,4,Very Cute!! I got this to send to my mom for Mother's day. i,2023-06-26,Positive,0.9855
+867,1466,1,The screen protector did not protect my screen at all. An em,2023-06-26,Negative,0.9944
+868,1467,1,Very disappointing! The vase arived with scratches and crumb,2023-06-27,Negative,0.9903
+869,1468,1,The flowers were all bent on delivery so they looked bad in,2023-06-27,Negative,0.9911
+870,1469,4,I Love the colors! Thought it would be more full but still v,2023-06-28,Positive,0.861
+871,1470,4,"This pack is great, only problem is the clips that hold the",2023-06-28,Positive,0.9708
+872,1471,5,This product was exactly what I was hoping for. I noted imme,2023-06-29,Positive,0.9688
+873,1472,5,"I love farmhouse modern design, and such design style focuse",2023-06-29,Positive,0.9842
+874,1250,2,I BOUGHT THIS SLOW COOKER BUT HAVE BEEN DISAPPOINTED. WHEN Y,2023-03-04,Negative,0.9933
+875,1251,4,I used this container for my stoneware mugs. I liked the sof,2023-03-05,Positive,0.9499
+876,1252,4,Returned because arrived handles broken off due to no bubble,2023-03-05,Positive,0.6607
+877,1253,4,These bowls are an inexpensive alternative to stoneware or s,2023-03-06,Positive,0.9884
+878,1254,3,"I like my tea, hot and in amounts of 2-3 cups (mugs) every m",2023-03-06,Neutral,0.7551
+879,1604,2,The ceramic did not even last 6 months with light use; the c,2023-01-01,Negative,0.9626
+880,1605,5,I really liked this ceramic mug! The art is truly spectacula,2023-01-02,Positive,0.9792
+881,1606,2,They sent me the wrong color and it has little spikes coming,2023-01-02,Negative,0.9932
+882,1607,5,how easy they glide over rocks and on glass and ceramic tile,2023-01-03,Positive,0.9913
+883,1608,4,Hand made ceramic sand dollar and love it,2023-01-03,Positive,0.9982
+884,1131,2,Tried to stand it on my ceramic counter - but it lost suctio,2023-01-04,Negative,0.994
+885,1132,3,I would love for the iron to have a ceramic plate that repla,2023-01-04,Neutral,0.9965
+886,1133,4,so far I like this. I'm a bit concerned about it breaking as,2023-01-05,Positive,0.9848
+887,1134,2,Worked for a single day before the ceramic tip broke renderi,2023-01-05,Negative,0.997
+888,1135,2,"After 2nd or 3rd time using it, it cracked when we put some",2023-01-06,Negative,0.9952
+889,1136,5,Good quality non stick ceramic coated pan. Very easy to clea,2023-01-06,Positive,0.9955
+890,1137,2,Was great until the ceramic around the electrode failed. Las,2023-01-07,Negative,0.9921
+891,1138,3,When I got these one of them was already scratched from anot,2023-01-07,Neutral,0.9249
+892,1139,4,Only problem is one of the ceramic inserts arrived with an i,2023-01-08,Positive,0.9857
+893,1140,5,I had a doubt that the coaster may be slightly heavy as it’s,2023-01-08,Positive,0.9923
+894,1141,2,Break too easily. The ceramic broke off when I put a plastic,2023-01-09,Negative,0.9951
+895,1142,3,I have a ceramic flat iron and titanium one The steam straig,2023-01-09,Neutral,0.9911
+896,1143,2,The large size is quite small and 2 of the larges ones were,2023-01-10,Negative,0.954
+897,1144,2,Arrived with powder in the box and damage to the ceramic coa,2023-01-10,Negative,0.9915
+898,1145,2,Head broke off trying to drill in ceramic tile. Takes a lot,2023-01-11,Negative,0.994
+899,1146,1,"It is beautiful, but the pump stopped working only after 3 m",2023-01-11,Negative,0.9959
+900,1147,4,Spills easily but it’s only supposed to be splash proof so t,2023-01-12,Positive,0.9897
+901,1148,4,The carbide sharpeners work well and it is great to have the,2023-01-12,Positive,0.99
+902,1149,3,I have yet to install this because it did not come with the,2023-01-13,Neutral,0.9753
+903,1150,1,Came completely shattered bc the company didn’t put any pack,2023-01-13,Negative,0.9978
+904,1151,5,"I have a ceramic soap dispenser in the kitchen, the pump wor",2023-01-14,Positive,0.9776
+905,1152,4,Very cute plants. Used them to bring out my kitchen counter,2023-01-14,Positive,0.9841
+906,1153,2,"This product was beautiful to look at but, NO BIRDS ever tri",2023-01-15,Negative,0.9869
+907,1154,2,Not exactly what I was looking for for a out of tub bath mat,2023-01-15,Negative,0.9572
+908,1155,2,"It didn’t really work, the smoke didn’t pour like it was sup",2023-01-16,Negative,0.759
+909,1156,1,Doesn’t work for hard water spots and damaged my ceramic coa,2023-01-16,Negative,0.9945
+910,1157,2,I bought you sets. I have one bowl and seven dinner plates w,2023-01-17,Negative,0.9801
+911,1158,3,"I found it very comfortable for walking, but they are not mu",2023-01-17,Neutral,0.9947
+912,1159,1,Came in a box with other items I ordered all of which are fi,2023-01-18,Negative,0.9947
+913,1160,3,For coffee drinkers: - It's a lot more lightweight than cera,2023-01-18,Neutral,0.945
+914,1161,4,"The honing rod is great. As a cook in a hotel kitchen, I wou",2023-01-19,Positive,0.986
+915,1162,1,THE COIL/ BURNER WAS LOOSE AND WOBBLED. NOT SAFE WITH CHILDR,2023-01-19,Negative,0.9936
+916,1163,4,I have mobility issues and need a very secure bath mat. Our,2023-01-20,Positive,0.9791
+917,1164,5,"Easy to assemble, but PAY ATTENTION to which part goes where",2023-01-20,Positive,0.9778
+918,1165,3,Not the best quality. Arrived today and bottom part already,2023-01-21,Neutral,0.9706
+919,1166,3,They cute ceramic plates. They were too small for one of cat,2023-01-21,Neutral,0.9919
+920,1167,5,I love this shower razor holder! I use one of them for my ra,2023-01-22,Positive,0.9949
+921,1168,2,Arrived on time and packaging was okay. They looked stunning,2023-01-22,Negative,0.9915
+922,1169,2,I got most of my bumper blasted with it. I was using silica,2023-01-23,Negative,0.9922
+923,1170,2,I loved this wax warmer at first. It's so easy to clean the,2023-01-23,Negative,0.6953
+924,1171,4,The quality and outcome of the meal when prepared with a cer,2023-01-24,Positive,0.9563
+925,1172,2,I have used numerous Glass Tile Blades and wanted to give th,2023-01-24,Negative,0.9903
+926,1173,2,Blades are not thick enough not to bend under normal slicing,2023-01-25,Negative,0.9851
+927,1174,3,These bits don't handle tiles like they should. I installed,2023-01-25,Neutral,0.9627
+928,1175,3,Starter grinder. This is not a ceramic conical grinder. It w,2023-01-26,Neutral,0.9699
+929,1176,3,The runners are nice match kitchen perfectly They are thin w,2023-01-26,Neutral,0.6706
+930,1177,2,"I was so excited to take this rod out this morning, but it w",2023-01-27,Negative,0.9812
+931,1178,4,This is a great little waffle iron inspiring lots of possibi,2023-01-27,Positive,0.9534
+932,1179,5,all my plants were on the floor and I wanted simple stands t,2023-01-28,Positive,0.9896
+933,1180,5,I Really like this cup. I like the size so I don't have anym,2023-01-28,Positive,0.9802
+934,1181,3,I got this set as a gift from my brother in law earlier this,2023-01-29,Neutral,0.8997
+935,1182,4,Bench is easy to assemble and sturdy for use. I has been in,2023-01-29,Positive,0.9891
+936,1183,1,First ceramic mug shipped in a bag and unsurprisingly arrive,2023-01-30,Negative,0.9899
+937,1184,1,"Purchased this for a bird bath. As others have mentioned, it",2023-01-30,Negative,0.9913
+938,1185,2,"Really nice pan, if I had a gas stove the pan would still be",2023-01-31,Negative,0.7376
+939,1186,1,"Nice piece of glass. BUT, suction cup provided did not fit,",2023-01-31,Negative,0.9314
+940,1187,5,"loved the sharpener, nice handle made it easy to hang on too",2023-02-01,Positive,0.9852
+941,1188,5,"Great hair dryer. I really like the color , the long cord an",2023-02-01,Positive,0.9701
+942,1189,2,"Wood is not completely smooth, can feel several areas of rou",2023-02-02,Negative,0.7424
+943,1190,4,Have you seen the price of regular old flowerpots lately?!?,2023-02-02,Negative,0.7705
+944,1191,4,I would love it if I had the option to set the temperature t,2023-02-03,Positive,0.9856
+945,1192,4,I'm giving them 4 stars just because they don't hold 18 poun,2023-02-03,Positive,0.9634
+946,1193,2,The package that arrived was completely smashed and scattere,2023-02-04,Negative,0.982
+947,1194,1,The quality is low. It falls down easily and there's no way,2023-02-04,Negative,0.989
+948,1195,1,I am truly shocked that All-Clad has put their name on this,2023-02-05,Negative,0.9865
+949,1196,4,I bought these for my son's house which has a low basement c,2023-02-05,Positive,0.8128
+950,1197,3,This product has great design features from the way it can b,2023-02-06,Neutral,0.9575
+951,1198,2,"These grates appear to fit my need, however about half of th",2023-02-06,Negative,0.9785
+952,1199,2,Just be careful ordering something like this. The cup is bea,2023-02-07,Negative,0.9743
+953,1200,3,I really enjoyed this product for the first month or so. Eve,2023-02-07,Neutral,0.9445
+954,1201,3,"My pixel 3 fell from a chair that is about 16"" high. Unfortu",2023-02-08,Neutral,0.9231
+955,1202,1,I had no problem when I bought the same plant before from th,2023-02-08,Negative,0.9749
+956,1203,5,"The planter arrived in perfect condition, secure and with pr",2023-02-09,Positive,0.9889
+957,1204,3,i like the number of slots and the overall design (length an,2023-02-09,Neutral,0.9112
+958,1205,4,I really like these ceramic coffee drippers. I already have,2023-02-10,Positive,0.9682
+959,1206,5,The Cerakote Ceramic Trim Coat Kit came very quick after ord,2023-02-10,Positive,0.9366
+960,1207,3,"The Hue Lily is a convenient size, and allows good direction",2023-02-11,Neutral,0.9312
+961,1208,2,i was stoked when i first installed these bearings. However,2023-02-11,Negative,0.6657
+962,1209,4,Thermal ability to hold coffee hot is very good. It feels a,2023-02-12,Positive,0.9782
+963,1210,4,"I had a problem, not the item, in fact the finish is great,,",2023-02-12,Positive,0.9729
+964,1211,1,The crack in this picture resulted after the travel mug tipp,2023-02-13,Negative,0.9855
+965,1212,2,"I would give this case 4 stars or maybe 5, except for one pr",2023-02-13,Negative,0.6787
+966,1213,3,I'm a bit disappointed. Threaded pieces are hard to install;,2023-02-14,Neutral,0.9528
+967,1214,5,Almost a year ago we were told by two vets (across town from,2023-02-14,Positive,0.9617
+968,1215,4,I have just received the knife so the four stars for sturdin,2023-02-15,Positive,0.8886
+969,1216,3,This is a very simple waffle maker. And it's quite compact.,2023-02-15,Neutral,0.8455
+970,1217,4,Full disclosure: I haven't tried the grinder for anything bu,2023-02-16,Positive,0.8896
+971,1273,5,"its my favorite mug, cause size is perfect for me. This mug",2023-03-16,Positive,0.9947
+972,1274,2,With the lid off this mug only holds 16 OZ. With the lid on,2023-03-16,Negative,0.9946
+973,1275,3,The coffee maker mug looks great. However it has a crack in,2023-03-17,Neutral,0.9779
+974,1276,5,This's such a nice mug! I got the Charlie Brown one and once,2023-03-17,Positive,0.9915
+975,1277,2,"I have purchased this mug before and its a good mug, but was",2023-03-18,Negative,0.9961
+976,1278,4,I liked the saying on it very much. It is a very nice mug.,2023-03-18,Positive,0.9953
+977,1279,4,My go to coffee mug.,2023-03-19,Positive,0.9997
+978,1280,1,This is definitely NOT the mug I ordered,2023-03-19,Negative,0.9973
+979,1609,4,"Tastes great, but I need to use two packets to make a mug of",2023-03-20,Positive,0.9933
+980,1610,3,"My dad really loved this mug but as soon as it was washed, t",2023-03-20,Neutral,0.9927
+981,1611,3,I was willing to pay a little more to get a great quality tr,2023-03-21,Neutral,0.9768
+982,1612,3,Bought two ramblers from this dealer and the first one was g,2023-03-21,Neutral,0.9926
+983,1613,2,I love Gilmore Girls & the mug is very cute & well made. It,2023-03-22,Negative,0.6689
+984,1614,3,Too small for my coffee mug,2023-03-22,Neutral,0.9977
+985,1615,1,Received the wrong mug!,2023-03-23,Negative,0.9993
+986,1616,2,To many tea leaves in my mug...,2023-03-23,Negative,0.9961
+987,1617,2,Did not fit the mug I ordered to go with it,2023-03-24,Negative,0.9987
+988,1618,3,"I really like this mug! My Pastor liked it, too, until she p",2023-03-24,Neutral,0.9542
+989,1619,2,This is a coffee mug and it holds drinks. Within a week the,2023-03-25,Negative,0.9938
+990,1620,2,I washed this mug before I used it and when I when to use it,2023-03-25,Negative,0.9942
+991,1621,1,This mug is not dishwasher safe. It says it's dishwasher saf,2023-03-26,Negative,0.9966
+992,1622,2,This mug is absolutely adorable but the mug cracked as I pou,2023-03-26,Negative,0.9959
+993,1623,4,"Cute mug, got it for my sister. She loved it",2023-03-27,Positive,0.9975
+994,1624,5,This is a great mug and diffuser set!,2023-03-27,Positive,0.9997
+995,1625,5,Excellent product. Best coffee mug ever had,2023-03-28,Positive,0.9969
+996,1626,4,If you love large mugs this is the mug for you,2023-03-28,Positive,0.9988
+997,1627,5,Good quality. Nice looking Mug.,2023-03-29,Positive,0.9998
+998,1628,1,They sent me the wrong mug and it came broken besides. I ord,2023-03-29,Negative,0.9959
+999,1629,2,I am disappointed not only because it is not made of stainle,2023-03-30,Negative,0.9922
+1000,1630,2,Great travel mug - for 6 weeks. The plastic flip piece that,2023-03-30,Negative,0.9687
+1001,1631,1,"This lid did not fit my mug, yet it was the lid recommended",2023-03-31,Negative,0.8893
+1002,1632,2,Mug arrived broken returned never received a new one,2023-03-31,Negative,0.9981
+1003,1633,3,"Like the mug, but the lettering kind of runs and smears.",2023-04-01,Neutral,0.9984
+1004,1634,4,Really cute mug. I would have given 5 stars if it were a bit,2023-04-01,Positive,0.994
+1005,1635,5,My husband thinks this is perfect size mug. His coffee machi,2023-04-02,Positive,0.9923
+1006,1636,5,Best mug to get my boss for Boss's Day! It was appreciated a,2023-04-02,Positive,0.99
+1007,1637,5,Absolutely love this mug! My only wish is that it came in a,2023-04-03,Positive,0.9848
+1008,1638,5,"I initially purchased this mug as a gift. However, once it a",2023-04-03,Positive,0.8969
+1009,1639,1,So upset right now. It’s been more than two months since sin,2023-04-04,Negative,0.9913
+1010,1640,2,The writing on the mug in places was worn off and difficult,2023-04-04,Negative,0.9964
+1011,1641,1,Product came with just the cat mug... no soil or seeds.... v,2023-04-05,Negative,0.9937
+1012,1642,5,I mean its a mug with a saying on it. Thats what I wanted an,2023-04-05,Positive,0.9939
+1013,1643,4,At first I thought this mug was not double walled because my,2023-04-06,Positive,0.9728
+1014,1644,5,Love this mug! I have a black mason jar mug. I really please,2023-04-06,Positive,0.9907
+1015,1645,1,This Yeti mug was shipped without the use of any protective,2023-04-07,Negative,0.9924
+1016,1646,3,I was so excited to surprise my son with this funny mug. Whe,2023-04-07,Neutral,0.8695
+1017,1647,4,Very strong material. Nice finishing. From top to bottom I u,2023-04-08,Positive,0.9917
+1018,1648,4,This is a great mug! It makes for a great gift! One thing to,2023-04-08,Positive,0.9683
+1019,1649,1,Sent in the correct box but wrong mug! Embarrassing as it wa,2023-04-09,Negative,0.9931
+1020,1650,2,Love the mug unfortunately arrived broken and without the gi,2023-04-09,Negative,0.9968
+1021,1651,5,These taste like just like thin mints and you don't even hav,2023-04-10,Positive,0.9779
+1022,1652,5,A bit large mug for drinking lot of coffee/tea :D,2023-04-10,Positive,0.9971
+1023,1653,4,Fun mug...just be careful using scrub brushes over the glitt,2023-04-11,Positive,0.9807
+1024,1654,5,Very good. Now I just need to practice making a good mug of,2023-04-11,Positive,0.9828
+1025,1655,3,The size of this mug is a lot smaller than the one I purchas,2023-04-12,Neutral,0.8908
+1026,1656,4,It didn't come in the original packaging. It had a bag aroun,2023-04-12,Positive,0.9113
+1027,1657,1,"Item arrived in a damaged box; however, worse yet, the mug w",2023-04-13,Negative,0.9945
+1028,1658,5,"Really love this coffee mug, I wish they had more themed cof",2023-04-13,Positive,0.9974
+1029,1659,4,Good day to day commuter coffee mug which does it job pretty,2023-04-14,Positive,0.9928
+1030,1660,5,I'm a Nikon user and I love this mug! Everyone complaints on,2023-04-14,Positive,0.9957
+1031,1661,5,"This mug has been great. No leaks, easy to clean, keeps coff",2023-04-15,Positive,0.9977
+1032,1662,2,"Hi, I wanted to let you know that one of my mug handle is br",2023-04-15,Negative,0.9934
+1033,1663,4,Super cute mug just a little small tho! Great for milk and c,2023-04-16,Positive,0.9893
+1034,1664,2,out all 4 of them the inside mug kept it copper sheen one di,2023-04-16,Negative,0.9913
+1035,1665,1,This mug was sent with no protection and in a thin mailer. H,2023-04-17,Negative,0.9956
+1036,1666,3,Yea as another said. Not for coffee because it's a 20 oz. Mu,2023-04-17,Neutral,0.9975
+1037,1667,1,"Less than 6 weeks after the mug arrived, I had to return it.",2023-04-18,Negative,0.9965
+1038,1668,5,My Dad needed a coffee mug he could not spill/tip over easil,2023-04-18,Positive,0.9934
+1039,1669,2,Right out of the packaging the words on the mug were rubbed,2023-04-19,Negative,0.9845
+1040,1670,1,This mug looks super cute in the pictures. I ordered one as,2023-04-19,Negative,0.9943
+1041,1671,3,The 2 mugs are beautiful. I started using one right away. I,2023-04-20,Neutral,0.9828
+1042,1672,5,The mug keeps liquid hot on its own very well. The heater pl,2023-04-20,Positive,0.9916
+1043,1673,5,This is the gift to give a very wealth in law that doesn’t n,2023-04-21,Positive,0.9904
+1044,1674,5,"The mug is cute as a gift, but wont get much use as we drink",2023-04-21,Positive,0.9851
+1045,1675,2,Mug seems to be of nice quality and is easy on the eyes. Tha,2023-04-22,Negative,0.6617
+1046,1676,2,When I received my mug it was poorly packaged and the letter,2023-04-22,Negative,0.9918
+1047,1677,3,My Dad loves NCIS. Has to use a magnifying glass to read the,2023-04-23,Neutral,0.9934
+1048,1678,3,Down to Earth refunded me half-price (set of two) to cover t,2023-04-23,Neutral,0.9666
+1049,1679,2,This company stuck the contigo mug in the box and did not ha,2023-04-24,Negative,0.993
+1050,1680,5,"When I want just one more cup of joe, this fits the bill. Gr",2023-04-24,Positive,0.9869
+1051,1681,2,It’s pretty just ok for me. Size wise you get a mug full out,2023-04-25,Negative,0.6907
+1052,1682,5,"Best travel mug I've found, and I've looked far and wide. Yo",2023-04-25,Positive,0.9934
+1053,1683,5,Love it. Big oversized mug for lots of coffee. Very colorful,2023-04-26,Positive,0.9951
+1054,1684,4,"Nice design and size, but this mug is too heavy to hold with",2023-04-26,Positive,0.9859
+1055,1685,3,"Cute concept, but the cat inside the mug is seriously off-ce",2023-04-27,Neutral,0.9887
+1056,1686,2,"The mug looks very stylish and nice, but it leaks unless it",2023-04-27,Negative,0.9257
+1057,1687,3,"Hilarious white elephant gift, but definitely not a regular",2023-04-28,Neutral,0.9799
+1058,1688,1,The Mugs are really heavy to hold and the handle of one of t,2023-04-28,Negative,0.9914
+1059,1689,3,It was just too large! If I were to drink a full mug of coff,2023-04-29,Neutral,0.9084
+1060,1690,3,"Lots of things to like, but the mug didn't work for me becau",2023-04-29,Neutral,0.9917
+1061,1691,5,"Nice quality glass mug, was a great Father’s Day gift! My so",2023-04-30,Positive,0.9943
+1062,1692,5,This thing is beautiful! And a larger mug then I thought. Go,2023-04-30,Positive,0.9941
+1063,1693,5,Been looking for copper mugs just could justify paying 10 a,2023-05-01,Positive,0.9889
+1064,1354,1,This was a birthday gift and it came broken in pieces! I fel,2023-05-01,Negative,0.9813
+1065,1355,3,"Love the design of these mugs and capacity as well. So, I bo",2023-05-02,Neutral,0.9623
+1066,1356,1,"First of all, this mug is wayyy over priced. When trying to",2023-05-02,Negative,0.9925
+1067,1357,4,This mug is a present for my son-in-law. I bought one previo,2023-05-03,Positive,0.994
+1068,1358,1,Part of the front of the mug was all blurred out including p,2023-05-03,Negative,0.9961
+1069,1359,2,"I bought two of these mugs, and idk why this black mug sound",2023-05-04,Negative,0.9855
+1070,1360,2,"I purchased this as a gift, and after only a month of use th",2023-05-04,Negative,0.9927
+1071,1361,2,My boyfriend absolutely loved it unfortunately the mug crack,2023-05-05,Negative,0.9924
+1072,1362,2,Was disappointed in this mug. Had ordered for a friend that',2023-05-05,Negative,0.8997
+1073,1363,1,The top broke within a few months. This happened to both of,2023-05-06,Negative,0.9917
+1074,1364,2,over a month waiting on shipping from China(?)and one of 2 o,2023-05-06,Negative,0.9827
+1075,1365,2,I have had the mug 3 1/2 months and have enjoyed using it. B,2023-05-07,Negative,0.9937
+1076,1366,1,They sent a random mug. It was a gift and this made it a wei,2023-05-07,Negative,0.9933
+1077,1367,2,"I was super excited for this product to arrive. Now, it’s wo",2023-05-08,Negative,0.764
+1078,1368,1,Product it really pretty but it arrived cracked because whoe,2023-05-08,Negative,0.992
+1079,1369,3,You see it and it's beautiful. If you want it for decoration,2023-05-09,Neutral,0.9801
+1080,1370,1,"NOT DISHWASHER SAFE. The pictures are a simple, paper label",2023-05-09,Negative,0.9932
+1081,1371,5,This cup is nice that now I can drink tea without worry abou,2023-05-10,Positive,0.9953
+1082,1372,5,I bought this for my boyfriend who loves anything Harley. I,2023-05-10,Positive,0.9953
+1083,1373,1,DO NOT ORDER this mug tree! Our original order arrived with,2023-05-11,Negative,0.9959
+1084,1374,1,"Nice mug, the reason for the review it’s because when I open",2023-05-11,Negative,0.9877
+1085,1375,3,The saying is priceless and the retiree coworker that I gave,2023-05-12,Neutral,0.991
+1086,1376,3,We purchased this espresso machine because we can use the no,2023-05-12,Neutral,0.9036
+1087,1377,5,Wonderful handmade beer mug! I bought it as a gift and it to,2023-05-13,Positive,0.992
+1088,1378,4,It is what it is.. A glass coffee mug with a breaking bad tr,2023-05-13,Positive,0.9396
+1089,1379,5,Love this mug! My son (with help from Daddy) picked this out,2023-05-14,Positive,0.9948
+1090,1380,1,I love this mug. Been using it for two and a half months. It,2023-05-14,Negative,0.9592
+1091,1381,3,"Due to the depth and width of this mug, I cannot put my hand",2023-05-15,Neutral,0.9823
+1092,1382,2,It leaks! It fits the mug perfectly but the twist cover does,2023-05-15,Negative,0.9899
+1093,1383,5,This is the first steel coffee mug I've bought that doesn't,2023-05-16,Positive,0.987
+1094,1384,3,When I first got this mug I was in LOVE. I loved that it cam,2023-05-16,Neutral,0.9698
+1095,1385,5,"Great little travel mug. It's attractive, nearly impossible",2023-05-17,Positive,0.9876
+1096,1386,5,"A good quality, attractive mug that was a perfect gift! I pu",2023-05-17,Positive,0.9957
+1097,1387,4,It looks pretty but the mug is hot after putting hot coffee.,2023-05-18,Positive,0.979
+1098,1388,4,Perfect for loose tea in larger mug. Metal mesh is really fi,2023-05-18,Positive,0.9442
+1099,1389,4,Love these little mugs. I was looking for a new coffee mug a,2023-05-19,Positive,0.9812
+1100,1390,3,Cup is nice and light weight. But when i drank hibiscus tea,2023-05-19,Neutral,0.9926
+1101,1391,3,I bought this mug to draw all over and give as a gift. Howev,2023-05-20,Neutral,0.9828
+1102,1392,5,Really like this bowl for my short mug English Bulldog. He c,2023-05-20,Positive,0.9931
+1103,1393,5,"Great product! A little tricky to get it set up, but wasn't",2023-05-21,Positive,0.9882
+1104,1394,4,These seal's not only work on my stainless steel hot/cold cu,2023-05-21,Positive,0.9901
+1105,1395,2,I like this travel mug for the fact that it doesn't leak. HO,2023-05-22,Negative,0.987
+1106,1396,4,"These are perfect, inexpensive blank canvas mugs to create a",2023-05-22,Positive,0.9819
+1107,1397,3,Pay attention to measurements because the mugs are tiny. I c,2023-05-23,Neutral,0.9566
+1108,1398,1,We couldn’t be more disappointed. We always used to purchase,2023-05-23,Negative,0.9943
+1109,1399,3,Had to return first one. There was no filter basket in it. R,2023-05-24,Neutral,0.8348
+1110,1400,2,I was not impressed with this high protein treat. It was pra,2023-05-24,Negative,0.9854
+1111,1401,2,"Love the color, shape, and size of this mug and it keeps my",2023-05-25,Negative,0.9709
+1112,1402,4,Makes a tasty mug of hazelnut cappuccino when set on the 8 o,2023-05-25,Positive,0.9387
+1113,1403,4,I bought these hoping to not burn my lips on hot stainless s,2023-05-26,Positive,0.97
+1114,1404,1,"Initially, I had an issue with the product where I couldn't",2023-05-26,Negative,0.9182
+1115,1405,3,I received the first mug broken so I asked to exchange it an,2023-05-27,Neutral,0.9195
+1116,1406,3,I bought these for me Hawaiian Birthday Party to make shave,2023-05-27,Neutral,0.924
+1117,1407,4,I bought this because I needed a long strap during winter. T,2023-05-28,Positive,0.9853
+1118,1408,2,While I'm sure the cup is great do not buy from this seller.,2023-05-28,Negative,0.9705
+1119,1409,2,"I am a Contigo fan, but they do not make a 32 oz. mug so I d",2023-05-29,Negative,0.9265
+1120,1410,4,Not much to say about this other than it serves its purpose,2023-05-29,Positive,0.9923
+1121,1411,1,"The concept for this product is fantastic, however, the qual",2023-05-30,Negative,0.9816
+1122,1412,2,The mug is too heavy to carry around. It gets really hot to,2023-05-30,Negative,0.9549
+1123,1413,5,Love this little thing. I use it in my car where the USB is,2023-05-31,Positive,0.9845
+1124,1414,5,A bit expensive for a coffee mug but if you've got a friends,2023-05-31,Positive,0.99
+1125,1415,5,"I have the 40 oz size, which is the size of a large industri",2023-06-01,Positive,0.9761
+1126,1416,3,I had carefully read the dimensions and thought I could fit,2023-06-01,Neutral,0.9881
+1127,1417,3,I enjoy the coffee when the pods work right. The problem is,2023-06-02,Neutral,0.9035
+1128,1418,4,Good quality mug. I ordered two at different times. Both cam,2023-06-02,Positive,0.6636
+1129,1419,4,"I'm currently 28 weeks pregnant with my first child, and jus",2023-06-03,Positive,0.9402
+1130,1420,2,This thing is TINY. Which is great if you have limited space,2023-06-03,Negative,0.8119
+1131,1421,5,I use this every day to bring coffee to work. It keeps my co,2023-06-04,Positive,0.9931
+1132,1422,3,Its a cute mug - i love collecting mugs. this one bugs me th,2023-06-04,Neutral,0.8435
+1133,1423,4,Looks-wise this tumbler is awesome. But I should've listened,2023-06-05,Positive,0.9414
+1134,1424,5,This cup has a surprisingly big volume for lots of coffee. W,2023-06-05,Positive,0.9445
+1135,1425,4,I've owned other hydro flask products and love their proprie,2023-06-06,Positive,0.9812
+1136,1426,4,The seller was very gracious and replaced my mug when my fir,2023-06-06,Positive,0.9366
+1137,1427,3,These are mighty tasty and having dry packs around as an opt,2023-06-07,Neutral,0.977
+1138,1428,3,My main issue is the mixability of this product. It's so clu,2023-06-07,Neutral,0.9533
+1139,1429,3,These coasters definitely have the look. We got them to comp,2023-06-08,Neutral,0.9895
+1140,1430,3,Cheezits iz Cheezits. About all that can said on that front.,2023-06-08,Neutral,0.9672
+1141,1431,5,Well packed. Arrived in a nice box suitable for gifting. Loo,2023-06-09,Positive,0.9806
+1142,1432,4,I ordered this for my daughter who is now student teaching a,2023-06-09,Positive,0.9465
+1143,1433,4,I bought this bowl to use as a possible shaving soap mug and,2023-06-10,Positive,0.9891
+1144,1434,2,This looked like a great gift for my musician son but the wr,2023-06-10,Negative,0.844
+1145,1435,5,"In the past, I've used my grandfather's vintage brass Gillet",2023-06-11,Positive,0.9861
+1146,1436,3,"I bought this mug about eight months ago, though have only u",2023-06-11,Neutral,0.9654
+1147,1437,2,These are made for adults. Its called girls in the title so,2023-06-12,Negative,0.9634
+1148,1438,5,"I LOVE dragonflies, and when I saw this travel mug, I knew t",2023-06-12,Positive,0.9632
+1149,1439,4,4 stars because both reusable storage cases were broken. Aft,2023-06-13,Positive,0.9655
+1150,1440,4,This is an overall great buy if you are looking for a carry,2023-06-13,Positive,0.9831
+1151,1441,3,This is a compromise between a 1 star and a 5 star. I purcha,2023-06-14,Neutral,0.9412
+1152,1442,5,I’m picky about purchasing great coffee and about the way I,2023-06-14,Positive,0.9809
+1153,1443,1,Loved this little machine. It replaced a Keurig - I hated th,2023-06-15,Negative,0.9297
+1154,1444,4,I am not an expert on chai. I am rating this tea solely on i,2023-06-15,Positive,0.9196
+1155,1243,5,I use for pottery. They work well for small detail cutting,2023-03-01,Positive,0.9959
+1156,1244,3,I bought these to replace the Pottery Barn Kids that we have,2023-03-01,Neutral,0.9853
+1157,1245,4,"Be sure of what you are sketching, and make very few errors,",2023-03-02,Positive,0.9813
+1158,1246,2,Should have looked at the sizes before ordering. The selecti,2023-03-02,Negative,0.9824
+1159,1247,1,We have used this maybe 10 times and it’s already broken. We,2023-03-03,Negative,0.9901
+1160,1248,1,I purchased this product and when it arrived I only received,2023-03-03,Negative,0.9969
+1161,1249,1,Very poor quality. There were at least ten parts that came d,2023-03-04,Negative,0.9708
+1162,1218,1,It is not porcelain as described. It is plastic.,2023-02-16,Negative,0.9884
+1163,1219,1,Does not work on porcelain...not at all.....and its non refu,2023-02-17,Negative,0.993
+1164,1220,5,I love how it feels. And the porcelain is a perfect match fo,2023-02-17,Positive,0.9945
+1165,1221,4,"Looked great, could wash and reuse several times with care.",2023-02-18,Positive,0.9936
+1166,1222,1,This stuff is whiter than any porcelain surface you will enc,2023-02-18,Negative,0.9471
+1167,1223,5,The EDWIN JAGGER Ivory Porcelain Shaving Soap Bowl With Hand,2023-02-19,Positive,0.9944
+1168,1224,5,This is really beautiful with nice details. I read porcelain,2023-02-19,Positive,0.9893
+1169,1225,3,Can’t believe how flimsy these feel and how much flex they h,2023-02-20,Neutral,0.9715
+1170,1226,3,I guess its okay paint but didnt stick to my porcelain cup t,2023-02-20,Neutral,0.9957
+1171,1227,5,I got this platter as a wedding shower gift for my niece alo,2023-02-21,Positive,0.9897
+1172,1228,3,After minimal use I noticed that on longer cuts the saw was,2023-02-21,Neutral,0.8496
+1173,1229,5,These are buy far the best floating shelves I've ever purcha,2023-02-22,Positive,0.993
+1174,1230,1,Super small and shallow making it horrible for soup and 2 of,2023-02-22,Negative,0.9824
+1175,1231,3,"I had hoped to use my palette as soon as it arrived, but the",2023-02-23,Neutral,0.6579
+1176,1232,3,Mine arrived chipped and the seller does not accept returns,2023-02-23,Neutral,0.9855
+1177,1233,5,The large ball keeps the dog from gulping all the food too q,2023-02-24,Positive,0.6707
+1178,1234,1,Well I ordered a fine porcelain casserole dish and received,2023-02-24,Negative,0.9943
+1179,1235,4,"This is a beautiful lamp. Heavy, easy to put together. Love",2023-02-25,Positive,0.9902
+1180,1236,4,Bought for bridal garden tea party theme. Very pretty and st,2023-02-25,Positive,0.9756
+1181,1237,2,"The rack looks nice, but is terrible! It is not made to fit",2023-02-26,Negative,0.9318
+1182,1238,3,I have hard water and really have to scrub due to calcium an,2023-02-26,Neutral,0.9674
+1183,1239,5,Several slow cookers I bought were highly inaccurate when it,2023-02-27,Positive,0.9647
+1184,1240,5,"Love this stuff. I had a jar of this for about 20 years, ser",2023-02-27,Positive,0.9826
+1185,1241,2,The product was very difficult to use neatly. I was repairin,2023-02-28,Negative,0.9683
+1186,1242,4,I like that it’s not bright white. The color is more of a be,2023-02-28,Positive,0.9577

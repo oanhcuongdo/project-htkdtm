@@ -1,0 +1,34 @@
+platform_source,country_code,country_name,category_code,category_name_vi,total_reviews,avg_rating_score,avg_sentiment_confidence,positive_count,neutral_count,negative_count,positive_sentiment_rate_pct,negative_sentiment_rate_pct
+Etsy,AUS,Australia,MUG_CUP,Ly cốc sứ,54,3.07,0.9628,20,14,20,37.04,37.04
+Etsy,AUS,Australia,VASE_DECOR,Lọ hoa mỹ nghệ,28,3.25,0.9752,15,5,8,53.57,28.57
+Etsy,AUS,Australia,TEA_SET,Bộ ấm chén,24,2.88,0.9739,8,3,13,33.33,54.17
+Etsy,AUS,Australia,DINNERWARE,Bát đĩa bàn ăn,12,2.83,0.9852,4,3,5,33.33,41.67
+Etsy,CAN,Canada,TEA_SET,Bộ ấm chén,104,2.82,0.9538,34,27,43,32.69,41.35
+Etsy,CAN,Canada,MUG_CUP,Ly cốc sứ,30,3.1,0.9638,11,10,9,36.67,30.0
+Etsy,CAN,Canada,VASE_DECOR,Lọ hoa mỹ nghệ,16,3.06,0.9584,7,3,6,43.75,37.5
+Etsy,CAN,Canada,DINNERWARE,Bát đĩa bàn ăn,8,3.5,0.968,5,1,2,62.5,25.0
+Etsy,DEU,Germany,MUG_CUP,Ly cốc sứ,36,2.67,0.9547,11,7,18,30.56,50.0
+Etsy,DEU,Germany,TEA_SET,Bộ ấm chén,35,2.89,0.9574,12,8,15,34.29,42.86
+Etsy,DEU,Germany,VASE_DECOR,Lọ hoa mỹ nghệ,30,2.77,0.9588,12,5,13,40.0,43.33
+Etsy,DEU,Germany,DINNERWARE,Bát đĩa bàn ăn,18,2.61,0.9388,7,2,9,38.89,50.0
+Etsy,FRA,France,MUG_CUP,Ly cốc sứ,46,3.28,0.9767,21,9,16,45.65,34.78
+Etsy,FRA,France,VASE_DECOR,Lọ hoa mỹ nghệ,30,2.87,0.9596,11,5,14,36.67,46.67
+Etsy,FRA,France,TEA_SET,Bộ ấm chén,29,2.83,0.9621,11,4,14,37.93,48.28
+Etsy,FRA,France,DINNERWARE,Bát đĩa bàn ăn,6,2.33,0.9303,0,3,3,0.0,50.0
+Etsy,GBR,United Kingdom,MUG_CUP,Ly cốc sứ,75,2.79,0.9668,23,17,35,30.67,46.67
+Etsy,GBR,United Kingdom,TEA_SET,Bộ ấm chén,39,3.03,0.9477,16,9,14,41.03,35.9
+Etsy,GBR,United Kingdom,VASE_DECOR,Lọ hoa mỹ nghệ,34,3.12,0.9733,13,7,14,38.24,41.18
+Etsy,GBR,United Kingdom,DINNERWARE,Bát đĩa bàn ăn,10,2.7,0.977,4,1,5,40.0,50.0
+Etsy,JPN,Japan,MUG_CUP,Ly cốc sứ,68,3.06,0.966,25,20,23,36.76,33.82
+Etsy,JPN,Japan,VASE_DECOR,Lọ hoa mỹ nghệ,62,2.85,0.9695,21,12,29,33.87,46.77
+Etsy,JPN,Japan,DINNERWARE,Bát đĩa bàn ăn,38,3.11,0.9587,15,11,12,39.47,31.58
+Etsy,JPN,Japan,TEA_SET,Bộ ấm chén,30,2.9,0.9794,10,7,13,33.33,43.33
+Amazon,JPN,Japan,MUG_CUP,Ly cốc sứ,1,2.0,0.9909,0,0,1,0.0,100.0
+Etsy,KOR,South Korea,MUG_CUP,Ly cốc sứ,18,2.83,0.9467,5,5,8,27.78,44.44
+Etsy,KOR,South Korea,VASE_DECOR,Lọ hoa mỹ nghệ,18,2.72,0.9629,6,3,9,33.33,50.0
+Etsy,KOR,South Korea,TEA_SET,Bộ ấm chén,14,3.43,0.9486,8,2,4,57.14,28.57
+Etsy,KOR,South Korea,DINNERWARE,Bát đĩa bàn ăn,8,2.62,0.9594,1,3,4,12.5,50.0
+Etsy,USA,United States,MUG_CUP,Ly cốc sứ,96,2.97,0.9603,36,22,38,37.5,39.58
+Etsy,USA,United States,TEA_SET,Bộ ấm chén,79,3.29,0.9663,43,13,23,54.43,29.11
+Etsy,USA,United States,VASE_DECOR,Lọ hoa mỹ nghệ,54,2.94,0.9635,21,10,23,38.89,42.59
+Etsy,USA,United States,DINNERWARE,Bát đĩa bàn ăn,36,3.22,0.9563,18,7,11,50.0,30.56

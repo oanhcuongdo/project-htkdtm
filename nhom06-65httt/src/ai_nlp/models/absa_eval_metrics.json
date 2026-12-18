@@ -1,0 +1,45 @@
+{
+  "evaluated_reviews": 238,
+  "aspect_category_detection": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "joint_aspect_sentiment": {
+    "precision": 0.9864,
+    "recall": 0.9864,
+    "f1_score": 0.9864
+  },
+  "per_aspect_category": {
+    "Glaze Durability": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 55
+    },
+    "Packaging": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 51
+    },
+    "Design & Color": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 159
+    },
+    "Heat/Dishwasher": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 40
+    },
+    "Price/Value": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 63
+    }
+  }
+}

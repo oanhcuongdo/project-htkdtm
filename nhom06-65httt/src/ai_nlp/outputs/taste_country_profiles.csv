@@ -1,0 +1,9 @@
+country_code,country_name,sample_products,top_category,top_colors,top_shape,top_material,top_style,dominant_price_segment,avg_market_price_usd,dishwasher_safe_pct,heat_resistant_pct,avg_rating_score
+USA,United States,372,Ly cốc sứ (40.9%),"White (40.9%), Cobalt Blue (11.3%)",Round (92.2%),Porcelain (94.6%),Modern (74.2%),Budget (<$20) (51.3%),33.2,11.02,9.95,4.19
+JPN,Japan,268,Ly cốc sứ (34.3%),"White (37.3%), Brown (10.8%)",Round (89.2%),Porcelain (97.0%),Modern (69.0%),Budget (<$20) (54.9%),27.51,11.94,9.33,4.43
+AUS,Australia,201,Ly cốc sứ (37.3%),"White (34.8%), Celadon Green (10.9%)",Round (85.1%),Porcelain (94.5%),Modern (70.7%),Budget (<$20) (50.8%),32.32,3.48,3.98,4.27
+GBR,United Kingdom,190,Ly cốc sứ (40.0%),"White (42.1%), Brown (11.1%)",Round (92.6%),Porcelain (92.1%),Modern (73.2%),Budget (<$20) (58.4%),38.34,10.0,14.21,4.29
+CAN,Canada,189,Bộ ấm chén (45.0%),"Natural Beige (41.3%), White (23.3%)",Round (52.9%),Porcelain (95.8%),Handmade Rustic (45.5%),Budget (<$20) (65.6%),22.72,7.41,4.76,4.47
+DEU,Germany,175,Ly cốc sứ (35.4%),"White (37.1%), Natural Beige (9.7%)",Round (92.0%),Porcelain (94.3%),Modern (73.7%),Budget (<$20) (52.0%),26.33,13.71,11.43,4.31
+FRA,France,175,Ly cốc sứ (38.9%),"White (37.7%), Red (9.1%)",Round (91.4%),Porcelain (95.4%),Modern (67.4%),Budget (<$20) (49.1%),36.05,11.43,11.43,4.1
+KOR,South Korea,123,Ly cốc sứ (41.5%),"White (43.1%), Red (12.2%)",Round (89.4%),Porcelain (94.3%),Modern (77.2%),Budget (<$20) (56.9%),32.41,8.94,6.5,3.95

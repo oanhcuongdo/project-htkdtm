@@ -1,0 +1,236 @@
+country_code,country_name,region_code,region_name,avg_interest_score,max_interest_score,categories_tracked,dominant_search_term,dominant_category_vi,region_rank_in_country
+DEU,Germany,DE-THURINGIA,Thuringia,20.0,60,4,ceramic,Bát đĩa bàn ăn,1
+DEU,Germany,DE-HESSE,Hesse,20.0,59,4,ceramic,Bát đĩa bàn ăn,2
+DEU,Germany,DE-LOWERSAXONY,Lower Saxony,20.0,56,4,ceramic,Bát đĩa bàn ăn,3
+DEU,Germany,DE-BAVARIA,Bavaria,20.0,54,4,ceramic,Bát đĩa bàn ăn,4
+DEU,Germany,DE-SAARLAND,Saarland,20.0,54,4,ceramic,Bát đĩa bàn ăn,4
+DEU,Germany,DE-SAXONY,Saxony,20.0,53,4,ceramic,Bát đĩa bàn ăn,5
+DEU,Germany,DE-SAXONYANHALT,Saxony-Anhalt,20.0,53,4,ceramic,Bát đĩa bàn ăn,5
+DEU,Germany,DE-SCHLESWIGHOL,Schleswig-Holstein,20.0,53,4,ceramic,Bát đĩa bàn ăn,5
+DEU,Germany,DE-BADENWRTTEMB,Baden-Württemberg,20.0,52,4,ceramic,Bát đĩa bàn ăn,6
+DEU,Germany,DE-BRANDENBURG,Brandenburg,20.0,51,4,ceramic,Bát đĩa bàn ăn,7
+DEU,Germany,DE-MECKLENBURGV,Mecklenburg-Vorpommern,20.0,51,4,ceramic,Bát đĩa bàn ăn,7
+DEU,Germany,DE-RHINELANDPAL,Rhineland-Palatinate,20.0,51,4,ceramic,Bát đĩa bàn ăn,7
+DEU,Germany,DE-BREMEN,Bremen,20.0,50,4,ceramic,Bát đĩa bàn ăn,8
+DEU,Germany,DE-NORTHRHINEWE,North Rhine-Westphalia,20.0,49,4,ceramic,Bát đĩa bàn ăn,9
+DEU,Germany,DE-HAMBURG,Hamburg,20.0,48,4,ceramic,Bát đĩa bàn ăn,10
+DEU,Germany,DE-BERLIN,Berlin,20.0,47,4,ceramic,Bát đĩa bàn ăn,11
+FRA,France,FR-CHAMPAGNEARD,Champagne-Ardenne,20.0,63,4,ceramic,Bát đĩa bàn ăn,1
+FRA,France,FR-FRANCHECOMT,Franche-Comté,20.0,63,4,ceramic,Bát đĩa bàn ăn,1
+FRA,France,FR-AUVERGNE,Auvergne,20.0,62,4,ceramic,Bát đĩa bàn ăn,2
+FRA,France,FR-LORRAINE,Lorraine,20.0,62,4,ceramic,Bát đĩa bàn ăn,2
+FRA,France,FR-NORDPASDECAL,Nord-Pas-de-Calais,20.0,60,4,ceramic,Bát đĩa bàn ăn,3
+FRA,France,FR-PROVENCEALPE,Provence-Alpes-Côte d'Azur,20.0,60,4,ceramic,Bát đĩa bàn ăn,3
+FRA,France,FR-RHONEALPES,Rhone-Alpes,20.0,60,4,ceramic,Bát đĩa bàn ăn,3
+FRA,France,FR-PAYSDELALOIR,Pays de la Loire,20.0,58,4,ceramic,Bát đĩa bàn ăn,4
+FRA,France,FR-ALSACE,Alsace,20.0,57,4,ceramic,Bát đĩa bàn ăn,5
+FRA,France,FR-BURGUNDY,Burgundy,20.0,57,4,ceramic,Bát đĩa bàn ăn,5
+FRA,France,FR-AQUITAINE,Aquitaine,20.0,56,4,ceramic,Bát đĩa bàn ăn,6
+FRA,France,FR-CENTREVALDEL,Centre-Val de Loire,20.0,56,4,ceramic,Bát đĩa bàn ăn,6
+FRA,France,FR-CORSICA,Corsica,20.0,56,4,ceramic,Bát đĩa bàn ăn,6
+FRA,France,FR-MIDIPYRNES,Midi-Pyrénées,20.0,56,4,ceramic,Bát đĩa bàn ăn,6
+FRA,France,FR-LANGUEDOCROU,Languedoc-Roussillon,20.0,55,4,ceramic,Bát đĩa bàn ăn,7
+FRA,France,FR-UPPERNORMAND,Upper Normandy,20.0,55,4,ceramic,Bát đĩa bàn ăn,7
+FRA,France,FR-BRITTANY,Brittany,20.0,54,4,ceramic,Bát đĩa bàn ăn,8
+FRA,France,FR-LEDEFRANCE,Île-de-France,20.0,54,4,ceramic,Bát đĩa bàn ăn,8
+FRA,France,FR-PICARDY,Picardy,20.0,54,4,ceramic,Bát đĩa bàn ăn,8
+FRA,France,FR-POITOUCHAREN,Poitou-Charentes,20.0,54,4,ceramic,Bát đĩa bàn ăn,8
+FRA,France,FR-LOWERNORMAND,Lower Normandy,20.0,51,4,ceramic,Bát đĩa bàn ăn,9
+FRA,France,FR-LIMOUSIN,Limousin,20.0,50,4,ceramic,Bát đĩa bàn ăn,10
+IND,India,IN-GUJARAT,Gujarat,20.0,76,4,ceramic,Bát đĩa bàn ăn,1
+IND,India,IN-DAMANANDDIU,Daman and Diu,20.0,71,4,ceramic,Bát đĩa bàn ăn,2
+IND,India,IN-DADRAANDNAGA,Dadra and Nagar Haveli,20.0,68,4,ceramic,Bát đĩa bàn ăn,3
+IND,India,IN-KERALA,Kerala,20.0,66,4,ceramic,Bát đĩa bàn ăn,4
+IND,India,IN-MIZORAM,Mizoram,20.0,65,4,ceramic,Bát đĩa bàn ăn,5
+IND,India,IN-CHHATTISGARH,Chhattisgarh,20.0,64,4,ceramic,Bát đĩa bàn ăn,6
+IND,India,IN-ODISHA,Odisha,20.0,64,4,ceramic,Bát đĩa bàn ăn,6
+IND,India,IN-ANDAMANANDNI,Andaman and Nicobar Islands,20.0,63,4,ceramic,Bát đĩa bàn ăn,7
+IND,India,IN-ANDHRAPRADES,Andhra Pradesh,20.0,63,4,ceramic,Bát đĩa bàn ăn,7
+IND,India,IN-WESTBENGAL,West Bengal,20.0,61,4,ceramic,Bát đĩa bàn ăn,8
+IND,India,IN-JHARKHAND,Jharkhand,20.0,60,4,ceramic,Bát đĩa bàn ăn,9
+IND,India,IN-SIKKIM,Sikkim,20.0,60,4,ceramic,Bát đĩa bàn ăn,9
+IND,India,IN-TELANGANA,Telangana,20.0,60,4,ceramic,Bát đĩa bàn ăn,9
+IND,India,IN-UTTARAKHAND,Uttarakhand,20.0,60,4,ceramic,Bát đĩa bàn ăn,9
+IND,India,IN-BIHAR,Bihar,20.0,59,4,ceramic,Bát đĩa bàn ăn,10
+IND,India,IN-MADHYAPRADES,Madhya Pradesh,20.0,59,4,ceramic,Bát đĩa bàn ăn,10
+IND,India,IN-MAHARASHTRA,Maharashtra,20.0,59,4,ceramic,Bát đĩa bàn ăn,10
+IND,India,IN-TRIPURA,Tripura,20.0,59,4,ceramic,Bát đĩa bàn ăn,10
+IND,India,IN-ASSAM,Assam,20.0,58,4,ceramic,Bát đĩa bàn ăn,11
+IND,India,IN-RAJASTHAN,Rajasthan,20.0,58,4,ceramic,Bát đĩa bàn ăn,11
+IND,India,IN-HARYANA,Haryana,20.0,57,4,ceramic,Bát đĩa bàn ăn,12
+IND,India,IN-PUNJAB,Punjab,20.0,57,4,ceramic,Bát đĩa bàn ăn,12
+IND,India,IN-UTTARPRADESH,Uttar Pradesh,20.0,57,4,ceramic,Bát đĩa bàn ăn,12
+IND,India,IN-CHANDIGARH,Chandigarh,20.0,56,4,ceramic,Bát đĩa bàn ăn,13
+IND,India,IN-DELHI,Delhi,20.0,56,4,ceramic,Bát đĩa bàn ăn,13
+IND,India,IN-GOA,Goa,20.0,56,4,ceramic,Bát đĩa bàn ăn,13
+IND,India,IN-MEGHALAYA,Meghalaya,20.0,56,4,ceramic,Bát đĩa bàn ăn,13
+IND,India,IN-ARUNACHALPRA,Arunachal Pradesh,20.0,55,4,ceramic,Bát đĩa bàn ăn,14
+IND,India,IN-TAMILNADU,Tamil Nadu,20.0,55,4,ceramic,Bát đĩa bàn ăn,14
+IND,India,IN-KARNATAKA,Karnataka,20.0,54,4,ceramic,Bát đĩa bàn ăn,15
+IND,India,IN-MANIPUR,Manipur,20.0,54,4,ceramic,Bát đĩa bàn ăn,15
+IND,India,IN-HIMACHALPRAD,Himachal Pradesh,20.0,53,4,ceramic,Bát đĩa bàn ăn,16
+IND,India,IN-JAMMUANDKASH,Jammu and Kashmir,20.0,53,4,ceramic,Bát đĩa bàn ăn,16
+IND,India,IN-NAGALAND,Nagaland,20.0,52,4,ceramic,Bát đĩa bàn ăn,17
+IND,India,IN-PUDUCHERRY,Puducherry,20.0,41,4,ceramic,Bát đĩa bàn ăn,18
+IND,India,IN-LAKSHADWEEP,Lakshadweep,0.0,0,4,pottery,Lọ hoa mỹ nghệ,19
+JPN,Japan,JP-OKINAWAPREFE,Okinawa Prefecture,20.0,53,4,pottery,Lọ hoa mỹ nghệ,1
+JPN,Japan,JP-TOTTORIPREFE,Tottori Prefecture,20.0,53,4,ceramic,Bát đĩa bàn ăn,1
+JPN,Japan,JP-OSAKAPREFECT,Osaka Prefecture,20.0,47,4,ceramic,Bát đĩa bàn ăn,2
+JPN,Japan,JP-GUNMAPREFECT,Gunma Prefecture,20.0,46,4,ceramic,Bát đĩa bàn ăn,3
+JPN,Japan,JP-FUKUIPREFECT,Fukui Prefecture,20.0,45,4,ceramic,Bát đĩa bàn ăn,4
+JPN,Japan,JP-FUKUSHIMAPRE,Fukushima Prefecture,20.0,45,4,ceramic,Bát đĩa bàn ăn,4
+JPN,Japan,JP-IBARAKIPREFE,Ibaraki Prefecture,20.0,45,4,ceramic,Bát đĩa bàn ăn,4
+JPN,Japan,JP-KANAGAWAPREF,Kanagawa Prefecture,20.0,45,4,ceramic,Bát đĩa bàn ăn,4
+JPN,Japan,JP-SHIZUOKAPREF,Shizuoka Prefecture,20.0,45,4,ceramic,Bát đĩa bàn ăn,4
+JPN,Japan,JP-KOCHIPREFECT,Kochi Prefecture,20.0,44,4,ceramic,Bát đĩa bàn ăn,5
+JPN,Japan,JP-TOYAMAPREFEC,Toyama Prefecture,20.0,44,4,ceramic,Bát đĩa bàn ăn,5
+JPN,Japan,JP-CHIBAPREFECT,Chiba Prefecture,20.0,43,4,ceramic,Bát đĩa bàn ăn,6
+JPN,Japan,JP-SHIGAPREFECT,Shiga Prefecture,20.0,43,4,ceramic,Bát đĩa bàn ăn,6
+JPN,Japan,JP-TOKUSHIMAPRE,Tokushima Prefecture,20.0,43,4,ceramic,Bát đĩa bàn ăn,6
+JPN,Japan,JP-TOKYO,Tokyo,20.0,43,4,ceramic,Bát đĩa bàn ăn,6
+JPN,Japan,JP-AICHIPREFECT,Aichi Prefecture,20.0,42,4,ceramic,Bát đĩa bàn ăn,7
+JPN,Japan,JP-IWATEPREFECT,Iwate Prefecture,20.0,42,4,ceramic,Bát đĩa bàn ăn,7
+JPN,Japan,JP-NAGANOPREFEC,Nagano Prefecture,20.0,42,4,ceramic,Bát đĩa bàn ăn,7
+JPN,Japan,JP-NIIGATAPREFE,Niigata Prefecture,20.0,42,4,ceramic,Bát đĩa bàn ăn,7
+JPN,Japan,JP-SAITAMAPREFE,Saitama Prefecture,20.0,42,4,ceramic,Bát đĩa bàn ăn,7
+JPN,Japan,JP-YAMANASHIPRE,Yamanashi Prefecture,20.0,42,4,ceramic,Bát đĩa bàn ăn,7
+JPN,Japan,JP-HOKKAIDOPREF,Hokkaido Prefecture,20.0,41,4,ceramic,Bát đĩa bàn ăn,8
+JPN,Japan,JP-MIYAGIPREFEC,Miyagi Prefecture,20.0,41,4,ceramic,Bát đĩa bàn ăn,8
+JPN,Japan,JP-GIFUPREFECTU,Gifu Prefecture,20.0,40,4,ceramic,Bát đĩa bàn ăn,9
+JPN,Japan,JP-HIROSHIMAPRE,Hiroshima Prefecture,20.0,40,4,ceramic,Bát đĩa bàn ăn,9
+JPN,Japan,JP-KAGAWAPREFEC,Kagawa Prefecture,20.0,40,4,ceramic,Bát đĩa bàn ăn,9
+JPN,Japan,JP-MIEPREFECTUR,Mie Prefecture,20.0,40,4,ceramic,Bát đĩa bàn ăn,9
+JPN,Japan,JP-MIYAZAKIPREF,Miyazaki Prefecture,20.0,40,4,ceramic,Bát đĩa bàn ăn,9
+JPN,Japan,JP-OITAPREFECTU,Oita Prefecture,20.0,40,4,pottery,Lọ hoa mỹ nghệ,9
+JPN,Japan,JP-YAMAGATAPREF,Yamagata Prefecture,20.0,40,4,ceramic,Bát đĩa bàn ăn,9
+JPN,Japan,JP-AOMORIPREFEC,Aomori Prefecture,20.0,39,4,ceramic,Bát đĩa bàn ăn,10
+JPN,Japan,JP-FUKUOKAPREFE,Fukuoka Prefecture,20.0,39,4,ceramic,Bát đĩa bàn ăn,10
+JPN,Japan,JP-NARAPREFECTU,Nara Prefecture,20.0,39,4,ceramic,Bát đĩa bàn ăn,10
+JPN,Japan,JP-YAMAGUCHIPRE,Yamaguchi Prefecture,20.0,39,4,pottery,Lọ hoa mỹ nghệ,10
+JPN,Japan,JP-OKAYAMAPREFE,Okayama Prefecture,20.0,38,4,pottery,Lọ hoa mỹ nghệ,11
+JPN,Japan,JP-TOCHIGIPREFE,Tochigi Prefecture,20.0,38,4,ceramic,Bát đĩa bàn ăn,11
+JPN,Japan,JP-WAKAYAMAPREF,Wakayama Prefecture,20.0,38,4,pottery,Lọ hoa mỹ nghệ,11
+JPN,Japan,JP-EHIMEPREFECT,Ehime Prefecture,20.0,37,4,ceramic,Bát đĩa bàn ăn,12
+JPN,Japan,JP-HYOGOPREFECT,Hyogo Prefecture,20.0,37,4,ceramic,Bát đĩa bàn ăn,12
+JPN,Japan,JP-ISHIKAWAPREF,Ishikawa Prefecture,20.0,37,4,pottery,Lọ hoa mỹ nghệ,12
+JPN,Japan,JP-SAGAPREFECTU,Saga Prefecture,20.0,37,4,porcelain,Bộ ấm chén,12
+JPN,Japan,JP-AKITAPREFECT,Akita Prefecture,20.0,36,4,ceramic,Bát đĩa bàn ăn,13
+JPN,Japan,JP-KUMAMOTOPREF,Kumamoto Prefecture,20.0,36,4,pottery,Lọ hoa mỹ nghệ,13
+JPN,Japan,JP-NAGASAKIPREF,Nagasaki Prefecture,20.0,36,4,pottery,Lọ hoa mỹ nghệ,13
+JPN,Japan,JP-KAGOSHIMAPRE,Kagoshima Prefecture,20.0,35,4,ceramic,Bát đĩa bàn ăn,14
+JPN,Japan,JP-KYOTOPREFECT,Kyoto Prefecture,20.0,35,4,pottery,Lọ hoa mỹ nghệ,14
+JPN,Japan,JP-SHIMANEPREFE,Shimane Prefecture,20.0,34,4,pottery,Lọ hoa mỹ nghệ,15
+USA,United States,US-CONNECTICUT,Connecticut,20.0,58,4,pottery,Lọ hoa mỹ nghệ,1
+USA,United States,US-VERMONT,Vermont,20.0,57,4,pottery,Lọ hoa mỹ nghệ,2
+USA,United States,US-MAINE,Maine,20.0,56,4,pottery,Lọ hoa mỹ nghệ,3
+USA,United States,US-MASSACHUSETT,Massachusetts,20.0,56,4,pottery,Lọ hoa mỹ nghệ,3
+USA,United States,US-SOUTHCAROLIN,South Carolina,20.0,55,4,pottery,Lọ hoa mỹ nghệ,4
+USA,United States,US-TENNESSEE,Tennessee,20.0,55,4,pottery,Lọ hoa mỹ nghệ,4
+USA,United States,US-NORTHCAROLIN,North Carolina,20.0,54,4,pottery,Lọ hoa mỹ nghệ,5
+USA,United States,US-ALABAMA,Alabama,20.0,53,4,pottery,Lọ hoa mỹ nghệ,6
+USA,United States,US-DISTRICTOFCO,District of Columbia,20.0,53,4,pottery,Lọ hoa mỹ nghệ,6
+USA,United States,US-MISSISSIPPI,Mississippi,20.0,53,4,pottery,Lọ hoa mỹ nghệ,6
+USA,United States,US-NEWJERSEY,New Jersey,20.0,53,4,pottery,Lọ hoa mỹ nghệ,6
+USA,United States,US-RHODEISLAND,Rhode Island,20.0,53,4,pottery,Lọ hoa mỹ nghệ,6
+USA,United States,US-MINNESOTA,Minnesota,20.0,51,4,pottery,Lọ hoa mỹ nghệ,7
+USA,United States,US-NEBRASKA,Nebraska,20.0,51,4,pottery,Lọ hoa mỹ nghệ,7
+USA,United States,US-NEWHAMPSHIRE,New Hampshire,20.0,51,4,pottery,Lọ hoa mỹ nghệ,7
+USA,United States,US-COLORADO,Colorado,20.0,50,4,pottery,Lọ hoa mỹ nghệ,8
+USA,United States,US-DELAWARE,Delaware,20.0,50,4,pottery,Lọ hoa mỹ nghệ,8
+USA,United States,US-GEORGIA,Georgia,20.0,50,4,pottery,Lọ hoa mỹ nghệ,8
+USA,United States,US-KENTUCKY,Kentucky,20.0,50,4,pottery,Lọ hoa mỹ nghệ,8
+USA,United States,US-MARYLAND,Maryland,20.0,50,4,pottery,Lọ hoa mỹ nghệ,8
+USA,United States,US-VIRGINIA,Virginia,20.0,50,4,pottery,Lọ hoa mỹ nghệ,8
+USA,United States,US-WISCONSIN,Wisconsin,20.0,50,4,pottery,Lọ hoa mỹ nghệ,8
+USA,United States,US-HAWAII,Hawaii,20.0,49,4,ceramic,Bát đĩa bàn ăn,9
+USA,United States,US-MISSOURI,Missouri,20.0,49,4,pottery,Lọ hoa mỹ nghệ,9
+USA,United States,US-WASHINGTON,Washington,20.0,49,4,pottery,Lọ hoa mỹ nghệ,9
+USA,United States,US-WYOMING,Wyoming,20.0,49,4,ceramic,Bát đĩa bàn ăn,9
+USA,United States,US-ARKANSAS,Arkansas,20.0,48,4,pottery,Lọ hoa mỹ nghệ,10
+USA,United States,US-ILLINOIS,Illinois,20.0,48,4,pottery,Lọ hoa mỹ nghệ,10
+USA,United States,US-INDIANA,Indiana,20.0,48,4,pottery,Lọ hoa mỹ nghệ,10
+USA,United States,US-MICHIGAN,Michigan,20.0,48,4,pottery,Lọ hoa mỹ nghệ,10
+USA,United States,US-OKLAHOMA,Oklahoma,20.0,48,4,pottery,Lọ hoa mỹ nghệ,10
+USA,United States,US-OHIO,Ohio,20.0,47,4,pottery,Lọ hoa mỹ nghệ,11
+USA,United States,US-PENNSYLVANIA,Pennsylvania,20.0,47,4,pottery,Lọ hoa mỹ nghệ,11
+USA,United States,US-CALIFORNIA,California,20.0,46,4,pottery,Lọ hoa mỹ nghệ,12
+USA,United States,US-FLORIDA,Florida,20.0,46,4,pottery,Lọ hoa mỹ nghệ,12
+USA,United States,US-IDAHO,Idaho,20.0,46,4,pottery,Lọ hoa mỹ nghệ,12
+USA,United States,US-IOWA,Iowa,20.0,46,4,pottery,Lọ hoa mỹ nghệ,12
+USA,United States,US-LOUISIANA,Louisiana,20.0,46,4,pottery,Lọ hoa mỹ nghệ,12
+USA,United States,US-NEWMEXICO,New Mexico,20.0,46,4,pottery,Lọ hoa mỹ nghệ,12
+USA,United States,US-OREGON,Oregon,20.0,46,4,pottery,Lọ hoa mỹ nghệ,12
+USA,United States,US-ARIZONA,Arizona,20.0,45,4,pottery,Lọ hoa mỹ nghệ,13
+USA,United States,US-MONTANA,Montana,20.0,45,4,pottery,Lọ hoa mỹ nghệ,13
+USA,United States,US-SOUTHDAKOTA,South Dakota,20.0,45,4,pottery,Lọ hoa mỹ nghệ,13
+USA,United States,US-TEXAS,Texas,20.0,45,4,pottery,Lọ hoa mỹ nghệ,13
+USA,United States,US-UTAH,Utah,20.0,45,4,pottery,Lọ hoa mỹ nghệ,13
+USA,United States,US-WESTVIRGINIA,West Virginia,20.0,45,4,pottery,Lọ hoa mỹ nghệ,13
+USA,United States,US-ALASKA,Alaska,20.0,43,4,pottery,Lọ hoa mỹ nghệ,14
+USA,United States,US-KANSAS,Kansas,20.0,41,4,pottery,Lọ hoa mỹ nghệ,15
+USA,United States,US-NEVADA,Nevada,20.0,41,4,pottery,Lọ hoa mỹ nghệ,15
+USA,United States,US-NEWYORK,New York,20.0,41,4,pottery,Lọ hoa mỹ nghệ,15
+USA,United States,US-NORTHDAKOTA,North Dakota,20.0,41,4,pottery,Lọ hoa mỹ nghệ,15
+VNM,Viet Nam,VN-BCKNPROVINCE,Bắc Kạn Province,20.0,76,4,ceramic,Bát đĩa bàn ăn,1
+VNM,Viet Nam,VN-BACLIEU,Bac Lieu,20.0,66,4,ceramic,Bát đĩa bàn ăn,2
+VNM,Viet Nam,VN-DAKNONG,Dak Nong,20.0,65,4,ceramic,Bát đĩa bàn ăn,3
+VNM,Viet Nam,VN-KONTUMPROVIN,Kon Tum Province,20.0,65,4,ceramic,Bát đĩa bàn ăn,3
+VNM,Viet Nam,VN-LONGANPROVIN,Long An Province,20.0,65,4,ceramic,Bát đĩa bàn ăn,3
+VNM,Viet Nam,VN-SOCTRANG,Soc Trang,20.0,65,4,ceramic,Bát đĩa bàn ăn,3
+VNM,Viet Nam,VN-TYNINHPROVIN,Tây Ninh Province,20.0,64,4,ceramic,Bát đĩa bàn ăn,4
+VNM,Viet Nam,VN-HOCHIMINH,Ho Chi Minh,20.0,63,4,ceramic,Bát đĩa bàn ăn,5
+VNM,Viet Nam,VN-ANGIANGPROVI,An Giang Province,20.0,62,4,ceramic,Bát đĩa bàn ăn,6
+VNM,Viet Nam,VN-BINHPHUOC,Binh Phuoc,20.0,62,4,ceramic,Bát đĩa bàn ăn,6
+VNM,Viet Nam,VN-CAMAU,Ca Mau,20.0,62,4,ceramic,Bát đĩa bàn ăn,6
+VNM,Viet Nam,VN-KIENGIANG,Kien Giang,20.0,62,4,ceramic,Bát đĩa bàn ăn,6
+VNM,Viet Nam,VN-TRAVINH,Tra Vinh,20.0,62,4,ceramic,Bát đĩa bàn ăn,6
+VNM,Viet Nam,VN-BARIAVUNGTAU,Ba Ria - Vung Tau,20.0,61,4,ceramic,Bát đĩa bàn ăn,7
+VNM,Viet Nam,VN-BINHTHUAN,Binh Thuan,20.0,61,4,ceramic,Bát đĩa bàn ăn,7
+VNM,Viet Nam,VN-DONGNAI,Dong Nai,20.0,61,4,ceramic,Bát đĩa bàn ăn,7
+VNM,Viet Nam,VN-GIALAIPROVIN,Gia Lai Province,20.0,61,4,ceramic,Bát đĩa bàn ăn,7
+VNM,Viet Nam,VN-LMNG,Lâm Đồng,20.0,61,4,ceramic,Bát đĩa bàn ăn,7
+VNM,Viet Nam,VN-NINHTHUANPRO,Ninh Thuan Province,20.0,61,4,ceramic,Bát đĩa bàn ăn,7
+VNM,Viet Nam,VN-QUNGNINHPROV,Quảng Ninh Province,20.0,61,4,ceramic,Bát đĩa bàn ăn,7
+VNM,Viet Nam,VN-THAINGUYEN,Thai Nguyen,20.0,60,4,ceramic,Bát đĩa bàn ăn,8
+VNM,Viet Nam,VN-VINHPHUCPROV,Vinh Phuc Province,20.0,60,4,ceramic,Bát đĩa bàn ăn,8
+VNM,Viet Nam,VN-BACNINHPROVI,Bac Ninh Province,20.0,59,4,ceramic,Bát đĩa bàn ăn,9
+VNM,Viet Nam,VN-BENTRE,Ben Tre,20.0,59,4,ceramic,Bát đĩa bàn ăn,9
+VNM,Viet Nam,VN-BINHDUONG,Binh Duong,20.0,59,4,ceramic,Bát đĩa bàn ăn,9
+VNM,Viet Nam,VN-CANTHO,Can Tho,20.0,59,4,ceramic,Bát đĩa bàn ăn,9
+VNM,Viet Nam,VN-DIENBIEN,Dien Bien,20.0,59,4,ceramic,Bát đĩa bàn ăn,9
+VNM,Viet Nam,VN-HUNGYENPROVI,Hung Yen Province,20.0,59,4,ceramic,Bát đĩa bàn ăn,9
+VNM,Viet Nam,VN-KLKPROVINCE,Đắk Lắk Province,20.0,59,4,ceramic,Bát đĩa bàn ăn,9
+VNM,Viet Nam,VN-PHYNPROVINCE,Phú Yên Province,20.0,59,4,ceramic,Bát đĩa bàn ăn,9
+VNM,Viet Nam,VN-QUNGTRPROVIN,Quảng Trị Province,20.0,59,4,ceramic,Bát đĩa bàn ăn,9
+VNM,Viet Nam,VN-TIENGIANG,Tien Giang,20.0,59,4,ceramic,Bát đĩa bàn ăn,9
+VNM,Viet Nam,VN-BINHDINHPROV,Binh Dinh Province,20.0,58,4,ceramic,Bát đĩa bàn ăn,10
+VNM,Viet Nam,VN-HAUGIANG,Hau Giang,20.0,58,4,ceramic,Bát đĩa bàn ăn,10
+VNM,Viet Nam,VN-KHANHHOAPROV,Khanh Hoa Province,20.0,58,4,ceramic,Bát đĩa bàn ăn,10
+VNM,Viet Nam,VN-NGTHPPROVINC,Đồng Tháp Province,20.0,58,4,ceramic,Bát đĩa bàn ăn,10
+VNM,Viet Nam,VN-QUANGBINHPRO,Quang Binh Province,20.0,58,4,ceramic,Bát đĩa bàn ăn,10
+VNM,Viet Nam,VN-QUANGNGAI,Quang Ngai,20.0,58,4,ceramic,Bát đĩa bàn ăn,10
+VNM,Viet Nam,VN-BACGIANG,Bac Giang,20.0,57,4,ceramic,Bát đĩa bàn ăn,11
+VNM,Viet Nam,VN-DANANG,Da Nang,20.0,57,4,ceramic,Bát đĩa bàn ăn,11
+VNM,Viet Nam,VN-HANOI,Hanoi,20.0,57,4,ceramic,Bát đĩa bàn ăn,11
+VNM,Viet Nam,VN-HNAMPROVINCE,Hà Nam Province,20.0,57,4,ceramic,Bát đĩa bàn ăn,11
+VNM,Viet Nam,VN-LAICHAU,Lai Chau,20.0,57,4,ceramic,Bát đĩa bàn ăn,11
+VNM,Viet Nam,VN-THANHHOA,Thanh Hoa,20.0,57,4,ceramic,Bát đĩa bàn ăn,11
+VNM,Viet Nam,VN-YENBAIPROVIN,Yen Bai Province,20.0,57,4,ceramic,Bát đĩa bàn ăn,11
+VNM,Viet Nam,VN-HAIDUONG,Hai Duong,20.0,56,4,ceramic,Bát đĩa bàn ăn,12
+VNM,Viet Nam,VN-HATINHPROVIN,Ha Tinh Province,20.0,56,4,ceramic,Bát đĩa bàn ăn,12
+VNM,Viet Nam,VN-NGHEAN,Nghe An,20.0,56,4,ceramic,Bát đĩa bàn ăn,12
+VNM,Viet Nam,VN-TUYNQUANGPRO,Tuyên Quang Province,20.0,56,4,ceramic,Bát đĩa bàn ăn,12
+VNM,Viet Nam,VN-VINHLONG,Vinh Long,20.0,56,4,ceramic,Bát đĩa bàn ăn,12
+VNM,Viet Nam,VN-HOABINH,Hoa Binh,20.0,55,4,ceramic,Bát đĩa bàn ăn,13
+VNM,Viet Nam,VN-LANGSONPROVI,Lang Son Province,20.0,55,4,ceramic,Bát đĩa bàn ăn,13
+VNM,Viet Nam,VN-PHUTHOPROVIN,Phu Tho Province,20.0,55,4,ceramic,Bát đĩa bàn ăn,13
+VNM,Viet Nam,VN-CAOBANG,Cao Bang,20.0,54,4,ceramic,Bát đĩa bàn ăn,14
+VNM,Viet Nam,VN-HAIPHONG,Haiphong,20.0,54,4,ceramic,Bát đĩa bàn ăn,14
+VNM,Viet Nam,VN-LAOCAI,Lao Cai,20.0,54,4,ceramic,Bát đĩa bàn ăn,14
+VNM,Viet Nam,VN-THUATHIENHUE,Thua Thien Hue,20.0,54,4,ceramic,Bát đĩa bàn ăn,14
+VNM,Viet Nam,VN-THAIBINH,Thai Binh,20.0,53,4,ceramic,Bát đĩa bàn ăn,15
+VNM,Viet Nam,VN-NAMDINH,Nam Dinh,20.0,52,4,ceramic,Bát đĩa bàn ăn,16
+VNM,Viet Nam,VN-QUANGNAMPROV,Quang Nam Province,20.0,52,4,pottery,Lọ hoa mỹ nghệ,16
+VNM,Viet Nam,VN-SONLA,Son La,20.0,52,4,ceramic,Bát đĩa bàn ăn,16
+VNM,Viet Nam,VN-HAGIANG,Ha Giang,20.0,51,4,ceramic,Bát đĩa bàn ăn,17
+VNM,Viet Nam,VN-NINHBNHPROVI,Ninh Bình Province,20.0,51,4,ceramic,Bát đĩa bàn ăn,17

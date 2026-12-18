@@ -1,0 +1,33 @@
+country_code,country_name,category_code,category_name_vi,product_count,dishwasher_safe_pct,heat_resistant_pct,avg_market_price_usd,avg_rating_score
+AUS,Australia,MUG_CUP,Ly cốc sứ,75,4.0,5.33,34.11,4.37
+AUS,Australia,TEA_SET,Bộ ấm chén,55,3.64,3.64,27.59,4.2
+AUS,Australia,VASE_DECOR,Lọ hoa mỹ nghệ,50,0.0,0.0,32.19,4.07
+AUS,Australia,DINNERWARE,Bát đĩa bàn ăn,21,9.52,9.52,38.6,4.63
+CAN,Canada,TEA_SET,Bộ ấm chén,85,5.88,4.71,18.15,4.27
+CAN,Canada,MUG_CUP,Ly cốc sứ,76,7.89,5.26,25.09,4.63
+CAN,Canada,VASE_DECOR,Lọ hoa mỹ nghệ,17,0.0,0.0,24.79,4.41
+CAN,Canada,DINNERWARE,Bát đĩa bàn ăn,11,27.27,9.09,38.53,4.17
+DEU,Germany,MUG_CUP,Ly cốc sứ,62,11.29,6.45,21.81,4.27
+DEU,Germany,TEA_SET,Bộ ấm chén,53,16.98,20.75,20.73,4.36
+DEU,Germany,VASE_DECOR,Lọ hoa mỹ nghệ,33,0.0,0.0,39.9,4.32
+DEU,Germany,DINNERWARE,Bát đĩa bàn ăn,27,29.63,18.52,31.15,4.29
+FRA,France,MUG_CUP,Ly cốc sứ,68,16.18,11.76,34.89,4.2
+FRA,France,TEA_SET,Bộ ấm chén,53,9.43,15.09,31.61,3.9
+FRA,France,VASE_DECOR,Lọ hoa mỹ nghệ,33,0.0,3.03,35.7,3.94
+FRA,France,DINNERWARE,Bát đĩa bàn ăn,21,19.05,14.29,51.53,4.44
+GBR,United Kingdom,MUG_CUP,Ly cốc sứ,76,10.53,13.16,24.94,4.27
+GBR,United Kingdom,TEA_SET,Bộ ấm chén,66,15.15,16.67,25.41,4.24
+GBR,United Kingdom,VASE_DECOR,Lọ hoa mỹ nghệ,25,0.0,8.0,30.25,4.25
+GBR,United Kingdom,DINNERWARE,Bát đĩa bàn ăn,23,4.35,17.39,128.49,4.47
+JPN,Japan,MUG_CUP,Ly cốc sứ,92,9.78,6.52,23.4,4.29
+JPN,Japan,TEA_SET,Bộ ấm chén,70,14.29,11.43,24.5,4.49
+JPN,Japan,VASE_DECOR,Lọ hoa mỹ nghệ,55,0.0,0.0,33.24,4.59
+JPN,Japan,DINNERWARE,Bát đĩa bàn ăn,51,25.49,21.57,32.89,4.46
+KOR,South Korea,MUG_CUP,Ly cốc sứ,51,11.76,7.84,25.67,3.98
+KOR,South Korea,TEA_SET,Bộ ấm chén,35,11.43,11.43,30.07,4.0
+KOR,South Korea,VASE_DECOR,Lọ hoa mỹ nghệ,23,0.0,0.0,27.99,4.05
+KOR,South Korea,DINNERWARE,Bát đĩa bàn ăn,14,7.14,0.0,70.09,3.57
+USA,United States,MUG_CUP,Ly cốc sứ,152,11.84,9.21,38.87,4.38
+USA,United States,TEA_SET,Bộ ấm chén,120,11.67,15.0,28.9,4.12
+USA,United States,VASE_DECOR,Lọ hoa mỹ nghệ,56,0.0,0.0,25.19,3.94
+USA,United States,DINNERWARE,Bát đĩa bàn ăn,44,20.45,11.36,35.58,3.99

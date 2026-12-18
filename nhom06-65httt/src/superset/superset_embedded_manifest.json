@@ -1,0 +1,33 @@
+{
+  "supersetUrl": "http://localhost:8088",
+  "dashboards": [
+    {
+      "id": 1,
+      "slug": "d1_tong_quan_thi_truong",
+      "title": "KilnScope D1 - Tổng quan Thị trường Xuất khẩu",
+      "embeddedId": "f364a2d3-477e-4cf4-a715-798c8af554a2",
+      "directUrl": "http://localhost:8088/superset/dashboard/d1_tong_quan_thi_truong/"
+    },
+    {
+      "id": 2,
+      "slug": "d2_phan_tich_thi_hieu",
+      "title": "KilnScope D2 - Phân tích Thị hiếu & Thuộc tính",
+      "embeddedId": "1a15bc06-fe47-4209-99a2-2e717ae05ca3",
+      "directUrl": "http://localhost:8088/superset/dashboard/d2_phan_tich_thi_hieu/"
+    },
+    {
+      "id": 3,
+      "slug": "d3_phan_tich_khach_hang",
+      "title": "KilnScope D3 - Phân tích Cảm xúc Khách hàng (AI/NLP)",
+      "embeddedId": "8760a1da-d48f-4084-9e8b-000d0cbd9068",
+      "directUrl": "http://localhost:8088/superset/dashboard/d3_phan_tich_khach_hang/"
+    },
+    {
+      "id": 4,
+      "slug": "d4_ncc_va_de_xuat_dat_hang",
+      "title": "KilnScope D4 - Sản phẩm Nội địa & Nhà cung cấp",
+      "embeddedId": "7d22bb00-8bda-4e81-bd16-72115a9b98b0",
+      "directUrl": "http://localhost:8088/superset/dashboard/d4_ncc_va_de_xuat_dat_hang/"
+    }
+  ]
+}

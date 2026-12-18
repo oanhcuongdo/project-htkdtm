@@ -1,0 +1,36 @@
+country_code,country_name,hs_code,cmd_desc,trade_value_usd,net_weight_kg,yoy_growth_rate,hs_share_within_country_pct
+AUS,Australia,6911,Ceramic articles HS 6911,764856.31,83307.15,,47.4
+AUS,Australia,6913,Ceramic articles HS 6913,556416.1,103373.23,,34.48
+AUS,Australia,6912,Ceramic articles HS 6912,292317.64,47121.49,,18.12
+CAN,Canada,6913,Ceramic articles HS 6913,1444924.89,273144.81,,93.45
+CAN,Canada,6912,Ceramic articles HS 6912,79779.7,12860.46,,5.16
+CAN,Canada,6911,Ceramic articles HS 6911,21555.53,2535.65,,1.39
+CHN,China,6913,Ceramic articles HS 6913,35641.55,6649.42,,67.41
+CHN,China,6911,Ceramic articles HS 6911,17230.12,2474.88,,32.59
+DEU,Germany,6913,Ceramic articles HS 6913,456794.96,86272.43,,57.98
+DEU,Germany,6911,Ceramic articles HS 6911,269550.35,34355.96,,34.22
+DEU,Germany,6912,Ceramic articles HS 6912,61463.4,9907.88,,7.8
+FRA,France,6913,Ceramic articles HS 6913,8188869.52,0.0,,94.87
+FRA,France,6911,Ceramic articles HS 6911,421923.56,60591.39,,4.89
+FRA,France,6912,Ceramic articles HS 6912,21069.0,3396.32,,0.24
+GBR,United Kingdom,6913,Ceramic articles HS 6913,1867909.76,0.0,,53.73
+GBR,United Kingdom,6911,Ceramic articles HS 6911,1596449.98,227039.37,,45.93
+GBR,United Kingdom,6912,Ceramic articles HS 6912,11819.0,1905.22,,0.34
+IND,India,6911,Ceramic articles HS 6911,1071326.05,143862.3,,96.69
+IND,India,6913,Ceramic articles HS 6913,35806.32,6318.55,,3.23
+IND,India,6912,Ceramic articles HS 6912,833.69,134.39,,0.08
+ITA,Italy,6913,Ceramic articles HS 6913,7546575.37,1430442.72,,90.97
+ITA,Italy,6912,Ceramic articles HS 6912,433316.61,69850.47,,5.22
+ITA,Italy,6911,Ceramic articles HS 6911,315760.77,46195.81,,3.81
+JPN,Japan,6913,Ceramic articles HS 6913,1123854.17,0.0,,54.95
+JPN,Japan,6912,Ceramic articles HS 6912,500922.37,80748.5,,24.49
+JPN,Japan,6911,Ceramic articles HS 6911,420294.8,0.0,,20.55
+KOR,South Korea,6912,Ceramic articles HS 6912,847659.01,136642.31,,72.43
+KOR,South Korea,6911,Ceramic articles HS 6911,285046.02,41447.5,,24.36
+KOR,South Korea,6913,Ceramic articles HS 6913,37613.18,6726.65,,3.21
+NLD,Netherlands,6913,Ceramic articles HS 6913,4387344.09,383706.45,,73.3
+NLD,Netherlands,6911,Ceramic articles HS 6911,1500667.25,217327.43,,25.07
+NLD,Netherlands,6912,Ceramic articles HS 6912,97121.45,15655.94,,1.62
+USA,United States,6913,Ceramic articles HS 6913,23395322.38,4416314.68,,91.53
+USA,United States,6911,Ceramic articles HS 6911,1513686.55,218463.95,,5.92
+USA,United States,6912,Ceramic articles HS 6912,650540.26,104866.84,,2.55
