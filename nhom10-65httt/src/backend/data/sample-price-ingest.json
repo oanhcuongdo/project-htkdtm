@@ -1,0 +1,41 @@
+[
+  {
+    "hotel_name": "Six Senses Ninh Van Bay",
+    "room_type": "Pool Villa",
+    "price": 18500000,
+    "currency": "VND",
+    "stay_date": "2026-12-24",
+    "captured_at": "2026-12-09T08:00:00+07:00",
+    "source_name": "MẪU KIỂM THỬ - tệp minh họa cho db:validate-file, không nạp vào CSDL",
+    "source_url": null
+  },
+  {
+    "hotel_name": "the anam cam ranh",
+    "room_type": "Deluxe",
+    "price": 4200000,
+    "stay_date": "2026-12-24",
+    "captured_at": "2026-12-09T08:00:00+07:00",
+    "source_name": "MẪU KIỂM THỬ - tệp minh họa cho db:validate-file, không nạp vào CSDL"
+  },
+  {
+    "hotel_name": "Six Senses Ninh Van Bay",
+    "room_type": "Pool Villa",
+    "price": 18500000,
+    "stay_date": "2026-12-24",
+    "captured_at": "2026-12-09T08:00:00+07:00",
+    "source_name": "MẪU KIỂM THỬ - tệp minh họa cho db:validate-file, không nạp vào CSDL"
+  },
+  {
+    "hotel_name": "Khach San Khong Ton Tai",
+    "room_type": "Deluxe",
+    "price": 2500000,
+    "source_name": "MẪU KIỂM THỬ - tệp minh họa cho db:validate-file, không nạp vào CSDL"
+  },
+  {
+    "hotel_name": "Six Senses Ninh Van Bay",
+    "room_type": "",
+    "price": -1,
+    "currency": "vnd",
+    "source_name": ""
+  }
+]

@@ -1,0 +1,84 @@
+/* Trang bản đồ khách sạn */
+.map-controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px;font-size:11px;color:#68768b}
+.map-controls select{height:32px;margin-left:6px;padding:0 8px;border:1px solid #e4e9f1;border-radius:6px;background:#fff;color:#3b4a60}
+.map-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:16px;align-items:stretch}
+.map-panel{position:relative;display:flex;justify-content:center;background:#f3f7fd}
+.map-stage{position:relative;width:min(100%,640px,max(400px,calc((100vh - 235px)*.838)))}
+.map-stage svg{display:block;width:100%;height:auto}
+.map-land{fill:#dfe5ee;stroke:#aab6c8;stroke-width:1;stroke-linejoin:round}
+.map-islands circle{fill:#8d9bb0}
+.map-islands text{font-size:11px;fill:#5d6b80;text-anchor:middle}
+.map-leader line{stroke:#7d8ba1;stroke-width:1}
+.map-leader circle{fill:#55637a}
+.map-marker{cursor:pointer;outline:none}
+.map-marker circle{stroke:#fff;stroke-width:2;transition:stroke .15s}
+.map-marker text{font-size:10.5px;font-weight:700;text-anchor:middle;fill:#1b2b45;pointer-events:none}
+.map-marker text.on-dark{fill:#fff}
+.map-marker text.map-name{pointer-events:auto;font-size:11.5px;font-weight:600;fill:#1b2b45;paint-order:stroke;stroke:#f3f7fd;stroke-width:3px;stroke-linejoin:round}
+.map-marker:hover circle,.map-marker:focus-visible circle,.map-marker.selected circle{stroke:#17243a;stroke-width:2.5}
+.map-tooltip{position:absolute;transform:translate(-50%,calc(-100% - 2px));display:grid;gap:2px;padding:8px 10px;border-radius:6px;background:#17243a;color:#e6edf7;font-size:11px;white-space:nowrap;pointer-events:none;z-index:2}
+.map-tooltip.below{transform:translate(-50%,16px)}
+.map-legend{z-index:1;position:absolute;right:16px;top:16px;display:grid;gap:5px;padding:10px 12px;border:1px solid #e1e8f2;border-radius:7px;background:#ffffffeb;color:#4c5a70;font-size:11px}
+.map-legend span{display:flex;align-items:center;gap:7px}
+.map-legend i{width:13px;height:13px;border-radius:3px}
+.map-legend small{color:#66748a;font-size:10px;max-width:150px}
+.map-detail{display:flex;flex-direction:column;max-height:max(520px,calc(100vh - 205px))}
+.map-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.map-stats div{padding:10px 12px;border-radius:7px;background:#f5f8fc}
+.map-stats span{display:block;font-size:10.5px;color:#68768b}
+.map-stats b{font:700 17px Manrope,sans-serif;color:#293950}
+.real-map{width:100%;height:max(440px,calc(100vh - 375px));border-radius:7px;background:#dfe8f1;z-index:0}
+.real-map .leaflet-control-attribution{font-size:9px}
+.real-map-icon{background:none;border:0}
+.real-map-pin{position:relative;display:grid;place-items:center;width:100%;height:100%;border:2px solid #fff;border-radius:50%;box-shadow:0 2px 6px #17243a66;color:#1b2b45;font:700 11px "DM Sans",sans-serif;transition:transform .15s}
+.real-map-pin.dark{color:#fff}
+.real-map-pin:hover,.leaflet-marker-icon:focus-visible .real-map-pin{transform:scale(1.15)}
+.real-map-pin.selected{border-color:#e08a1e;border-width:3px}
+.real-map-pin span{position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);padding:1px 5px;border-radius:4px;background:#ffffffe6;color:#1b2b45;font-size:10.5px;font-weight:600;white-space:nowrap}
+.real-map-pin span.left{left:auto;right:calc(100% + 4px)}
+.real-map-islands{color:#1b2b45;font:600 11px "DM Sans",sans-serif;text-align:center;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.map-offline{margin-bottom:12px;padding:9px 12px;border:1px solid #f6e5bb;border-radius:7px;background:#fff8e9;color:#7a5c1c;font-size:11px}
+.map-hotel{margin-bottom:10px}
+.map-hotel iframe{display:block;width:100%;height:240px;border:1px solid #e1e8f2;border-radius:7px;background:#f3f7fd}
+.map-hotel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.map-list button.active{background:#edf3ff}
+.map-list{list-style:none;margin:0;padding:0;overflow:auto}
+.map-list a,.map-list button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 6px;border:0;border-bottom:1px solid #edf1f6;background:transparent;color:#293950;text-align:left;font-size:12px}
+.map-list a:hover,.map-list button:hover{background:#f5f8fc}
+.map-list small{display:block;margin-top:2px;color:#68768b;font-size:10.5px}
+.map-list strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.map-note{margin:12px 2px 0;color:#68768b;font-size:11px;line-height:1.6}
+[data-theme="dark"] .map-controls,[data-theme="dark"] .map-note,[data-theme="dark"] .map-list small,[data-theme="dark"] .map-stats span{color:var(--text-secondary)}
+[data-theme="dark"] .map-controls select{background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)}
+[data-theme="dark"] .map-panel{background:var(--bg-surface)}
+[data-theme="dark"] .map-land{fill:#2a3b56;stroke:#4b6286}
+[data-theme="dark"] .map-marker text.map-name{fill:var(--text-primary);stroke:#121d2f}
+[data-theme="dark"] .map-islands text{fill:var(--text-secondary)}
+[data-theme="dark"] .map-marker circle{stroke:#121d2f}
+[data-theme="dark"] .map-marker:hover circle,[data-theme="dark"] .map-marker:focus-visible circle,[data-theme="dark"] .map-marker.selected circle{stroke:#fff}
+[data-theme="dark"] .map-legend{background:#17243aeb;border-color:var(--border-strong);color:var(--text-primary)}
+[data-theme="dark"] .map-legend small{color:var(--text-secondary)}
+[data-theme="dark"] .map-stats div,[data-theme="dark"] .map-list a:hover,[data-theme="dark"] .map-list button:hover{background:var(--bg-subtle)}
+[data-theme="dark"] .map-stats b,[data-theme="dark"] .map-list a,[data-theme="dark"] .map-list button{color:var(--text-primary);border-color:var(--border-subtle)}
+[data-theme="dark"] .map-list button.active{background:var(--bg-subtle)}
+@media(max-width:900px){.map-layout{grid-template-columns:minmax(0,1fr)}.map-detail{max-height:none}.map-legend{position:static;margin-top:10px}.map-panel{flex-direction:column}}
+/* Điều khiển bằng giọng nói */
+.map-voice{margin-bottom:14px;padding:10px 12px;border:1px solid #dfe8f7;border-radius:8px;background:#fff}
+.map-voice-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.map-mic{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:0;border-radius:18px;background:#3268e9;color:#fff;font-size:12px;font-weight:600}
+.map-mic.listening{background:#c93c3c;animation:map-mic-pulse 1.4s infinite}
+@keyframes map-mic-pulse{0%{box-shadow:0 0 0 0 #c93c3c66}70%{box-shadow:0 0 0 10px #c93c3c00}100%{box-shadow:0 0 0 0 #c93c3c00}}
+.map-voice input{width:210px;height:34px;padding:0 10px;border:1px solid #e4e9f1;border-radius:6px;background:#fff;color:#293950;font-size:12px}
+.map-voice-examples{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.map-voice-examples button{padding:6px 10px;border:1px solid #dfe6f1;border-radius:15px;background:#f8fafd;color:#4c5a70;font-size:11px}
+.map-voice-examples button:hover{border-color:#3268e9;color:#3268e9}
+.map-voice-result{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-height:22px;margin-top:9px;color:#68768b;font-size:12px}
+.map-voice-result b{color:#1f3a78;font-size:14px;font-weight:600}
+.map-voice-result small{font-size:11px}
+.map-replay{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid #dfe6f1;border-radius:13px;background:transparent;color:#3268e9;font-size:11px}
+[data-theme="dark"] .map-replay{border-color:var(--border-strong);color:var(--accent-blue)}
+[data-theme="dark"] .map-voice{background:var(--bg-surface);border-color:var(--border-subtle)}
+[data-theme="dark"] .map-voice input,[data-theme="dark"] .map-voice-examples button{background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)}
+[data-theme="dark"] .map-voice-result{color:var(--text-secondary)}
+[data-theme="dark"] .map-voice-result b{color:var(--text-primary)}
+@media(prefers-reduced-motion:reduce){.map-mic.listening{animation:none}}

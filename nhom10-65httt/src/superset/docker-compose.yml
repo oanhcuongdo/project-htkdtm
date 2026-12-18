@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: hotel_bi_superset_db
+    environment:
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: superset
+      POSTGRES_DB: superset_meta
+    volumes:
+      - superset_pgdata:/var/lib/postgresql/data
+      - ./init_analytics_db.sql:/docker-entrypoint-initdb.d/02_hotel_bi_data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U superset -d superset_meta"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  superset:
+    build: .
+    container_name: hotel_bi_superset
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: hotel-bi-nhom10-65httt-superset-secret-key-2026
+      SQLALCHEMY_DATABASE_URI: postgresql+psycopg2://superset:superset@postgres:5432/superset_meta
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+      SUPERSET_LOAD_EXAMPLES: "no"
+    volumes:
+      - ./superset_config.py:/app/pythonpath/superset_config.py:ro
+      - ./bootstrap_dashboards.py:/app/bootstrap_dashboards.py:ro
+    command: >
+      /bin/sh -c "
+      superset db upgrade &&
+      superset fab create-admin --username admin --firstname Admin --lastname Nhom10 --email buingoctungson@gmail.com --password admin || true &&
+      superset init &&
+      gunicorn --bind 0.0.0.0:8088 --workers 2 --timeout 120 'superset.app:create_app()'
+      "
+
+volumes:
+  superset_pgdata:

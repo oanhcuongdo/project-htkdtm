@@ -1,0 +1,20 @@
+{
+  "name": "hotel-bi-ingestion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ai:server": "node start-ai-server.js",
+    "ingest": "node ingest-prices.js",
+    "import:hcmc-hotels": "node import-hcmc-hotels.js",
+    "import:hcmc-hotels:apply": "node import-hcmc-hotels.js --apply",
+    "db:check": "node db-tools.js check",
+    "db:stats": "node db-tools.js stats",
+    "db:backup": "node db-tools.js backup",
+    "db:validate-file": "node db-tools.js validate-file",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "dotenv": "^16.4.7"
+  }
+}
