@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { margin:0; font:13px "Segoe UI",sans-serif; color:#526879; }
+    #dashboard iframe { width:100%; height:775px; border:0; border-radius:8px; }
+    #status { margin:8px 0; line-height:1.6; }
+    #status.error { color:#a43e39; }
+  </style>
+</head>
+<body>
+  <div id="status" role="status">Đang kết nối dashboard…</div>
+  <div id="dashboard"></div>
+  <script src="vendor/superset-embedded-sdk-0.3.0.js"></script>
+  <script>
+    (() => {
+      let args, embedded, mounted=false, parentOrigin='*', revision=0;
+      let tokenWaiter=null, tokenWaitTimer=null, consumedInitialToken=false;
+      const status=document.getElementById('status');
+      const bounded=(promise,ms=15000)=>new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(new Error('Superset communication timeout')),ms);
+        promise.then(value=>{clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);reject(error);});
+      });
+      const send=(type, extra={})=>window.parent.postMessage({isStreamlitMessage:true,type,...extra},parentOrigin);
+      const publish=(type, extra={})=>send('streamlit:setComponentValue', {value:{type,slug:args.slug,instance:args.instance,revision:++revision,...extra},dataType:'json'});
+      function fetchGuestToken() {
+        if (!consumedInitialToken) {consumedInitialToken=true; return Promise.resolve(args.guest_token);}
+        return new Promise((resolve,reject)=>{
+          tokenWaiter={resolve,reject};
+          tokenWaitTimer=setTimeout(()=>{tokenWaiter=null;reject(new Error('Token refresh timed out'));},25000);
+          publish('refresh_token');
+        });
+      }
+      async function mount() {
+        try {
+          embedded=await bounded(supersetEmbeddedSdk.embedDashboard({
+            id:args.embedded_id,supersetDomain:args.base_url,mountPoint:document.getElementById('dashboard'),
+            fetchGuestToken,dashboardUiConfig:{hideTitle:true,hideTab:false,filters:{visible:true,expanded:true}},
+            iframeTitle:'Báo cáo thị trường phòng trọ',referrerPolicy:'strict-origin-when-cross-origin'
+          }));
+          status.textContent='Dashboard đã sẵn sàng · Bộ lọc biểu đồ hoạt động độc lập với nhận định AI.';
+          window.addEventListener('pagehide',()=>embedded.unmount(),{once:true});
+        } catch (error) {
+          status.className='error';
+          status.textContent='Không khởi tạo được dashboard Superset. Kiểm tra cấu hình Embed và guest token.';
+          publish('bridge_error');
+        }
+      }
+      window.addEventListener('message',event=>{
+        if(event.source!==window.parent || event.data?.type!=='streamlit:render') return;
+        if(parentOrigin!=='*' && event.origin!==parentOrigin) return;
+        parentOrigin=event.origin;
+        const previous=args;
+        args=event.data.args;
+        if(!args?.base_url || !args?.embedded_id || !args?.guest_token) return;
+        if(tokenWaiter && args.guest_token!==previous?.guest_token) {
+          clearTimeout(tokenWaitTimer);tokenWaiter.resolve(args.guest_token);tokenWaiter=null;
+        }
+        send('streamlit:setFrameHeight',{height:args.height||820});
+        if(!mounted) {mounted=true;mount();}
+      });
+      send('streamlit:componentReady',{apiVersion:1});
+    })();
+  </script>
+</body>
+</html>
