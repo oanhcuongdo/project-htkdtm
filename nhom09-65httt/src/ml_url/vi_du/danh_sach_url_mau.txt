@@ -1,0 +1,7 @@
+# Danh sach URL mau (da che, khong bam duoc)
+hxxps://www[.]vietcombank[.]com[.]vn/
+hxxp://vietcombank-xacminh-taikhoan[.]top/login[.]php
+hxxps://allegrolokalnie[.]pl-oferta6664[.]cfd
+hxxps://github[.]com/oanhcuongdo/project-htkdtm
+hxxp://192[.]168[.]1[.]1/login
+hxxp://

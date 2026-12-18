@@ -1,0 +1,4 @@
+﻿Mô hình,Macro-F1,Macro-F1 TB fold,Độ lệch chuẩn,Weighted-F1,Accuracy
+Từ khóa (rule),0.5303,0.508,0.029,0.478,0.4737
+TF-IDF + Logistic Regression,0.6437,0.6414,0.0734,0.7166,0.7247
+TF-IDF + Linear SVM,0.6122,0.616,0.0955,0.6932,0.6964
